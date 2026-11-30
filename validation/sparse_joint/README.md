@@ -695,24 +695,40 @@ and true fitness (Section 2.1 and 5.1 of `doc/karst_method.tex`):
 - Overall similarity: Spearman correlation (null = 0), not a direction
   measure.
 
-Held-out, means of 24 datasets per wavelength and distance:
+Held-out, round 6ae2a24 (KARST 1.1.3, 100 landscapes per wavelength, 800 core
+datasets per wavelength; `benchmark/sparse_two_timepoint/docs/report_6ae2a24.md`),
+mean over the designs, then over the landscapes of a wavelength:
 
-| | error ÷ null, d0–2 | direction, d0–2 | direction, d3–4 | direction above 1/2, by design |
-|---|---|---|---|---|
-| sparse joint, balance | 0.46–0.74 | 0.65–0.96 | 0.76–0.81 | 96 / 96 |
-| sparse joint, independent | 0.53–0.96 | 0.66–0.96 | 0.76–0.81 | 96 / 96 |
-| alfak (minobs 20) | 1.39–41.6 | 0.36–0.52 | 0.45–0.53 | 28 / 96 |
+| | error ÷ null, d0–2 | error ÷ null, d3–4 | direction, d0–2 | direction, d3–4 | direction above 1/2, by design |
+|---|---|---|---|---|---|
+| sparse joint, balance | 0.32–0.75 | 0.28–0.59 | 0.67–0.99 | 0.57–0.81 | 120 / 120 |
+| sparse joint, independent | 0.34–0.81 | 0.28–0.74 | 0.68–0.99 | 0.57–0.80 | 120 / 120 |
+| alfak, minobs 5 | 1.55–21.8 | 1.37–8.84 | 0.29–0.53 | 0.33–0.54 | 20 / 120 |
+| alfak, minobs 10 | 1.67–28.5 | 1.46–11.2 | 0.34–0.53 | 0.39–0.55 | 33 / 120 |
+| alfak, minobs 20 | 2.22–81.0 | 1.94–38.2 | 0.39–0.54 | 0.46–0.55 | 47 / 120 |
 
-- alfak is below one half in 11 of 12 wavelength × distance cells at
-  distances 0–2 (10 of 12 on the development landscapes): it predicts the
-  wrong direction more often than the right one. Its failed fits score one
-  half (all ties).
-- The default's lowest value, 0.65 for observed karyotypes at wavelength 1.6,
-  comes from rare observed karyotypes outside the domain: they share one log
-  birth rate, so their fitness differs only through the missegregation term.
-- By design at distance 1 the default is 0.76 to 0.90 everywhere; unlike the
-  error, direction hardly changes with sample size.
-- Development: default 0.66 to 0.93 (d0–2), above one half in 96 / 96.
+- The balance prior's 95% intervals (2000 bootstrap draws of the landscapes of
+  a wavelength) lie below 0.76 for the error ratio in every cell; alfak's lie
+  above 1.2 at every minobs.
+- alfak is below one half in 12 of 15 wavelength × distance cells at distances
+  0–2 at every minobs; the whole interval is below one half in 12 / 11 / 8 of
+  them (minobs 5 / 10 / 20). Its failed fits score one half (all ties).
+- The default's lowest value at distances 0–2 is again observed karyotypes at
+  wavelength 1.6 (0.67). The earlier explanation (rare observed karyotypes
+  outside the domain share one log birth rate) was not checked again.
+- At wavelength 0.2 the two measures part: distances 3 and 4 have the lowest
+  error ratios of the table (0.28) but direction 0.64 and 0.57 and Spearman
+  0.05 and 0.02, so the gain there is in the level, not in the ranking.
+- By design at distance 1 the default is 0.75 to 0.90; direction again changes
+  little with sample size.
+- Independent initial states: direction within 0.02 of the default; error
+  higher at wavelengths 0.4–1.2 (0.77 against 0.56 at wavelength 0.8,
+  distance 1).
+- Direction in this round was computed with the definition above by the
+  report scripts (`doc/report/build/own_benchmark_summary.R` and the round
+  report's), not by `direction_accuracy.R`.
+- Development: not refitted with 1.1.3. Values of earlier rounds are in this
+  file's history.
 
 `accuracy_by_wavelength.R` draws the three measures by wavelength (Section
 5.2); `scenario_results.R` and `far_results.R` add the direction figures and

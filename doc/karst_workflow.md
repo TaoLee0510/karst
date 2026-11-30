@@ -213,8 +213,17 @@ Every row has `relative_fitness`, `relative_sd` and `relative_sd_model`.
     `R2R = 1 - sum((p - o)^2) / sum(o^2)` with both series centred. This
     measures how well a karyotype the model has not seen is predicted, not
     how accurate the full fit is, and is not comparable with alfak's R2R.
+    With `xval_target = "own"` (karst 1.1.4) the predictions are compared
+    instead with each karyotype's fitness from its own counts, as alfak
+    compares with one bootstrap draw: every other latent variable stays at
+    the fit's mode, and the karyotype's own terms (its counts, its initial
+    abundance term and, in the state-space method, its transitions) are
+    minimised over its birth rate and its own abundances, without the
+    landscape prior. Its counts are first resampled once, cell by cell
+    (`xval_resample`, `xval_seed`), and only karyotypes with cells are
+    tested. The scores are then on alfak's scale.
     `xval.Rds` holds `R2R`, `predictions`, `observations`, `xval_data` and
-    `tmp`.
+    `tmp`, and with `"own"` also `target`.
 
 17. **Write and return.** The four alfak files, `karst_fit.Rds`, and
     `landscape_data.Rds` when `landscape_data_output = TRUE`; R2R is

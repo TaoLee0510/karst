@@ -371,6 +371,16 @@ reached, so no option was re-added and no benchmark round was run. When the
 rate is uncertain, fit over a range of rates:
 `fit_sparse_joint_rates(beta_range = )`, below.
 
+**The result is not an artefact of a rate held fixed** (checked
+2026-11-19). Two bugs could hold the rate fixed without an error, both
+only for prepared data (`karst_data`): alfak2 up to b9a275e ignored a `beta`
+given with it, and karst e7e32f8–cfabe12 fitted it at `fit_karst()`'s
+default instead of its own rate. Every fit of this study and of the Fig. 4d
+check was made from a count matrix with `beta =`, so neither bug touched
+them, and the rates did move the fits (the step-0 picks follow the truth).
+`tests/testthat/test-sparse-joint-beta.R` now checks that every entry point
+fits at its rate.
+
 The Fig. 4d qualification stands. The PDX preference for 4–16× cannot be
 told apart from the short-interval bias.
 
