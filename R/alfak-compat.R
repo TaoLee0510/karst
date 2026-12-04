@@ -325,6 +325,19 @@ sparse_joint_alfak_xval <- function(fit, fq, observation, level, divisor, target
 #' is left as it was). Only karyotypes with at least one cell in the counts
 #' the fit uses are then tested.
 #'
+#' The replicates are random draws from the posterior. With `seed`, they are
+#' drawn from a stream of their own: the generator is set to
+#' Mersenne-Twister, Inversion and Rejection, seeded with `seed`, and the
+#' caller's random state (and generator kinds) is restored afterwards, so
+#' `as_alfak(fit, seed = s)` draws exactly what `set.seed(s)` with those kinds
+#' followed by `as_alfak(fit)` draws. Without `seed`, the draws continue the
+#' caller's random stream, as before. Either way the output records what
+#' reproduces them (`rng`): the seed (`NA` without one), the generator kinds
+#' and the random state at the start of the draws (`.Random.seed`), and
+#' `xval_seed` when the cross-validation resampled counts (otherwise `NA`).
+#' Setting `.Random.seed` to `rng$state` (or passing `seed = rng$seed`) and
+#' calling `as_alfak()` with the same fit and arguments gives the same output.
+#'
 #' @param fit An `karst_sparse_joint_fit`, or an
 #'   `karst_sparse_joint_rate_fit`, whose point fit is then used.
 #' @param minobs Minimum number of cells, over all time points, of a frequent
@@ -343,6 +356,8 @@ sparse_joint_alfak_xval <- function(fit, fq, observation, level, divisor, target
 #'   counts once before estimating (alfak's one bootstrap draw), or use the
 #'   counts as they are.
 #' @param xval_seed Seed of that resampling.
+#' @param seed Optional whole number: seed of the posterior draws (see
+#'   Details). `NULL` (the default) continues the caller's random stream.
 #' @param landscape_data_output Logical; also return `landscape_data`, the
 #'   counterpart of alfak's Kriging models: a list with elements `mean` and
 #'   `median`, each an object whose [predict()] method returns the fitness of
@@ -356,6 +371,8 @@ sparse_joint_alfak_xval <- function(fit, fq, observation, level, divisor, target
 #'   `observations`, `xval_data`, and `tmp`, the paired matrix of earlier
 #'   alfak versions), `landscape_data` (`NULL` unless requested), `fit`, and
 #'   With `xval_target = "own"`, `xval` also holds `target = "own"`.
+#'   `rng`, what reproduces the draws (`seed`, `kind`, `state`, `xval_seed`;
+#'   written by [write_alfak_outputs()] as `karst_rng.Rds`), and
 #'   `rebuild`, how the posterior of the fit was rebuilt (not written by
 #'   [write_alfak_outputs()]): the posterior is taken at the fit's stored
 #'   mode, and `gradient` is the largest absolute gradient of the joint
@@ -366,7 +383,7 @@ sparse_joint_alfak_xval <- function(fit, fq, observation, level, divisor, target
 #' @export
 as_alfak <- function(fit, minobs = 20, nboot = 45, n0 = 1e5, nb = 1e7, correct_efflux = FALSE,
                       xval = TRUE, landscape_data_output = FALSE, first_time = 0, xval_target = c("model", "own"),
-                      xval_resample = TRUE, xval_seed = 1L) {
+                      xval_resample = TRUE, xval_seed = 1L, seed = NULL) {
   if (inherits(fit, "karst_sparse_joint_rate_fit")) fit <- fit$fits[[fit$point]]
   if (!inherits(fit, "karst_sparse_joint_fit")) {
     stop("`fit` must come from fit_sparse_joint() or fit_sparse_joint_rates().", call. = FALSE)
@@ -383,6 +400,12 @@ as_alfak <- function(fit, minobs = 20, nboot = 45, n0 = 1e5, nb = 1e7, correct_e
   }
   xval_target <- match.arg(xval_target)
   validate_scalar(xval_seed, "xval_seed")
+  if (!is.null(seed)) {
+    validate_scalar(seed, "seed")
+    if (seed != round(seed) || abs(seed) > .Machine$integer.max) {
+      stop("`seed` must be a whole number within the integer range.", call. = FALSE)
+    }
+  }
   for (flag in c("correct_efflux", "xval", "landscape_data_output", "xval_resample")) {
     value <- get(flag)
     if (!is.logical(value) || length(value) != 1L || is.na(value)) {
@@ -405,6 +428,9 @@ as_alfak <- function(fit, minobs = 20, nboot = 45, n0 = 1e5, nb = 1e7, correct_e
   names(divisor) <- k
 
   solver <- sparse_joint_rebuild(fit)$solver
+  rng <- alfak_rng_start(seed)
+  rng_caller <- rng$caller
+  if (!is.null(seed)) on.exit(alfak_rng_restore(rng_caller), add = TRUE)
   draws <- sparse_joint_relative_draws(fit, solver, k, prediction, max(nboot %/% 2L, 1L))
   # Relative fitness (net growth rate minus the reference), one column per draw.
   relative <- alfak_symmetric_columns(prediction$relative_fitness, prediction$relative_sd, draws$relative, nboot)
@@ -493,6 +519,8 @@ as_alfak <- function(fit, minobs = 20, nboot = 45, n0 = 1e5, nb = 1e7, correct_e
   # the cross-validation folds.
   rebuild <- list(gradient = solver$gradient, xval_folds = attr(cross_validation, "folds"))
   attr(cross_validation, "folds") <- NULL
+  rng <- list(seed = if (is.null(seed)) NA_integer_ else as.integer(seed), kind = rng$kind, state = rng$state,
+              xval_seed = if (xval && xval_target == "own" && xval_resample) as.integer(xval_seed) else NA_integer_)
   if (!is.null(target)) cross_validation$target <- "own"
 
   landscape_data <- if (landscape_data_output) {
@@ -502,8 +530,39 @@ as_alfak <- function(fit, minobs = 20, nboot = 45, n0 = 1e5, nb = 1e7, correct_e
   } else NULL
 
   structure(list(bootstrap_res = bootstrap_res, landscape = landscape, landscape_posterior_samples = unname(samples),
-                 xval = cross_validation, landscape_data = landscape_data, fit = fit, rebuild = rebuild),
+                 xval = cross_validation, landscape_data = landscape_data, fit = fit, rng = rng,
+                 rebuild = rebuild),
             class = "karst_alfak_output")
+}
+
+# The random state of as_alfak()'s draws. With `seed`, the caller's state
+# (`.Random.seed`, absent in a fresh session, and the generator kinds) is kept
+# in `caller` and the draws get a stream of their own; without, the draws
+# continue the caller's stream, which is created first if absent (set.seed(NULL),
+# as R would on the first draw), so that its start can be recorded. `kind` and
+# `state` are the generator kinds and `.Random.seed` where the draws start.
+alfak_rng_kind <- c("Mersenne-Twister", "Inversion", "Rejection")
+alfak_rng_start <- function(seed) {
+  env <- globalenv()
+  caller <- NULL
+  if (!is.null(seed)) {
+    caller <- list(kind = RNGkind(),
+                   state = if (exists(".Random.seed", envir = env, inherits = FALSE)) get(".Random.seed", envir = env))
+    RNGkind(alfak_rng_kind[[1L]], alfak_rng_kind[[2L]], alfak_rng_kind[[3L]])
+    set.seed(seed)
+  } else if (!exists(".Random.seed", envir = env, inherits = FALSE)) {
+    set.seed(NULL)
+  }
+  list(kind = RNGkind(), state = get(".Random.seed", envir = env, inherits = FALSE), caller = caller)
+}
+alfak_rng_restore <- function(caller) {
+  env <- globalenv()
+  suppressWarnings(RNGkind(caller$kind[[1L]], caller$kind[[2L]], caller$kind[[3L]]))
+  if (is.null(caller$state)) {
+    if (exists(".Random.seed", envir = env, inherits = FALSE)) rm(".Random.seed", envir = env)
+  } else {
+    assign(".Random.seed", caller$state, envir = env)
+  }
 }
 
 #' Save alfak outputs
@@ -512,7 +571,8 @@ as_alfak <- function(fit, minobs = 20, nboot = 45, n0 = 1e5, nb = 1e7, correct_e
 #' `alfakR::alfak()`: `bootstrap_res.Rds`, `landscape.Rds`,
 #' `landscape_posterior_samples.Rds`, `xval.Rds` and, when present,
 #' `landscape_data.Rds`. The karst fit is saved beside them as
-#' `karst_fit.Rds`.
+#' `karst_fit.Rds`, and what reproduces the draws (`rng` of [as_alfak()]) as
+#' `karst_rng.Rds`.
 #'
 #' @param x An `karst_alfak_output` from [as_alfak()].
 #' @param outdir Directory, created if needed.
@@ -529,6 +589,7 @@ write_alfak_outputs <- function(x, outdir) {
                   landscape_posterior_samples.Rds = x$landscape_posterior_samples, xval.Rds = x$xval)
   if (!is.null(x$landscape_data)) objects$landscape_data.Rds <- x$landscape_data
   objects$karst_fit.Rds <- x$fit
+  if (!is.null(x$rng)) objects$karst_rng.Rds <- x$rng
   paths <- file.path(outdir, names(objects))
   for (i in seq_along(objects)) saveRDS(objects[[i]], file = paths[[i]])
   invisible(paths)
@@ -541,7 +602,8 @@ write_alfak_outputs <- function(x, outdir) {
 #' writes the same files to `outdir` (see [as_alfak()] for how each is
 #' obtained) and returns the cross-validation R-squared invisibly, so that a
 #' pipeline built on alfak can switch by calling this function. The fit
-#' itself is also saved, as `karst_fit.Rds`.
+#' itself is also saved, as `karst_fit.Rds`, and what reproduces the draws as
+#' `karst_rng.Rds`.
 #'
 #' `yi$x` has one column per time point, two or more; their times are
 #' `passage_times` or, without `passage_times`,
@@ -563,7 +625,7 @@ write_alfak_outputs <- function(x, outdir) {
 #' @param outdir Directory for the output files.
 #' @param passage_times Optional times of the time points, one per column of
 #'   `yi$x`.
-#' @param minobs,nboot,n0,nb,correct_efflux,landscape_data_output,xval_target See
+#' @param minobs,nboot,n0,nb,correct_efflux,landscape_data_output,xval_target,seed See
 #'   [as_alfak()].
 #' @param pm Missegregation rate per chromosome copy and division.
 #' @param allow_noninteger_counts Logical; round non-integer counts with a
@@ -575,7 +637,7 @@ write_alfak_outputs <- function(x, outdir) {
 #' @export
 alfak_compat <- function(yi, outdir, passage_times = NULL, minobs = 20, nboot = 45, n0 = 1e5, nb = 1e7,
                   pm = 0.00005, allow_noninteger_counts = FALSE, correct_efflux = FALSE,
-                  landscape_data_output = FALSE, xval_target = c("model", "own"), ...) {
+                  landscape_data_output = FALSE, xval_target = c("model", "own"), seed = NULL, ...) {
   xval_target <- match.arg(xval_target)
   extra <- names(list(...))
   unsupported <- intersect(extra, c("nn_prior", "nn_prior_sd", "nn_prior_sd_floor", "krig_bootstrap_mode"))
@@ -619,7 +681,7 @@ alfak_compat <- function(yi, outdir, passage_times = NULL, minobs = 20, nboot = 
     fit_sparse_joint(x, times = as.numeric(times), beta = pm, ...)
   out <- as_alfak(fit, minobs = minobs, nboot = nboot, n0 = n0, nb = nb, correct_efflux = correct_efflux,
                    landscape_data_output = landscape_data_output, first_time = as.numeric(times)[1L],
-                   xval_target = xval_target)
+                   xval_target = xval_target, seed = seed)
   write_alfak_outputs(out, outdir)
   invisible(out$xval$R2R)
 }

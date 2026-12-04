@@ -19,5 +19,6 @@ Writes the objects of \code{\link[=as_alfak]{as_alfak()}} under the file names o
 \code{alfakR::alfak()}: \code{bootstrap_res.Rds}, \code{landscape.Rds},
 \code{landscape_posterior_samples.Rds}, \code{xval.Rds} and, when present,
 \code{landscape_data.Rds}. The karst fit is saved beside them as
-\code{karst_fit.Rds}.
+\code{karst_fit.Rds}, and what reproduces the draws (\code{rng} of \code{\link[=as_alfak]{as_alfak()}}) as
+\code{karst_rng.Rds}.
 }

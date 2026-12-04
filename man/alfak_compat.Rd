@@ -17,6 +17,7 @@ alfak_compat(
   correct_efflux = FALSE,
   landscape_data_output = FALSE,
   xval_target = c("model", "own"),
+  seed = NULL,
   ...
 )
 }
@@ -29,7 +30,7 @@ column per time point, and \code{dt}, the time per unit of the column names.}
 \item{passage_times}{Optional times of the time points, one per column of
 \code{yi$x}.}
 
-\item{minobs, nboot, n0, nb, correct_efflux, landscape_data_output, xval_target}{See
+\item{minobs, nboot, n0, nb, correct_efflux, landscape_data_output, xval_target, seed}{See
 \code{\link[=as_alfak]{as_alfak()}}.}
 
 \item{pm}{Missegregation rate per chromosome copy and division.}
@@ -49,7 +50,8 @@ fits the sparse joint model, \code{\link[=fit_sparse_joint]{fit_sparse_joint()}}
 writes the same files to \code{outdir} (see \code{\link[=as_alfak]{as_alfak()}} for how each is
 obtained) and returns the cross-validation R-squared invisibly, so that a
 pipeline built on alfak can switch by calling this function. The fit
-itself is also saved, as \code{karst_fit.Rds}.
+itself is also saved, as \code{karst_fit.Rds}, and what reproduces the draws as
+\code{karst_rng.Rds}.
 }
 \details{
 \code{yi$x} has one column per time point, two or more; their times are

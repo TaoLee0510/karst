@@ -137,7 +137,7 @@ test_that("alfak_compat() takes alfak's input and writes its files", {
   expect_invisible(r2r <- alfak_compat(list(x = x, dt = sim$dt), dir, minobs = 20, nboot = 5, pm = sim$beta,
                                 landscape_data_output = TRUE, max_cn = 4))
   expect_setequal(list.files(dir), c("bootstrap_res.Rds", "landscape.Rds", "landscape_posterior_samples.Rds",
-                                     "xval.Rds", "landscape_data.Rds", "karst_fit.Rds"))
+                                     "xval.Rds", "landscape_data.Rds", "karst_fit.Rds", "karst_rng.Rds"))
   expect_identical(r2r, readRDS(file.path(dir, "xval.Rds"))$R2R)
   landscape <- readRDS(file.path(dir, "landscape.Rds"))
   models <- readRDS(file.path(dir, "landscape_data.Rds"))
@@ -190,7 +190,7 @@ test_that("as_alfak() and alfak_compat() take fits of more than two time points"
   set.seed(8)
   alfak_compat(list(x = x, dt = 20), dir, minobs = 20, nboot = 5, pm = sim$beta, max_cn = 4)
   expect_setequal(list.files(dir), c("bootstrap_res.Rds", "landscape.Rds", "landscape_posterior_samples.Rds",
-                                     "xval.Rds", "karst_fit.Rds"))
+                                     "xval.Rds", "karst_fit.Rds", "karst_rng.Rds"))
   expect_equal(readRDS(file.path(dir, "landscape.Rds")), out$landscape)
   expect_equal(readRDS(file.path(dir, "bootstrap_res.Rds")), out$bootstrap_res)
   again <- tempfile("karst_alfak_")
@@ -202,4 +202,48 @@ test_that("as_alfak() and alfak_compat() take fits of more than two time points"
                max_cn = 4)
   expect_equal(readRDS(file.path(again, "landscape.Rds")), out$landscape)
   expect_error(alfak_compat(list(x = x[, c(2, 1, 3, 4)], dt = 20), dir), "after the one before")
+})
+
+test_that("as_alfak records and reproduces the random state of its draws", {
+  sim <- simulate_sparse_joint_counts()
+  fit <- fit_sparse_joint(sim$counts, dt = sim$dt, beta = sim$beta, max_cn = 4)
+  drawn <- function(out) out[c("bootstrap_res", "landscape", "landscape_posterior_samples")]
+  # A seed gives a stream of its own: the same draws as seeding first with the
+  # same generator kinds, and the caller's random state is left as it was.
+  RNGkind("Mersenne-Twister", "Inversion", "Rejection")
+  set.seed(11)
+  plain <- as_alfak(fit, minobs = 20, nboot = 7, xval = FALSE)
+  set.seed(99)
+  before <- .Random.seed
+  seeded <- as_alfak(fit, minobs = 20, nboot = 7, xval = FALSE, seed = 11)
+  expect_identical(.Random.seed, before)
+  expect_identical(drawn(seeded), drawn(plain))
+  expect_identical(seeded$rng$seed, 11L)
+  expect_identical(seeded$rng$kind, c("Mersenne-Twister", "Inversion", "Rejection"))
+  expect_identical(seeded$rng$xval_seed, NA_integer_)
+  # The generator kinds of the caller come back too.
+  RNGkind("L'Ecuyer-CMRG")
+  set.seed(5)
+  before <- .Random.seed
+  again <- as_alfak(fit, minobs = 20, nboot = 7, xval = FALSE, seed = 11)
+  expect_identical(RNGkind()[[1L]], "L'Ecuyer-CMRG")
+  expect_identical(.Random.seed, before)
+  expect_identical(drawn(again), drawn(plain))
+  RNGkind("Mersenne-Twister", "Inversion", "Rejection")
+  # Without a seed the draws continue the caller's stream, and the recorded
+  # state reproduces them.
+  set.seed(23)
+  free <- as_alfak(fit, minobs = 20, nboot = 7, xval = FALSE)
+  expect_identical(free$rng$seed, NA_integer_)
+  assign(".Random.seed", free$rng$state, envir = globalenv())
+  expect_identical(drawn(as_alfak(fit, minobs = 20, nboot = 7, xval = FALSE)), drawn(free))
+  # The resampling seed of the "own" cross-validation target is recorded when used.
+  own <- as_alfak(fit, minobs = 20, nboot = 3, xval_target = "own", xval_seed = 4, seed = 2)
+  expect_identical(own$rng$xval_seed, 4L)
+  expect_error(as_alfak(fit, minobs = 20, nboot = 3, xval = FALSE, seed = 1.5), "whole number")
+  # write_alfak_outputs() saves the record beside alfak's files.
+  dir <- tempfile("alfak_rng")
+  on.exit(unlink(dir, recursive = TRUE), add = TRUE)
+  write_alfak_outputs(seeded, dir)
+  expect_identical(readRDS(file.path(dir, "karst_rng.Rds")), seeded$rng)
 })

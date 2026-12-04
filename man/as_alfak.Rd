@@ -16,7 +16,8 @@ as_alfak(
   first_time = 0,
   xval_target = c("model", "own"),
   xval_resample = TRUE,
-  xval_seed = 1L
+  xval_seed = 1L,
+  seed = NULL
 )
 }
 \arguments{
@@ -55,6 +56,9 @@ counts once before estimating (alfak's one bootstrap draw), or use the
 counts as they are.}
 
 \item{xval_seed}{Seed of that resampling.}
+
+\item{seed}{Optional whole number: seed of the posterior draws (see
+Details). \code{NULL} (the default) continues the caller's random stream.}
 }
 \value{
 An \code{karst_alfak_output} list with \code{bootstrap_res}, \code{landscape},
@@ -62,6 +66,8 @@ An \code{karst_alfak_output} list with \code{bootstrap_res}, \code{landscape},
 \code{observations}, \code{xval_data}, and \code{tmp}, the paired matrix of earlier
 alfak versions), \code{landscape_data} (\code{NULL} unless requested), \code{fit}, and
 With \code{xval_target = "own"}, \code{xval} also holds \code{target = "own"}.
+\code{rng}, what reproduces the draws (\code{seed}, \code{kind}, \code{state}, \code{xval_seed};
+written by \code{\link[=write_alfak_outputs]{write_alfak_outputs()}} as \code{karst_rng.Rds}), and
 \code{rebuild}, how the posterior of the fit was rebuilt (not written by
 \code{\link[=write_alfak_outputs]{write_alfak_outputs()}}): the posterior is taken at the fit's stored
 mode, and \code{gradient} is the largest absolute gradient of the joint
@@ -151,4 +157,17 @@ are first resampled once, cell by cell at each time point, as alfak's
 bootstrap resamples cells (with seed \code{xval_seed}; the global random state
 is left as it was). Only karyotypes with at least one cell in the counts
 the fit uses are then tested.
+
+The replicates are random draws from the posterior. With \code{seed}, they are
+drawn from a stream of their own: the generator is set to
+Mersenne-Twister, Inversion and Rejection, seeded with \code{seed}, and the
+caller's random state (and generator kinds) is restored afterwards, so
+\code{as_alfak(fit, seed = s)} draws exactly what \code{set.seed(s)} with those kinds
+followed by \code{as_alfak(fit)} draws. Without \code{seed}, the draws continue the
+caller's random stream, as before. Either way the output records what
+reproduces them (\code{rng}): the seed (\code{NA} without one), the generator kinds
+and the random state at the start of the draws (\code{.Random.seed}), and
+\code{xval_seed} when the cross-validation resampled counts (otherwise \code{NA}).
+Setting \code{.Random.seed} to \code{rng$state} (or passing \code{seed = rng$seed}) and
+calling \code{as_alfak()} with the same fit and arguments gives the same output.
 }

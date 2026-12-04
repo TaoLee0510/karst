@@ -1,3 +1,23 @@
+# karst 1.1.4, release candidate 2 (2026-12-04)
+
+`as_alfak()` records what reproduces its posterior draws (alfak's bootstrap
+replicates). Fits, landscapes, draws and scores are those of release
+candidate 1 for the same random state.
+
+- `as_alfak(seed = )` draws the replicates from a stream of their own: the
+  generator is set to Mersenne-Twister, Inversion and Rejection and seeded
+  with `seed`, and the caller's random state and generator kinds are restored
+  afterwards. `as_alfak(fit, seed = s)` draws exactly what `set.seed(s)`
+  followed by `as_alfak(fit)` drew. Without `seed` (the default) the draws
+  continue the caller's stream, as before.
+- The output holds `rng`: the seed (`NA` without one), the generator kinds,
+  the random state at the start of the draws (`.Random.seed`) and
+  `xval_seed` when the cross-validation resampled counts. Setting that state
+  (or passing that seed) and calling `as_alfak()` again with the same fit and
+  arguments gives the same output.
+- `write_alfak_outputs()` saves `rng` as `karst_rng.Rds` beside alfak's files;
+  `alfak_compat()` passes `seed` on.
+
 # karst 1.1.4 (2026-11-23)
 
 A second target for the cross-validation of `as_alfak()` and
