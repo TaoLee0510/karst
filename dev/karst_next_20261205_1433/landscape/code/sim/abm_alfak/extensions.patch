@@ -1,0 +1,224 @@
+--- a/src/abm_core.cpp
++++ b/src/abm_core.cpp
+@@ -10,6 +10,12 @@
+ #include <iterator>  // std::begin, std::end, std::back_inserter
+ #include <cmath>     // std::round
+ #include <stdexcept> // For exception catching
++#include <climits>
++// review_2026_12 extensions (sim/abm_alfak/extensions.patch): landscape
++// families, records at requested steps, a passage log and missegregation rates
++// per chromosome. With none of them given, the simulation is that of
++// alfakR 4ad82b0, draw for draw (gate G1).
++#include "landscape.h"
+ // Removed: const int N_CHROMOSOME_TYPES = 22;
+ 
+ // --- Hash function for using std::vector<int> as map key ---
+@@ -190,8 +196,41 @@
+ }
+ 
+ 
++// review_2026_12: daughters of one division with a missegregation rate per
++// chromosome. Every copy of chromosome c missegregates independently with
++// probability beta_chr[c] and goes to one daughter (+1), missing from the other
++// (-1). A daughter with a copy number <= 0 dies, as in
++// generate_misseg_daughters.
++std::pair<std::vector<int>, std::vector<int>> generate_misseg_daughters_chr(
++    const std::vector<int>& parent_cn,
++    const std::vector<double>& beta_chr,
++    std::mt19937& rng_engine
++) {
++  std::vector<int> daughter1_cn = parent_cn;
++  std::vector<int> daughter2_cn = parent_cn;
++  std::uniform_real_distribution<double> uniform_dist(0.0, 1.0);
++  for (size_t c = 0; c < parent_cn.size(); ++c) {
++    if (parent_cn[c] <= 0 || beta_chr[c] <= 0) continue;
++    std::binomial_distribution<int> errors_dist(parent_cn[c], beta_chr[c]);
++    int n_err = errors_dist(rng_engine);
++    for (int e = 0; e < n_err; ++e) {
++      if (uniform_dist(rng_engine) < 0.5) { daughter1_cn[c]++; daughter2_cn[c]--; }
++      else { daughter1_cn[c]--; daughter2_cn[c]++; }
++    }
++  }
++  bool d1_valid = true, d2_valid = true;
++  for (size_t i = 0; i < parent_cn.size(); ++i) {
++    if (daughter1_cn[i] <= 0) d1_valid = false;
++    if (daughter2_cn[i] <= 0) d2_valid = false;
++  }
++  std::pair<std::vector<int>, std::vector<int>> result;
++  if (d1_valid) result.first = daughter1_cn;
++  if (d2_valid) result.second = daughter2_cn;
++  return result;
++}
++
+ // [[Rcpp::export]]
+-Rcpp::List run_karyotype_abm(
++Rcpp::List rv_abm_alfak_cpp(
+     Rcpp::List  initial_population_r,
+     Rcpp::List  fitness_map_r,                 
+     double      p_missegregation,
+@@ -202,9 +241,21 @@
+     int         record_interval             = 1,
+     int         seed                        = -1,
+     Rcpp::NumericMatrix grf_centroids       = Rcpp::NumericMatrix(0,0),
+-    double      grf_lambda                  = NA_REAL
++    double      grf_lambda                  = NA_REAL,
++    SEXP        landscape_r                 = R_NilValue,
++    Rcpp::IntegerVector record_steps        = Rcpp::IntegerVector::create(),
++    int         cull_record_max_step        = -1,
++    Rcpp::NumericVector beta_chr            = Rcpp::NumericVector::create()
+ )
+ {
++  // review_2026_12 extensions
++  const rvls::Landscape landscape = Rf_isNull(landscape_r) ? rvls::Landscape() : rvls::landscape_from_list(Rcpp::List(landscape_r));
++  const bool use_ls = landscape.active();
++  const bool record_requested = record_steps.size() > 0;
++  std::size_t next_requested = 0;
++  const std::vector<double> beta_chr_vec(beta_chr.begin(), beta_chr.end());
++  const bool use_beta_chr = !beta_chr_vec.empty();
++  std::vector<double> pass_step, pass_before, pass_after;
+   PopulationMap population;
+   FitnessMap fitness_map; 
+   std::mt19937 rng_engine;
+@@ -225,6 +276,7 @@
+   
+   // ---- Decide fitness mode ---------------------------------------------------
+   const bool use_grf = (grf_centroids.nrow() > 0) && !Rcpp::NumericVector::is_na(grf_lambda);
++  const bool use_open = use_grf || use_ls;  // review_2026_12: every karyotype has a fitness
+   
+   std::vector<std::vector<double>> centroids_std;
+   if(use_grf){
+@@ -317,14 +369,14 @@
+     PopulationMap cleaned_initial_population; // To store valid initial types
+     
+     for(const auto& pair : population) {
+-      if (use_grf || fitness_map.count(pair.first)) { 
++      if (use_open || fitness_map.count(pair.first)) { 
+         if (pair.second > 0) { 
+           counts_r_init.push_back(static_cast<double>(pair.second));
+           names_r_init.push_back(karyotype_to_string_abm(pair.first));
+           initial_total += pair.second;
+           cleaned_initial_population[pair.first] = pair.second; // Keep this one
+         }
+-      } else if(!use_grf) {     // only warn in LUT mode
++      } else if(!use_open) {     // only warn in LUT mode
+         Rcpp::warning("Initial population contains karyotype '%s' not in fitness map. It will be ignored.",
+                       karyotype_to_string_abm(pair.first).c_str());
+       }
+@@ -367,7 +419,8 @@
+       if(parent_it == population.end() || parent_it->second <=0) continue;
+       long long parent_count = parent_it->second;
+       
+-      double fitness = use_grf
++      double fitness = use_ls ? landscape.fitness(parent_cn)
++      : use_grf
+       ? grf_fitness(parent_cn, centroids_std, grf_lambda)
+         : get_fitness_abm(parent_cn, fitness_map);
+       
+@@ -416,33 +469,40 @@
+       net_changes_this_step[parent_cn] -= n_divs; // All dividing parents are removed first
+       
+       for (long long div_idx = 0; div_idx < n_divs; ++div_idx) {
++        std::pair<std::vector<int>, std::vector<int>> daughters;
++        if (use_beta_chr) {
++          daughters = generate_misseg_daughters_chr(parent_cn, beta_chr_vec, rng_engine);
++        } else {
+         int k_errors_this_division = 0;
+         if (n_chrom_total_parent > 0 && p_missegregation > 0) { // Only attempt binomial if possible errors
+           std::binomial_distribution<int> division_error_count_dist(n_chrom_total_parent, p_missegregation); // Errors per chromosome
+           k_errors_this_division = division_error_count_dist(rng_engine); // Number of chromosomes that missegregate
+         }
+         
+-        std::pair<std::vector<int>, std::vector<int>> daughters =
++        daughters =
+           generate_misseg_daughters(k_errors_this_division, parent_cn, n_chrom_total_parent, rng_engine);
++        }
+         
+-        if (!daughters.first.empty() && (use_grf || fitness_map.count(daughters.first))) {
++        if (!daughters.first.empty() && (use_open || fitness_map.count(daughters.first)) &&
++            (!use_ls || landscape.viable(daughters.first))) {
+           net_changes_this_step[daughters.first]++;
+         }
+-        if (!daughters.second.empty() && (use_grf || fitness_map.count(daughters.second))) {
++        if (!daughters.second.empty() && (use_open || fitness_map.count(daughters.second)) &&
++            (!use_ls || landscape.viable(daughters.second))) {
+           net_changes_this_step[daughters.second]++;
+         }
+       }
+     } 
+     
+     for(const auto& pair_change : net_changes_this_step) { // Renamed pair
+-      if (use_grf || fitness_map.count(pair_change.first)) {
++      if (use_open || fitness_map.count(pair_change.first)) {
+         population[pair_change.first] += pair_change.second;
+       }
+     }
+     
+     long long current_total_pop = 0; // Renamed from next_total_pop
+     for (auto it = population.begin(); it != population.end(); ) {
+-      if (it->second <= 0 || (!use_grf && !fitness_map.count(it->first))) {
++      if (it->second <= 0 || (!use_open && !fitness_map.count(it->first))) {
+         it = population.erase(it);
+       } else {
+         current_total_pop += it->second;
+@@ -452,7 +512,7 @@
+     
+     if (max_population_size > 0 && current_total_pop > max_population_size) {
+       
+-      if (record_on_cull) {
++      if (record_on_cull && (cull_record_max_step < 0 || step <= cull_record_max_step)) {
+         Rcpp::NumericVector counts_cull;
+         Rcpp::CharacterVector names_cull;
+         for (const auto& pair_rec : population) {
+@@ -460,9 +520,11 @@
+           names_cull.push_back(karyotype_to_string_abm(pair_rec.first));
+         }
+         if (counts_cull.length() > 0) counts_cull.names() = names_cull;
+-        results_over_time.push_back(counts_cull, std::to_string(step));
++        results_over_time.push_back(counts_cull, (record_requested ? "c" : "") + std::to_string(step));
+       }
+       
++      pass_step.push_back(static_cast<double>(step));
++      pass_before.push_back(static_cast<double>(current_total_pop));
+       double sampling_fraction = culling_survival_fraction; 
+       // Rcpp::Rcout << "Step " << step << ": Population " << current_total_pop // Optional verbose logging
+       //             << " exceeded cap " << max_population_size
+@@ -485,11 +547,26 @@
+       // Recalculate current_total_pop after culling for accurate reporting if needed immediately
+       current_total_pop = 0;
+       for(const auto& pair_recalc : population) current_total_pop += pair_recalc.second;
++      pass_after.push_back(static_cast<double>(current_total_pop));
+     } 
+     
+     // const int report_freq = std::max(1, n_steps / 10); // Reporting logic can be kept if desired
+     // if (step % report_freq == 0 || step == n_steps) { ... }
+     
++    if (record_requested) {
++      while (next_requested < static_cast<std::size_t>(record_steps.size()) && record_steps[next_requested] < step) ++next_requested;
++      if (next_requested < static_cast<std::size_t>(record_steps.size()) && record_steps[next_requested] == step) {
++        Rcpp::NumericVector counts_req;
++        Rcpp::CharacterVector names_req;
++        for (const auto& pair_record : population) {
++          counts_req.push_back(static_cast<double>(pair_record.second));
++          names_req.push_back(karyotype_to_string_abm(pair_record.first));
++        }
++        if (counts_req.length() > 0) counts_req.names() = names_req;
++        results_over_time.push_back(counts_req, "s" + std::to_string(step));
++        ++next_requested;
++      }
++    }
+     if (record_on_interval && (step % interval_every == 0 || step == n_steps)) {
+       Rcpp::NumericVector counts_r_step; // Renamed
+       Rcpp::CharacterVector names_r_step; // Renamed
+@@ -504,5 +581,11 @@
+     }
+     Rcpp::checkUserInterrupt();
+   } 
++  if (record_requested) {
++    results_over_time.attr("passages") = Rcpp::DataFrame::create(
++      Rcpp::Named("step") = Rcpp::wrap(pass_step),
++      Rcpp::Named("total_before") = Rcpp::wrap(pass_before),
++      Rcpp::Named("total_after") = Rcpp::wrap(pass_after));
++  }
+   return results_over_time;
+ }
+\ No newline at end of file

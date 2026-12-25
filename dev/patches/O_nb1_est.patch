@@ -1,0 +1,112 @@
+diff --git a/R/sparse-joint.R b/R/sparse-joint.R
+index 578861d..5bf3b2d 100644
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -279,6 +279,12 @@ sparse_joint_posterior <- function(objective, tmb_data, parameters, map, random,
+     expected$y0 <- exp(unname(mode[names(mode) == "zeta"]))
+     expected$y1 <- exp(as.numeric(report$log_intensity1))
+   }
++  # A negative binomial later count (dev O): its expected information for the
++  # log intensity is mu / (1 + phi), a Poisson curvature scaled by 1 / (1 + phi).
++  if (!is.null(expected$nb_phi) && any(expected$nb_phi > 0)) {
++    expected$info_scale1 <- 1 / (1 + expected$nb_phi)
++    expected$nb_phi <- rep(0, length(expected$nb_phi))
++  }
+   # The balance prior on initial abundances is not log-linear either: its
+   # curvature is taken at zero residual in the same way.
+   if (!series_method) expected$balance_offset <- as.numeric(report$balance_residual)
+@@ -603,6 +609,11 @@ sparse_joint_problem <- function(data, settings) {
+   # Level of the balance prior (two time points): fixed at the balance itself,
+   # or one log factor for all fed states, estimated with the latent variables.
+   if (template == "pair") {
++    # Overdispersion of the later counts (dev O): negative binomial with
++    # variance mu (1 + phi) for every state; 0 is the Poisson likelihood.
++    phi <- if (is.null(settings$nb_phi)) 0 else settings$nb_phi
++    tmb_data$nb_phi <- rep(phi, n)
++    tmb_data$info_scale1 <- rep(1, n)
+     tmb_data$level_free <- as.integer(level_free)
+     tmb_data$level_sd <- if (is.null(settings$balance_level_sd)) 1 else settings$balance_level_sd
+     parameters$balance_level <- 0
+@@ -971,7 +982,41 @@ fit_sparse_joint <- function(counts,
+                              times = NULL,
+                              series = c("anchored", "pairwise", "state_space"),
+                              intermediate = c("majors", "all"),
+-                             intermediate_weight = NULL) {
++                             intermediate_weight = NULL,
++                             overdispersion = NULL) {
++  # dev O: overdispersed later counts. "estimate": fit as usual, take
++  # phi = max(0, D5 - 1) from the Pearson dispersion D5 of the second time
++  # point over the domain states with an expected count of at least 5 (phi = 0
++  # with fewer than 3 such states), and refit with negative binomial later
++  # counts of variance mu (1 + phi). A number: that phi. NULL: as before.
++  if (!is.null(overdispersion)) {
++    call <- match.call()
++    call$overdispersion <- NULL
++    previous <- options(karst.dev_nb_phi = NULL)
++    on.exit(options(previous), add = TRUE)
++    info <- list(method = if (is.character(overdispersion)) overdispersion else "given")
++    if (identical(overdispersion, "estimate")) {
++      base <- eval(call, parent.frame())
++      s <- base$summary
++      use <- is.finite(s$expected_t1) & s$expected_t1 >= 5
++      info$states <- sum(use)
++      info$d5 <- if (sum(use) >= 3L) sum((s$count_t1[use] - s$expected_t1[use])^2 / s$expected_t1[use]) / sum(use) else NA_real_
++      phi <- if (is.finite(info$d5)) max(0, info$d5 - 1) else 0
++    } else {
++      if (!is.numeric(overdispersion) || length(overdispersion) != 1L || !is.finite(overdispersion) ||
++          overdispersion < 0) stop("`overdispersion` must be \"estimate\" or one number >= 0.", call. = FALSE)
++      phi <- overdispersion
++    }
++    info$phi <- phi
++    if (phi <= 0 && exists("base", inherits = FALSE)) {
++      base$diagnostics$overdispersion <- info
++      return(base)
++    }
++    options(karst.dev_nb_phi = phi)
++    fit <- eval(call, parent.frame())
++    fit$diagnostics$overdispersion <- info
++    return(fit)
++  }
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1221,6 +1266,10 @@ fit_sparse_joint <- function(counts,
+                    shell_sd = shell_sd, initial_frequency = initial_frequency, initial_state = initial_state,
+                    history = history, balance_sd = balance_sd, calibration = calibration,
+                    inner_control = inner_control)
++  # Overdispersion (dev O), set by fit_sparse_joint(overdispersion =) for
++  # this fit and the candidate fits it makes; absent otherwise.
++  nb_phi <- getOption("karst.dev_nb_phi", 0)
++  if (ncol(data$counts) == 2L && !is.null(nb_phi) && nb_phi > 0) settings$nb_phi <- nb_phi
+   # Only when asked for, so that other fits stay as they were.
+   if (balance_level == "free" && initial_state == "balance") {
+     settings$balance_level <- balance_level
+diff --git a/src/sparse_joint_model.h b/src/sparse_joint_model.h
+index 061e9b7..86e6607 100644
+--- a/src/sparse_joint_model.h
++++ b/src/sparse_joint_model.h
+@@ -55,6 +55,10 @@ Type sparse_joint_model(objective_function<Type>* obj) {
+   DATA_SCALAR(balance_sd);            // log-scale spread around it
+   DATA_VECTOR(balance_offset);        // zero, except to evaluate the expected information
+   DATA_VECTOR(weight);                // 1: a state's counts enter the likelihood; 0: held out
++  DATA_VECTOR(nb_phi);                // dev O: the later count is negative binomial with
++                                      // variance mu (1 + nb_phi); 0: Poisson
++  DATA_VECTOR(info_scale1);           // 1, except for the expected information of a negative
++                                      // binomial count: Poisson curvature times 1 / (1 + nb_phi)
+   DATA_INTEGER(level_free);           // 1: the level of the balance is estimated (balance_level)
+   DATA_SCALAR(level_sd);              // prior spread of its log
+ 
+@@ -144,7 +148,12 @@ Type sparse_joint_model(objective_function<Type>* obj) {
+   for (int i = 0; i < n; ++i) {
+     if (weight(i) == Type(0)) continue;
+     nll -= weight(i) * dpois(y0(i), exp(zeta(i)), true);
+-    nll -= weight(i) * dpois(y1(i), exp(log_intensity1(i)), true);
++    if (nb_phi(i) > Type(0)) {
++      Type mu = exp(log_intensity1(i));
++      nll -= weight(i) * dnbinom2(y1(i), mu, mu * (Type(1) + nb_phi(i)), true);
++    } else {
++      nll -= weight(i) * info_scale1(i) * dpois(y1(i), exp(log_intensity1(i)), true);
++    }
+   }
+ 
+   REPORT(net);

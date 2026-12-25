@@ -1,0 +1,10 @@
+# Landscapes of the tests (pilot base seed 160501; no sealed-only family), as the list the simulator takes.
+S <- "/Users/4482173/Documents/GitHub/karst/dev/karst_next_20261205_1433"; D <- file.path(S, "sideline_alfak_lit4/speed")
+Sys.setenv(KN_STUDY = S, KN_OUT = file.path(D, "out")); source(file.path(S, "R/kn_task_common.R"))
+cond <- read.delim(file.path(S, "design/tables/conditions.tsv"), stringsAsFactors = FALSE, colClasses = c(scale_value = "character"))
+ids <- c("N-flat", "G-w0p2", "G-w0p8", "MG-cont-P4-g", "MG-J3-P4-g", "MD-G0p8-iso-x2", "MD-J3P4g-ctx-x2", "MF-D-c2", "MF-K-c2", "MF-E-P4-g")
+stopifnot(!cond$sealed_only[match(ids, cond$condition_id)])
+L <- lapply(setNames(ids, ids), function(i) rv_landscape_for_cpp(kn_build_landscape(cond[cond$condition_id == i, ], 160501L, cond), 1L))
+saveRDS(L, file.path(D, "out/landscapes.rds"))
+p <- read.delim(file.path(S, "design/tables/rate_pilot/pilot_rate_lit.tsv"))
+print(unique(p[p$generator == "abm_alfak" & p$base_seed == 160501, c("rate_id", "beta", "pop_seed")]))

@@ -1,0 +1,269 @@
+diff -ruN -x *.o -x *.so -x .DS_Store a/R/sparse-joint.R b/R/sparse-joint.R
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -538,13 +538,30 @@
+   # The balance prior on initial abundances is not log-linear either: its
+   # curvature is taken at zero residual in the same way.
+   if (!series_method) expected$balance_offset <- as.numeric(report$balance_residual)
++  # kn-L2T: the t term of a pair is not log-concave (its curvature along the
++  # pair is negative for r^2 > nu). In the expected information it is
++  # replaced by N(a; 0, s1^2 / w) N(q; 0, s2^2 / w) with
++  # w = (nu + 2) / (nu + r^2), r^2 = a^2 / s1^2 + q^2 / s2^2 at the mode and the
++  # fitted scales: the curvature of the t as a scale mixture of normals,
++  # positive. `pair_dosage` is NULL for the other templates and empty without
++  # the option: nothing runs.
++  pair_weight <- NULL
++  if (length(tmb_data$pair_dosage)) {
++    at <- objective$env$parList(par = mode)
++    s <- exp(as.numeric(at$log_scale))
++    coefficient <- as.numeric(at$coef)
++    r2 <- (coefficient[tmb_data$pair_dosage + 1L] / s[[1L]])^2 + (coefficient[tmb_data$pair_curvature + 1L] / s[[2L]])^2
++    pair_weight <- (tmb_data$pair_df + 2) / (tmb_data$pair_df + r2)
++    expected$pair_information <- 1L
++    expected$pair_weight <- pair_weight
++  }
+   information <- TMB::MakeADFun(expected, parameters, map = map, random = random, DLL = "karst",
+                                 silent = TRUE, inner.control = inner_control)$env$spHess(mode, random = TRUE)
+   factor <- Matrix::Cholesky(information, LDL = FALSE)
+   n <- nrow(information)
+   solve <- function(rhs) as.matrix(Matrix::solve(factor, rhs))
+   expected_counts <- if (series_method) computed$counts else if (is.null(expected[["y"]])) cbind(expected$y0, expected$y1) else expected[["y"]]
+-  list(
++  solver <- list(
+     mode = unname(mode[latent]), names = names(mode)[latent], solve = solve,
+     value = as.numeric(found), restart = if (isTRUE(attr(found, "restart"))) as.numeric(found),
+     stored = !is.null(stored),
+@@ -567,6 +584,10 @@
+       out
+     }
+   )
++  # kn-L2T: the weights of the t pairs, in the order of `pair_dosage` (only
++  # with t pairs).
++  if (!is.null(pair_weight)) solver$pair_weight <- pair_weight
++  solver
+ }
+ 
+ # Posterior covariance of latent variables at `coef_index`, by default all
+@@ -799,6 +820,34 @@
+   used
+ }
+ 
++# kn-L2T: the t pairs of the two-time-point template (design/D5_L2.md 4.1,
++# 4.3). With `settings$chromosome_prior` "student" every chromosome whose
++# dosage column is in group 1 and whose curvature column is in group 2 (all of
++# them, or all outside `driver_chromosomes`) is a t pair: its two coefficients
++# have the bivariate Student-t prior with `settings$chromosome_df` degrees of
++# freedom and the scale matrix diag(dosage scale^2, curvature scale^2) in place
++# of their two normal terms. Design columns: 1 the intercept, 1 + c the dosage
++# of chromosome c, 1 + n_chr + c its curvature; the template's indices are
++# 0-based (c and n_chr + c), so `pair_dosage` holds the chromosome numbers.
++# Without the option there is no pair and every item is neutral: `coef_pair`
++# all 0, the index vectors and `pair_weight` empty, `pair_df`,
++# `pair_log_constant` and `pair_information` 0.
++sparse_joint_t_pairs <- function(group, n_chr, settings) {
++  coef_pair <- rep(0L, length(group))
++  chromosome <- integer(0)
++  df <- 0
++  constant <- 0
++  if (identical(settings$chromosome_prior, "student")) {
++    chr <- seq_len(n_chr)
++    chromosome <- chr[group[1L + chr] == 1L & group[1L + n_chr + chr] == 2L]
++    coef_pair[c(1L + chromosome, 1L + n_chr + chromosome)] <- 1L
++    df <- as.numeric(settings$chromosome_df)
++    constant <- lgamma((df + 2) / 2) - lgamma(df / 2) - log(df * pi)
++  }
++  list(coef_pair = coef_pair, pair_dosage = as.integer(chromosome), pair_curvature = as.integer(n_chr + chromosome),
++       pair_df = df, pair_log_constant = constant, pair_information = 0L, pair_weight = rep(1, length(chromosome)))
++}
++
+ # Everything a fit needs that follows from the data and the settings alone:
+ # the domain, the division kernel, the trend design and the TMB inputs. Used by
+ # the fit and to rebuild a fit's posterior later from its stored settings.
+@@ -967,6 +1016,10 @@
+     # kn-OL4: read by the two-time-point template only (all -1 without the option).
+     tmb_data$residual_parent <- residual_parent
+     tmb_data$residual_shift <- residual_shift
++    # kn-L2T: read by the two-time-point template only (no pair, every item
++    # neutral without the option; sparse_joint_t_pairs()).
++    pairs <- sparse_joint_t_pairs(design$group, ncol(domain$karyotypes), settings)
++    for (item in names(pairs)) tmb_data[[item]] <- pairs[[item]]
+     tmb_data$level_free <- as.integer(level_free)
+     tmb_data$level_sd <- if (is.null(settings$balance_level_sd)) 1 else settings$balance_level_sd
+     parameters$balance_level <- 0
+@@ -1371,6 +1424,18 @@
+ #'   the option. The majors, the reference state and states whose parent is
+ #'   not listed keep their prior; listed karyotypes that are not majors of
+ #'   the domain are ignored (`diagnostics$parent_shift`). Two time points only.
++#' @param chromosome_prior Study build only (karst_next step D6, form L2-T).
++#'   `"normal"`, the default: the dosage and curvature coefficients have the
++#'   normal priors of their groups. `"student"`: each chromosome's pair
++#'   (dosage, curvature coefficient) outside `driver_chromosomes` has a
++#'   bivariate Student-t prior with `chromosome_df` degrees of freedom,
++#'   location 0 and scale matrix diag(dosage scale^2, curvature scale^2), the
++#'   two shared fitted scales, in place of its two normal terms
++#'   (`diagnostics$chromosome_prior`). Not with `chromosome_screen`. Two time
++#'   points only.
++#' @param chromosome_df Study build only (form L2-T). The degrees of freedom
++#'   of that prior, one finite number above 2; required with `"student"`,
++#'   refused otherwise.
+ #'
+ #' @return An `karst_sparse_joint_fit` object. `summary` has one row per
+ #'   domain karyotype, with its counts (`count_t0`, `count_t1`, ..., one
+@@ -1435,7 +1500,9 @@
+                              residual_wide = NULL,  # kn-D2: new arguments, last
+                              residual_wide_sd = 1,
+                              neighbourhood_scale = NULL,
+-                             parent_shift = NULL) {
++                             parent_shift = NULL,
++                             chromosome_prior = c("normal", "student"),  # kn-L2: new arguments, last
++                             chromosome_df = NULL) {
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1516,6 +1583,20 @@
+     parent_shift <- sparse_joint_validate_major_frame(parent_shift, "parent_shift", "shift", positive = FALSE)
+     bp_set <- c(bp_set, "parent_shift")
+   }
++  # kn-L2T: "student" needs `chromosome_df`, one finite number above 2;
++  # `chromosome_df` is read only with "student".
++  chromosome_prior <- match.arg(chromosome_prior)
++  if (chromosome_prior == "student") {
++    if (is.null(chromosome_df) || !is.numeric(chromosome_df) || length(chromosome_df) != 1L ||
++        !is.finite(chromosome_df) || chromosome_df <= 2) {
++      stop("`chromosome_prior = \"student\"` needs `chromosome_df`: one finite number above 2 (study build).",
++           call. = FALSE)
++    }
++    chromosome_df <- as.numeric(chromosome_df)
++    bp_set <- c(bp_set, "chromosome_prior")
++  } else if (!is.null(chromosome_df)) {
++    stop("`chromosome_df` is read only with `chromosome_prior = \"student\"` (study build).", call. = FALSE)
++  }
+   if (length(bp_set)) {
+     if (ncol(data$counts) != 2L || identical(getOption("karst.sparse_joint_template"), "series")) {
+       stop(sprintf("%s: implemented for two time points only (the two-time-point template; study build).",
+@@ -1763,6 +1844,11 @@
+   }
+   if (!is.null(neighbourhood_scale)) settings$neighbourhood_scale <- neighbourhood_scale
+   if (!is.null(parent_shift)) settings$parent_shift <- parent_shift
++  # kn-L2T: stored only when set.
++  if (chromosome_prior == "student") {
++    settings$chromosome_prior <- chromosome_prior
++    settings$chromosome_df <- chromosome_df
++  }
+   # Only with more than two time points, so that two-time-point fits stay as they were.
+   if (ncol(data$counts) > 2L && series == "anchored") {
+     settings$intermediate <- intermediate
+@@ -1918,6 +2004,25 @@
+       listed = nrow(settings$parent_shift),
+       majors = sum(settings$parent_shift$karyotype %in% domain$labels[seq_len(domain$n_major)]),
+       states = sum(problem$residual_parent >= 0L))
++  }
++  # kn-L2T: per chromosome, whether it is a t pair, its distance r from the
++  # fitted scales at the mode (r^2 = a^2 / dosage scale^2 + q^2 / curvature
++  # scale^2) and its weight in the expected information; the largest r over
++  # the t pairs (only with the option).
++  if (!is.null(settings$chromosome_prior)) {
++    n_chr <- ncol(domain$karyotypes)
++    pair_chr <- tmb_data$pair_dosage
++    a <- coef_hat[1L + seq_len(n_chr), 1L]
++    q <- coef_hat[1L + n_chr + seq_len(n_chr), 1L]
++    r <- sqrt((a / scale[["dosage"]])^2 + (q / scale[["curvature"]])^2)
++    is_pair <- seq_len(n_chr) %in% pair_chr
++    weight <- rep(NA_real_, n_chr)
++    if (length(pair_chr)) weight[pair_chr] <- solver$pair_weight
++    fit$diagnostics$chromosome_prior <- list(
++      df = settings$chromosome_df,
++      table = data.frame(chromosome = seq_len(n_chr), pair = is_pair, r = ifelse(is_pair, r, NA_real_),
++                         weight = weight),
++      r_max = if (any(is_pair)) max(r[is_pair]) else NA_real_)
+   }
+   if (is.finite(dispersion)) fit$diagnostics$intermediate_dispersion <- dispersion
+   # Only when the posterior mode was found from the initial latent values
+diff -ruN -x *.o -x *.so -x .DS_Store a/man/fit_sparse_joint.Rd b/man/fit_sparse_joint.Rd
+--- a/man/fit_sparse_joint.Rd
++++ b/man/fit_sparse_joint.Rd
+@@ -37,7 +37,9 @@
+   residual_wide = NULL,
+   residual_wide_sd = 1,
+   neighbourhood_scale = NULL,
+-  parent_shift = NULL
++  parent_shift = NULL,
++  chromosome_prior = c("normal", "student"),
++  chromosome_df = NULL
+ )
+ }
+ \arguments{
+@@ -272,6 +274,20 @@
+ the option. The majors, the reference state and states whose parent is
+ not listed keep their prior; listed karyotypes that are not majors of
+ the domain are ignored (\code{diagnostics$parent_shift}). Two time points only.}
++
++\item{chromosome_prior}{Study build only (karst_next step D6, form L2-T).
++\code{"normal"}, the default: the dosage and curvature coefficients have the
++normal priors of their groups. \code{"student"}: each chromosome's pair
++(dosage, curvature coefficient) outside \code{driver_chromosomes} has a
++bivariate Student-t prior with \code{chromosome_df} degrees of freedom,
++location 0 and scale matrix diag(dosage scale^2, curvature scale^2), the
++two shared fitted scales, in place of its two normal terms
++(\code{diagnostics$chromosome_prior}). Not with \code{chromosome_screen}. Two time
++points only.}
++
++\item{chromosome_df}{Study build only (form L2-T). The degrees of freedom
++of that prior, one finite number above 2; required with \code{"student"},
++refused otherwise.}
+ }
+ \value{
+ An \code{karst_sparse_joint_fit} object. \code{summary} has one row per
+diff -ruN -x *.o -x *.so -x .DS_Store a/src/sparse_joint_model.h b/src/sparse_joint_model.h
+--- a/src/sparse_joint_model.h
++++ b/src/sparse_joint_model.h
+@@ -63,6 +63,13 @@
+   DATA_VECTOR(residual_scale_value);  // kn-OL1: that fixed scale (read only where the mode is not 0)
+   DATA_IVECTOR(residual_parent);      // kn-OL4: -1, or the state's parent (a major, 0-based): the prior of its residual is centred on the parent's true residual
+   DATA_VECTOR(residual_shift);        // kn-OL4: the parent's true log birth rate minus the reference state's (read only where residual_parent >= 0)
++  DATA_IVECTOR(coef_pair);            // kn-L2T: 1: the coefficient belongs to a t pair (its prior is the pair term below); 0: as before
++  DATA_IVECTOR(pair_dosage);          // kn-L2T: 0-based index in coef of each t pair's dosage coefficient (length 0 when off)
++  DATA_IVECTOR(pair_curvature);       // kn-L2T: the same for its curvature coefficient
++  DATA_SCALAR(pair_df);               // kn-L2T: nu, the degrees of freedom of the t
++  DATA_SCALAR(pair_log_constant);     // kn-L2T: lgamma((nu+2)/2) - lgamma(nu/2) - log(nu*pi), computed in R
++  DATA_INTEGER(pair_information);     // kn-L2T: 1 only in the data of the expected information (sparse_joint_posterior())
++  DATA_VECTOR(pair_weight);           // kn-L2T: there, the pair has N(0, scale^2 / pair_weight)
+ 
+   PARAMETER_VECTOR(zeta);             // log expected count at the first timepoint
+   PARAMETER_VECTOR(g);                // log birth rate
+@@ -79,9 +86,34 @@
+   for (int k = 0; k < log_scale.size(); ++k)
+     nll -= dnorm(log_scale(k), log_scale_prior_mean(k), log_scale_prior_sd(k), true);
+   for (int k = 0; k < coef.size(); ++k) {
+-    if (coef_group(k) == 0) nll -= dnorm(coef(k), intercept_mean, intercept_sd, true);
++    if (coef_pair(k) == 1) {
++      // kn-L2T: the coefficient of a t pair; its prior is the pair term below.
++    }
++    else if (coef_group(k) == 0) nll -= dnorm(coef(k), intercept_mean, intercept_sd, true);
+     else if (coef_group(k) == 4) nll -= dnorm(coef(k), Type(0), shell_sd, true);
+     else nll -= dnorm(coef(k), Type(0), scale(coef_group(k) - 1), true);
++  }
++  // kn-L2T: the bivariate Student-t prior of each t pair (a, q) = (dosage,
++  // curvature coefficient of one chromosome), location 0, scale matrix
++  // diag(s1^2, s2^2) with the shared fitted scales s1 (dosage) and s2
++  // (curvature), nu degrees of freedom:
++  //   -log p(a, q) = -pair_log_constant + log s1 + log s2
++  //                  + (nu + 2) / 2 log(1 + (a^2 / s1^2 + q^2 / s2^2) / nu).
++  // In the expected information the term is the normal with the curvature of
++  // the t as a scale mixture at the mode, N(0, s^2 / w) per coefficient,
++  // w = pair_weight > 0. Without t pairs the loop runs zero times and the
++  // coefficient loop above takes the old branches: the code is as before.
++  for (int p = 0; p < pair_dosage.size(); ++p) {
++    Type a = coef(pair_dosage(p));
++    Type q = coef(pair_curvature(p));
++    Type s1 = scale(0);
++    Type s2 = scale(1);
++    if (pair_information == 1) {
++      nll -= dnorm(a, Type(0), s1 / sqrt(pair_weight(p)), true) + dnorm(q, Type(0), s2 / sqrt(pair_weight(p)), true);
++    } else {
++      nll -= pair_log_constant - log(s1) - log(s2) -
++        (pair_df + Type(2)) / Type(2) * log(Type(1) + (a * a / (s1 * s1) + q * q / (s2 * s2)) / pair_df);
++    }
+   }
+   vector<Type> trend = design * coef;
+   // kn-OL1: a state with residual_scale_mode 0 has the shared, fitted residual

@@ -1,0 +1,154 @@
+diff -ruN -x *.o -x *.so -x .DS_Store a/DESCRIPTION b/DESCRIPTION
+--- a/DESCRIPTION
++++ b/DESCRIPTION
+@@ -20,7 +20,11 @@
+     unchanged. KARST was released as alfak2 up to version 0.2.0.
+     STUDY BUILD, NOT A RELEASE: karst db9893c with driver_known.patch of
+     dev/driver_landscape_20261204_1610 (argument driver_chromosomes of
+-    fit_sparse_joint()); the version number is unchanged.
++    fit_sparse_joint()); the version number is unchanged. Also the variant
++    patches of dev/beyond_prior_20261205_0433 (arguments initial_centring,
++    initial_prior_override, history_combine, driver_step, chromosome_effect,
++    domain, domain_observed and major_residual_scale of fit_sparse_joint();
++    history_combine of predict()); each default reproduces the fit without it.
+ URL: https://github.com/TaoLee0510/karst
+ BugReports: https://github.com/TaoLee0510/karst/issues
+ License: MIT + file LICENSE
+diff -ruN -x *.o -x *.so -x .DS_Store a/R/alfak-compat.R b/R/alfak-compat.R
+--- a/R/alfak-compat.R
++++ b/R/alfak-compat.R
+@@ -393,6 +393,13 @@
+   if (!is.null(fit$settings$driver_chromosomes)) {
+     stop("as_alfak() is not available for a fit with `driver_chromosomes` (study build).", call. = FALSE)
+   }
++  # beyond_prior: nor for a fit with an option of the beyond-prior study: the
++  # posterior draws, the folds and the own-count targets rebuild the problem
++  # and its design in their own ways, which have not been checked with them.
++  if (length(sparse_joint_bp_set(fit$settings))) {
++    stop(sprintf("as_alfak() is not available for a fit with %s (study build).",
++                 sparse_joint_bp_quote(sparse_joint_bp_set(fit$settings))), call. = FALSE)
++  }
+   validate_scalar(minobs, "minobs", lower = 0)
+   validate_scalar(nboot, "nboot", lower = 1)
+   validate_scalar(first_time, "first_time")
+@@ -653,6 +660,11 @@
+   # driver_known: refused before the fit, as as_alfak() would refuse it after.
+   if (sparse_joint_driver_given(list(...))) {
+     stop("alfak_compat() does not take `driver_chromosomes` (study build).", call. = FALSE)
++  }
++  # beyond_prior: nor the options of the beyond-prior study.
++  if (length(sparse_joint_bp_given(list(...)))) {
++    stop(sprintf("alfak_compat() does not take %s (study build).",
++                 sparse_joint_bp_quote(sparse_joint_bp_given(list(...)))), call. = FALSE)
+   }
+   if (!is.list(yi) || is.null(yi$x)) stop("`yi` must be a list containing a count matrix `x`.", call. = FALSE)
+   x <- yi$x
+diff -ruN -x *.o -x *.so -x .DS_Store a/R/sparse-joint-rates.R b/R/sparse-joint-rates.R
+--- a/R/sparse-joint-rates.R
++++ b/R/sparse-joint-rates.R
+@@ -86,6 +86,11 @@
+   if (sparse_joint_driver_given(list(...))) {
+     stop("fit_sparse_joint_rates() does not take `driver_chromosomes` (study build).", call. = FALSE)
+   }
++  # beyond_prior: nor the options of the beyond-prior study; not checked here.
++  if (length(sparse_joint_bp_given(list(...)))) {
++    stop(sprintf("fit_sparse_joint_rates() does not take %s (study build).",
++                 sparse_joint_bp_quote(sparse_joint_bp_given(list(...)))), call. = FALSE)
++  }
+   rates <- exp(seq(log(range[[1L]]), log(range[[2L]]), length.out = as.integer(n_rates)))
+   fits <- lapply(rates, function(rate) {
+     if (parameter == "beta") fit_function(..., beta = rate) else fit_function(..., birth_rate = rate)
+diff -ruN -x *.o -x *.so -x .DS_Store a/R/sparse-joint.R b/R/sparse-joint.R
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -199,6 +199,42 @@
+   any(nzchar(given) & startsWith("driver_chromosomes", given) & !vapply(dots, is.null, logical(1)))
+ }
+ 
++# beyond_prior: the options of the study build of
++# dev/beyond_prior_20261205_0433 (one patch per option in its patches/ folder;
++# their marks are `beyond_prior:` and `bp-<variant>:`). Each is an argument of
++# fit_sparse_joint() whose default reproduces the fit without it. A value
++# other than the default is stored under the argument's name in the fit's
++# settings, and only then, so that other fits stay as they were;
++# sparse_joint_problem(), sparse_joint_rebuild() and predict() read it there.
++# Each patch adds its argument to this vector.
++sparse_joint_bp_arguments <- character(0)
++
++# beyond_prior: the study's options stored in `settings`: those not at their
++# default.
++sparse_joint_bp_set <- function(settings) intersect(sparse_joint_bp_arguments, names(settings))
++
++# beyond_prior: the names in `dots`, the list(...) of a caller that passes its
++# further arguments on to fit_sparse_joint(), that R would match to one of the
++# study's options: the option's name, or the start of one when the name is not
++# itself an argument of fit_sparse_joint() (R matches exact names first). A
++# value of NULL does not count. Such callers (fit_sparse_joint_rates(),
++# alfak_compat()) refuse them.
++sparse_joint_bp_given <- function(dots) {
++  given <- names(dots)
++  if (is.null(given) || !length(sparse_joint_bp_arguments)) return(character(0))
++  formal <- names(formals(fit_sparse_joint))
++  hit <- vapply(seq_along(dots), function(i) {
++    name <- given[[i]]
++    if (!nzchar(name) || is.null(dots[[i]])) return(FALSE)
++    if (name %in% formal) return(name %in% sparse_joint_bp_arguments)
++    any(startsWith(sparse_joint_bp_arguments, name))
++  }, logical(1))
++  given[hit]
++}
++
++# beyond_prior: "`a`, `b`" for messages.
++sparse_joint_bp_quote <- function(names) paste0("`", names, "`", collapse = ", ")
++
+ # Prior on the log expected count at the first timepoint. Seen then: the
+ # count itself, essentially free. Seen only later: its frequency at the
+ # earliest timepoint it was seen, scaled to the depth at the first time point. Never
+@@ -595,6 +631,13 @@
+   if (!is.null(settings$driver_chromosomes) && template != "pair") {
+     stop("`driver_chromosomes` is implemented for the two-time-point template only (study build).", call. = FALSE)
+   }
++  # beyond_prior: the study's options are implemented in the two-time-point
++  # template only. Checked here as well as in fit_sparse_joint(), because a
++  # problem is also rebuilt from stored settings.
++  if (length(sparse_joint_bp_set(settings)) && template != "pair") {
++    stop(sprintf("%s: implemented for the two-time-point template only (study build).",
++                 sparse_joint_bp_quote(sparse_joint_bp_set(settings))), call. = FALSE)
++  }
+   if (template == "pairwise") return(sparse_joint_pairwise_problem(data, settings))
+   if (template == "state_space") return(sparse_joint_state_space_problem(data, settings))
+   domain <- sparse_joint_domain(data$counts, settings$major_frequency, settings$major_count, settings$max_states,
+@@ -1114,6 +1157,24 @@
+     }
+     driver_chromosomes <- sort(as.integer(driver_chromosomes))
+   }
++  # beyond_prior: the study's options. Each patch checks its option here, once
++  # per call (the fits below that call this function again pass the checked
++  # values on), and names it in `bp_set` when it is not at its default. An
++  # option that is set is refused where it is not implemented (more than two
++  # time points, the series template) or has not been checked (`"auto"`, a
++  # free balance level). With every option at its default `bp_set` stays
++  # empty and nothing is refused.
++  bp_set <- character(0)
++  if (length(bp_set)) {
++    if (ncol(data$counts) != 2L || identical(getOption("karst.sparse_joint_template"), "series")) {
++      stop(sprintf("%s: implemented for two time points only (the two-time-point template; study build).",
++                   sparse_joint_bp_quote(bp_set)), call. = FALSE)
++    }
++    if (initial_state == "auto" || balance_level == "free") {
++      stop(sprintf(paste0("%s: not available with `initial_state = \"auto\"` or `balance_level = \"free\"` ",
++                          "(study build; not checked)."), sparse_joint_bp_quote(bp_set)), call. = FALSE)
++    }
++  }
+   # The choice has been checked on two time points only (and the level is
+   # implemented in the two-time-point template, which an internal option can
+   # replace by the series template to check that both give the same fit).
+@@ -1340,6 +1401,8 @@
+   # driver_known: stored only when given, so that other fits stay as they
+   # were; sparse_joint_problem() reads it, in the fit and in every rebuild.
+   if (!is.null(driver_chromosomes)) settings$driver_chromosomes <- driver_chromosomes
++  # beyond_prior: the study's options, each stored only when it is not at its
++  # default, so that other fits stay as they were (one line per patch).
+   # Only with more than two time points, so that two-time-point fits stay as they were.
+   if (ncol(data$counts) > 2L && series == "anchored") {
+     settings$intermediate <- intermediate

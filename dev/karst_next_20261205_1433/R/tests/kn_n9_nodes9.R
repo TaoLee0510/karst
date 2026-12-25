@@ -1,0 +1,76 @@
+source("R/kn_boot_guard.R")
+source("R/kn_n2r_cost.R")
+source("R/kn_n2_integrals.R")
+source("R/kn_n2r_scales.R")
+source("R/kn_n2_moments.R")
+source("R/kn_n2r_sparse.R")
+source("R/kn_n3_multiscale.R")
+kn_run2_assert_guard()
+options(digits=12,width=220)
+stopifnot(!length(commandArgs(TRUE)))
+source("R/kn_n2r_sampling.R")
+source("R/kn_n3_validation.R")
+source("R/kn_n3_cost.R")
+source("R/kn_n4_sparse.R")
+stopifnot(nzchar(Sys.getenv("KN_N4_SO")))
+dyn.load(Sys.getenv("KN_N4_SO"))
+source("R/kn_n4_modes.R")
+source("R/kn_n4_smc.R")
+stopifnot(is.loaded("n5_cond"))
+source("R/kn_n5_cdf.R")
+source("R/kn_n5_moves.R")
+source("R/kn_n5_bridge.R")
+source("R/kn_n5_series.R")
+source("R/kn_n6_kernel.R")
+source("R/kn_n6_smc.R")
+source("R/kn_n6_series.R")
+source("R/kn_n7_path.R")
+source("R/kn_n7_alloc.R")
+source("R/kn_n7_integrate.R")
+stopifnot(is.loaded("n7_label"))
+source("R/kn_n7_series.R")
+source("R/kn_n8_cdf.R")
+source("R/kn_n8_path.R")
+source("R/kn_n8_evidence.R")
+options(digits=16,width=260)
+source("R/kn_n8_pilot.R")
+source("R/kn_n8_draw.R")
+source("R/kn_n8_measure.R")
+source("R/kn_n8_series.R")
+
+root<-"log/N9_20261216"
+var2<-function(x)var(as.vector(x))
+file<-list.files(file.path(root,"power9"),pattern="[.]rds$",full.names=TRUE)
+stopifnot(length(file)==72L)
+lst<-list();E<-0;nr<-0L;NM<-function(x){u<-max(x);u+log(mean(exp(x-u)))}
+for(f in file){
+ z<-readRDS(f)
+ stopifnot(length(z$est)==nrow(z$L),ncol(z$L)==8)
+ for(j in seq_along(z$est)){
+   v<-z$est[[j]];h<-v$nodes;t<-h$t;m<-length(t)
+   A<-z$A_L[[j]];B<-z$B_L[[j]];i<-1:(m-1L)
+   x<-vapply(A,mean,0)
+   y<-vapply(B,mean,0)
+   a<-vapply(i,function(k)NM(A[[k]]*diff(t)[k]),0)
+   b<- -vapply(i,function(k)NM(-B[[k+1]]*diff(t)[k]),0)
+   ti<-diff(t)*(x[i]+x[i+1L])/2
+   bar<-v$edges$bridge
+   equation<-vapply(i,function(k)mean(plogis(A[[k]]*diff(t)[k]-bar[k]))-mean(plogis(bar[k]-B[[k+1]]*diff(t)[k])),0)
+   stopifnot(length(A)==m,length(B)==m,all(lengths(A)==4*z$draws),all(lengths(B)==4*z$draws))
+   E<-max(E,abs(c(equation,x-h$mean,y-h$mean_B,vapply(A,var2,0)-h$variance,
+       vapply(B,var2,0)-h$variance_B,cumsum(a)+h$logZ[1]-h$logZ[-1],
+       cumsum(b)+h$logZ[1]-h$reverse[-1],cumsum(ti)+h$logZ[1]-h$TI[-1],
+       v$TI-h$logZ[1]-sum(h$contribution),v$gap-sum(h$gap_contribution),
+       z$L[j,]-h$logZ[match(e8_stops,t)],z$bar[j,]-h$bridge[match(e8_stops,t)])))
+   nr<-nr+1L
+   lst[[nr]]<-data.frame(key=z$key,region=j,h,fwd=c(a,NA),rev=c(b,NA),bar=c(bar,NA),overlap=c(v$edges$overlap,NA))
+ }
+}
+stopifnot(E<1e-7,nr==576L)
+x<-do.call(rbind,lst)
+cat("NODES9",nr,nrow(x),E,"\n")
+g<-gzfile(file.path(Sys.getenv("KN9_DIR"),"nodes.tsv.gz"),"wt")
+write.table(x,g,sep="\t",row.names=FALSE,quote=FALSE)
+close(g)
+kn_run2_assert_guard()
+cat("END9 nodes9\n")

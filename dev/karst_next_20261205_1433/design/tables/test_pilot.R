@@ -1,0 +1,57 @@
+# Tests of R/kn_pilot_lib.R on the dry-run results (design/tables/dry; results_local/dry_populations) and synthetic inputs.
+#   RVSIM_LIB=... KN_OUT=... Rscript design/tables/test_pilot.R      (cwd: the study folder; the dry run must have been made)
+Sys.setenv(KN_STUDY = normalizePath("."))
+source("R/kn_boot_guard.R"); source("R/kn_tables_lib.R"); source("R/kn_pilot_lib.R")
+ok <- function(name, cond) { cat(if (isTRUE(cond)) "PASS " else "FAIL ", name, "\n", sep = ""); if (!isTRUE(cond)) quit(status = 1L) }
+cond <- utils::read.delim("design/tables/conditions.tsv", stringsAsFactors = FALSE)
+I <- c(10, 20, 30); D <- c(50, 200, 500)
+pops <- kn_load_pops(file.path(KN_OUT, "dry_populations"))
+# runaway rule: day 30 has END 200 (<= 210); day 60 has END 230 and must stop the rule (the run is too short)
+d <- kn_runaway(pops, 30, I, cond)
+ok("runaway: part 1 for 2 cells and part 2 for 2 cells", sum(d$part == 1) == 2 && sum(d$part == 2) == 2)
+ok("runaway: limit floor(10%): 0 of 3 for ABM-alfak, 1 of 2... (n = 2 -> 0)", all(d$limit[d$part == 1] == 0))
+ok("runaway: a day beyond the run stops the rule", inherits(try(kn_runaway(pops, 60, I, cond), silent = TRUE), "try-error"))
+ok("runaway: a day that is not a record day stops (no interpolation)", inherits(try(kn_runaway(pops, 31, I, cond), silent = TRUE), "try-error"))
+dh <- kn_runaway(pops, 30, I, cond, s_max = 0.5)
+ok("runaway: part 2 fails when the speed bound is below the median s", !all(dh$pass[dh$part == 2]))
+ok("runaway: the days table", identical(names(kn_runaway_days(d)), "30"))
+# statistics of one time point (RULES.md 6.5): a hand case
+cnt <- stats::setNames(c(6, 3, 1), c(paste(rep(2, 22), collapse = "."), paste(c(3, rep(2, 21)), collapse = "."), paste(c(1, 1, rep(2, 20)), collapse = ".")))
+s <- kn_timepoint_stats(cnt)
+ok("stats: K/n, largest, singletons", s[["karyotypes_per_cell"]] == 0.3 && s[["largest_clone_share"]] == 0.6 && s[["singleton_karyotype_share"]] == 0.33)
+ok("stats: step shares 0.6, 0.3, 0.1 and sum 1", s[["step_share_0"]] == 0.6 && s[["step_share_1"]] == 0.3 && s[["step_share_2"]] == 0.1)
+ok("stats: ploidy class of 44 (1.5-2.5) holds 0.6 + ...", abs(sum(s[grep("^ploidy", names(s))]) - 1) < 0.011)
+ok("stats: one karyotype -> evenness 1", kn_timepoint_stats(c("2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2" = 5))[["evenness"]] == 1)
+# span check on synthetic cards: wide range -> the simulated bag spans nothing narrower; narrow range -> spanned
+cf <- tempfile(fileext = ".tsv"); set.seed(1)
+mk <- function(lo, hi) { m <- matrix(round(runif(60 * 15, lo, hi), 2), 60); colnames(m) <- c("karyotypes_per_cell", "largest_clone_share", "singleton_karyotype_share", "evenness",
+  paste0("step_share_", c(0:4, "ge5")), "ploidy_share_lt1.5", "ploidy_share_1.5to2.5", "ploidy_share_2.5to3.5", "ploidy_share_3.5to4.5", "ploidy_share_ge4.5")
+  data.frame(system_type = "PDX", cells_lo = 100, cells_hi = 199, m, check.names = FALSE) }
+utils::write.table(mk(0, 1), cf, sep = "\t", quote = FALSE, row.names = FALSE)
+fs <- list.files(file.path(KN_OUT, "dry_populations", "abm_karst"), pattern = "[.]rds$", full.names = TRUE)
+sim <- kn_sim_timepoints(fs, 30, I, D)
+ok("span: 2 populations x 4 days x 3 depths = 24 time points", nrow(sim) == 24L && all(sim$depth %in% D))
+sp <- kn_span_table(sim, cf)
+ok("span: 15 columns, 10 judged", nrow(sp) == 15L && sum(sp$judged) == 10L)
+ok("span: a card range of 0..1 is not spanned by a simulated bag", any(sp$judged & !sp$spanned))
+w2 <- kn_widen(fs, 30, I, D, cf, c("30" = TRUE, "3840" = FALSE))
+ok("widening: a day that fails the runaway rule is not added; the day-30 row says it is already active", identical(as.integer(w2$active), 30L) && is.null(w2$second) && length(w2$not_spanned_first) > 0)
+ok("widening: a day that passes but has no records stops (nothing is interpolated)", inherits(try(kn_widen(fs, 30, I, D, cf, c("30" = TRUE, "3840" = TRUE)), silent = TRUE), "try-error"))
+# the three cell-number columns use only depths >= 100; D_1 = 50 here is reported beside
+sp2 <- kn_span_table(sim, cf)
+ok("span: karyotypes_per_cell, singleton share and evenness use depths >= 100 only", all(sp2$depths_used[sp2$column %in% KN_DEPTH_COLS] == ">=100") && all(sp2$depths_used[!sp2$column %in% KN_DEPTH_COLS] == "all") &&
+   all(sp2$n_timepoints[sp2$column %in% KN_DEPTH_COLS] == sum(sim$depth >= 100)))
+bd <- kn_span_by_depth(sim, cf)
+ok("span by depth: 3 depths x 15 columns", nrow(bd) == 45L && setequal(unique(bd$depth), D))
+# identity of shared snapshots
+r <- kn_shared_snapshots(file.path(KN_OUT, "dry_populations"), file.path(KN_OUT, "dry_populations"))
+ok("shared snapshots: a folder with itself passes", all(r$snapshots_identical & r$passages_identical))
+tmp <- file.path(tempdir(), "tamper"); dir.create(file.path(tmp, "abm_karst"), recursive = TRUE)
+x <- readRDS(fs[1]); x$snapshots[[2]][1] <- x$snapshots[[2]][1] + 1; saveRDS(x, file.path(tmp, "abm_karst", basename(fs[1])))
+r2 <- kn_shared_snapshots(file.path(KN_OUT, "dry_populations"), tmp)
+ok("shared snapshots: a changed count fails", !r2$snapshots_identical)
+# K1 pick
+t <- data.frame(trajectory_id = sprintf("t%03d", 1:300), simulator = rep(c("abm_alfak", "abm_karst"), each = 150), family = rep(c("G", "A", "D"), 100), set = "U0", stringsAsFactors = FALSE)
+p1 <- kn_k1_pick(t); p2 <- kn_k1_pick(t[rev(seq_len(nrow(t))), ])
+ok("K1 pick: >= 2% (6 strata x 1+), reproducible whatever the row order", length(p1) >= 6 && identical(p1, p2) && all(table(t$simulator[match(p1, t$trajectory_id)], t$family[match(p1, t$trajectory_id)]) >= 1))
+cat("test_pilot: all pass\n")

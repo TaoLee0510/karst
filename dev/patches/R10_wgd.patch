@@ -1,0 +1,220 @@
+diff --git a/R/alfak-compat.R b/R/alfak-compat.R
+index 6ba480f..575b968 100644
+--- a/R/alfak-compat.R
++++ b/R/alfak-compat.R
+@@ -350,7 +350,8 @@ as_alfak <- function(fit, minobs = 20, nboot = 45, n0 = 1e5, nb = 1e7, correct_e
+   nn <- alfak_neighbours(fq)
+   k <- unique(c(fq, nn, alfak_neighbours(nn)))
+   prediction <- stats::predict(fit, k)
+-  divisor <- if (correct_efflux) 2 * sparse_joint_self_probability(parse_karyotypes(k), fit$data$beta) - 1 else
++  divisor <- if (correct_efflux) 2 * sparse_joint_self_probability(parse_karyotypes(k), fit$data$beta,
++                                                                     sparse_joint_wgd_beta4(fit$settings, fit$data$beta)) - 1 else
+     rep(1, length(k))
+   names(divisor) <- k
+ 
+@@ -583,7 +584,8 @@ predict.karst_alfak_landscape <- function(object, x, ...) {
+   value <- prediction$relative_fitness + object$level
+   if (isTRUE(object$correct_efflux)) {
+     unique_labels <- unique(prediction$karyotype)
+-    self <- 2 * sparse_joint_self_probability(parse_karyotypes(unique_labels), object$fit$data$beta) - 1
++    self <- 2 * sparse_joint_self_probability(parse_karyotypes(unique_labels), object$fit$data$beta,
++                                              sparse_joint_wgd_beta4(object$fit$settings, object$fit$data$beta)) - 1
+     value <- value / self[match(prediction$karyotype, unique_labels)]
+   }
+   matrix(value, ncol = 1L)
+diff --git a/R/sparse-joint.R b/R/sparse-joint.R
+index 33560c0..a725592 100644
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -400,9 +400,78 @@ sparse_joint_fitness_columns <- function(self, log_birth, log_birth_sd) {
+ }
+ 
+ # Probability that a daughter has exactly its parent's karyotype.
+-sparse_joint_self_probability <- function(karyotypes, beta) {
++sparse_joint_self_probability <- function(karyotypes, beta, beta4 = NULL) {
+   stay <- vapply(0:max(karyotypes), function(cn) karst_pij_cpp(cn, cn, beta), numeric(1))
+-  exp(rowSums(matrix(log(stay)[karyotypes + 1L], nrow = nrow(karyotypes))))
++  out <- exp(rowSums(matrix(log(stay)[karyotypes + 1L], nrow = nrow(karyotypes))))
++  # dev R10: karyotypes of ploidy 4 (mean copy number >= 3) at their own rate
++  if (!is.null(beta4)) {
++    p4 <- rowMeans(karyotypes) >= 3
++    if (any(p4)) out[p4] <- sparse_joint_self_probability(karyotypes[p4, , drop = FALSE], beta4)
++  }
++  out
++}
++
++# dev R10: distance to the majors, one step for a doubled state.
++sparse_joint_wgd_shell <- function(domain) {
++  shell <- sparse_joint_major_distance(domain$karyotypes, domain$major)
++  if (!is.null(domain$wgd_child)) {
++    keep <- domain$wgd_child > domain$n_major
++    shell[domain$wgd_child[keep]] <- 1
++  }
++  shell
++}
++
++# dev R10: the missegregation rate of ploidy-4 karyotypes, or NULL without WGD.
++sparse_joint_wgd_beta4 <- function(settings, beta) if (is.null(settings$wgd)) NULL else 2.5 * beta
++
++# dev R10: the doubled karyotype 2x of every major of ploidy 2 within the copy-number
++# bounds joins the domain (after the other states); wgd_parent / wgd_child index them.
++sparse_joint_wgd_augment <- function(domain, data, settings) {
++  if (is.null(settings$wgd)) return(domain)
++  majors <- domain$karyotypes[seq_len(domain$n_major), , drop = FALSE]
++  p2 <- rowMeans(majors) < 3
++  child <- majors[p2, , drop = FALSE] * 2L
++  ok <- apply(child, 1L, function(r) all(r >= settings$min_cn & r <= settings$max_cn))
++  parent <- which(p2)[ok]
++  child <- child[ok, , drop = FALSE]
++  if (!length(parent)) return(domain)
++  labels <- format_karyotypes(child)
++  add <- unique(labels[!labels %in% domain$labels])
++  if (length(add)) {
++    y <- matrix(0, length(add), ncol(domain$y))
++    at <- match(add, rownames(data$counts))
++    y[!is.na(at), ] <- data$counts[at[!is.na(at)], , drop = FALSE]
++    domain$labels <- c(domain$labels, add)
++    domain$karyotypes <- rbind(domain$karyotypes, parse_karyotypes(add))
++    domain$y <- rbind(domain$y, y)
++    domain$y0 <- domain$y[, 1L]
++    domain$y1 <- domain$y[, 2L]
++    domain$dropped <- setdiff(domain$dropped, add)
++    domain$dropped_cells <- if (length(domain$dropped)) sum(data$counts[domain$dropped, ]) else 0
++  }
++  domain$wgd_parent <- parent
++  domain$wgd_child <- match(labels, domain$labels)
++  domain
++}
++
++# dev R10: kernel with 2.5 beta for parents of ploidy 4, WGD edges x -> 2x with
++# single-daughter probability omega / 2 (flux omega b n), and the stay of
++# ploidy-2 states times 1 - omega.
++sparse_joint_wgd_kernel <- function(domain, beta, settings) {
++  k2 <- sparse_division_kernel(domain$karyotypes, beta)
++  if (is.null(settings$wgd)) return(k2)
++  k4 <- sparse_division_kernel(domain$karyotypes, 2.5 * beta)
++  p4 <- rowMeans(domain$karyotypes) >= 3
++  log_prob <- ifelse(p4[k2$from], k4$log_prob, k2$log_prob)
++  log_self <- ifelse(p4, k4$log_self, k2$log_self + log1p(-settings$wgd))
++  if (!is.null(domain$wgd_parent) && length(domain$wgd_parent)) {
++    k2$from <- c(k2$from, domain$wgd_parent)
++    k2$to <- c(k2$to, domain$wgd_child)
++    log_prob <- c(log_prob, rep(log(settings$wgd / 2), length(domain$wgd_parent)))
++  }
++  k2$log_prob <- log_prob
++  k2$log_self <- log_self
++  k2
+ }
+ 
+ # Candidate histories of the balance prior: the interval, and 30, 100, 300,
+@@ -516,14 +585,24 @@ sparse_joint_problem <- function(data, settings) {
+   domain <- sparse_joint_domain(data$counts, settings$major_frequency, settings$major_count, settings$max_states,
+                                 as.integer(settings$min_cn), as.integer(settings$max_cn),
+                                 sparse_joint_major_columns(data, settings))
++  domain <- sparse_joint_wgd_augment(domain, data, settings)
+   n <- length(domain$labels)
+-  kernel <- sparse_division_kernel(domain$karyotypes, data$beta)
++  kernel <- sparse_joint_wgd_kernel(domain, data$beta, settings)
+   # The counts the likelihood uses: with `intermediate = "majors"`, the
+   # time points between the first and the last count for the majors only.
+   used <- sparse_joint_used_counts(domain, settings)
+   total <- if (ncol(domain$y) == 2L) domain$y0 + domain$y1 else rowSums(used)
+   centre <- colSums(domain$karyotypes * total) / sum(total)
+   design <- sparse_joint_design(domain$karyotypes, centre, domain$major, settings$shell_power)
++  # dev R10: a doubled state (not a major) takes its parent's trend row, one step away
++  if (!is.null(domain$wgd_child)) {
++    child <- domain$wgd_child
++    keep <- child > domain$n_major
++    if (any(keep)) {
++      design$design[child[keep], ] <- design$design[domain$wgd_parent[keep], , drop = FALSE]
++      design$design[child[keep], ncol(design$design)] <- 1
++    }
++  }
+   initial <- sparse_joint_initial_prior_matrix(used, settings$initial_frequency, depth = colSums(domain$y))
+   counts_data <- if (template == "pair") {
+     list(model = "sparse_joint", y0 = domain$y0, y1 = domain$y1, dt = data$dt)
+@@ -910,7 +989,13 @@ fit_sparse_joint <- function(counts,
+                              times = NULL,
+                              series = c("anchored", "pairwise", "state_space"),
+                              intermediate = c("majors", "all"),
+-                             intermediate_weight = NULL) {
++                             intermediate_weight = NULL,
++                             wgd = NULL) {
++  if (!is.null(wgd)) {
++    if (!is.numeric(wgd) || length(wgd) != 1L || !is.finite(wgd) || wgd <= 0 || wgd >= 0.5) {
++      stop("`wgd` must be one number in (0, 0.5).", call. = FALSE)
++    }
++  }
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1117,6 +1202,11 @@ fit_sparse_joint <- function(counts,
+                    shell_sd = shell_sd, initial_frequency = initial_frequency, initial_state = initial_state,
+                    history = history, balance_sd = balance_sd, calibration = calibration,
+                    inner_control = inner_control)
++  # dev R10: whole-genome doubling, only when given
++  if (!is.null(wgd)) {
++    if (ncol(data$counts) != 2L) stop("`wgd` is implemented for two time points only.", call. = FALSE)
++    settings$wgd <- wgd
++  }
+   # Only when asked for, so that other fits stay as they were.
+   if (balance_level == "free" && initial_state == "balance") {
+     settings$balance_level <- balance_level
+@@ -1186,7 +1276,7 @@ fit_sparse_joint <- function(counts,
+     stats::setNames(as.data.frame(domain$y), paste0("count_", timepoint)),
+     stats::setNames(as.data.frame(solver$expected), paste0("expected_", timepoint)),
+     data.frame(major = seq_len(n) <= domain$n_major,
+-               shell = sparse_joint_major_distance(domain$karyotypes, domain$major)),
++               shell = sparse_joint_wgd_shell(domain)),
+     sparse_joint_fitness_columns(self, g_hat[, 1L], g_hat[, 2L])
+   )
+   # Relative to the count-weighted mean fitness of the majors.
+@@ -1211,7 +1301,7 @@ fit_sparse_joint <- function(counts,
+     trend = list(coefficients = coef_hat[, 1L], covariance = coef_covariance, centre = centre,
+                  major = domain$major, shell_power = shell_power, scales = scale,
+                  observed_level = observed_level, reference = relative$reference,
+-                 calibration = calibration, birth_rate = birth_rate),
++                 calibration = calibration, birth_rate = birth_rate, wgd = settings$wgd),
+     diagnostics = list(
+       convergence = optimum$convergence, message = optimum$message, objective = optimum$objective,
+       optimisation = optimum$check,
+@@ -1298,6 +1388,19 @@ predict.karst_sparse_joint_fit <- function(object, karyotypes, ...) {
+     trend <- object$trend
+     cn <- parse_karyotypes(labels[outside])
+     design <- sparse_joint_design(cn, trend$centre, trend$major, trend$shell_power)$design
++    if (!is.null(trend$wgd)) {
++      # dev R10: ploidy-4 karyotypes on their halves, one WGD step from a doubled major
++      p4 <- rowMeans(cn) >= 3
++      if (any(p4)) {
++        half <- cn[p4, , drop = FALSE] / 2
++        d4 <- sparse_joint_design(half, trend$centre, trend$major, trend$shell_power)$design
++        p2_major <- trend$major[rowMeans(trend$major) < 3, , drop = FALSE]
++        shell4 <- sparse_joint_major_distance(cn[p4, , drop = FALSE], trend$major)
++        if (nrow(p2_major)) shell4 <- pmin(shell4, 1 + sparse_joint_major_distance(cn[p4, , drop = FALSE], 2L * p2_major))
++        d4[, ncol(d4)] <- shell4^trend$shell_power
++        design[p4, ] <- d4
++      }
++    }
+     log_birth <- as.numeric(design %*% trend$coefficients)
+     log_birth_sd <- sqrt(rowSums((design %*% trend$covariance) * design) + trend$scales[["residual"]]^2)
+     left_out <- labels[outside] %in% object$dropped & !is.null(trend$observed_level)
+@@ -1305,7 +1408,8 @@ predict.karst_sparse_joint_fit <- function(object, karyotypes, ...) {
+       log_birth[left_out] <- trend$observed_level[["log_birth"]]
+       log_birth_sd[left_out] <- trend$observed_level[["sd"]]
+     }
+-    self <- 2 * sparse_joint_self_probability(cn, object$data$beta) - 1
++    self <- 2 * sparse_joint_self_probability(cn, object$data$beta,
++                                              if (is.null(trend$wgd)) NULL else 2.5 * object$data$beta) - 1
+     fitness <- sparse_joint_fitness_columns(self, log_birth, log_birth_sd)
+     out[outside, c("fitness_mean", "fitness_sd", "conf_low", "conf_high")] <-
+       fitness[c("fitness_mean", "fitness_sd", "conf_low", "conf_high")]
+@@ -1313,7 +1417,8 @@ predict.karst_sparse_joint_fit <- function(object, karyotypes, ...) {
+     level <- sparse_joint_relative_outside(trend$reference, fitness$fitness_mean, log_birth_sd)
+     out$relative_fitness[outside] <- relative$mean
+     out$relative_sd_model[outside] <- ifelse(left_out, level$sd, relative$sd)
+-    out$shell[outside] <- sparse_joint_major_distance(cn, trend$major)
++    out$shell[outside] <- if (is.null(trend$wgd)) sparse_joint_major_distance(cn, trend$major) else
++      design[, ncol(design)]^(1 / trend$shell_power)
+     # Observed karyotypes left out of the domain count as observed; the rest
+     # are predicted from the trend and were seen at no time point.
+     out$relative_sd[outside] <- sparse_joint_calibrate(out$relative_sd_model[outside], relative$mean,

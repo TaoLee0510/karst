@@ -1,0 +1,5 @@
+source(file.path(Sys.getenv("RUN_CODE", getwd()), "scripts", "common.R"))
+print(alfakR:::prepare_abm_initial_population)
+print(alfakR:::abm_times_to_steps)
+cat(as.character(packageVersion("alfakR")), "\n"); d <- packageDescription("alfakR"); print(d[c("Version","Packaged","Built","RemoteSha","GithubSHA1")])
+cat(unname(tools::md5sum(file.path(find.package("alfakR"), "libs", "alfakR.so"))), "\n")

@@ -1,0 +1,215 @@
+--- sim/landscape/landscape.h
++++ sim/landscape/landscape.h
+@@ -42,6 +42,10 @@
+ //   10 V  sparse driver layer on a background landscape of family 0-9:
+ //         f_D(k) = f(k) * product of the multipliers of the events active at k
+ //         (chromosome events, context events, hashed isolated karyotypes).
++// Family of the L2d coupling line (stage C, design/D2d_COUPLING_r2.md 4.1, 4.7, 15.1); codes 0-10
++// are unchanged:
++//   11 C  a mixture (family 9) plus an additive layer: f(k) = f_B(k) + sum over chromosomes c of
++//         tab[c][min(max(k_c, 1), 8)], with tab[c][2] exactly 0 (so f(k0) = f_B(k0) bit for bit).
+ // K and S are defined for copy numbers 1..n_states only: any other copy
+ // number gives fitness 0, and such karyotypes are not viable (min_cn 1,
+ // max_cn n_states; decision D1).
+@@ -104,6 +108,9 @@
+   double drv_iso_threshold = 0.0, drv_iso_mult = 1.0;
+   unsigned int drv_iso_seed = 0;
+   int drv_q0 = 0;                             // V: the context at k0
++  // L2d coupling line (stage C), family 11 (design/D2d_COUPLING_r2.md 15.1)
++  std::vector<Landscape> cpl_bg;              // C: the background (one element, family 9)
++  std::vector<std::vector<double>> cpl_tab;   // C: 22 rows of 8 doubles, tab[c][n - 1] for n copies
+ 
+   bool active() const { return family >= 0; }
+ 
+@@ -226,6 +233,8 @@
+       return mix_eval(k, nullptr, nullptr, nullptr);
+     case 10:
+       return drv_eval(k, nullptr, nullptr, nullptr, nullptr);
++    case 11:
++      return cpl_eval(k);
+     default:
+       Rcpp::stop("Unknown landscape family %d.", family);
+     }
+@@ -303,10 +312,13 @@
+   }
+ 
+   // Weights, dominant component and H of any landscape: a mixture's own, 1 / 1 / 1 otherwise.
+-  std::size_t n_weights() const { return family == 9 ? mix_comp.size() : 1; }
++  // Family 11 hands on to its background mixture (D2d_COUPLING_r2.md 15.1, P6).
++  std::size_t n_weights() const { return family == 9 ? mix_comp.size() : (family == 11 ? cpl_bg[0].n_weights() : 1); }
+   void mix_parts(const std::vector<int>& k, double* w, int* dom, double* H) const {
+     if (family == 9) {
+       mix_eval(k, w, dom, H);
++    } else if (family == 11) {
++      cpl_bg[0].mix_parts(k, w, dom, H);
+     } else {
+       w[0] = 1.0; *dom = 1; *H = 1.0;
+     }
+@@ -378,6 +390,24 @@
+     return fb * mult;
+   }
+ 
++  // L2d coupling line, family 11 (D2d_COUPLING_r2.md 4.7): the additive layer A(k) and the whole
++  // fitness, in the note's evaluation order: fb first, then a sum over chromosomes 1..22 in order
++  // of the table values at the copy number clamped to 1..8, then fb + a.
++  double cpl_layer(const std::vector<int>& k) const {
++    if (k.size() != cpl_tab.size()) Rcpp::stop("The karyotype has %d chromosomes; the layer has %d.", static_cast<int>(k.size()), static_cast<int>(cpl_tab.size()));
++    double a = 0.0;
++    for (std::size_t c = 0; c < k.size(); ++c) {
++      const int n = std::min(std::max(k[c], 1), 8);
++      a = a + cpl_tab[c][static_cast<std::size_t>(n - 1)];
++    }
++    return a;
++  }
++  double cpl_eval(const std::vector<int>& k) const {
++    const double fb = cpl_bg[0].fitness(k);
++    const double a = cpl_layer(k);
++    return fb + a;
++  }
++
+   bool viable(const std::vector<int>& k) const {
+     if (!min_cn.empty()) {
+       for (std::size_t c = 0; c < k.size(); ++c) if (k[c] < min_cn[c]) return false;
+@@ -471,7 +501,7 @@
+   }
+   if (out.mix_founder.size() != n_chr) Rcpp::stop("The driver layer's reference state has the wrong length.");
+   out.drv_bg.push_back(landscape_from_list(Rcpp::List(x["drv_background"])));
+-  if (out.drv_bg[0].family < 0 || out.drv_bg[0].family > 9) Rcpp::stop("A driver layer's background must be a landscape of family 0-9.");
++  if (out.drv_bg[0].family < 0 || (out.drv_bg[0].family > 9 && out.drv_bg[0].family != 11)) Rcpp::stop("A driver layer's background must be a landscape of family 0-9 or 11.");
+   auto ints = [&](const char* name) {
+     Rcpp::IntegerVector v = x[name];
+     return std::vector<int>(v.begin(), v.end());
+@@ -493,6 +523,7 @@
+   out.drv_ctx_source = Rcpp::as<int>(x["drv_ctx_source"]);
+   bool any_ctx = false;
+   for (int c : out.drv_ctx) if (c == 1) any_ctx = true;
++  if (any_ctx && out.drv_bg[0].family == 11) Rcpp::stop("A context event is not defined on a family-11 background.");
+   if (any_ctx) {
+     if (out.drv_ctx_source == 1) {
+       if (out.drv_bg[0].family != 9 || out.drv_bg[0].mix_gate != 2) Rcpp::stop("Context source 1 needs a background with a softmax gate.");
+@@ -514,6 +545,34 @@
+   if (any_ctx) out.drv_q0 = out.drv_context(out.mix_founder);
+ }
+ 
++// L2d coupling line (D2d_COUPLING_r2.md 15.1, P2 and P4): the layer of family 11. Refuses unless the
++// background is family 9, the table is 22 x 8, column 2 is exactly 0 in every row, every value is
++// finite, and the founder is the diploid state that the zero column stands for.
++inline void read_coupling(const Rcpp::List& x, Landscape& out, std::size_t n_chr) {
++  if (n_chr != 22) Rcpp::stop("A family-11 landscape has 22 chromosomes.");
++  out.cpl_bg.push_back(landscape_from_list(Rcpp::List(x["cpl_background"])));
++  if (out.cpl_bg[0].family != 9) Rcpp::stop("The background of a family-11 landscape must be a mixture (family 9).");
++  {
++    Rcpp::IntegerVector v = x["cpl_founder"];
++    out.mix_founder.assign(v.begin(), v.end());
++  }
++  if (out.mix_founder.size() != n_chr) Rcpp::stop("The founder of a family-11 landscape has the wrong length.");
++  if (out.mix_founder != out.cpl_bg[0].mix_founder) Rcpp::stop("The founder of a family-11 landscape must be its background's founder.");
++  for (int v : out.mix_founder) if (v != 2) Rcpp::stop("The founder of a family-11 landscape must have 2 copies of every chromosome (column 2 of the table is zero).");
++  Rcpp::NumericMatrix tab = x["cpl_table"];
++  if (tab.nrow() != 22 || tab.ncol() != 8) Rcpp::stop("The table of a family-11 landscape must be 22 x 8.");
++  for (int c = 0; c < tab.nrow(); ++c) {
++    std::vector<double> row(8);
++    for (int n = 0; n < 8; ++n) {
++      const double v = tab(c, n);
++      if (!std::isfinite(v)) Rcpp::stop("Every value of the table of a family-11 landscape must be finite.");
++      row[static_cast<std::size_t>(n)] = v;
++    }
++    if (row[1] != 0.0) Rcpp::stop("Column 2 of the table of a family-11 landscape must be exactly 0 in every row.");
++    out.cpl_tab.push_back(row);
++  }
++}
++
+ inline Landscape landscape_from_list(const Rcpp::List& x) {
+   Landscape out;
+   if (x.size() == 0) return out;
+@@ -600,6 +659,9 @@
+   case 10:
+     read_driver(x, out, n_chr);
+     break;
++  case 11:
++    read_coupling(x, out, n_chr);
++    break;
+   default:
+     break;
+   }
+--- sim/landscape/landscape.R
++++ sim/landscape/landscape.R
+@@ -25,7 +25,8 @@
+ # (rv_scale_strength, rv_landscape_at_strength).
+ 
+ rv_family_code <- c(G = 0L, A = 1L, E = 2L, D = 3L, N = 4L, P = 5L, T = 6L, K = 7L, S = 8L,
+-                    M = 9L, V = 10L)  # M, V: karst_next (C2), landscape/DEFINITION.md
++                    M = 9L, V = 10L,  # M, V: karst_next (C2), landscape/DEFINITION.md
++                    C = 11L)          # C: L2d coupling line (stage C), design/D2d_COUPLING_r2.md 15.1
+ 
+ # Relative gene content of chromosomes 1-22, used as weights in A, E and D:
+ # approximate numbers of protein-coding genes (Ensembl, GRCh38), rounded to
+@@ -95,7 +96,7 @@
+   x <- landscape
+   # karst_next (C2): the gated mixture and the driver layer carry their own
+   # fields; the code below is untouched for families G ... S.
+-  if (x$family %in% c("M", "V")) return(rv_landscape_for_cpp_kn(x, grf_style))
++  if (x$family %in% c("M", "V", "C")) return(rv_landscape_for_cpp_kn(x, grf_style))
+   out <- list(family = unname(rv_family_code[[x$family]]),
+        centroids = matrix(as.numeric(x$centroids), nrow = nrow(x$centroids)),
+        lambda = as.numeric(x$lambda), grf_style = as.integer(grf_style),
+@@ -131,6 +132,17 @@
+ # components and the background are converted with the same grf_style.
+ rv_landscape_for_cpp_kn <- function(x, grf_style) {
+   n_chr <- x$n_chr
++  # L2d coupling line (D2d_COUPLING_r2.md 15.1, P7): family 11 (C), a mixture plus an additive layer.
++  if (x$family == "C") {
++    return(list(family = unname(rv_family_code[["C"]]),
++                centroids = matrix(numeric(0), 0L, n_chr), lambda = 1, grf_style = as.integer(grf_style),
++                f0 = 0, scale = 0, optimum = rep(2, n_chr), weight = rep(1, n_chr), bonus = rep(0, n_chr),
++                pair_i = integer(0), pair_j = integer(0), pair_b = numeric(0),
++                min_cn = as.integer(x$min_cn), max_cn = as.integer(x$max_cn),
++                cpl_background = rv_landscape_for_cpp(x$background, grf_style),
++                cpl_founder = as.integer(x$cpl_founder),
++                cpl_table = matrix(as.numeric(x$cpl_table), nrow = 22L, ncol = 8L)))
++  }
+   out <- list(family = unname(rv_family_code[[x$family]]),
+               centroids = matrix(numeric(0), 0L, n_chr), lambda = 1, grf_style = as.integer(grf_style),
+               f0 = 0, scale = 0, optimum = rep(2, n_chr), weight = rep(1, n_chr), bonus = rep(0, n_chr),
+--- sim/landscape/landscape_eval.cpp
++++ sim/landscape/landscape_eval.cpp
+@@ -89,6 +89,28 @@
+                             Rcpp::Named("active") = active, Rcpp::Named("isolated") = isolated);
+ }
+ 
++// L2d coupling line (design/D2d_COUPLING_r2.md 15.1, P6b): for a family-11 landscape, or a driver layer
++// whose background is one, per karyotype the additive layer A(k) ("layer") and the background mixture's
++// fitness f_B(k) ("mixture"). Any other family: stop. No existing function gains a column.
++// [[Rcpp::export]]
++Rcpp::List rv_cpl_parts_cpp(Rcpp::List landscape, Rcpp::IntegerMatrix karyotypes) {
++  const rvls::Landscape ls = rvls::landscape_from_list(landscape);
++  if (!ls.active()) Rcpp::stop("The landscape has no family.");
++  const rvls::Landscape* cpl = nullptr;
++  if (ls.family == 11) cpl = &ls;
++  else if (ls.family == 10 && ls.drv_bg[0].family == 11) cpl = &ls.drv_bg[0];
++  else Rcpp::stop("rv_cpl_parts_cpp needs a family-11 landscape or a driver layer on one.");
++  const int n = karyotypes.nrow();
++  Rcpp::NumericVector layer(n), mixture(n);
++  std::vector<int> k(karyotypes.ncol());
++  for (int i = 0; i < n; ++i) {
++    for (int c = 0; c < karyotypes.ncol(); ++c) k[c] = karyotypes(i, c);
++    layer[i] = cpl->cpl_layer(k);
++    mixture[i] = cpl->cpl_bg[0].fitness(k);
++  }
++  return Rcpp::List::create(Rcpp::Named("layer") = layer, Rcpp::Named("mixture") = mixture);
++}
++
+ // Test hook for check K2: the one-at-a-time hash of landscape.h on a vector of bytes (0..255),
+ // returned as a double (the 32-bit value).
+ // [[Rcpp::export]]
+--- sim/sim_api.R
++++ sim/sim_api.R
+@@ -102,7 +102,7 @@
+     if (!identical(built$md5, now$md5)) stop("rvsim in ", lib, " was built from other sources; rebuild it.", call. = FALSE)
+     ns <- loadNamespace("rvsim", lib.loc = lib)
+     for (f in c("rv_abm_alfak_cpp", "rv_abm_karst_cpp", "rv_landscape_fitness_cpp", "rv_landscape_viable_cpp",
+-                "rv_landscape_parts_cpp", "rv_oaat_hash_cpp", "rv_iso_hash_cpp"))
++                "rv_landscape_parts_cpp", "rv_oaat_hash_cpp", "rv_iso_hash_cpp", "rv_cpl_parts_cpp"))
+       assign(f, get(f, envir = ns), envir = globalenv())
+     return(invisible(TRUE))
+   }

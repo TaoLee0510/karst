@@ -1,0 +1,80 @@
+--- a/src/abm_core.cpp
++++ b/src/abm_core.cpp
+@@ -227,6 +227,33 @@
+   if (d1_valid) result.first = daughter1_cn;
+   if (d2_valid) result.second = daughter2_cn;
+   return result;
++}
++
++// karst_next speed patch: a population as a named numeric vector, in the map's
++// iteration order, built in one pass. The original grew both vectors with
++// Rcpp's push_back(), which copies the whole vector for every clone, so a
++// snapshot cost (clones)^2. No random number is drawn here.
++inline long long clone_count(long long v) { return v; }
++template <typename Map>
++Rcpp::NumericVector population_record(const Map& population) {
++  const R_xlen_t n = static_cast<R_xlen_t>(population.size());
++  Rcpp::NumericVector counts(n);
++  if (n == 0) return counts;
++  Rcpp::CharacterVector names(n);
++  R_xlen_t i = 0;
++  std::string label;
++  for (const auto& entry : population) {
++    label.clear();
++    for (std::size_t c = 0; c < entry.first.size(); ++c) {
++      if (c) label.push_back('.');
++      label += std::to_string(entry.first[c]);
++    }
++    counts[i] = static_cast<double>(clone_count(entry.second));
++    SET_STRING_ELT(names, i, Rf_mkChar(label.c_str()));
++    ++i;
++  }
++  counts.names() = names;
++  return counts;
+ }
+ 
+ // [[Rcpp::export]]
+@@ -513,13 +540,7 @@
+     if (max_population_size > 0 && current_total_pop > max_population_size) {
+       
+       if (record_on_cull && (cull_record_max_step < 0 || step <= cull_record_max_step)) {
+-        Rcpp::NumericVector counts_cull;
+-        Rcpp::CharacterVector names_cull;
+-        for (const auto& pair_rec : population) {
+-          counts_cull.push_back(static_cast<double>(pair_rec.second));
+-          names_cull.push_back(karyotype_to_string_abm(pair_rec.first));
+-        }
+-        if (counts_cull.length() > 0) counts_cull.names() = names_cull;
++        Rcpp::NumericVector counts_cull = population_record(population);
+         results_over_time.push_back(counts_cull, (record_requested ? "c" : "") + std::to_string(step));
+       }
+       
+@@ -556,26 +577,15 @@
+     if (record_requested) {
+       while (next_requested < static_cast<std::size_t>(record_steps.size()) && record_steps[next_requested] < step) ++next_requested;
+       if (next_requested < static_cast<std::size_t>(record_steps.size()) && record_steps[next_requested] == step) {
+-        Rcpp::NumericVector counts_req;
+-        Rcpp::CharacterVector names_req;
+-        for (const auto& pair_record : population) {
+-          counts_req.push_back(static_cast<double>(pair_record.second));
+-          names_req.push_back(karyotype_to_string_abm(pair_record.first));
+-        }
+-        if (counts_req.length() > 0) counts_req.names() = names_req;
++        Rcpp::NumericVector counts_req = population_record(population);
+         results_over_time.push_back(counts_req, "s" + std::to_string(step));
+         ++next_requested;
+       }
+     }
+     if (record_on_interval && (step % interval_every == 0 || step == n_steps)) {
+       Rcpp::NumericVector counts_r_step; // Renamed
+-      Rcpp::CharacterVector names_r_step; // Renamed
+       if (n_chr_types_sim > 0) { // Only proceed if n_chr_types_sim is valid
+-        for(const auto& pair_record : population) { // Renamed
+-          counts_r_step.push_back(static_cast<double>(pair_record.second));
+-          names_r_step.push_back(karyotype_to_string_abm(pair_record.first));
+-        }
+-        if(counts_r_step.length() > 0) counts_r_step.names() = names_r_step;
++        counts_r_step = population_record(population);
+       }
+       results_over_time.push_back(counts_r_step, std::to_string(step));
+     }

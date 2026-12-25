@@ -1,0 +1,94 @@
+diff --git a/R/sparse-joint.R b/R/sparse-joint.R
+index 33560c0..607eb73 100644
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -567,6 +567,15 @@ sparse_joint_problem <- function(data, settings) {
+     tmb_data$level_sd <- if (is.null(settings$balance_level_sd)) 1 else settings$balance_level_sd
+     parameters$balance_level <- 0
+     if (level_free) random <- c(random, "balance_level") else map$balance_level <- factor(NA)
++    # dev R6: dosage prior means kappa * s
++    dprior <- settings$dosage_prior
++    if (!is.null(dprior) && length(dprior) != ncol(domain$karyotypes)) {
++      stop("`dosage_prior` must have one value per chromosome.", call. = FALSE)
++    }
++    tmb_data$dprior_on <- as.integer(!is.null(dprior))
++    tmb_data$dprior_s <- if (is.null(dprior)) rep(0, ncol(domain$karyotypes)) else dprior
++    parameters$kappa_d <- 0
++    if (!is.null(dprior)) random <- c(random, "kappa_d") else map$kappa_d <- factor(NA)
+   }
+   list(domain = domain, kernel = kernel, total = total, centre = centre, design = design, used = used,
+        tmb_data = tmb_data, parameters = parameters, free_scale = free_scale, template = template,
+@@ -910,7 +919,11 @@ fit_sparse_joint <- function(counts,
+                              times = NULL,
+                              series = c("anchored", "pairwise", "state_space"),
+                              intermediate = c("majors", "all"),
+-                             intermediate_weight = NULL) {
++                             intermediate_weight = NULL,
++                             dosage_prior = NULL) {
++  if (!is.null(dosage_prior) && (!is.numeric(dosage_prior) || any(!is.finite(dosage_prior)))) {
++    stop("`dosage_prior` must be a finite numeric vector, one value per chromosome.", call. = FALSE)
++  }
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1117,6 +1130,11 @@ fit_sparse_joint <- function(counts,
+                    shell_sd = shell_sd, initial_frequency = initial_frequency, initial_state = initial_state,
+                    history = history, balance_sd = balance_sd, calibration = calibration,
+                    inner_control = inner_control)
++  # dev R6: only when given, so that other fits stay as they were.
++  if (!is.null(dosage_prior)) {
++    if (ncol(data$counts) != 2L) stop("`dosage_prior` is implemented for two time points only.", call. = FALSE)
++    settings$dosage_prior <- as.numeric(dosage_prior)
++  }
+   # Only when asked for, so that other fits stay as they were.
+   if (balance_level == "free" && initial_state == "balance") {
+     settings$balance_level <- balance_level
+@@ -1228,6 +1246,11 @@ fit_sparse_joint <- function(counts,
+       seconds = proc.time()[["elapsed"]] - started
+     )
+   ), class = "karst_sparse_joint_fit")
++  # dev R6: the scale of the dosage prior means
++  kappa_index <- which(solver$names == "kappa_d")
++  if (length(kappa_index)) {
++    fit$diagnostics$dosage_kappa <- c(mean = solver$mode[[kappa_index]], sd = sqrt(solver$variance(kappa_index)))
++  }
+   if (n_time > 2L) {
+     if (!is.null(settings$series)) {
+       fit$diagnostics$series <- settings$series
+diff --git a/src/sparse_joint_model.h b/src/sparse_joint_model.h
+index 061e9b7..312888f 100644
+--- a/src/sparse_joint_model.h
++++ b/src/sparse_joint_model.h
+@@ -55,6 +55,8 @@ Type sparse_joint_model(objective_function<Type>* obj) {
+   DATA_SCALAR(balance_sd);            // log-scale spread around it
+   DATA_VECTOR(balance_offset);        // zero, except to evaluate the expected information
+   DATA_VECTOR(weight);                // 1: a state's counts enter the likelihood; 0: held out
++  DATA_INTEGER(dprior_on);            // dev R6: prior means kappa * dprior_s for the dosage coefficients
++  DATA_VECTOR(dprior_s);              // one per chromosome (dosage coefficients in design order)
+   DATA_INTEGER(level_free);           // 1: the level of the balance is estimated (balance_level)
+   DATA_SCALAR(level_sd);              // prior spread of its log
+ 
+@@ -64,6 +66,7 @@ Type sparse_joint_model(objective_function<Type>* obj) {
+   PARAMETER(theta1);                  // log depth ratio, centred on the reference state
+   PARAMETER_VECTOR(log_scale);
+   PARAMETER(balance_level);           // log factor between the fed abundances and the balance
++  PARAMETER(kappa_d);                 // dev R6: scale of the dosage prior means
+ 
+   int n = y0.size();
+   Type nll = 0;
+@@ -72,9 +75,15 @@ Type sparse_joint_model(objective_function<Type>* obj) {
+   vector<Type> scale = exp(log_scale);
+   for (int k = 0; k < log_scale.size(); ++k)
+     nll -= dnorm(log_scale(k), log_scale_prior_mean(k), log_scale_prior_sd(k), true);
++  if (dprior_on == 1) nll -= dnorm(kappa_d, Type(0), Type(1), true);
++  int dosage_index = 0;
+   for (int k = 0; k < coef.size(); ++k) {
+     if (coef_group(k) == 0) nll -= dnorm(coef(k), intercept_mean, intercept_sd, true);
+     else if (coef_group(k) == 4) nll -= dnorm(coef(k), Type(0), shell_sd, true);
++    else if (coef_group(k) == 1 && dprior_on == 1) {
++      nll -= dnorm(coef(k), kappa_d * dprior_s(dosage_index), scale(0), true);
++      dosage_index++;
++    }
+     else nll -= dnorm(coef(k), Type(0), scale(coef_group(k) - 1), true);
+   }
+   vector<Type> trend = design * coef;

@@ -1,0 +1,102 @@
+diff --git a/R/sparse-joint.R b/R/sparse-joint.R
+index 33560c0..abd30f2 100644
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -236,6 +236,10 @@ sparse_joint_posterior <- function(objective, tmb_data, parameters, map, random,
+     expected <- computed$data
+   } else if (identical(tmb_data$model, "sparse_joint_series")) {
+     expected$y <- cbind(exp(unname(mode[names(mode) == "zeta"])), exp(report$log_intensity))
++  } else if (!is.null(tmb_data$miscall) && any(tmb_data$miscall > 0)) {
++    # dev R4: the expected counts are those after the calling errors
++    expected$y0 <- as.numeric(report$mu0_obs)
++    expected$y1 <- as.numeric(report$mu1_obs)
+   } else {
+     expected$y0 <- exp(unname(mode[names(mode) == "zeta"]))
+     expected$y1 <- exp(as.numeric(report$log_intensity1))
+@@ -563,6 +567,8 @@ sparse_joint_problem <- function(data, settings) {
+   # Level of the balance prior (two time points): fixed at the balance itself,
+   # or one log factor for all fed states, estimated with the latent variables.
+   if (template == "pair") {
++    tmb_data$miscall <- if (is.null(settings$miscall)) c(0, 0) else settings$miscall
++    tmb_data$n_chr <- ncol(domain$karyotypes)
+     tmb_data$level_free <- as.integer(level_free)
+     tmb_data$level_sd <- if (is.null(settings$balance_level_sd)) 1 else settings$balance_level_sd
+     parameters$balance_level <- 0
+@@ -910,7 +916,12 @@ fit_sparse_joint <- function(counts,
+                              times = NULL,
+                              series = c("anchored", "pairwise", "state_space"),
+                              intermediate = c("majors", "all"),
+-                             intermediate_weight = NULL) {
++                             intermediate_weight = NULL,
++                             miscall = NULL) {
++  if (!is.null(miscall)) {
++    if (!is.numeric(miscall) || !length(miscall) %in% 1:2 || any(!is.finite(miscall)) || any(miscall < 0) ||
++        any(miscall >= 0.5)) stop("`miscall` must be one or two numbers in [0, 0.5).", call. = FALSE)
++  }
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1117,6 +1128,11 @@ fit_sparse_joint <- function(counts,
+                    shell_sd = shell_sd, initial_frequency = initial_frequency, initial_state = initial_state,
+                    history = history, balance_sd = balance_sd, calibration = calibration,
+                    inner_control = inner_control)
++  # Calling errors (dev R4): only when given, so that other fits stay as they were.
++  if (!is.null(miscall) && any(miscall > 0)) {
++    if (ncol(data$counts) != 2L) stop("`miscall` is implemented for two time points only.", call. = FALSE)
++    settings$miscall <- rep_len(miscall, 2L)
++  }
+   # Only when asked for, so that other fits stay as they were.
+   if (balance_level == "free" && initial_state == "balance") {
+     settings$balance_level <- balance_level
+diff --git a/src/sparse_joint_model.h b/src/sparse_joint_model.h
+index 061e9b7..95e3fcc 100644
+--- a/src/sparse_joint_model.h
++++ b/src/sparse_joint_model.h
+@@ -55,6 +55,9 @@ Type sparse_joint_model(objective_function<Type>* obj) {
+   DATA_SCALAR(balance_sd);            // log-scale spread around it
+   DATA_VECTOR(balance_offset);        // zero, except to evaluate the expected information
+   DATA_VECTOR(weight);                // 1: a state's counts enter the likelihood; 0: held out
++  DATA_VECTOR(miscall);               // dev R4: per time point, probability that a chromosome of a
++                                      // sampled cell is called one copy off (half up, half down); 0: none
++  DATA_INTEGER(n_chr);
+   DATA_INTEGER(level_free);           // 1: the level of the balance is estimated (balance_level)
+   DATA_SCALAR(level_sd);              // prior spread of its log
+ 
+@@ -141,11 +144,35 @@ Type sparse_joint_model(objective_function<Type>* obj) {
+   // Counts. theta1 absorbs the depth ratio and the common growth factor.
+   Type centre = net(reference) * dt;
+   vector<Type> log_intensity1 = log_n1 - centre + theta1;
++  // dev R4: calling errors move a sampled cell to a one-step neighbour with
++  // probability miscall / 2 per chromosome and direction.
++  vector<Type> mu0 = exp(zeta);
++  vector<Type> mu1 = exp(log_intensity1);
++  vector<Type> mu0_obs = mu0;
++  vector<Type> mu1_obs = mu1;
++  if (miscall(0) > Type(0) || miscall(1) > Type(0)) {
++    Type stay0 = pow(Type(1) - miscall(0), n_chr), move0 = Type(0.5) * miscall(0) * pow(Type(1) - miscall(0), n_chr - 1);
++    Type stay1 = pow(Type(1) - miscall(1), n_chr), move1 = Type(0.5) * miscall(1) * pow(Type(1) - miscall(1), n_chr - 1);
++    mu0_obs = stay0 * mu0;
++    mu1_obs = stay1 * mu1;
++    for (int e = 0; e < edge_from.size(); ++e) {
++      int i = edge_from(e), j = edge_to(e);
++      mu0_obs(j) += move0 * mu0(i);
++      mu1_obs(j) += move1 * mu1(i);
++    }
++  }
+   for (int i = 0; i < n; ++i) {
+     if (weight(i) == Type(0)) continue;
+-    nll -= weight(i) * dpois(y0(i), exp(zeta(i)), true);
+-    nll -= weight(i) * dpois(y1(i), exp(log_intensity1(i)), true);
++    if (miscall(0) > Type(0) || miscall(1) > Type(0)) {
++      nll -= weight(i) * dpois(y0(i), mu0_obs(i), true);
++      nll -= weight(i) * dpois(y1(i), mu1_obs(i), true);
++    } else {
++      nll -= weight(i) * dpois(y0(i), exp(zeta(i)), true);
++      nll -= weight(i) * dpois(y1(i), exp(log_intensity1(i)), true);
++    }
+   }
++  REPORT(mu0_obs);
++  REPORT(mu1_obs);
+ 
+   REPORT(net);
+   REPORT(log_intensity1);

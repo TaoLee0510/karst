@@ -1,0 +1,62 @@
+diff -ruN -x *.o -x *.so -x .DS_Store a/R/sparse-joint.R b/R/sparse-joint.R
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -1083,8 +1083,14 @@
+     # If U is empty, mu is mapped off and has no prior: the default fit.
+     # Without the option the flags are all 0 and mu is mapped off.
+     fed <- seq_len(n) %in% kernel$to[kernel$from <= domain$n_major & kernel$to > domain$n_major]
++    # bp3-K1a-wide: `settings$initial_pool` "later": U is every state seen only
++    # later (y0 = 0 < y1), fed or not. A pooled fed state takes the pooled prior
++    # in the template's branch before the balance prior, so it has no balance
++    # prior and its `balance_residual` stays 0 (the expected information treats
++    # it as an unfed state, as with B7's override; fix F8 of G3a). The level,
++    # its prior, tau and the starts are those of "majors".
+     pool <- if (is.null(settings$initial_pool)) rep(FALSE, n) else
+-      domain$y0 == 0 & domain$y1 > 0 & !fed
++      domain$y0 == 0 & domain$y1 > 0 & (!fed | identical(settings$initial_pool, "later"))
+     pool_mean <- log(colSums(domain$y)[[1L]]) + settings$initial_frequency[[1L]]
+     tmb_data$zeta_pool <- as.integer(pool)
+     tmb_data$pool_level <- as.integer(any(pool))
+@@ -1808,7 +1814,9 @@
+ #'   and seen only later (the majors seen only later) share a level: each has
+ #'   the prior N(mu, 1) and mu, a latent variable, the prior of a karyotype
+ #'   seen at no time point (`initial_frequency`) (`posterior$zeta_level`,
+-#'   `diagnostics$initial_pool`, `diagnostics$initial_pool_states`). Needs
++#'   `diagnostics$initial_pool`, `diagnostics$initial_pool_states`).
++#'   `"later"` (the wide pool): every state seen only later shares that
++#'   level, fed or not; a pooled fed state then has no balance prior. Needs
+ #'   the balance prior; not with `initial_prior_override` or
+ #'   `initial_centring = "none"`. Two time points only.
+ #'
+@@ -1883,7 +1891,7 @@
+                              coefficient_scales = c("shared", "chromosome"),
+                              driver_screen = NULL,
+                              scale_search = c("single", "two_starts", "second_start"),
+-                             initial_pool = c("none", "majors")) {
++                             initial_pool = c("none", "majors", "later")) {
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+diff -ruN -x *.o -x *.so -x .DS_Store a/man/fit_sparse_joint.Rd b/man/fit_sparse_joint.Rd
+--- a/man/fit_sparse_joint.Rd
++++ b/man/fit_sparse_joint.Rd
+@@ -45,7 +45,7 @@
+   coefficient_scales = c("shared", "chromosome"),
+   driver_screen = NULL,
+   scale_search = c("single", "two_starts", "second_start"),
+-  initial_pool = c("none", "majors")
++  initial_pool = c("none", "majors", "later")
+ )
+ }
+ \arguments{
+@@ -344,7 +344,9 @@
+ the prior of its kind. \code{"majors"}: the states not fed by a major and seen
+ only later share a level: each has the prior N(mu, 1) and mu, a latent
+ variable, the prior of a karyotype seen at no time point
+-(\code{initial_frequency}). Needs the balance prior; not with
++(\code{initial_frequency}). \code{"later"} (the wide pool): every state seen
++only later shares that level, fed or not; a pooled fed state then has no
++balance prior. Needs the balance prior; not with
+ \code{initial_prior_override} or \code{initial_centring = "none"}. Two time
+ points only.}
+ }

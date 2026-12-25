@@ -1,0 +1,30 @@
+source("R/kn_boot_guard.R")
+source("log/N2_20261215/independent/init.R")
+source("R/kn_n4_smc.R")
+source("R/kn_n6_smc.R")
+source("R/kn_n7_path.R")
+kn_run2_assert_guard()
+M<-function(x)mpfr(x,160L)
+gap<-0
+for(G in c(1L,4L))for(threshold in c(.8,.9,.95,.98,.99)){
+ n<-16
+ x<-seq_len(n*G)
+ w<-exp(sin(x)^2)
+ w<-unlist(lapply(split(w,rep(1:G,each=n)),function(a)a/sum(a)),use.names=FALSE)
+ H<-sin(.63*x)*18+cos(x/6)*2
+ t<-.25;step<-s7_step(log(w),H,t,data.frame(group=1:G),threshold)
+ minC<-function(delta){
+  v<-M(H)*M(delta);ww<-M(w)
+  min(vapply(1:G,function(i){
+   ix<-(i-1L)*n+seq_len(n)
+   z<-exp(v[ix]-max(v[ix]));m<-ww[ix]
+   as.numeric(sum(m*z)^2/sum(m*z*z))
+  },0))
+ }
+ exact<-uniroot(function(h)minC(h)-threshold,c(0,1-t),tol=1e-14)$root
+ del<-abs(step-exact);gap<-max(gap,del)
+ cat("CESS",G,threshold,step,exact,del,"\n")
+ stopifnot(del<1e-7)
+}
+cat("CESS_MAX",gap,"\n")
+kn_run2_assert_guard()

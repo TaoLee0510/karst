@@ -1,0 +1,50 @@
+# dev/: code and plans are tracked, nothing else.
+# Results, reports, HTML, logs, briefs, hand-offs and prompts stay local.
+*
+!*/
+!/.gitignore
+
+# Code
+!*.R
+!*.Rmd
+!*.sh
+!*.py
+!*.cpp
+!*.c
+!*.h
+!*.hpp
+!*.patch
+
+# Plans
+!PLAN*.md
+
+# Never tracked, whatever the name says
+*HANDOFF*
+*PROMPT*
+
+# Results, logs and working text
+results/
+results_*/
+trj_local/
+log/
+logs/
+out/
+out_*/
+briefs/
+cards/
+manifest/
+work/
+tmp/
+
+# Build trees, installed libraries and copies of source trees
+build/
+snapshot/
+lib/
+lib_*/
+src_*/
+*_src/
+cpp_cache*/
+__pycache__/
+
+# Copies of alfakR's simulator source (not ours to publish); the patches against it are tracked
+/karst_next_20261205_1433/sideline_alfak_lit4/speed/src/

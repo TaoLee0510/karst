@@ -1,0 +1,76 @@
+# Development-only sparse joint evaluator. No package writes.
+n4_seed<-function(B,...){
+  v<-km_seed(paste("N4",B$key,...,sep="|"));set.seed(v);v
+}
+n4_make<-function(p,k) {
+  tm<-clock_n2()
+  b<-r_sparse_fit(p,k);C<-n3_context(b);S<-b$S;t<-S$rb$tmb_data
+  a<-n3_qual(C,n3_fit(C,C$z,S$u0));stopifnot(!is.null(a))
+  q<-n3_kernel(C,a)
+  C$a<-a
+  nm<-S$names[-C$it];n<-S$n
+  v<-split(seq_along(nm),nm)
+  stopifnot(identical(nm,c(rep("zeta",n),rep("g",n),rep("coef",length(t$coef_group)),if(t$level_free==1)"balance_level")),
+    all(t$weight==1),all(t$residual_parent<0),sum(t$y1)>0,all(t$coef_group%in%0:4),
+    abs(a$L-S$posterior_objective)<.001)
+  fed<-(seq_len(n)-1L)%in%t$edge_to[t$edge_from<t$n_major]&seq_len(n)>t$n_major&t$zeta_override==0&t$balance==1
+  kind<-match(k,c("control","B1","A2","C1","D2"))-1
+  Y<-sum(t$y1)
+  H<-lgamma(Y)-sum(lgamma(t$y0+1)+lgamma(t$y1+1))
+  par<-c(t$balance_sd,t$level_free,t$n_major,kind,t$dt,t$history,Y,H,t$intercept_sd,t$level_sd,t$shell_sd,t$intercept_mean,
+         if(t$level_free==1)0 else b$pr$parameters$balance_level)
+  cfg<-lapply(list(par,t$y0,t$y1,S$self,t$zeta_prior_mean,t$zeta_prior_sd,t$edge_from,t$edge_to,t$edge_log_prob,
+    t$coef_group,as.matrix(t$design),fed,C$rule$add,C$rule$w,t$balance_offset,t$weight),as.numeric)
+  stopifnot(length(par)==13)
+  D<-as.matrix(t$design);P<-crossprod(q$U)
+  block<-list(v$g,v$coef,c(v$zeta,v$balance_level))
+  blk<-lapply(block,function(i)list(i=i,U=chol(P[i,i,drop=FALSE]),A=solve(P[i,i,drop=FALSE],P[i,,drop=FALSE])))
+  s2<-switch(k,A2=.2^2,C1=sum(C$rule$add*C$rule$w),0)
+  obs<-rowSums(S$y)>0
+  out<-list(n=n,d=length(nm),x=q$x,Q=q,P=P,key=paste(n,k,sep="_"),k=k,cfg=cfg,C=C,t=t,V=v,D=D,
+        z=C$z,s2=s2,obs=obs,block=blk,ix1=v$coef[t$coef_group==1],ix2=v$coef[t$coef_group==2],
+        logbox=log(diff(pnorm(n2_box,r_m,1.5))),total=clock_n2()-tm)
+  cat("MODEL",out$key,out$d,out$total,paste(unique(nm),collapse=","),n1_hash(cfg),C$z,"\n")
+  out
+}
+n4_scale<-function(B,Z,a){
+  u<-a*(Z-B$z)
+  if(B$s2>0)u[3,]<-.5*a*log((exp(2*Z[3,])+B$s2)/(exp(2*B$z[3])+B$s2))
+  u
+}
+n4_transform<-function(B,X,Z,a,inverse=FALSE){
+  if(!a)return(list(x=X,J=rep(0,ncol(X))))
+  u<-n4_scale(B,Z,if(inverse)-a else a)
+  J<-c(c(length(B$ix1),length(B$ix2),B$n)%*%u)
+  m<-B$V$g; beta<-B$V$coef
+  r<-X[m,,drop=FALSE]-B$D%*%X[beta,,drop=FALSE]
+  X[B$ix1,]<-sweep(X[B$ix1,,drop=FALSE],2,exp(u[1,]),"*")
+  X[B$ix2,]<-sweep(X[B$ix2,,drop=FALSE],2,exp(u[2,]),"*")
+  X[m,]<-B$D%*%X[beta,,drop=FALSE]+sweep(r,2,exp(u[3,]),"*")
+  list(x=X,J=J)
+}
+n4_level<-function(B,x,z){
+  stopifnot(is.double(x),is.double(z),nrow(x)==B$d,nrow(z)==3L,ncol(z)==ncol(x),
+     all(is.finite(x)),all(z>=n2_box[1]&z<=n2_box[2]))
+  v<-.Call("n4_level",x,z,B$cfg)
+  if(any(!is.finite(v)))stop(paste("nonfinite sparse level",B$key,sum(!is.finite(v))))
+  v
+}
+n4_z<-function(n)matrix(qnorm(runif(3*n,pnorm(n2_box[1],r_m,1.5),pnorm(n2_box[2],r_m,1.5)),r_m,1.5),3,n)
+n4_logq<-function(B,x,z)B$Q$ld-.5*B$d*log(2*pi)-.5*colSums((B$Q$U%*%(x-B$x))^2)+colSums(dnorm(z,r_m,1.5,log=TRUE))-3*B$logbox
+n4_ratio<-function(B,x,z,a){
+  tr<-n4_transform(B,x,z,a)
+  n4_level(B,tr$x,z)+tr$J-n4_logq(B,x,z)
+}
+n4_fx<-function(B,X){
+  G<-t(X[B$V$g,,drop=FALSE])
+  F<-n2_relative_draws(G,B$t$log_self,seq_len(B$n)<=B$t$n_major,rowSums(B$C$b$S$y))
+  stopifnot(max(abs(c(F%*%B$C$b$S$weight))/pmax(1,apply(abs(F),1,max)))<1e-9)
+  F[,B$obs,drop=FALSE]
+}
+n4_resp<-function(B,x,z){
+  r<-x[B$V$g,,drop=FALSE]-B$D%*%x[B$V$coef,,drop=FALSE]
+  v<-exp(2*z[3,])
+  logit<-log(.05/.95)+.5*log(v/(v+.35^2))
+  plogis(sweep(sweep(r*r,2,.5*(1/v-1/(v+.35^2)),"*"),2,logit,"+"))
+}

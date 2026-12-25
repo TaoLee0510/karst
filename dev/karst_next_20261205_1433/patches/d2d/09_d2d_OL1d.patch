@@ -1,0 +1,479 @@
+--- /dev/null
++++ b/R/ol1d.R
+@@ -0,0 +1,151 @@
++# Study-only O-L1d. The setting order is shared with src/ol1d.h.
++ol1d_settings <- c("A1","A2","A3","A4","B1","B2","C1","C2","D1","D2")
++
++ol1d_validate <- function(x) {
++  if (is.null(x)) return(NULL)
++  if (!is.list(x) || length(x) != length(names(x)) || anyDuplicated(names(x)) ||
++      !all(c("setting", "labels") %in% names(x)) ||
++      any(!names(x) %in% c("setting", "labels", "order")) ||
++      !is.character(x$setting) || length(x$setting) != 1L || !x$setting %in% ol1d_settings)
++    stop("ol1d requires a registered setting and labels (TRUE for the full domain).")
++  m <- if (is.null(x$order)) 16L else x$order
++  if (!is.numeric(m) || length(m) != 1L || !m %in% c(8L,16L,24L) ||
++      (m != 16L && !x$setting %in% c("C1","C2"))) stop("Invalid ol1d order.")
++  labels <- x$labels
++  if (!identical(labels, TRUE)) {
++    if (!is.character(labels) || !is.null(dim(labels)) || anyNA(labels)) stop("Invalid ol1d labels.")
++    if (!length(labels)) return(NULL)
++    if (anyDuplicated(labels) || any(!nzchar(labels))) stop("Expected unique ol1d labels.")
++    labels <- unname(labels)
++  }
++  list(setting = unname(x$setting), labels = labels, order = as.integer(m))
++}
++
++ol1d_match <- function(x, labels) {
++  if (anyNA(labels) || anyDuplicated(labels) || !length(labels)) stop("Invalid O-L1d domain.")
++  if (is.null(x)) return(integer())
++  if (identical(x$labels, TRUE)) return(seq_along(labels))
++  at <- match(x$labels, labels)
++  if (anyNA(at)) stop("An ol1d label is outside the model domain.")
++  at
++}
++
++# Pure numerical test entry point. The scalar objective is negative log density.
++# report()$jet is the positive-sign log density and its derivatives, followed by
++# mean precision, B slab probability, and mean added variance (Gaussian mixtures).
++ol1d_probe <- function(setting, order = 16L) {
++  x <- ol1d_validate(list(setting = setting, labels = TRUE, order = order))
++  TMB::MakeADFun(list(model = "ol1d_probe", key = match(x$setting, ol1d_settings),
++                     order = x$order), list(e = 0, eta = log(.01)), DLL = "karst", silent = TRUE)
++}
++
++# Record the actual working precisions used by sparse_joint_posterior.
++ol1d_collect <- function(report, mode, data) {
++  selected <- data$residual_scale_mode >= 3L
++  if (!any(selected)) return(NULL)
++  g <- unname(mode[names(mode) == "g"])
++  stat <- report$ol1d_stat
++  if (length(g) != length(selected) || !identical(dim(stat), c(length(g), 3L)) ||
++      any(!is.finite(stat[selected,,drop=FALSE])) || any(stat[selected,1] <= 0))
++    stop("Invalid O-L1d working precisions.")
++  list(e = g - as.numeric(report$trend), selected = selected, stat = stat)
++}
++
++ol1d_locate <- function(fit, ordinary = FALSE) {
++  if (!inherits(fit, "karst_sparse_joint_fit") || ncol(fit$data$counts) != 2L ||
++      !is.null(fit$settings$driver_chromosomes) ||
++      length(setdiff(sparse_joint_bp_set(fit$settings),
++                     c("initial_prior_override", if (!ordinary) "ol1d"))))
++    stop("O-L1d needs a compatible two-time-point fit.")
++  p <- sparse_joint_problem(fit$data, fit$settings)
++  labels <- p$domain$labels
++  at <- ol1d_match(fit$settings$ol1d, labels)
++  b <- fit$posterior$coef
++  g <- fit$posterior$g
++  X <- p$tmb_data$design
++  if (!identical(p$template, "pair") || !identical(labels, fit$summary$karyotype) ||
++      !identical(dim(X), c(length(g), length(b))) || length(g) != length(labels) ||
++      !all(c(p$random, "log_scale") %in% names(fit$posterior)) ||
++      any(!vapply(p$random, function(k) length(fit$posterior[[k]]) == length(p$parameters[[k]]), TRUE)) ||
++      (all(is.finite(g)) && !identical(unname(g), unname(fit$summary$log_birth_mean))) ||
++      (all(is.finite(b)) && !identical(unname(b), unname(fit$trend$coefficients))) ||
++      !identical(unname(exp(fit$posterior$log_scale)), unname(fit$trend$scales)))
++    stop("Inconsistent O-L1d domain or latent coordinates.")
++  list(labels = labels, selected = seq_along(labels) %in% at, X = X, g = g, b = b,
++       sigma = fit$trend$scales[["residual"]])
++}
++
++ol1d_summary <- function(fit) {
++  x <- ol1d_locate(fit)
++  n <- length(x$g)
++  e <- x$g - as.numeric(x$X %*% x$b)
++  q <- rep(1 / x$sigma^2, n)
++  slab <- added <- rep(NA_real_,n)
++  sel <- x$selected
++  if (any(sel)) {
++    a <- fit$diagnostics$ol1d
++    if (!identical(a$selected,sel) || !isTRUE(all.equal(e, a$e, tolerance = 1e-12)))
++      stop("O-L1d diagnostics disagree with the stored mode.")
++    e <- a$e
++    q[sel] <- a$stat[sel,1]
++    family <- substr(fit$settings$ol1d$setting,1L,1L)
++    if (family == "B") slab[sel] <- a$stat[sel,2]
++    if (family == "C") added[sel] <- a$stat[sel,3]
++  }
++  data.frame(karyotype = x$labels, g = x$g, e = e, sigma = x$sigma, selected = sel, q = q,
++             relative_q = q*x$sigma^2, slab_prob = slab, mean_added_variance = added,
++             relaxed = q <= 1/(2*x$sigma^2), stringsAsFactors = FALSE)
++}
++
++# Strict threshold. An unusable complete screen never selects a partial list.
++# Structural or indexing errors are fatal. Only numerical failures fall back.
++ol1d_screen <- function(fit, threshold = Inf, block = 128L) {
++  if (!is.numeric(threshold) || length(threshold) != 1L || is.na(threshold) ||
++      threshold < 0 || !is.numeric(block) || length(block) != 1L || !is.finite(block) ||
++      block < 1 || block != floor(block)) stop("Invalid O-L1d threshold or block size.")
++  x <- ol1d_locate(fit, ordinary = TRUE)
++  fail <- function(why) list(ok = FALSE, reason = why, M = NA_real_, labels = character(),
++                             states = NULL, threshold = threshold)
++  e <- x$g - as.numeric(x$X %*% x$b)
++  if (any(!is.finite(e))) return(fail("nonfinite_residual"))
++  numerical <- function(err) {
++    msg <- conditionMessage(err)
++    if (inherits(err, c("kn_sealed_split_read", "kn_sealed_read")) ||
++        grepl("memory|allocat|dimension|index|subscript|guard|sealed", msg, ignore.case = TRUE) ||
++        !grepl("Cholesky|CHOLMOD|not positive.definite|factorization failed|singular|numerical",
++               msg, ignore.case = TRUE)) stop(err)
++    err
++  }
++  rb <- tryCatch(sparse_joint_rebuild(fit), error = numerical)
++  if (inherits(rb, "error")) return(fail(paste0("factor: ", conditionMessage(rb))))
++  s <- rb$solver
++  gi <- which(s$names == "g")
++  bi <- which(s$names == "coef")
++  n <- length(x$labels)
++  if (!isTRUE(s$stored) || !identical(rb$problem$domain$labels, x$labels) ||
++      !identical(rb$tmb_data$design, x$X) ||
++      !identical(unname(s$mode[gi]), unname(x$g)) ||
++      !identical(unname(s$mode[bi]), unname(x$b)) ||
++      length(s$mode) != length(s$names) || length(gi) != n || length(bi) != ncol(x$X))
++    stop("Inconsistent latent indices in O-L1d screen.")
++  d2 <- numeric(n)
++  for (lo in seq(1L,n,by=block)) {
++    i <- seq.int(lo,min(n,lo+block-1L))
++    a <- matrix(0, length(s$mode), length(i))
++    a[cbind(gi[i],seq_along(i))] <- 1
++    a[bi,] <- -t(x$X[i,,drop=FALSE])
++    Va <- tryCatch(s$solve(a), error = numerical)
++    if (inherits(Va, "error")) return(fail(paste0("solve: ",conditionMessage(Va))))
++    if (!identical(dim(Va),dim(a))) stop("O-L1d solve returned invalid dimensions.")
++    if (any(!is.finite(Va))) return(fail("nonfinite_solve"))
++    d2[i] <- colSums(a*Va)
++  }
++  if (any(!is.finite(d2))) return(fail("nonfinite_variance"))
++  if (any(d2 <= 0)) return(fail("nonpositive_variance"))
++  z <- abs(e)/sqrt(d2)
++  if (any(!is.finite(z))) return(fail("nonfinite_Z"))
++  list(ok = TRUE, reason = if (is.infinite(threshold)) "uncalibratable" else "ok",
++       M = max(z), labels = x$labels[z > threshold],
++       states = data.frame(karyotype=x$labels, e=e, variance=d2, Z=z, stringsAsFactors=FALSE),
++       threshold = threshold)
++}
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -208,7 +208,7 @@
+ # sparse_joint_problem(), sparse_joint_rebuild() and predict() read it there.
+ # Each patch adds its argument to this vector.
+ sparse_joint_bp_arguments <- c("initial_centring", "initial_prior_override", "residual_wide",
+-                               "neighbourhood_scale", "parent_shift")
++                               "neighbourhood_scale", "parent_shift", "ol1d")
+ 
+ # beyond_prior: the study's options stored in `settings`: those not at their
+ # default.
+@@ -260,7 +260,7 @@
+ # abundance of the held-out states and rebuild the design without the groups;
+ # that has not been checked with any option and stays refused.
+ sparse_joint_kn_alfak_options <- c("driver_chromosomes", "initial_prior_override", "residual_wide",
+-                                   "neighbourhood_scale", "parent_shift")
++                                   "neighbourhood_scale", "parent_shift", "ol1d")
+ sparse_joint_kn_alfak_allowed <- function(settings, xval) {
+   set <- c(if (!is.null(settings$driver_chromosomes)) "driver_chromosomes", sparse_joint_bp_set(settings))
+   identical(xval, FALSE) && all(set %in% sparse_joint_kn_alfak_options)
+@@ -476,13 +476,21 @@
+   # The balance prior on initial abundances is not log-linear either: its
+   # curvature is taken at zero residual in the same way.
+   if (!series_method) expected$balance_offset <- as.numeric(report$balance_residual)
++  # O-L1d: only the expected-information copy uses fixed normal
++  # precisions. The original objective always retains the exact prior.
++  ol1d <- ol1d_collect(report, mode, tmb_data)
++  if (!is.null(ol1d)) {
++    at <- ol1d$selected
++    expected$residual_scale_mode[at] <- 1L
++    expected$residual_scale_value[at] <- 1 / sqrt(ol1d$stat[at,1L])
++  }
+   information <- TMB::MakeADFun(expected, parameters, map = map, random = random, DLL = "karst",
+                                 silent = TRUE, inner.control = inner_control)$env$spHess(mode, random = TRUE)
+   factor <- Matrix::Cholesky(information, LDL = FALSE)
+   n <- nrow(information)
+   solve <- function(rhs) as.matrix(Matrix::solve(factor, rhs))
+   expected_counts <- if (series_method) computed$counts else if (is.null(expected[["y"]])) cbind(expected$y0, expected$y1) else expected[["y"]]
+-  list(
++  ans <- list(
+     mode = unname(mode[latent]), names = names(mode)[latent], solve = solve,
+     value = as.numeric(found), restart = if (isTRUE(attr(found, "restart"))) as.numeric(found),
+     stored = !is.null(stored),
+@@ -505,6 +513,8 @@
+       out
+     }
+   )
++  if (!is.null(ol1d)) ans$ol1d <- ol1d
++  ans
+ }
+ 
+ # Posterior covariance of latent variables at `coef_index`, by default all
+@@ -900,6 +910,17 @@
+     # bp-B7: read by the two-time-point template only (all 0 without the option).
+     tmb_data$zeta_override <- zeta_override
+     # kn-OL1: read by the two-time-point template only (all 0 without the option).
++    if (!is.null(settings$ol1d)) {
++      if (any(residual_scale_mode != 0L) || any(residual_parent >= 0L) ||
++          !is.null(settings$driver_chromosomes) ||
++          length(setdiff(sparse_joint_bp_set(settings), c("ol1d","initial_prior_override"))))
++        stop("Conflicting study options in an ol1d rebuild.")
++      spec <- ol1d_validate(settings$ol1d)
++      if (is.null(spec)) stop("Empty O-L1d settings must be omitted.")
++      at <- ol1d_match(spec, domain$labels)
++      residual_scale_mode[at] <- 2L + match(spec$setting, ol1d_settings)
++      residual_scale_value[at] <- spec$order
++    }
+     tmb_data$residual_scale_mode <- residual_scale_mode
+     tmb_data$residual_scale_value <- residual_scale_value
+     # kn-OL4: read by the two-time-point template only (all -1 without the option).
+@@ -1373,7 +1394,8 @@
+                              residual_wide = NULL,  # kn-D2: new arguments, last
+                              residual_wide_sd = 1,
+                              neighbourhood_scale = NULL,
+-                             parent_shift = NULL) {
++                             parent_shift = NULL,
++                             ol1d = NULL) {
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1453,6 +1475,12 @@
+   if (!is.null(parent_shift)) {
+     parent_shift <- sparse_joint_validate_major_frame(parent_shift, "parent_shift", "shift", positive = FALSE)
+     bp_set <- c(bp_set, "parent_shift")
++  }
++  ol1d <- ol1d_validate(ol1d)
++  if (!is.null(ol1d)) {
++    if (length(setdiff(bp_set, "initial_prior_override")) || !is.null(driver_chromosomes))
++      stop("Only initial_prior_override can be combined with ol1d.")
++    bp_set <- c(bp_set, "ol1d")
+   }
+   if (length(bp_set)) {
+     if (ncol(data$counts) != 2L || identical(getOption("karst.sparse_joint_template"), "series")) {
+@@ -1701,6 +1729,7 @@
+   }
+   if (!is.null(neighbourhood_scale)) settings$neighbourhood_scale <- neighbourhood_scale
+   if (!is.null(parent_shift)) settings$parent_shift <- parent_shift
++  if (!is.null(ol1d)) settings$ol1d <- ol1d
+   # Only with more than two time points, so that two-time-point fits stay as they were.
+   if (ncol(data$counts) > 2L && series == "anchored") {
+     settings$intermediate <- intermediate
+@@ -1858,6 +1887,7 @@
+       states = sum(problem$residual_parent >= 0L))
+   }
+   if (is.finite(dispersion)) fit$diagnostics$intermediate_dispersion <- dispersion
++  if (!is.null(solver$ol1d)) fit$diagnostics$ol1d <- solver$ol1d
+   # Only when the posterior mode was found from the initial latent values
+   # alone (sparse_joint_inner_mode()): the objective at that mode.
+   if (!is.null(solver$restart)) fit$diagnostics$posterior_restart <- solver$restart
+--- a/src/karst_tmb.cpp
++++ b/src/karst_tmb.cpp
+@@ -1,4 +1,5 @@
+ #include <TMB.hpp>
++#include "ol1d.h"
+ #include "sparse_joint_model.h"
+ #include "sparse_joint_cohort_model.h"
+ #include "sparse_joint_series_model.h"
+@@ -11,6 +12,17 @@
+   SEXP model_name = getListElement(this->data, "model");
+   if (Rf_isNull(model_name)) Rf_error("The TMB data list must name its model in `model`.");
+   std::string model = CHAR(STRING_ELT(model_name, 0));
++  if (model == "ol1d_probe") {
++    DATA_INTEGER(key);
++    DATA_INTEGER(order);
++    PARAMETER(e);
++    PARAMETER(eta);
++    auto logjet = ol1d_density(e, eta, key, order);
++    vector<Type> jet(13);
++    for (int j=0; j<13; ++j) jet(j) = logjet[j];
++    REPORT(jet);
++    return -jet(0);
++  }
+   if (model == "sparse_joint") return sparse_joint_model(this);
+   if (model == "sparse_joint_cohort") return sparse_joint_cohort_model(this);
+   if (model == "sparse_joint_series") return sparse_joint_series_model(this);
+--- /dev/null
++++ b/src/ol1d.h
+@@ -0,0 +1,150 @@
++#ifndef KARST_OL1D_H
++#define KARST_OL1D_H
++
++// D1d. A scalar log density and its symmetric derivative tensors in (e, eta)
++// up to third order. Only the scalar is differentiated by the model. The
++// last three outputs are reporting values, never inputs to the objective.
++// The size of the AD graph is independent of quadrature resolution.
++namespace ol1d_detail {
++struct Node { double added, mass; };
++struct Rule {
++  int n = 0;
++  Node node[288]{};
++  void append(double v, double w) { node[n++] = Node{v,w}; }
++  Rule(int k, int order) {
++    if (k < 1 || k > 8 || (order != 8 && order != 16 && order != 24))
++      Rf_error("Invalid O-L1d mixture or order");
++    if (k <= 4) {
++      const double tau[] = {.10,.20,.35,.50};
++      append(tau[k-1]*tau[k-1],1);
++    } else if (k <= 6) {
++      const double prob = k == 5 ? .05 : .20;
++      append(0,1-prob);
++      append(.35*.35,prob);
++    } else {
++      const double tau = k == 7 ? .05 : .10, c = .35;
++      const double end[] = {0,.001,.004,.016,.064,.256,M_PI/4};
++      // Positive roots of the Legendre polynomial by Newton iteration.
++      // Reflect within each panel, then about pi/4. No endpoint nodes.
++      double total = 0;
++      for (int i=1; i<=order/2; ++i) {
++        double x = cos(M_PI*(i-.25)/(order+.5)), deriv = 0;
++        for (int step=0; ; ++step) {
++          double p = 1, prev = 0;
++          for (int j=1; j<=order; ++j) {
++            const double next = ((2*j-1)*x*p - (j-1)*prev)/j;
++            prev = p; p = next;
++          }
++          deriv = order*(prev-x*p)/(1-x*x);
++          if (fabs(p/deriv) < 2e-16) break;
++          if (step >= 20) Rf_error("Legendre root search did not converge");
++          x -= p/deriv;
++        }
++        for (int panel=0; panel<6; ++panel) {
++          const double a=end[panel], b=end[panel+1];
++          const double w = 2*(b-a)/(M_PI*(1-x*x)*deriv*deriv);
++          for (int sign : {-1,1}) {
++            const double u0 = ((b+a)+sign*(b-a)*x)/2;
++            for (double u : {u0,M_PI/2-u0}) {
++              const double s=tau*sin(u), r=c*cos(u);
++              append(c*c*s*s/(r*r+s*s),w);
++              total += w;
++            }
++          }
++        }
++      }
++      for (int i=0; i<n; ++i) node[i].mass /= total;
++    }
++  }
++};
++
++// Cache only the last fixed rule and the corresponding normalizing terms.
++// The maximum and posterior probabilities are recomputed at every argument.
++struct Mixture {
++  Rule rule;
++  int k, order;
++  double eta, v0, p[288]{}, offset[288]{};
++  Mixture(int key, int m, double h) : rule(key,m), k(key), order(m) { scales(h); }
++  void scales(double h) {
++    eta = h; v0 = exp(2*h);
++    for (int j=0; j<rule.n; ++j) {
++      const double v = v0+rule.node[j].added;
++      p[j]=1/v;
++      offset[j]=log(rule.node[j].mass)-.5*log(2*M_PI*v);
++    }
++  }
++};
++
++inline void evaluate(const CppAD::vector<double>& x, CppAD::vector<double>& y) {
++  const double e=x[0], h=x[1], ee=e*e;
++  const int k=int(x[2]), order=int(x[3]);
++  for (int j=0; j<13; ++j) y[j]=0;
++  if (k==9 || k==10) {
++    const double nu=k==9 ? 4 : 6, a=nu+1, v=nu*exp(2*h), t=v+ee;
++    y[0]=std::lgamma(a/2)-std::lgamma(nu/2)-.5*log(nu*M_PI)-h-a/2*std::log1p(ee/v);
++    y[1]=-a*e/t;
++    y[2]=-1+a*ee/t;
++    y[3]=a*(ee-v)/(t*t);
++    y[4]=2*a*e*v/(t*t);
++    y[5]=-e*y[4];
++    y[6]=2*a*e*(3*v-ee)/(t*t*t);
++    y[7]=2*a*v*(v-3*ee)/(t*t*t);
++    y[8]=4*a*e*v*(ee-v)/(t*t*t);
++    y[9]=-e*y[8];
++    y[10]=a/t;
++    return;
++  }
++  static thread_local Mixture m(k,order,h);
++  if (m.k!=k || m.order!=order) m=Mixture(k,order,h);
++  else if (m.eta!=h) m.scales(h);
++  double w[288], peak=-INFINITY;
++  for (int j=0; j<m.rule.n; ++j) {
++    w[j]=m.offset[j]-.5*ee*m.p[j];
++    if (w[j]>peak) peak=w[j];
++  }
++  double sum=0, q=0, dh=0, added=0;
++  for (int j=0; j<m.rule.n; ++j) {
++    const double p=m.p[j];
++    w[j]=exp(w[j]-peak);
++    sum+=w[j]; q+=w[j]*p; dh+=w[j]*m.v0*p*(ee*p-1);
++    added+=w[j]*m.rule.node[j].added;
++  }
++  y[0]=peak+log(sum); y[1]=-e*(q/sum); y[2]=dh/sum;
++  y[10]=q/sum; y[11]=(k==5 || k==6) ? w[1]/sum : 0; y[12]=added/sum;
++  // Log mixture derivatives: E[H]+Cov(score), and for order three
++  // E[D3] + three Hessian-score covariances + third centred moment.
++  for (int j=0; j<m.rule.n; ++j) {
++    if (w[j]==0) continue;
++    const double p=m.p[j], r=m.v0*p, t=ee*p, prob=w[j]/sum;
++    const double a=-e*p-y[1], b=r*(t-1)-y[2];
++    const double A=-p, B=2*e*p*r, C=2*r*((1-2*r)*t-(1-r));
++    y[3]+=prob*(A+a*a);
++    y[4]+=prob*(B+a*b);
++    y[5]+=prob*(C+b*b);
++    y[6]+=prob*(3*A*a+a*a*a);
++    y[7]+=prob*(2*p*r+A*b+2*B*a+a*a*b);
++    y[8]+=prob*(4*e*p*r*(1-2*r)+2*B*b+C*a+a*b*b);
++    y[9]+=prob*(4*r*((1-6*r+6*r*r)*t-(1-r)*(1-2*r))+3*C*b+b*b*b);
++  }
++}
++} // namespace ol1d_detail
++
++namespace atomic {
++TMB_ATOMIC_VECTOR_FUNCTION(
++  ol1d_log, 13,
++  ol1d_detail::evaluate(tx,ty); ,
++  // The six differentiable outputs below cover the log density, its
++  // gradient and Hessian. Laplace gradients need no fourth derivatives.
++  px[0]=py[0]*ty[1]+py[1]*ty[3]+py[2]*ty[4]+py[3]*ty[6]+py[4]*ty[7]+py[5]*ty[8];
++  px[1]=py[0]*ty[2]+py[1]*ty[4]+py[2]*ty[5]+py[3]*ty[7]+py[4]*ty[8]+py[5]*ty[9];
++  px[2]=Type(0); px[3]=Type(0);
++)
++}
++
++template<class Type>
++CppAD::vector<Type> ol1d_density(Type e, Type eta, int setting, int order) {
++  CppAD::vector<Type> x(4);
++  x[0]=e; x[1]=eta; x[2]=setting; x[3]=order;
++  return atomic::ol1d_log(x);
++}
++#endif
+--- a/src/sparse_joint_model.h
++++ b/src/sparse_joint_model.h
+@@ -84,6 +84,7 @@
+     else nll -= dnorm(coef(k), Type(0), scale(coef_group(k) - 1), true);
+   }
+   vector<Type> trend = design * coef;
++  matrix<Type> ol1d_stat;
+   // kn-OL1: a state with residual_scale_mode 0 has the shared, fitted residual
+   // scale, as before; any other mode gives it its own fixed scale,
+   // residual_scale_value. With all modes 0 the code is as before.
+@@ -94,7 +95,17 @@
+   // between the parent and that state. Its true residual is that minus the
+   // trend at the parent. With all residual_parent < 0 the code is as before.
+   for (int i = 0; i < n; ++i) {
+-    if (residual_parent(i) < 0) {
++    if (residual_scale_mode(i) >= 3) {
++      // Codes 3..12 index the ten O-L1d settings. The value is the
++      // fixed quadrature order. No additional data or AD terms when off.
++      auto z = ol1d_density(g(i)-trend(i), log_scale(3), residual_scale_mode(i)-2,
++                             int(asDouble(residual_scale_value(i))));
++      nll -= z[0];
++      if (isDouble<Type>::value) {
++        if (!ol1d_stat.size()) { ol1d_stat.resize(n,3); ol1d_stat.setZero(); }
++        for (int j=0; j<3; ++j) ol1d_stat(i,j) = z[10+j];
++      }
++    } else if (residual_parent(i) < 0) {
+       if (residual_scale_mode(i) == 0) nll -= dnorm(g(i), trend(i), scale(3), true);
+       else nll -= dnorm(g(i), trend(i), residual_scale_value(i), true);
+     } else {
+@@ -174,6 +185,7 @@
+     nll -= weight(i) * dpois(y1(i), exp(log_intensity1(i)), true);
+   }
+ 
++  if (ol1d_stat.size()) { REPORT(ol1d_stat); }
+   REPORT(net);
+   REPORT(log_intensity1);
+   REPORT(trend);

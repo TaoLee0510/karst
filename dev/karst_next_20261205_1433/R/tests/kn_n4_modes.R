@@ -1,0 +1,35 @@
+source("R/kn_boot_guard.R")
+source("R/kn_n2r_cost.R")
+source("R/kn_n2_integrals.R")
+source("R/kn_n2r_scales.R")
+source("R/kn_n2_moments.R")
+source("R/kn_n2r_sparse.R")
+source("R/kn_n3_multiscale.R")
+kn_run2_assert_guard()
+options(digits=12,width=220)
+stopifnot(!length(commandArgs(TRUE)))
+source("R/kn_n2r_sampling.R")
+source("R/kn_n3_validation.R")
+source("R/kn_n3_cost.R")
+source("R/kn_n4_sparse.R")
+stopifnot(nzchar(Sys.getenv("KN_N4_SO")))
+dyn.load(Sys.getenv("KN_N4_SO"))
+source("R/kn_n4_modes.R")
+for(p in c(3L,8L)){
+ B<-n4_pairs(n4_search(n4_make(p,"B1")))
+ n4_seed(B,"reversibility")
+ n<-256L;X<-B$x+backsolve(B$Q$U,matrix(rnorm(n*B$d),B$d))
+ Z<-n4_z(n)
+ for(kind in c("one","pair","bank")){
+   v<-n4_switch(B,X,Z,1,kind)
+   q<-n4_logq(B,X,Z);r<-n4_logq(B,v$y,Z)
+   A<-n4_ratio(B,X,Z,1);D<-n4_ratio(B,v$y,Z,1)
+   # Compare forward and reverse accepted log flow at an intermediate t.
+   diff<-r-q+.65*(D-A)+v$D
+   residual<-q+.65*A+pmin(0,diff)-(r+.65*D+v$D+pmin(0,-diff))
+   cat("REVERSIBLE",B$key,kind,max(abs(residual)/pmax(1,abs(q+.65*A))),mean(exp(pmin(0,diff))),"\n")
+   stopifnot(max(abs(residual)/pmax(1,abs(q+.65*A)))<1e-7)
+ }
+}
+kn_run2_assert_guard()
+cat("END MODES\n")

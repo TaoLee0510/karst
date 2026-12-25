@@ -1,0 +1,40 @@
+source("R/kn_boot_guard.R")
+source("R/kn_n2r_cost.R")
+source("R/kn_n2_integrals.R")
+source("R/kn_n2r_scales.R")
+source("R/kn_n2_moments.R")
+source("R/kn_n2r_sparse.R")
+source("R/kn_n3_multiscale.R")
+kn_run2_assert_guard()
+options(digits=12,width=220)
+stopifnot(!length(commandArgs(TRUE)))
+source("R/kn_n2r_sampling.R")
+source("R/kn_n3_validation.R")
+source("R/kn_n3_cost.R")
+source("R/kn_n4_sparse.R")
+stopifnot(nzchar(Sys.getenv("KN_N4_SO")))
+dyn.load(Sys.getenv("KN_N4_SO"))
+source("R/kn_n4_modes.R")
+source("R/kn_n4_smc.R")
+stopifnot(is.loaded("n5_cond"))
+
+for(p in c(3L,8L))for(k in c("control","B1",if(p==3L)c("A2","C1","D2"))){
+  B<-n4_make(p,k);r_T10_check(B$C$b);n4_seed(B,"N5","check")
+  N<-B$n*3L;idx<-rep(seq_len(B$n),3)
+  x<-B$x+.1*backsolve(B$Q$U,matrix(rnorm(B$d*N),B$d))
+  Z<-n4_z(N);Z[3,seq_len(B$n)]<-log(.0001);Z[3,2L*B$n+seq_len(B$n)]<-log(.5)
+  X<-n4_transform(B,x,Z,1)$x
+  trend<-B$D%*%X[B$V$coef,,drop=FALSE]
+  e<-rbind(0,exp(Z[3,]),rep(-.24,N),rep(.33,N),rnorm(N))
+  vv<-.Call("n5_cond",X,Z,B$cfg,as.integer(idx),e)
+  ref<-vapply(1:5,function(l){
+    Y<-X;Y[cbind(B$V$g[idx],1:N)]<-trend[cbind(idx,1:N)]+e[l,]
+    n4_level(B,Y,Z)
+  },numeric(N))
+  V<-t(vv[6:10,]);aa<-V-V[,1];bb<-ref-ref[,1]
+  err<-max(abs(aa-bb)/pmax(1,abs(bb)))
+  cat("CHANGE",B$key,N,err,max(abs(aa-bb)),"\n")
+  stopifnot(err<1e-7)
+}
+kn_run2_assert_guard()
+cat("END LEVELS\n")

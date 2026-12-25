@@ -1,0 +1,272 @@
+diff -ruN -x *.o -x *.so -x .DS_Store a/R/sparse-joint.R b/R/sparse-joint.R
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -207,7 +207,7 @@
+ # settings, and only then, so that other fits stay as they were;
+ # sparse_joint_problem(), sparse_joint_rebuild() and predict() read it there.
+ # Each patch adds its argument to this vector.
+-sparse_joint_bp_arguments <- c("initial_centring", "initial_prior_override")
++sparse_joint_bp_arguments <- c("initial_centring", "initial_prior_override", "history_combine")
+ 
+ # beyond_prior: the study's options stored in `settings`: those not at their
+ # default.
+@@ -561,6 +561,71 @@
+   c(dt, divisions[divisions > dt])
+ }
+ 
++# bp-B8: weights of the candidate histories for `history_combine = "average"`.
++# `value`: the objective each candidate is compared on (the negative log
++# marginal likelihood at the posterior mode its fit reports; NA for a
++# candidate that cannot be used, as for the choice). The weight of a usable
++# candidate is proportional to exp(-value), computed about the lowest value;
++# the others get 0. The weights sum to 1.
++sparse_joint_history_weights <- function(value) {
++  usable <- is.finite(value)
++  weight <- numeric(length(value))
++  weight[usable] <- exp(-(value[usable] - min(value[usable])))
++  weight / sum(weight)
++}
++
++# bp-B8: data frames with one row per karyotype (`tables`, the same
++# karyotypes in the same order) averaged with `weight`. Columns in `means`:
++# the weighted mean, m = sum_h w_h m_h. Columns named in `sds`, each with its
++# mean column as value: the standard deviation of the mixture,
++# sqrt(sum_h w_h (sd_h^2 + (m_h - m)^2)). Every other column is the first
++# table's.
++sparse_joint_average_tables <- function(tables, weight, means, sds) {
++  out <- tables[[1L]]
++  for (table in tables) {
++    if (!identical(table$karyotype, out$karyotype)) {
++      stop("Internal error: the candidate histories do not hold the same karyotypes.", call. = FALSE)
++    }
++  }
++  column <- function(name) {
++    matrix(unlist(lapply(tables, function(table) as.numeric(table[[name]])), use.names = FALSE),
++           nrow = nrow(out), ncol = length(tables))
++  }
++  averaged <- lapply(stats::setNames(nm = unique(c(means, unname(sds)))),
++                     function(name) as.numeric(column(name) %*% weight))
++  for (name in names(sds)) {
++    centre <- averaged[[sds[[name]]]]
++    out[[name]] <- sqrt(pmax(as.numeric((column(name)^2 + (column(sds[[name]]) - centre)^2) %*% weight), 0))
++  }
++  for (name in means) out[[name]] <- averaged[[name]]
++  out
++}
++
++# bp-B8: what a fit with `history_combine = "average"` keeps of its candidate
++# histories: those the choice could use (`usable`), their weights, the
++# position of the chosen one among them, their fits (without the data, which
++# are the fit's own) and the averaged summary. In that summary the expected
++# counts, the log birth rate, the fitness and its interval bounds, and the
++# relative fitness are weighted means; the standard deviations are those of
++# the mixture. The interval bounds are means of bounds, not quantiles of the
++# mixture.
++sparse_joint_history_average <- function(fits, weight, history, usable, chosen) {
++  kept <- which(usable)
++  candidates <- lapply(fits[kept], function(fit) {
++    fit$data <- NULL
++    fit
++  })
++  summaries <- lapply(candidates, function(fit) fit$summary)
++  expected <- grep("^expected_", names(summaries[[1L]]), value = TRUE)
++  list(history = history[kept], weight = weight[kept], chosen = match(chosen, kept),
++       summary = sparse_joint_average_tables(
++         summaries, weight[kept],
++         means = c(expected, "log_birth_mean", "fitness_mean", "conf_low", "conf_high", "relative_fitness"),
++         sds = c(log_birth_sd = "log_birth_mean", fitness_sd = "fitness_mean", relative_sd = "relative_fitness",
++                 relative_sd_model = "relative_fitness")),
++       fits = candidates)
++}
++
+ # Template of a fit: "pair" (src/sparse_joint_model.h) for two timepoints,
+ # "series" (src/sparse_joint_series_model.h) for more. The series template
+ # gives the same objective for two timepoints; `settings$template = "series"`
+@@ -1117,6 +1182,14 @@
+ #'   other prior on it (the balance prior too). States not listed keep their
+ #'   prior; listed karyotypes outside the domain are ignored
+ #'   (`diagnostics$initial_prior_override`). Two time points only.
++#' @param history_combine Study build only (beyond_prior, variant B8).
++#'   `"choose"`, the default: the candidate history with the lowest objective
++#'   is kept. `"average"`: the fit is the same, and it also keeps the fits of
++#'   all candidates that the choice could use, with weights proportional to
++#'   exp(-objective) (`history_average`, `diagnostics$history_profile$weight`);
++#'   [predict()] then returns the weighted average of the candidates'
++#'   predictions. Needs the balance prior and candidate histories. Two time
++#'   points only.
+ #'
+ #' @return An `karst_sparse_joint_fit` object. `summary` has one row per
+ #'   domain karyotype, with its counts (`count_t0`, `count_t1`, ..., one
+@@ -1177,7 +1250,8 @@
+                              intermediate_weight = NULL,
+                              driver_chromosomes = NULL,  # driver_known: new argument
+                              initial_centring = c("later", "none"),  # beyond_prior: new arguments, last
+-                             initial_prior_override = NULL) {
++                             initial_prior_override = NULL,
++                             history_combine = c("choose", "average")) {
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1241,6 +1315,16 @@
+     initial_prior_override <- sparse_joint_validate_prior_override(initial_prior_override)
+     bp_set <- c(bp_set, "initial_prior_override")
+   }
++  # bp-B8: there is something to average only with the balance prior and more
++  # than one candidate history (the default candidates, or several values).
++  history_combine <- match.arg(history_combine)
++  if (history_combine != "choose") {
++    bp_set <- c(bp_set, "history_combine")
++    if (initial_state != "balance" || (!is.null(history) && length(history) < 2L)) {
++      stop("`history_combine = \"average\"` needs the balance prior (`initial_state = \"balance\"`) and ",
++           "candidate histories (`history` NULL or several values).", call. = FALSE)
++    }
++  }
+   if (length(bp_set)) {
+     if (ncol(data$counts) != 2L || identical(getOption("karst.sparse_joint_template"), "series")) {
+       stop(sprintf("%s: implemented for two time points only (the two-time-point template; study build).",
+@@ -1395,12 +1479,17 @@
+     }
+     validate_scalar(intermediate_weight, "intermediate_weight", lower = .Machine$double.eps, upper = 1)
+   }
+-  if (length(history) > 1L) {
++  # bp-B8: with `history_combine = "average"` also when the default
++  # candidates are one (an interval of 3000 divisions or more).
++  if (length(history) > 1L || history_combine == "average") {
+     # Candidate histories differ only in the means of the balance prior, so
+     # their marginal likelihoods compare directly: fit at each, keep the best.
+     started <- proc.time()[["elapsed"]]
+     arguments <- mget(names(formals(sys.function())), envir = environment())
+     arguments$counts <- data
++    # bp-B8: each candidate is a plain fit at one history; the averaging is
++    # done here, over them. ("choose" already without the option.)
++    arguments$history_combine <- "choose"
+     # Only the chosen candidate's convergence is warned about. A candidate
+     # whose posterior mode could not be found (karst_inner_failure) has no
+     # result and is not chosen.
+@@ -1457,6 +1546,17 @@
+       }, numeric(1))
+     }
+     if (is.finite(dispersion)) fit$diagnostics$intermediate_dispersion <- dispersion
++    # bp-B8: the fit is the chosen candidate's, as with "choose". Added to it:
++    # the weights (also a column of the history profile), the candidates' fits
++    # and the averaged summary (`history_average`), and the option in its
++    # settings, by which predict() averages.
++    if (history_combine == "average") {
++      compared <- ifelse(is.finite(objective), posterior_objective, NA_real_)
++      weight <- sparse_joint_history_weights(compared)
++      fit$diagnostics$history_profile$weight <- weight
++      fit$settings$history_combine <- history_combine
++      fit$history_average <- sparse_joint_history_average(fits, weight, history, is.finite(compared), chosen)
++    }
+     fit$diagnostics$seconds <- proc.time()[["elapsed"]] - started
+     sparse_joint_convergence_warning(fit$diagnostics$optimisation)
+     return(fit)
+@@ -1635,6 +1735,12 @@
+ #'   matrix of karyotypes. Labels are rewritten as the fit writes them, without
+ #'   leading zeros (`"2.03"` is `"2.3"`), and are returned that way.
+ #' @param ... Unused.
++#' @param history_combine Study build only (beyond_prior, variant B8). `NULL`,
++#'   the default: as the fit was made. `"choose"`: the prediction of the
++#'   chosen history. `"average"`: the weighted average over the candidate
++#'   histories of a fit made with `history_combine = "average"`; means are
++#'   weighted means, standard deviations those of the mixture, and `conf_low`
++#'   and `conf_high` weighted means of the candidates' bounds.
+ #'
+ #' @return Data frame with `karyotype`, `fitness_mean` (net growth rate per
+ #'   unit of `dt`), `fitness_sd`, `conf_low`, `conf_high`, `relative_fitness`,
+@@ -1645,16 +1751,37 @@
+ #'   see [fit_sparse_joint()]. Neither includes the uncertainty of the
+ #'   baseline birth rate, which is common to all karyotypes.
+ #' @export
+-predict.karst_sparse_joint_fit <- function(object, karyotypes, ...) {
++predict.karst_sparse_joint_fit <- function(object, karyotypes, ..., history_combine = NULL) {
+   if (is.factor(karyotypes)) karyotypes <- as.character(karyotypes)
+   labels <- if (is.character(karyotypes)) canonical_karyotype_labels(karyotypes) else
+     format_karyotypes(as.matrix(karyotypes))
+   # Each karyotype once; repeated ones take the same row.
+   if (anyDuplicated(labels)) {
+     unique_labels <- unique(labels)
+-    out <- predict.karst_sparse_joint_fit(object, unique_labels)[match(labels, unique_labels), , drop = FALSE]
++    # bp-B8: `history_combine` passed on (NULL by default, as before).
++    out <- predict.karst_sparse_joint_fit(object, unique_labels,
++                                          history_combine = history_combine)[match(labels, unique_labels), , drop = FALSE]
+     rownames(out) <- NULL
+     return(out)
++  }
++  # bp-B8: the prediction of each candidate history, averaged with the fit's
++  # weights (sparse_joint_average_tables()). Without the option in the fit's
++  # settings and with `history_combine` NULL, nothing here runs.
++  combine <- if (is.null(history_combine)) object$settings$history_combine else
++    match.arg(history_combine, c("choose", "average"))
++  if (identical(combine, "average")) {
++    average <- object$history_average
++    if (is.null(average)) {
++      stop("This fit holds no candidate histories to average; fit it with `history_combine = \"average\"`.",
++           call. = FALSE)
++    }
++    tables <- lapply(average$fits, function(candidate) {
++      candidate$data <- object$data
++      predict.karst_sparse_joint_fit(candidate, labels, history_combine = "choose")
++    })
++    return(sparse_joint_average_tables(
++      tables, average$weight, means = c("fitness_mean", "conf_low", "conf_high", "relative_fitness"),
++      sds = c(fitness_sd = "fitness_mean", relative_sd = "relative_fitness", relative_sd_model = "relative_fitness")))
+   }
+   inside <- match(labels, object$summary$karyotype)
+   out <- data.frame(karyotype = labels, fitness_mean = NA_real_, fitness_sd = NA_real_,
+diff -ruN -x *.o -x *.so -x .DS_Store a/man/fit_sparse_joint.Rd b/man/fit_sparse_joint.Rd
+--- a/man/fit_sparse_joint.Rd
++++ b/man/fit_sparse_joint.Rd
+@@ -33,7 +33,8 @@
+   intermediate_weight = NULL,
+   driver_chromosomes = NULL,
+   initial_centring = c("later", "none"),
+-  initial_prior_override = NULL
++  initial_prior_override = NULL,
++  history_combine = c("choose", "average")
+ )
+ }
+ \arguments{
+@@ -227,6 +228,15 @@
+ other prior on it (the balance prior too). States not listed keep their
+ prior; listed karyotypes outside the domain are ignored
+ (\code{diagnostics$initial_prior_override}). Two time points only.}
++
++\item{history_combine}{Study build only (beyond_prior, variant B8).
++\code{"choose"}, the default: the candidate history with the lowest objective
++is kept. \code{"average"}: the fit is the same, and it also keeps the fits of
++all candidates that the choice could use, with weights proportional to
++exp(-objective) (\code{history_average}, \code{diagnostics$history_profile$weight});
++\code{\link[=predict]{predict()}} then returns the weighted average of the candidates'
++predictions. Needs the balance prior and candidate histories. Two time
++points only.}
+ }
+ \value{
+ An \code{karst_sparse_joint_fit} object. \code{summary} has one row per
+diff -ruN -x *.o -x *.so -x .DS_Store a/man/predict.karst_sparse_joint_fit.Rd b/man/predict.karst_sparse_joint_fit.Rd
+--- a/man/predict.karst_sparse_joint_fit.Rd
++++ b/man/predict.karst_sparse_joint_fit.Rd
+@@ -4,7 +4,7 @@
+ \alias{predict.karst_sparse_joint_fit}
+ \title{Predict fitness from a sparse joint fit}
+ \usage{
+-\method{predict}{karst_sparse_joint_fit}(object, karyotypes, ...)
++\method{predict}{karst_sparse_joint_fit}(object, karyotypes, ..., history_combine = NULL)
+ }
+ \arguments{
+ \item{object}{An \code{karst_sparse_joint_fit}.}
+@@ -14,6 +14,14 @@
+ leading zeros (\code{"2.03"} is \code{"2.3"}), and are returned that way.}
+ 
+ \item{...}{Unused.}
++
++% beyond_prior: this item and the usage line above were added by hand (roxygen2 was not run).
++\item{history_combine}{Study build only (beyond_prior, variant B8). \code{NULL},
++the default: as the fit was made. \code{"choose"}: the prediction of the
++chosen history. \code{"average"}: the weighted average over the candidate
++histories of a fit made with \code{history_combine = "average"}; means are
++weighted means, standard deviations those of the mixture, and \code{conf_low}
++and \code{conf_high} weighted means of the candidates' bounds.}
+ }
+ \value{
+ Data frame with \code{karyotype}, \code{fitness_mean} (net growth rate per

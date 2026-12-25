@@ -1,0 +1,6 @@
+source("R/kn_boot_guard.R")
+source("R/tests/kn_n4_dense_init.R")
+cases <- d4_cases()
+for(i in seq_len(nrow(cases)))d4_verify(cases[i,])
+cat("DENSE truth and chart checks passed\n")
+kn_run2_assert_guard()

@@ -1,0 +1,5 @@
+# R's string cache hashes a name with h = 33 h + byte (envir.c, char_hash) and keeps h mod 2^m. How long are its chains for karyotype labels?
+source("/Users/4482173/Documents/GitHub/karst/dev/karst_next_20261205_1433/sideline_alfak_lit4/speed/code/lib.R")
+Rcpp::cppFunction("NumericVector chains(CharacterVector x, int m, bool vec){ std::vector<int> b((size_t)1<<m); for(R_xlen_t i=0;i<x.size();++i){ size_t s; if(!vec){ unsigned int h=5381; for(const char*p=CHAR(STRING_ELT(x,i));*p;++p) h=((h<<5)+h)+(*p); s=h;} else s=std::hash<std::string>{}(CHAR(STRING_ELT(x,i))); b[s&(((size_t)1<<m)-1)]++; } double q=0,mx=0; for(int v:b){q+=(double)v*v; if(v>mx)mx=v;} return NumericVector::create(q/x.size(),mx);}")
+for (l in c("N-flat", "G-w0p8")) { r <- run_sim(get_sim("kfastB", "lib_gcc"), L[[l]], 0.01, 1509647552L, 7.8, 7.8); x <- names(r$s78); for (m in c(18, 20)) { a <- chains(x, m, FALSE); b <- chains(x, m, TRUE)
+  cat(sprintf("%s day 7.8: %d labels, 2^%d buckets: mean chain seen by a label %.1f (longest %d); with a well-mixed hash %.1f (%d)\n", l, length(x), m, a[1], a[2], b[1], b[2])) } }

@@ -1,0 +1,212 @@
+diff -ruN -x *.o -x *.so -x .DS_Store a/R/sparse-joint.R b/R/sparse-joint.R
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -208,7 +208,7 @@
+ # sparse_joint_problem(), sparse_joint_rebuild() and predict() read it there.
+ # Each patch adds its argument to this vector.
+ sparse_joint_bp_arguments <- c("initial_centring", "initial_prior_override", "residual_wide",
+-                               "neighbourhood_scale")
++                               "neighbourhood_scale", "parent_shift")
+ 
+ # beyond_prior: the study's options stored in `settings`: those not at their
+ # default.
+@@ -260,7 +260,7 @@
+ # abundance of the held-out states and rebuild the design without the groups;
+ # that has not been checked with any option and stays refused.
+ sparse_joint_kn_alfak_options <- c("driver_chromosomes", "initial_prior_override", "residual_wide",
+-                                   "neighbourhood_scale")
++                                   "neighbourhood_scale", "parent_shift")
+ sparse_joint_kn_alfak_allowed <- function(settings, xval) {
+   set <- c(if (!is.null(settings$driver_chromosomes)) "driver_chromosomes", sparse_joint_bp_set(settings))
+   identical(xval, FALSE) && all(set %in% sparse_joint_kn_alfak_options)
+@@ -826,6 +826,31 @@
+     residual_scale_mode[own] <- 2L
+     residual_scale_value[own] <- listed$sd[at[own]]
+   }
++  # kn-OL4: `settings$parent_shift` lists major karyotypes with their true log
++  # birth rate minus that of the reference state (the state with the most
++  # cells, `reference` below), on the model's scale. A state that is not a
++  # major, whose parent (sparse_joint_parent()) is listed, has that parent in
++  # `residual_parent` (0-based) and its shift in `residual_shift`: the
++  # template centres the prior of its residual on its parent's true residual,
++  #   g(reference) + shift - trend(parent),
++  # in place of zero; the scale of the prior is unchanged. The majors, the
++  # reference state and the states whose parent is not listed keep the prior
++  # centred on zero (`residual_parent` -1). Without the option all are -1,
++  # the shifts are not read, and nothing changes.
++  residual_parent <- rep(-1L, n)
++  residual_shift <- rep(0, n)
++  if (!is.null(settings$parent_shift)) {
++    listed <- settings$parent_shift
++    parent <- sparse_joint_parent(domain, total)
++    at <- match(domain$labels[parent], listed$karyotype)
++    centred <- !is.na(at) & seq_len(n) > domain$n_major & seq_len(n) != which.max(total)
++    if (!any(centred)) {
++      stop("`parent_shift` lists no major karyotype that is the parent of a state of the model domain.",
++           call. = FALSE)
++    }
++    residual_parent[centred] <- parent[centred] - 1L
++    residual_shift[centred] <- listed$shift[at[centred]]
++  }
+   counts_data <- if (template == "pair") {
+     list(model = "sparse_joint", y0 = domain$y0, y1 = domain$y1, dt = data$dt)
+   } else {
+@@ -877,6 +902,9 @@
+     # kn-OL1: read by the two-time-point template only (all 0 without the option).
+     tmb_data$residual_scale_mode <- residual_scale_mode
+     tmb_data$residual_scale_value <- residual_scale_value
++    # kn-OL4: read by the two-time-point template only (all -1 without the option).
++    tmb_data$residual_parent <- residual_parent
++    tmb_data$residual_shift <- residual_shift
+     tmb_data$level_free <- as.integer(level_free)
+     tmb_data$level_sd <- if (is.null(settings$balance_level_sd)) 1 else settings$balance_level_sd
+     parameters$balance_level <- 0
+@@ -888,7 +916,9 @@
+        # bp-B7: which states have an overridden prior (for the fit's diagnostics).
+        zeta_override = zeta_override,
+        # kn-OL1: the residual scale mode of each state (for the fit's diagnostics).
+-       residual_scale_mode = residual_scale_mode)
++       residual_scale_mode = residual_scale_mode,
++       # kn-OL4: the parent on whose true residual a state's prior is centred, or -1.
++       residual_parent = residual_parent)
+ }
+ 
+ # The posterior of a fitted model, rebuilt from its stored settings and mode
+@@ -1265,6 +1295,20 @@
+ #'   keep the shared scale; listed karyotypes that are not majors of the
+ #'   domain are ignored (`diagnostics$neighbourhood_scale`). Two time points
+ #'   only.
++#' @param parent_shift Study build only (karst_next step D2, oracle O-L4).
++#'   `NULL`, the default, or a data frame with columns `karyotype` and `shift`
++#'   that lists major karyotypes: `shift` is the true log birth rate of the
++#'   major minus that of the reference state (the state of the domain with
++#'   the most cells over the time points), on the model's scale. A state that
++#'   is not a major and whose parent is listed (the parent as under
++#'   `neighbourhood_scale`) has the prior of its residual centred on its
++#'   parent's true residual in place of zero: its log birth rate has the
++#'   prior N(trend + (g_ref + shift - trend_parent), scale^2), where g_ref is
++#'   the fitted log birth rate of the reference state, trend_parent the trend
++#'   at the parent, and the scale is the state's residual scale as without
++#'   the option. The majors, the reference state and states whose parent is
++#'   not listed keep their prior; listed karyotypes that are not majors of
++#'   the domain are ignored (`diagnostics$parent_shift`). Two time points only.
+ #'
+ #' @return An `karst_sparse_joint_fit` object. `summary` has one row per
+ #'   domain karyotype, with its counts (`count_t0`, `count_t1`, ..., one
+@@ -1328,7 +1372,8 @@
+                              initial_prior_override = NULL,
+                              residual_wide = NULL,  # kn-D2: new arguments, last
+                              residual_wide_sd = 1,
+-                             neighbourhood_scale = NULL) {
++                             neighbourhood_scale = NULL,
++                             parent_shift = NULL) {
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1404,6 +1449,11 @@
+                                                              positive = TRUE)
+     bp_set <- c(bp_set, "neighbourhood_scale")
+   }
++  # kn-OL4
++  if (!is.null(parent_shift)) {
++    parent_shift <- sparse_joint_validate_major_frame(parent_shift, "parent_shift", "shift", positive = FALSE)
++    bp_set <- c(bp_set, "parent_shift")
++  }
+   if (length(bp_set)) {
+     if (ncol(data$counts) != 2L || identical(getOption("karst.sparse_joint_template"), "series")) {
+       stop(sprintf("%s: implemented for two time points only (the two-time-point template; study build).",
+@@ -1650,6 +1700,7 @@
+     settings$residual_wide_sd <- residual_wide_sd
+   }
+   if (!is.null(neighbourhood_scale)) settings$neighbourhood_scale <- neighbourhood_scale
++  if (!is.null(parent_shift)) settings$parent_shift <- parent_shift
+   # Only with more than two time points, so that two-time-point fits stay as they were.
+   if (ncol(data$counts) > 2L && series == "anchored") {
+     settings$intermediate <- intermediate
+@@ -1796,6 +1847,15 @@
+       listed = nrow(settings$neighbourhood_scale),
+       majors = sum(settings$neighbourhood_scale$karyotype %in% domain$labels[seq_len(domain$n_major)]),
+       states = sum(problem$residual_scale_mode == 2L))
++  }
++  # kn-OL4: how many karyotypes were listed, how many of them are majors of
++  # the domain, and how many states have their prior centred on their
++  # parent's true residual (only with the option).
++  if (!is.null(settings$parent_shift)) {
++    fit$diagnostics$parent_shift <- c(
++      listed = nrow(settings$parent_shift),
++      majors = sum(settings$parent_shift$karyotype %in% domain$labels[seq_len(domain$n_major)]),
++      states = sum(problem$residual_parent >= 0L))
+   }
+   if (is.finite(dispersion)) fit$diagnostics$intermediate_dispersion <- dispersion
+   # Only when the posterior mode was found from the initial latent values
+diff -ruN -x *.o -x *.so -x .DS_Store a/man/fit_sparse_joint.Rd b/man/fit_sparse_joint.Rd
+--- a/man/fit_sparse_joint.Rd
++++ b/man/fit_sparse_joint.Rd
+@@ -36,7 +36,8 @@
+   initial_prior_override = NULL,
+   residual_wide = NULL,
+   residual_wide_sd = 1,
+-  neighbourhood_scale = NULL
++  neighbourhood_scale = NULL,
++  parent_shift = NULL
+ )
+ }
+ \arguments{
+@@ -256,6 +257,21 @@
+ keep the shared scale; listed karyotypes that are not majors of the
+ domain are ignored (\code{diagnostics$neighbourhood_scale}). Two time points
+ only.}
++
++\item{parent_shift}{Study build only (karst_next step D2, oracle O-L4).
++\code{NULL}, the default, or a data frame with columns \code{karyotype} and \code{shift}
++that lists major karyotypes: \code{shift} is the true log birth rate of the
++major minus that of the reference state (the state of the domain with
++the most cells over the time points), on the model's scale. A state that
++is not a major and whose parent is listed (the parent as under
++\code{neighbourhood_scale}) has the prior of its residual centred on its
++parent's true residual in place of zero: its log birth rate has the
++prior N(trend + (g_ref + shift - trend_parent), scale^2), where g_ref is
++the fitted log birth rate of the reference state, trend_parent the trend
++at the parent, and the scale is the state's residual scale as without
++the option. The majors, the reference state and states whose parent is
++not listed keep their prior; listed karyotypes that are not majors of
++the domain are ignored (\code{diagnostics$parent_shift}). Two time points only.}
+ }
+ \value{
+ An \code{karst_sparse_joint_fit} object. \code{summary} has one row per
+diff -ruN -x *.o -x *.so -x .DS_Store a/src/sparse_joint_model.h b/src/sparse_joint_model.h
+--- a/src/sparse_joint_model.h
++++ b/src/sparse_joint_model.h
+@@ -61,6 +61,8 @@
+   DATA_IVECTOR(residual_scale_mode);  // kn-OL1: 0: the residual of a state has the shared, fitted scale; 1: its own fixed scale
+                                       // kn-OL3: 2: the fixed scale of its neighbourhood (the template treats 1 and 2 alike)
+   DATA_VECTOR(residual_scale_value);  // kn-OL1: that fixed scale (read only where the mode is not 0)
++  DATA_IVECTOR(residual_parent);      // kn-OL4: -1, or the state's parent (a major, 0-based): the prior of its residual is centred on the parent's true residual
++  DATA_VECTOR(residual_shift);        // kn-OL4: the parent's true log birth rate minus the reference state's (read only where residual_parent >= 0)
+ 
+   PARAMETER_VECTOR(zeta);             // log expected count at the first timepoint
+   PARAMETER_VECTOR(g);                // log birth rate
+@@ -85,9 +87,21 @@
+   // kn-OL1: a state with residual_scale_mode 0 has the shared, fitted residual
+   // scale, as before; any other mode gives it its own fixed scale,
+   // residual_scale_value. With all modes 0 the code is as before.
++  // kn-OL4: a state with residual_parent >= 0 has the prior of its residual
++  // centred on its parent's true residual in place of zero. The parent's true
++  // log birth rate on the model's scale is g(reference) + residual_shift(i):
++  // the fitted log birth rate of the reference state plus the true difference
++  // between the parent and that state. Its true residual is that minus the
++  // trend at the parent. With all residual_parent < 0 the code is as before.
+   for (int i = 0; i < n; ++i) {
+-    if (residual_scale_mode(i) == 0) nll -= dnorm(g(i), trend(i), scale(3), true);
+-    else nll -= dnorm(g(i), trend(i), residual_scale_value(i), true);
++    if (residual_parent(i) < 0) {
++      if (residual_scale_mode(i) == 0) nll -= dnorm(g(i), trend(i), scale(3), true);
++      else nll -= dnorm(g(i), trend(i), residual_scale_value(i), true);
++    } else {
++      Type parent_residual = g(reference) + residual_shift(i) - trend(residual_parent(i));
++      if (residual_scale_mode(i) == 0) nll -= dnorm(g(i), trend(i) + parent_residual, scale(3), true);
++      else nll -= dnorm(g(i), trend(i) + parent_residual, residual_scale_value(i), true);
++    }
+   }
+ 
+   // Dynamics, in log space.

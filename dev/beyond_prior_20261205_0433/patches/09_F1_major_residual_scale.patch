@@ -1,0 +1,157 @@
+diff -ruN -x *.o -x *.so -x .DS_Store a/R/sparse-joint.R b/R/sparse-joint.R
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -351,7 +351,7 @@
+ # sparse_joint_problem(), sparse_joint_rebuild() and predict() read it there.
+ # Each patch adds its argument to this vector.
+ sparse_joint_bp_arguments <- c("initial_centring", "initial_prior_override", "history_combine", "driver_step",
+-                               "chromosome_effect", "domain", "domain_observed")
++                               "chromosome_effect", "domain", "domain_observed", "major_residual_scale")
+ 
+ # beyond_prior: the study's options stored in `settings`: those not at their
+ # default.
+@@ -968,6 +968,24 @@
+   # -log N(0; log 0.01, 1.5) + log N(log 0.01; log 0.01, 1.5) = 4.7128, which
+   # depends on no parameter.
+   if (!is.null(settings$driver_chromosomes)) parameters$log_scale[3L] <- 0
++  # bp-F1: `settings$major_residual_scale` is stored only as "separate". The
++  # residuals of the majors then have a scale of their own, a fifth entry of
++  # `log_scale` ("residual_major"): free, started at and with the prior of the
++  # shared one (N(log 0.01, 1.5^2) on its log; the search keeps every free
++  # scale in the same box). `residual_group` tells the template which states
++  # use it (1: the majors); the fourth entry, "residual", is then the scale
++  # of the other states. Without the option the groups are all 0, `log_scale`
++  # has its four entries and nothing changes.
++  residual_group <- rep(0L, n)
++  scale_names <- NULL
++  if (identical(settings$major_residual_scale, "separate")) {
++    residual_group[seq_len(domain$n_major)] <- 1L
++    tmb_data$log_scale_prior_mean <- c(tmb_data$log_scale_prior_mean, log(0.01))
++    tmb_data$log_scale_prior_sd <- c(tmb_data$log_scale_prior_sd, 1.5)
++    parameters$log_scale <- c(parameters$log_scale, log(0.01))
++    free_scale <- c(free_scale, TRUE)
++    scale_names <- c("dosage", "curvature", "interaction", "residual", "residual_major")
++  }
+   map <- list(log_scale = factor(ifelse(free_scale, cumsum(free_scale), NA)))
+   random <- c("zeta", "g", "coef", names(depth))
+   # Level of the balance prior (two time points): fixed at the balance itself,
+@@ -975,6 +993,8 @@
+   if (template == "pair") {
+     # bp-B7: read by the two-time-point template only (all 0 without the option).
+     tmb_data$zeta_override <- zeta_override
++    # bp-F1: likewise.
++    tmb_data$residual_group <- residual_group
+     tmb_data$level_free <- as.integer(level_free)
+     tmb_data$level_sd <- if (is.null(settings$balance_level_sd)) 1 else settings$balance_level_sd
+     parameters$balance_level <- 0
+@@ -986,7 +1006,10 @@
+        # bp-B7: which states have an overridden prior (for the fit's diagnostics).
+        zeta_override = zeta_override,
+        # bp-C2: the modal copy numbers of the design (NULL without the option).
+-       mode = mode)
++       mode = mode,
++       # bp-F1: the names of the five scales (NULL without the option: the
++       # fit then names its four scales as before).
++       scale_names = scale_names)
+ }
+ 
+ # The posterior of a fitted model, rebuilt from its stored settings and mode
+@@ -1385,6 +1408,13 @@
+ #'   the initial-abundance prior of its kind (seen at the first time point,
+ #'   or only later). None is then left out (`dropped` is empty), and
+ #'   `max_states` applies to the domain with them. Two time points only.
++#' @param major_residual_scale Study build only (beyond_prior, variant F1).
++#'   `"shared"`, the default: one residual scale for all states.
++#'   `"separate"`: the residuals of the majors have a scale of their own
++#'   (`trend$scales[["residual_major"]]`), fitted like the shared one and
++#'   with the same prior; `trend$scales[["residual"]]` is then the scale of
++#'   the other states, which [predict()] also uses away from the domain. Two
++#'   time points only.
+ #'
+ #' @return An `karst_sparse_joint_fit` object. `summary` has one row per
+ #'   domain karyotype, with its counts (`count_t0`, `count_t1`, ..., one
+@@ -1450,7 +1480,8 @@
+                              driver_step = NULL,
+                              chromosome_effect = c("dosage_curvature", "gain_loss"),
+                              domain = c("neighbours", "two_step"),
+-                             domain_observed = c("drop", "residual")) {
++                             domain_observed = c("drop", "residual"),
++                             major_residual_scale = c("shared", "separate")) {
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1546,6 +1577,9 @@
+   # bp-E3
+   domain_observed <- match.arg(domain_observed)
+   if (domain_observed != "drop") bp_set <- c(bp_set, "domain_observed")
++  # bp-F1
++  major_residual_scale <- match.arg(major_residual_scale)
++  if (major_residual_scale != "shared") bp_set <- c(bp_set, "major_residual_scale")
+   if (length(bp_set)) {
+     if (ncol(data$counts) != 2L || identical(getOption("karst.sparse_joint_template"), "series")) {
+       stop(sprintf("%s: implemented for two time points only (the two-time-point template; study build).",
+@@ -1809,6 +1843,7 @@
+   if (chromosome_effect != "dosage_curvature") settings$chromosome_effect <- chromosome_effect
+   if (domain != "neighbours") settings$domain <- domain
+   if (domain_observed != "drop") settings$domain_observed <- domain_observed
++  if (major_residual_scale != "shared") settings$major_residual_scale <- major_residual_scale
+   # Only with more than two time points, so that two-time-point fits stay as they were.
+   if (ncol(data$counts) > 2L && series == "anchored") {
+     settings$intermediate <- intermediate
+diff -ruN -x *.o -x *.so -x .DS_Store a/man/fit_sparse_joint.Rd b/man/fit_sparse_joint.Rd
+--- a/man/fit_sparse_joint.Rd
++++ b/man/fit_sparse_joint.Rd
+@@ -38,7 +38,8 @@
+   driver_step = NULL,
+   chromosome_effect = c("dosage_curvature", "gain_loss"),
+   domain = c("neighbours", "two_step"),
+-  domain_observed = c("drop", "residual")
++  domain_observed = c("drop", "residual"),
++  major_residual_scale = c("shared", "separate")
+ )
+ }
+ \arguments{
+@@ -281,6 +282,14 @@
+ the initial-abundance prior of its kind (seen at the first time point,
+ or only later). None is then left out (\code{dropped} is empty), and
+ \code{max_states} applies to the domain with them. Two time points only.}
++
++\item{major_residual_scale}{Study build only (beyond_prior, variant F1).
++\code{"shared"}, the default: one residual scale for all states.
++\code{"separate"}: the residuals of the majors have a scale of their own
++(\code{trend$scales[["residual_major"]]}), fitted like the shared one and
++with the same prior; \code{trend$scales[["residual"]]} is then the scale of
++the other states, which \code{\link[=predict]{predict()}} also uses away from the domain. Two
++time points only.}
+ }
+ \value{
+ An \code{karst_sparse_joint_fit} object. \code{summary} has one row per
+diff -ruN -x *.o -x *.so -x .DS_Store a/src/sparse_joint_model.h b/src/sparse_joint_model.h
+--- a/src/sparse_joint_model.h
++++ b/src/sparse_joint_model.h
+@@ -58,6 +58,7 @@
+   DATA_INTEGER(level_free);           // 1: the level of the balance is estimated (balance_level)
+   DATA_SCALAR(level_sd);              // prior spread of its log
+   DATA_IVECTOR(zeta_override);        // bp-B7: 1: zeta has its own prior (zeta_prior_mean, zeta_prior_sd) and no balance prior; 0 otherwise
++  DATA_IVECTOR(residual_group);       // bp-F1: 0: the residual has the shared scale, log_scale(3); 1: the majors' own, log_scale(4)
+ 
+   PARAMETER_VECTOR(zeta);             // log expected count at the first timepoint
+   PARAMETER_VECTOR(g);                // log birth rate
+@@ -79,7 +80,16 @@
+     else nll -= dnorm(coef(k), Type(0), scale(coef_group(k) - 1), true);
+   }
+   vector<Type> trend = design * coef;
+-  for (int i = 0; i < n; ++i) nll -= dnorm(g(i), trend(i), scale(3), true);
++  // bp-F1: the residual scale of state i is scale(3 + residual_group(i)):
++  // scale(3) for every state when the groups are all 0, as before; scale(4),
++  // a fifth entry of log_scale with its own prior in the loop above, for the
++  // states of group 1.
++  for (int i = 0; i < n; ++i) {
++    int residual_scale = 3 + residual_group(i);
++    if (residual_scale < 3 || residual_scale >= log_scale.size())
++      Rf_error("sparse_joint: residual_group names a residual scale that log_scale does not hold.");
++    nll -= dnorm(g(i), trend(i), scale(residual_scale), true);
++  }
+ 
+   // Dynamics, in log space.
+   vector<Type> net(n);
