@@ -1,0 +1,208 @@
+diff -ruN -x *.o -x *.so -x .DS_Store a/R/sparse-joint.R b/R/sparse-joint.R
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -207,7 +207,8 @@
+ # settings, and only then, so that other fits stay as they were;
+ # sparse_joint_problem(), sparse_joint_rebuild() and predict() read it there.
+ # Each patch adds its argument to this vector.
+-sparse_joint_bp_arguments <- c("initial_centring", "initial_prior_override", "residual_wide")
++sparse_joint_bp_arguments <- c("initial_centring", "initial_prior_override", "residual_wide",
++                               "neighbourhood_scale")
+ 
+ # beyond_prior: the study's options stored in `settings`: those not at their
+ # default.
+@@ -258,7 +259,8 @@
+ # cross-validation folds (`xval = TRUE`) replace the prior of the initial
+ # abundance of the held-out states and rebuild the design without the groups;
+ # that has not been checked with any option and stays refused.
+-sparse_joint_kn_alfak_options <- c("driver_chromosomes", "initial_prior_override", "residual_wide")
++sparse_joint_kn_alfak_options <- c("driver_chromosomes", "initial_prior_override", "residual_wide",
++                                   "neighbourhood_scale")
+ sparse_joint_kn_alfak_allowed <- function(settings, xval) {
+   set <- c(if (!is.null(settings$driver_chromosomes)) "driver_chromosomes", sparse_joint_bp_set(settings))
+   identical(xval, FALSE) && all(set %in% sparse_joint_kn_alfak_options)
+@@ -330,6 +332,52 @@
+   wide
+ }
+ 
++# kn-OL3: a frame of an oracle option that lists major karyotypes, checked and
++# in a fixed form: a data frame with `karyotype` (labels as the fit writes
++# them, each once) and the numeric column `value` (finite; above zero when
++# `positive`), at least one row. Other columns are dropped. A checked frame
++# passes unchanged.
++sparse_joint_validate_major_frame <- function(frame, argument, value, positive) {
++  if (!is.data.frame(frame) || !all(c("karyotype", value) %in% names(frame)) || !nrow(frame)) {
++    stop(sprintf("`%s` must be NULL or a data frame with columns `karyotype` and `%s` and at least one row.",
++                 argument, value), call. = FALSE)
++  }
++  karyotype <- canonical_karyotype_labels(frame$karyotype)
++  if (anyDuplicated(karyotype)) {
++    stop(sprintf("`%s` lists karyotype %s more than once.", argument, karyotype[duplicated(karyotype)][[1L]]),
++         call. = FALSE)
++  }
++  x <- frame[[value]]
++  if (!is.numeric(x) || any(!is.finite(x)) || (positive && any(x <= 0))) {
++    stop(sprintf("`%s` needs finite%s `%s`.", argument, if (positive) ", positive" else "", value), call. = FALSE)
++  }
++  out <- data.frame(karyotype = karyotype, stringsAsFactors = FALSE)
++  out[[value]] <- as.numeric(x)
++  out
++}
++
++# kn-OL3: the parent of each state of the domain, as an index into the domain.
++# A major is its own parent. Any other state has the major one step from it
++# with the most cells over the time points (`total`); when several tie, the
++# first of them in the domain's order. Every state that is not a major is one
++# step from a major by the construction of the domain. The neighbourhood of a
++# major is the major and the states whose parent it is.
++sparse_joint_parent <- function(domain, total) {
++  n <- length(domain$labels)
++  major <- seq_len(domain$n_major)
++  parent <- rep(NA_integer_, n)
++  most <- rep(-Inf, n)
++  for (m in major) {
++    next_to <- rowSums(abs(sweep(domain$karyotypes, 2L, domain$karyotypes[m, ], "-"))) == 1L
++    take <- next_to & total[[m]] > most
++    parent[take] <- m
++    most[take] <- total[[m]]
++  }
++  parent[major] <- major
++  if (anyNA(parent)) stop("Internal error: a state of the domain is not next to a major karyotype.", call. = FALSE)
++  parent
++}
++
+ # Scale parameters: sparse_joint_optimise_scales() in sparse-joint-convergence.R.
+ 
+ # Finds the posterior mode of the latent variables at the scales `par_fixed`
+@@ -763,6 +811,21 @@
+     residual_scale_mode[at] <- 1L
+     residual_scale_value[at] <- settings$residual_wide_sd
+   }
++  # kn-OL3: `settings$neighbourhood_scale` lists major karyotypes with the
++  # residual scale of their neighbourhood. Every state whose parent is listed
++  # (sparse_joint_parent(): the major itself and the states next to it that it
++  # is the parent of) gets mode 2 and that fixed scale, in place of the
++  # shared, fitted one. A state listed in `residual_wide` keeps its wide
++  # scale (mode 1). Listed karyotypes that are not majors of the domain are
++  # the parent of no state and are ignored. Without the option nothing changes.
++  if (!is.null(settings$neighbourhood_scale)) {
++    listed <- settings$neighbourhood_scale
++    at <- match(domain$labels[sparse_joint_parent(domain, total)], listed$karyotype)
++    if (all(is.na(at))) stop("`neighbourhood_scale` lists no major karyotype of the model domain.", call. = FALSE)
++    own <- !is.na(at) & residual_scale_mode == 0L
++    residual_scale_mode[own] <- 2L
++    residual_scale_value[own] <- listed$sd[at[own]]
++  }
+   counts_data <- if (template == "pair") {
+     list(model = "sparse_joint", y0 = domain$y0, y1 = domain$y1, dt = data$dt)
+   } else {
+@@ -1190,6 +1253,18 @@
+ #' @param residual_wide_sd The fixed residual scale of the states listed in
+ #'   `residual_wide`, on the scale of the log birth rate. The default, 1, is
+ #'   the scale `driver_chromosomes` gives a known driver's coefficients.
++#' @param neighbourhood_scale Study build only (karst_next step D2, oracle
++#'   O-L3). `NULL`, the default, or a data frame with columns `karyotype` and
++#'   `sd` that lists major karyotypes. The neighbourhood of a major is the
++#'   major and the states of the domain whose parent it is: the states one
++#'   step from it, each given to the major next to it with the most cells
++#'   (the first in the domain's order when several tie). Every state of a
++#'   listed major's neighbourhood gets the fixed residual scale `sd`, on the
++#'   scale of the log birth rate, in place of the shared, fitted one. A state
++#'   listed in `residual_wide` keeps its wide scale. Neighbourhoods not listed
++#'   keep the shared scale; listed karyotypes that are not majors of the
++#'   domain are ignored (`diagnostics$neighbourhood_scale`). Two time points
++#'   only.
+ #'
+ #' @return An `karst_sparse_joint_fit` object. `summary` has one row per
+ #'   domain karyotype, with its counts (`count_t0`, `count_t1`, ..., one
+@@ -1252,7 +1327,8 @@
+                              initial_centring = c("later", "none"),  # beyond_prior: new arguments, last
+                              initial_prior_override = NULL,
+                              residual_wide = NULL,  # kn-D2: new arguments, last
+-                             residual_wide_sd = 1) {
++                             residual_wide_sd = 1,
++                             neighbourhood_scale = NULL) {
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1322,6 +1398,12 @@
+     residual_wide <- sparse_joint_validate_residual_wide(residual_wide)
+     bp_set <- c(bp_set, "residual_wide")
+   }
++  # kn-OL3
++  if (!is.null(neighbourhood_scale)) {
++    neighbourhood_scale <- sparse_joint_validate_major_frame(neighbourhood_scale, "neighbourhood_scale", "sd",
++                                                             positive = TRUE)
++    bp_set <- c(bp_set, "neighbourhood_scale")
++  }
+   if (length(bp_set)) {
+     if (ncol(data$counts) != 2L || identical(getOption("karst.sparse_joint_template"), "series")) {
+       stop(sprintf("%s: implemented for two time points only (the two-time-point template; study build).",
+@@ -1567,6 +1649,7 @@
+     settings$residual_wide <- residual_wide
+     settings$residual_wide_sd <- residual_wide_sd
+   }
++  if (!is.null(neighbourhood_scale)) settings$neighbourhood_scale <- neighbourhood_scale
+   # Only with more than two time points, so that two-time-point fits stay as they were.
+   if (ncol(data$counts) > 2L && series == "anchored") {
+     settings$intermediate <- intermediate
+@@ -1704,6 +1787,15 @@
+   if (!is.null(settings$residual_wide)) {
+     fit$diagnostics$residual_wide <- c(listed = length(settings$residual_wide),
+                                        in_domain = sum(problem$residual_scale_mode == 1L))
++  }
++  # kn-OL3: how many karyotypes were listed, how many of them are majors of
++  # the domain, and how many states have their neighbourhood's scale (only
++  # with the option).
++  if (!is.null(settings$neighbourhood_scale)) {
++    fit$diagnostics$neighbourhood_scale <- c(
++      listed = nrow(settings$neighbourhood_scale),
++      majors = sum(settings$neighbourhood_scale$karyotype %in% domain$labels[seq_len(domain$n_major)]),
++      states = sum(problem$residual_scale_mode == 2L))
+   }
+   if (is.finite(dispersion)) fit$diagnostics$intermediate_dispersion <- dispersion
+   # Only when the posterior mode was found from the initial latent values
+diff -ruN -x *.o -x *.so -x .DS_Store a/man/fit_sparse_joint.Rd b/man/fit_sparse_joint.Rd
+--- a/man/fit_sparse_joint.Rd
++++ b/man/fit_sparse_joint.Rd
+@@ -35,7 +35,8 @@
+   initial_centring = c("later", "none"),
+   initial_prior_override = NULL,
+   residual_wide = NULL,
+-  residual_wide_sd = 1
++  residual_wide_sd = 1,
++  neighbourhood_scale = NULL
+ )
+ }
+ \arguments{
+@@ -242,6 +243,19 @@
+ \item{residual_wide_sd}{The fixed residual scale of the states listed in
+ \code{residual_wide}, on the scale of the log birth rate. The default, 1, is
+ the scale \code{driver_chromosomes} gives a known driver's coefficients.}
++
++\item{neighbourhood_scale}{Study build only (karst_next step D2, oracle
++O-L3). \code{NULL}, the default, or a data frame with columns \code{karyotype} and
++\code{sd} that lists major karyotypes. The neighbourhood of a major is the
++major and the states of the domain whose parent it is: the states one
++step from it, each given to the major next to it with the most cells
++(the first in the domain's order when several tie). Every state of a
++listed major's neighbourhood gets the fixed residual scale \code{sd}, on the
++scale of the log birth rate, in place of the shared, fitted one. A state
++listed in \code{residual_wide} keeps its wide scale. Neighbourhoods not listed
++keep the shared scale; listed karyotypes that are not majors of the
++domain are ignored (\code{diagnostics$neighbourhood_scale}). Two time points
++only.}
+ }
+ \value{
+ An \code{karst_sparse_joint_fit} object. \code{summary} has one row per
+diff -ruN -x *.o -x *.so -x .DS_Store a/src/sparse_joint_model.h b/src/sparse_joint_model.h
+--- a/src/sparse_joint_model.h
++++ b/src/sparse_joint_model.h
+@@ -59,6 +59,7 @@
+   DATA_SCALAR(level_sd);              // prior spread of its log
+   DATA_IVECTOR(zeta_override);        // bp-B7: 1: zeta has its own prior (zeta_prior_mean, zeta_prior_sd) and no balance prior; 0 otherwise
+   DATA_IVECTOR(residual_scale_mode);  // kn-OL1: 0: the residual of a state has the shared, fitted scale; 1: its own fixed scale
++                                      // kn-OL3: 2: the fixed scale of its neighbourhood (the template treats 1 and 2 alike)
+   DATA_VECTOR(residual_scale_value);  // kn-OL1: that fixed scale (read only where the mode is not 0)
+ 
+   PARAMETER_VECTOR(zeta);             // log expected count at the first timepoint

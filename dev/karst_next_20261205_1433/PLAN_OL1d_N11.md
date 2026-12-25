@@ -1,0 +1,31 @@
+# O-L1d-N11 | Conditional posterior accuracy, tail founders and rare assignments
+
+Approved 16 December 2026 EST. Save this plan first. Run P0-N11-1 through P0-N11-5 only, in isolated local development on artificial data. Maximum 20 CPU-hours inclusive of pilots, unsuccessful attempts, retries, numerical checks and review. No production changes, empirical runs, HPC, Package E, 72/325, formal comparisons, P1 or publication. Report before any further decision. [N10 conclusion](report/REP_OL1d_N10.md)
+
+## Invariants and roles
+
+Keep L1, B7b observed-major count centering draw by draw, R3-D A/B searches with bidirectional tracking and separate diagnostic C, M2-A, Z2-A/B/C, H0/H1/H2, Q2-B/C, elimination and restoration of depth, noncentering and Jacobians, B1 probabilities .95/.05 and broad increment .35, scale support [.0001,.5], D2 exclusions and tiny-scale corrections. Retain N5 corrected jumps and reciprocal guards, N6 early transitions, N7 conditional labels and original founder tracking, N8-6 joint stratification and conditional CDFs, N9 exact disjoint assignments and remainder, N10 tail and bilateral loss diagnostics and independent temperature checks. Unmixed normalizers remain diagnostic only. N8-6 is the baseline.
+
+Lead settings for stages 1 through 4 are gpt-6.3-astra xhigh and stage 5 gpt-6.3-astra high. Independent numerical review uses gpt-6.2-astra high. Mathematical and final decision review use gpt-6.3-astra xhigh. Track actual assignments and disclose deviations. Use deterministic R, C++, TMB, Rmpfr and Python. Pause affected branches for xhigh review on detailed balance, normalization, Jacobian, support, ancestry, mass or reference anomalies.
+
+## P0-N11-1 | Regression and truth (1 CPU-hour)
+
+Reproduce N9 founder 3735, N10 founders 1554 and 2792, sites 5 and 27 precision losses and the historical numerical checks. Retain N10 development and its former reserve as regression only. Introduce T43 correlated conditional posterior, T44 resampling-driven tail collapse, T45 competition among rare assignments, T46 combined tiny scale, correlation, multiple modes and rare tails. Use analytical or high-precision independent truth. Freeze development and unused reserved variants separately before tuning.
+
+## P0-N11-2 | Within-region exploration (4 CPU-hours)
+
+Compare A0 N8-6, A1 blocked elliptical slice transitions, A2 regularized pilot-informed block Metropolis updates and A3 both with validated cross-mode moves. At fixed labels and scales use the Gaussian reference with its actual center and covariance. Check single-site, correlated-site and shared plus local blocks. Preserve all non-Gaussian tilt, proposal and coordinate corrections. Check conditional CDFs and fitness endpoints with masses fixed, two-way movement and returns, effective size per CPU second. Keep all earlier valid support restrictions.
+
+## P0-N11-3 | Tail ancestry (3 CPU-hours)
+
+Compare B0 original resampling, B1 threshold .25/.35/.50 with increased pre-resampling movement at frozen pilot risk stages, B2 founder-aware resampling, B3 independent full-support tail auxiliary paths and B4 combined. Monitor both .025 tails before and after resampling. For B2 select from positive auxiliary q and keep corrected offspring weights w_i/(N q_i), carrying total corrections into evidence. B3 compares 90/10, 80/20, 70/30 main and auxiliary allocations using independent initial founders. Correct the auxiliary law and combine unnormalized measures on the linear scale. Never clip weights, remove dominant founders, assign new founders to descendants or cap offspring without correction.
+
+## P0-N11-4 | Bilateral protection (4 CPU-hours)
+
+Compare C0 unsplit, C1 split feasibility using conservative pilot efficiency and ceil(50/efficiency) for selected codes and remainder, C2 allocate surplus by estimated variance and cost, C3 retain whole-region sampling plus independent targeted paths with support and mass correction, C4 pilot-based choice among C0–C3. Reduce splits or retain the whole path if both sides cannot be supported. Track unresolved precision explicitly. Protect the common union of baseline, pilot and newly material monitored assignments. Track material probability at least 1%, tail contribution at least 1%, and low-ESS codes at probability at least .1%. Check sites 5 and 27, exhaustive 12-state codes, 32-state monitored codes, count DP and residual groups. Keep all declines above 20% among weak assignments visible.
+
+## P0-N11-5 | Freeze and decision (8 CPU-hours)
+
+Use four independent pilot replicates per candidate. Compare at equal total N and measured cost. Select one technically validated candidate per family under frozen precision, protection, stability and cost rules. No scored outcome informs tuning. Compare 0 N8-6, 1 A, 2 B, 3 C, 4 A+B, 5 A+C, 6 B+C and 7 A+B+C. Include original independent AIS, eight common power checkpoints, 12/32 B1 joint problems, four fixed tiny-scale challenges and T43–T46 development. Seal before a single opening of a new reserve. Four independent outer streams, N=256, 1024, 4096 per stream including all subpaths. Only qualifying configurations at 4096 can reach 16384 if budget permits. Require two consecutive passing refinements. Include all costs and failed attempts.
+
+Keep N10 gates on truth, stream spread, refinement and cross-method comparisons. Deterministic tolerance 1e-7 scaled by max(1, absolute reference), absolute for probabilities. Require inner and outer log evidence discrepancies ≤.005, total and material region and assignment log evidence ≤.01, probability differences ≤.01 including sign and weak mass, no missing known material components, terminal ESS ≥max(100,.05N), maximum weight ≤.01, material component and tail ESS ≥50, founder ESS in each tail ≥10, top founder ≤.25 and population ≤.75, mean and endpoint differences ≤.01/day or fixture units, integration error ≤.001, rank correlation ≥.99 with no material reversal, C-only share ≤.01 without material effects. Preserve the thermal checks and mixing exclusions. Also require endpoint ranges ≤.01 with regional masses fixed, no previously adequate material assignment falling below ESS 50 in either group, and no >20% loss for protected weak material codes. Maintain full common evaluation sets. Document unresolved estimates separately. P1 remains on hold.

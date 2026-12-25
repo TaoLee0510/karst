@@ -1,0 +1,237 @@
+diff -ruN -x *.o -x *.so -x .DS_Store a/R/sparse-joint.R b/R/sparse-joint.R
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -182,8 +182,17 @@
+ # design then has one column fewer per such chromosome; the other columns keep
+ # their order. The fit and predict() pass it; every other caller leaves it
+ # NULL and gets the design as before.
++#
++# bp-C2: with `chromosome_effect` "gain_loss" (NULL otherwise) the dosage
++# column of every chromosome c is replaced by the gain column max(0, k_c - m_c)
++# and its curvature column by the loss column max(0, m_c - k_c), `mode` (m)
++# being the modal copy number of each chromosome (sparse_joint_modal_copy()).
++# Places and groups stay: the gain columns are in group 1 with the scale named
++# "dosage", the loss columns in group 2 with the scale named "curvature", and
++# both columns of a chromosome in `driver_chromosomes` in group 3. The fit and
++# predict() pass it; every other caller gets the design as before.
+ sparse_joint_design <- function(karyotypes, centre, major, shell_power, driver_chromosomes = NULL,
+-                                driver_step = NULL) {
++                                driver_step = NULL, chromosome_effect = NULL, mode = NULL) {
+   dx <- sweep(karyotypes, 2L, centre, "-")
+   design <- cbind(1, dx, dx^2, sparse_joint_major_distance(karyotypes, major)^shell_power)
+   group <- c(0L, rep(1L, ncol(dx)), rep(2L, ncol(dx)), 4L)
+@@ -197,6 +206,16 @@
+     }
+     group[c(1L + driver_chromosomes, 1L + n_chr + driver_chromosomes)] <- 3L
+   }
++  # bp-C2
++  if (identical(chromosome_effect, "gain_loss")) {
++    n_chr <- ncol(dx)
++    if (length(mode) != n_chr || anyNA(mode)) {
++      stop("Internal error: `mode` must give the modal copy number of each chromosome.", call. = FALSE)
++    }
++    from_mode <- sweep(karyotypes, 2L, mode, "-")
++    design[, 1L + seq_len(n_chr)] <- pmax(from_mode, 0)
++    design[, 1L + n_chr + seq_len(n_chr)] <- pmax(-from_mode, 0)
++  }
+   # bp-C1: after the groups are set, so that the step column has the group
+   # of the dosage column it replaces.
+   if (!is.null(driver_step)) {
+@@ -237,12 +256,39 @@
+        direction = as.integer(step$direction)[order])
+ }
+ 
+-# bp-C1: what each column of the trend design is, in the design's order, for a
+-# fit whose design differs from the default (kept in the fit as
+-# `trend$columns`): `name`, `term` (intercept, dosage, curvature, step,
+-# shell), `chromosome` and `group` (the coefficient group of the template).
+-sparse_joint_design_columns <- function(n_chr, group, driver_step = NULL) {
+-  term <- c("intercept", rep("dosage", n_chr), rep("curvature", n_chr), "shell")
++# bp-C2: the modal copy number of each chromosome: the copy number with the
++# largest sum of `weight` (the cells of each row of `karyotypes`); the lowest
++# one if several tie.
++sparse_joint_modal_copy <- function(karyotypes, weight) {
++  vapply(seq_len(ncol(karyotypes)), function(chr) {
++    cells <- tapply(weight, karyotypes[, chr], sum)
++    as.integer(names(cells)[[which.max(cells)]])
++  }, integer(1))
++}
++
++# bp-C1, bp-C2: the trend design of a fit for `karyotypes` (an integer matrix;
++# by default the fit's own states), built as predict() builds it away from the
++# domain: with the fit's centre, majors and shell power, its `driver_step`, its
++# `chromosome_effect` and the modal copy numbers it stored. For code that
++# needs the trend of a fit whatever its design, such as the study's extract:
++# the trend of a state is this design times `fit$trend$coefficients`. No part
++# of a fit or of predict() calls it.
++sparse_joint_fit_design <- function(fit, karyotypes = parse_karyotypes(fit$summary$karyotype)) {
++  trend <- fit$trend
++  sparse_joint_design(karyotypes, trend$centre, trend$major, trend$shell_power,
++                      driver_step = fit$settings$driver_step, chromosome_effect = fit$settings$chromosome_effect,
++                      mode = trend$mode)$design
++}
++
++# bp-C1, bp-C2: what each column of the trend design is, in the design's
++# order, for a fit whose design differs from the default (kept in the fit as
++# `trend$columns`): `name`, `term` (intercept, dosage, curvature, step, gain,
++# loss, shell), `chromosome` and `group` (the coefficient group of the
++# template).
++sparse_joint_design_columns <- function(n_chr, group, driver_step = NULL, chromosome_effect = NULL) {
++  gain_loss <- identical(chromosome_effect, "gain_loss")
++  term <- c("intercept", rep(if (gain_loss) "gain" else "dosage", n_chr),
++            rep(if (gain_loss) "loss" else "curvature", n_chr), "shell")
+   chromosome <- c(NA_integer_, seq_len(n_chr), seq_len(n_chr), NA_integer_)
+   if (!is.null(driver_step)) {
+     term[1L + driver_step$chromosome] <- "step"
+@@ -273,7 +319,8 @@
+ # settings, and only then, so that other fits stay as they were;
+ # sparse_joint_problem(), sparse_joint_rebuild() and predict() read it there.
+ # Each patch adds its argument to this vector.
+-sparse_joint_bp_arguments <- c("initial_centring", "initial_prior_override", "history_combine", "driver_step")
++sparse_joint_bp_arguments <- c("initial_centring", "initial_prior_override", "history_combine", "driver_step",
++                               "chromosome_effect")
+ 
+ # beyond_prior: the study's options stored in `settings`: those not at their
+ # default.
+@@ -815,8 +862,15 @@
+   # group 3 (NULL, the default, gives the groups as before).
+   # bp-C1: `settings$driver_step` (NULL without the option) replaces the
+   # dosage and curvature columns of its chromosomes by a step column.
++  # bp-C2: `settings$chromosome_effect` is stored only as "gain_loss"; the
++  # modal copy numbers are those of the domain's cells at the first time
++  # point (NULL, and not used, without the option).
++  mode <- if (identical(settings$chromosome_effect, "gain_loss")) {
++    sparse_joint_modal_copy(domain$karyotypes, domain$y0)
++  }
+   design <- sparse_joint_design(domain$karyotypes, centre, domain$major, settings$shell_power,
+-                                settings$driver_chromosomes, driver_step = settings$driver_step)
++                                settings$driver_chromosomes, driver_step = settings$driver_step,
++                                chromosome_effect = settings$chromosome_effect, mode = mode)
+   # bp-B4: `settings$initial_centring` is stored only as "none"; without it
+   # the prior is centred on the later frequency, as before.
+   initial <- sparse_joint_initial_prior_matrix(used, settings$initial_frequency, depth = colSums(domain$y),
+@@ -895,7 +949,9 @@
+        tmb_data = tmb_data, parameters = parameters, free_scale = free_scale, template = template,
+        map = map, random = random,
+        # bp-B7: which states have an overridden prior (for the fit's diagnostics).
+-       zeta_override = zeta_override)
++       zeta_override = zeta_override,
++       # bp-C2: the modal copy numbers of the design (NULL without the option).
++       mode = mode)
+ }
+ 
+ # The posterior of a fitted model, rebuilt from its stored settings and mode
+@@ -1268,6 +1324,16 @@
+ #'   the chromosome is also in `driver_chromosomes`. `trend$columns` names
+ #'   the columns. Not with `chromosome_effect = "gain_loss"`. Two time points
+ #'   only.
++#' @param chromosome_effect Study build only (beyond_prior, variant C2).
++#'   `"dosage_curvature"`, the default: the trend's dosage and curvature
++#'   terms about the population's mean karyotype. `"gain_loss"`: for each
++#'   chromosome a gain term `max(0, copy number - m)` and a loss term
++#'   `max(0, m - copy number)` in their place, `m` being the chromosome's
++#'   modal copy number among the domain's cells at the first time point
++#'   (`trend$mode`; the lowest of tied ones). The gain coefficients take the
++#'   dosage group and its scale (`trend$scales[["dosage"]]`), the loss
++#'   coefficients the curvature group and its scale. `trend$columns` names
++#'   the columns. Not with `driver_step`. Two time points only.
+ #'
+ #' @return An `karst_sparse_joint_fit` object. `summary` has one row per
+ #'   domain karyotype, with its counts (`count_t0`, `count_t1`, ..., one
+@@ -1330,7 +1396,8 @@
+                              initial_centring = c("later", "none"),  # beyond_prior: new arguments, last
+                              initial_prior_override = NULL,
+                              history_combine = c("choose", "average"),
+-                             driver_step = NULL) {
++                             driver_step = NULL,
++                             chromosome_effect = c("dosage_curvature", "gain_loss")) {
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1409,6 +1476,16 @@
+     driver_step <- sparse_joint_validate_driver_step(driver_step, ncol(parse_karyotypes(rownames(data$counts)[1L])))
+     bp_set <- c(bp_set, "driver_step")
+   }
++  # bp-C2: not with `driver_step`, which replaces the same two columns of its
++  # chromosomes.
++  chromosome_effect <- match.arg(chromosome_effect)
++  if (chromosome_effect != "dosage_curvature") {
++    bp_set <- c(bp_set, "chromosome_effect")
++    if (!is.null(driver_step)) {
++      stop("`driver_step` and `chromosome_effect = \"gain_loss\"` cannot be combined: both replace the dosage ",
++           "and curvature terms of the driver chromosome (study build).", call. = FALSE)
++    }
++  }
+   if (length(bp_set)) {
+     if (ncol(data$counts) != 2L || identical(getOption("karst.sparse_joint_template"), "series")) {
+       stop(sprintf("%s: implemented for two time points only (the two-time-point template; study build).",
+@@ -1666,6 +1743,7 @@
+   if (initial_centring != "later") settings$initial_centring <- initial_centring
+   if (!is.null(initial_prior_override)) settings$initial_prior_override <- initial_prior_override
+   if (!is.null(driver_step)) settings$driver_step <- driver_step
++  if (chromosome_effect != "dosage_curvature") settings$chromosome_effect <- chromosome_effect
+   # Only with more than two time points, so that two-time-point fits stay as they were.
+   if (ncol(data$counts) > 2L && series == "anchored") {
+     settings$intermediate <- intermediate
+@@ -1792,10 +1870,13 @@
+     }
+   }
+   if (!is.null(settings$intermediate_weight)) fit$diagnostics$intermediate_weight <- settings$intermediate_weight
+-  # bp-C1: what the columns of the design are, when it is not the default one.
+-  if (!is.null(settings$driver_step)) {
+-    fit$trend$columns <- sparse_joint_design_columns(ncol(domain$karyotypes), design$group, settings$driver_step)
++  # bp-C1, bp-C2: what the columns of the design are, when it is not the
++  # default one, and for "gain_loss" the modal copy numbers it is built on.
++  if (!is.null(settings$driver_step) || !is.null(settings$chromosome_effect)) {
++    fit$trend$columns <- sparse_joint_design_columns(ncol(domain$karyotypes), design$group, settings$driver_step,
++                                                     settings$chromosome_effect)
+   }
++  if (!is.null(problem$mode)) fit$trend$mode <- problem$mode
+   # bp-B7: how many karyotypes were listed and how many of them are states of
+   # the domain (only with the option).
+   if (!is.null(settings$initial_prior_override)) {
+@@ -1884,9 +1965,11 @@
+   if (length(outside)) {
+     trend <- object$trend
+     cn <- parse_karyotypes(labels[outside])
+-    # bp-C1: the design of the fit (`driver_step` is NULL without the option).
++    # bp-C1, bp-C2: the design of the fit (`driver_step`, `chromosome_effect`
++    # and `trend$mode` are NULL without the options).
+     design <- sparse_joint_design(cn, trend$centre, trend$major, trend$shell_power,
+-                                  driver_step = object$settings$driver_step)$design
++                                  driver_step = object$settings$driver_step,
++                                  chromosome_effect = object$settings$chromosome_effect, mode = trend$mode)$design
+     log_birth <- as.numeric(design %*% trend$coefficients)
+     log_birth_sd <- sqrt(rowSums((design %*% trend$covariance) * design) + trend$scales[["residual"]]^2)
+     left_out <- labels[outside] %in% object$dropped & !is.null(trend$observed_level)
+diff -ruN -x *.o -x *.so -x .DS_Store a/man/fit_sparse_joint.Rd b/man/fit_sparse_joint.Rd
+--- a/man/fit_sparse_joint.Rd
++++ b/man/fit_sparse_joint.Rd
+@@ -35,7 +35,8 @@
+   initial_centring = c("later", "none"),
+   initial_prior_override = NULL,
+   history_combine = c("choose", "average"),
+-  driver_step = NULL
++  driver_step = NULL,
++  chromosome_effect = c("dosage_curvature", "gain_loss")
+ )
+ }
+ \arguments{
+@@ -249,6 +250,17 @@
+ the chromosome is also in \code{driver_chromosomes}. \code{trend$columns} names
+ the columns. Not with \code{chromosome_effect = "gain_loss"}. Two time points
+ only.}
++
++\item{chromosome_effect}{Study build only (beyond_prior, variant C2).
++\code{"dosage_curvature"}, the default: the trend's dosage and curvature
++terms about the population's mean karyotype. \code{"gain_loss"}: for each
++chromosome a gain term \code{max(0, copy number - m)} and a loss term
++\code{max(0, m - copy number)} in their place, \code{m} being the chromosome's
++modal copy number among the domain's cells at the first time point
++(\code{trend$mode}; the lowest of tied ones). The gain coefficients take the
++dosage group and its scale (\code{trend$scales[["dosage"]]}), the loss
++coefficients the curvature group and its scale. \code{trend$columns} names
++the columns. Not with \code{driver_step}. Two time points only.}
+ }
+ \value{
+ An \code{karst_sparse_joint_fit} object. \code{summary} has one row per

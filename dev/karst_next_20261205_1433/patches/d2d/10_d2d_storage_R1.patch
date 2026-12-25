@@ -1,0 +1,61 @@
+--- a/R/ol1d.R
++++ b/R/ol1d.R
+@@ -75,6 +75,49 @@
+        sigma = fit$trend$scales[["residual"]])
+ }
+ 
++# Two independently rounded g - X b paths. Each row uses at most p
++# multiplications, p additions and one subtraction. Account for both paths
++# and for rounding the bound itself (D2d_storage_ruling). This check never
++# substitutes a recomputed value for a stored diagnostic.
++ol1d_storage_ok <- function(x, a, e) {
++  if (!is.list(x) || !is.list(a) || anyDuplicated(names(x)) || anyDuplicated(names(a)) ||
++      !all(c("labels","selected","X","g","b","sigma") %in% names(x)) ||
++      !all(c("e","selected","stat") %in% names(a))) return(FALSE)
++  n <- length(x$g)
++  p <- length(x$b)
++  sel <- x$selected
++  # Reject non-finite values, subnormals and unsupported floating-point ranges.
++  normal <- function(v) all(is.finite(v) & (v == 0 | abs(v) >= .Machine$double.xmin))
++  plain <- function(v) is.double(v) && is.null(attributes(v)) && normal(v)
++  if (!n || !p || .Machine$double.base != 2 || .Machine$double.digits != 53 ||
++      !is.character(x$labels) || length(x$labels) != n || anyNA(x$labels) ||
++      anyDuplicated(x$labels) || !is.logical(sel) || length(sel) != n || anyNA(sel) ||
++      !is.null(attributes(sel)) || !any(sel) || !identical(a$selected,sel) ||
++      !plain(x$g) || !plain(x$b) || !is.double(x$X) || is.object(x$X) ||
++      !identical(dim(x$X),c(n,p)) || !normal(x$X) ||
++      !plain(e) || length(e) != n || !identical(typeof(e),typeof(a$e)) ||
++      length(a$e) != n || !identical(attributes(e),attributes(a$e)) || !normal(a$e) ||
++      !plain(x$sigma) || length(x$sigma) != 1L || x$sigma <= 0 ||
++      !is.double(a$stat) || is.object(a$stat) || !identical(dim(a$stat),c(n,3L)) ||
++      any(!is.finite(a$stat)) || any(a$stat[sel,1L] <= 0)) return(FALSE)
++  v <- x$sigma^2
++  if (!normal(v) || v == 0 || !normal(1/v)) return(FALSE)
++  relative <- a$stat[sel,1L] * v
++  if (!normal(relative) || any(relative <= 0)) return(FALSE)
++  u <- .Machine$double.eps / 2
++  m <- 2*p + 1
++  if (!is.finite(m) || m*u >= 1) return(FALSE)
++  gamma <- m*u / (1 - m*u)
++  terms <- sweep(x$X, 2L, x$b, "*")
++  if (!normal(terms) || any(terms[,x$b != 0,drop=FALSE] == 0 &
++                            x$X[,x$b != 0,drop=FALSE] != 0)) return(FALSE)
++  magnitude <- abs(x$g) + rowSums(abs(terms))
++  budget <- 2 * gamma * magnitude * (1 + 4*gamma)
++  delta <- abs(a$e - e)
++  normal(magnitude) && normal(budget) && normal(delta) &&
++    !any(budget == 0 & magnitude != 0) && all(delta <= budget)
++}
++
+ ol1d_summary <- function(fit) {
+   x <- ol1d_locate(fit)
+   n <- length(x$g)
+@@ -84,7 +127,7 @@
+   sel <- x$selected
+   if (any(sel)) {
+     a <- fit$diagnostics$ol1d
+-    if (!identical(a$selected,sel) || !isTRUE(all.equal(e, a$e, tolerance = 1e-12)))
++    if (!ol1d_storage_ok(x, a, e))
+       stop("O-L1d diagnostics disagree with the stored mode.")
+     e <- a$e
+     q[sel] <- a$stat[sel,1]

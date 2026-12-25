@@ -1,0 +1,101 @@
+diff -ruN -x *.o -x *.so -x .DS_Store a/DESCRIPTION b/DESCRIPTION
+--- a/DESCRIPTION
++++ b/DESCRIPTION
+@@ -30,7 +30,10 @@
+     dev/karst_next_20261205_1433 (arguments residual_wide, residual_wide_sd,
+     neighbourhood_scale and parent_shift of fit_sparse_joint(); as_alfak()
+     with xval = FALSE for a fit with an oracle option); each default
+-    reproduces the fit without it.
++    reproduces the fit without it. Also the L2 patches of step D6 of
++    dev/karst_next_20261205_1433 (arguments chromosome_prior, chromosome_df
++    and chromosome_screen of fit_sparse_joint(); as_alfak() with xval =
++    FALSE for a fit with them); each default reproduces the fit without it.
+ URL: https://github.com/TaoLee0510/karst
+ BugReports: https://github.com/TaoLee0510/karst/issues
+ License: MIT + file LICENSE
+diff -ruN -x *.o -x *.so -x .DS_Store a/R/sparse-joint.R b/R/sparse-joint.R
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -208,7 +208,9 @@
+ # sparse_joint_problem(), sparse_joint_rebuild() and predict() read it there.
+ # Each patch adds its argument to this vector.
+ sparse_joint_bp_arguments <- c("initial_centring", "initial_prior_override", "residual_wide",
+-                               "neighbourhood_scale", "parent_shift")
++                               "neighbourhood_scale", "parent_shift",
++                               # kn-L2: the L2 forms of step D6 (patches/d5 of karst_next)
++                               "chromosome_prior", "chromosome_df", "chromosome_screen")
+ 
+ # beyond_prior: the study's options stored in `settings`: those not at their
+ # default.
+@@ -260,10 +262,70 @@
+ # abundance of the held-out states and rebuild the design without the groups;
+ # that has not been checked with any option and stays refused.
+ sparse_joint_kn_alfak_options <- c("driver_chromosomes", "initial_prior_override", "residual_wide",
+-                                   "neighbourhood_scale", "parent_shift")
++                                   "neighbourhood_scale", "parent_shift",
++                                   # kn-L2: neither L2 form changes the columns of the trend design
++                                   "chromosome_prior", "chromosome_df", "chromosome_screen")
+ sparse_joint_kn_alfak_allowed <- function(settings, xval) {
+   set <- c(if (!is.null(settings$driver_chromosomes)) "driver_chromosomes", sparse_joint_bp_set(settings))
+   identical(xval, FALSE) && all(set %in% sparse_joint_kn_alfak_options)
++}
++
++# kn-L2: the L2 forms of step D6 of dev/karst_next_20261205_1433 (one patch
++# per form in its patches/d5 folder; marks `kn-L2:` for the shared part,
++# `kn-L2T:` for the Student-t form and `kn-L2S:` for the screening form). They
++# follow the rules of the options above: arguments of fit_sparse_joint() whose
++# defaults reproduce the fit without them, stored in the fit's settings only
++# when set, named in `sparse_joint_bp_arguments` (two time points and the
++# two-time-point template only; refused with `initial_state = "auto"`, a free
++# balance level, fit_sparse_joint_rates() and alfak_compat()) and in
++# `sparse_joint_kn_alfak_options` (as_alfak() with `xval = FALSE`).
++#
++# kn-L2: the pair statistic (design/D5_L2.md section 3). `theta`: the mode of a
++# chromosome's pair (dosage, curvature coefficient); `Sigma`: its 2 x 2
++# posterior covariance; `prior`: the variances of the prior the pair has in
++# this fit; `null`: the variances of the prior it is tested against. In the
++# coordinates in which the fit's prior is the identity (h = diag(prior)^-1/2):
++# theta* = h theta, Sigma* = h Sigma h, D* = diag(null / prior). With (e, U) the
++# eigen decomposition of Sigma*, kappa_i = 1 - e_i is the share of the
++# information in direction i that comes from the data; the directions with
++# kappa_i >= `kappa_min` are kept (J), y = (U' theta*)_J and
++#   A = diag(kappa_J) (U' D* U)_JJ diag(kappa_J) + diag(kappa_J e_J),
++# `value` = y' A^-1 y (by Cholesky), `dof` = |J|. When the pair's likelihood
++# is N(m, V) and the pair a draw from N(0, diag(null)), `value` is
++# m' (diag(null) + V)^-1 m, chi-squared with `dof` degrees of freedom: a
++# prior-predictive check (Box 1980) within the Gaussian approximation of the
++# fit. With `prior` = `null` it is sum_J y_i^2 / kappa_i. No direction kept:
++# `value` 0, `dof` 0. A non-finite input, a variance that is not above 0 or a
++# failed Cholesky: `value` NA, `dof` 0. `kappa` (both directions, in the order
++# of eigen()) is returned for the record.
++sparse_joint_pair_statistic <- function(theta, Sigma, prior, null, kappa_min) {
++  none <- list(value = NA_real_, dof = 0L, kappa = c(NA_real_, NA_real_))
++  theta <- as.numeric(theta)
++  prior <- as.numeric(prior)
++  null <- as.numeric(null)
++  if (length(theta) != 2L || !is.numeric(Sigma) || length(Sigma) != 4L || length(prior) != 2L ||
++      length(null) != 2L || !is.numeric(kappa_min) || length(kappa_min) != 1L) return(none)
++  Sigma <- matrix(as.numeric(Sigma), 2L, 2L)
++  if (any(!is.finite(c(theta, Sigma, prior, null, kappa_min))) || any(prior <= 0) || any(null <= 0)) return(none)
++  h <- 1 / sqrt(prior)
++  theta_star <- h * theta
++  Sigma_star <- Sigma * outer(h, h)
++  D_star <- diag(null / prior, 2L)
++  decomposition <- eigen(Sigma_star, symmetric = TRUE)
++  e <- decomposition$values
++  U <- decomposition$vectors
++  kappa <- 1 - e
++  keep <- which(is.finite(kappa) & kappa >= kappa_min)
++  if (!length(keep)) return(list(value = 0, dof = 0L, kappa = kappa))
++  y <- as.numeric(crossprod(U, theta_star))[keep]
++  K <- diag(kappa[keep], length(keep))
++  A <- K %*% crossprod(U, D_star %*% U)[keep, keep, drop = FALSE] %*% K + diag(kappa[keep] * e[keep], length(keep))
++  R <- tryCatch(chol(A), error = function(err) NULL)
++  if (is.null(R)) return(none)
++  z <- backsolve(R, y, transpose = TRUE)
++  value <- sum(z^2)
++  if (!is.finite(value)) return(none)
++  list(value = value, dof = length(keep), kappa = kappa)
+ }
+ 
+ # Prior on the log expected count at the first timepoint. Seen then: the

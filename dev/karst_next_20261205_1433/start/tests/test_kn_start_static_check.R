@@ -1,0 +1,25 @@
+# test_kn_start_static_check.R -- the static check of the library finds what it should find (a negative control), and is clean on the library.
+#   Rscript start/tests/test_kn_start_static_check.R        (a second)
+here <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1L])
+study <- normalizePath(file.path(dirname(here), "..", ".."))
+chk_script <- file.path(study, "start", "tests", "kn_start_static_check.R")
+res <- logical(); say <- function(name, ok) { res[name] <<- isTRUE(ok); cat(if (isTRUE(ok)) "PASS " else "FAIL ", name, "\n", sep = "") }
+run <- function(f) { o <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"), c("--vanilla", shQuote(chk_script), shQuote(f)), stdout = TRUE, stderr = TRUE)); list(out = o, status = if (is.null(attr(o, "status"))) 0L else attr(o, "status")) }
+r <- run(file.path(study, "start", "kn_start_lib.R"))
+say("the real library is clean (exit 0)", r$status == 0L && any(grepl("STATIC CHECK: CLEAN", r$out)))
+tmp <- tempfile(fileext = ".R")
+plant <- function(code) { writeLines(code, tmp); run(tmp) }
+r <- plant(c("f <- function(x, truth) readRDS(x)", "g <- function(y) y$landscape"))
+say("a library with a function that reads a file and an argument called truth is refused", r$status == 1L && any(grepl("readRDS", r$out)) && any(grepl("truth", r$out)))
+r <- plant(c("f <- function(x) x$snapshots[[1]]"))
+say("a library that names a stored element (snapshots) is refused", r$status == 1L && any(grepl("snapshots", r$out)))
+r <- plant(c("f <- function(x) read.delim(\"results/table.tsv\")"))
+say("a library with a path-like string and a read function is refused", r$status == 1L && any(grepl("path-like strings\\s+FOUND", r$out)))
+r <- plant(c("f <- function(x) eval(parse(text = x))"))
+say("evaluation of text is refused", r$status == 1L && any(grepl("eval", r$out)))
+r <- plant(c("f <- function(x) set.seed(1)"))
+say("a random number call is refused (the method is deterministic)", r$status == 1L)
+r <- plant(c("f <- function(x, lam) exp(-lam * x)"))
+say("harmless code passes", r$status == 0L)
+unlink(tmp)
+if (!all(res)) quit(status = 1L); cat(sprintf("\n%d of %d checks pass\n", sum(res), length(res)))

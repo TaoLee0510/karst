@@ -1,0 +1,294 @@
+diff -ruN -x *.o -x *.so -x .DS_Store a/R/sparse-joint.R b/R/sparse-joint.R
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -1108,6 +1108,197 @@
+   list(problem = problem, solver = solver, objective = objective, tmb_data = tmb_data)
+ }
+ 
++# kn-L2S: `chromosome_screen` checked and in a fixed form (design/D5_L2.md
++# 5.1): a list with exactly two entries, `threshold` (one number above 0, Inf
++# allowed) and `max` (a whole number from 1 to `n_chr`, the chromosomes).
++sparse_joint_validate_chromosome_screen <- function(screen, n_chr) {
++  if (!is.list(screen) || length(screen) != 2L || is.null(names(screen)) ||
++      !setequal(names(screen), c("threshold", "max"))) {
++    stop(paste0("`chromosome_screen` must be NULL or list(threshold = <a number above 0, Inf allowed>, ",
++                "max = <a whole number from 1 to the number of chromosomes>) (study build)."), call. = FALSE)
++  }
++  threshold <- screen$threshold
++  if (!is.numeric(threshold) || length(threshold) != 1L || is.na(threshold) || threshold <= 0) {
++    stop("`chromosome_screen$threshold` must be one number above 0, Inf allowed (study build).", call. = FALSE)
++  }
++  most <- screen$max
++  if (!is.numeric(most) || length(most) != 1L || !is.finite(most) || most != round(most) || most < 1 || most > n_chr) {
++    stop(sprintf("`chromosome_screen$max` must be a whole number from 1 to %d, the chromosomes (study build).", n_chr),
++         call. = FALSE)
++  }
++  list(threshold = as.numeric(threshold), max = as.integer(most))
++}
++
++# kn-L2S: the pair of chromosome `chromosome` of a fit: its mode (dosage,
++# curvature coefficient) and the 2 x 2 block of the coefficients' posterior
++# covariance (columns 1 + c and 1 + n_chr + c of the trend design).
++sparse_joint_chromosome_pair <- function(fit, chromosome, n_chr) {
++  at <- c(1L + chromosome, 1L + n_chr + chromosome)
++  list(theta = unname(as.numeric(fit$trend$coefficients[at])),
++       Sigma = unname(as.matrix(fit$trend$covariance[at, at, drop = FALSE])))
++}
++
++# kn-L2S: the screen (design/D5_L2.md 5.1). `arguments`: every argument of the
++# call to fit_sparse_joint(), `counts` the prepared data; `screen`: the checked
++# `chromosome_screen`. fit(S, h) is fit_sparse_joint() with these arguments,
++# no `chromosome_screen`, `driver_chromosomes` = S sorted (NULL when S is
++# empty) and `history` = h; fit(S) keeps the caller's `history`.
++#   1. S = the caller's `driver_chromosomes` (none by default); F = fit(S). An
++#      error here is the error of the call.
++#   2. For stage = 1, ..., `max`:
++#      a. rank: for every chromosome j outside S, R_j = the pair statistic of F
++#         (sparse_joint_pair_statistic()) with `prior` = `null` = the squared
++#         dosage and curvature scales of F, `kappa_min` = 1e-4. Stop if F has
++#         a covariance that is not finite or no R_j is above 0;
++#      b. candidate: k = the chromosome with the largest R_j (ties: the
++#         lowest);
++#      c. test fit: G = fit(S + k, h), h = the history F kept when F was chosen
++#         among several (`diagnostics$history_profile`), else the caller's.
++#         An error is recorded and stops the screen;
++#      d. statistic: T = the pair statistic of k in G with `prior` = (s^2, s^2),
++#         s = G's "interaction" scale (1, the group of `driver_chromosomes`),
++#         `null` = the squared dosage and curvature scales of G,
++#         `kappa_min` = 0.5;
++#      e. eligible: G's smallest inner eigenvalue at least
++#         `sparse_joint_convergence_tolerance[["eigen"]]`, finite uncertainty,
++#         T finite and at least one degree of freedom;
++#      f. if eligible and T > `threshold`: F' = fit(S + k) (G itself when F was
++#         not chosen among several histories); an error of F' is recorded and
++#         stops the screen; else S = S + k, F = F', next stage. Otherwise stop.
++#   3. F is returned with `settings$chromosome_screen` (the checked list),
++#      `settings$driver_chromosomes` as fit(S) stores it, and
++#      `diagnostics$chromosome_screen`: `threshold`, `max`, `given` (the
++#      caller's set, never tested), `moved` (the chromosomes the screen moved),
++#      `chromosomes` (the final S), `stop` (why the screen ended), `constant`
++#      (K0c's constant, beside only) and `stages` (one row per stage reached).
++#      `diagnostics$seconds` is the time of the whole screen. Convergence
++#      warnings of the fits inside are muffled; the returned fit's is given.
++# Inside each fit nothing changes: each is a fit of the existing template.
++sparse_joint_chromosome_screen <- function(arguments, screen) {
++  started <- proc.time()[["elapsed"]]
++  n_chr <- ncol(parse_karyotypes(rownames(arguments$counts$counts)[1L]))
++  history <- arguments$history
++  given <- if (is.null(arguments$driver_chromosomes)) integer(0) else sort(as.integer(arguments$driver_chromosomes))
++  # Beside only (no rule uses it): the constant that a non-empty group 3 adds
++  # to the objective (its log scale is fixed at 0, not at the prior mean
++  # log 0.01): K0c's C = (log 0.01)^2 / (2 * 1.5^2) = 4.712798.
++  constant <- log(0.01)^2 / (2 * 1.5^2)
++  fit_at <- function(S, h) {
++    a <- arguments
++    a["chromosome_screen"] <- list(NULL)
++    a["driver_chromosomes"] <- list(if (length(S)) sort(as.integer(S)) else NULL)
++    a["history"] <- list(h)
++    withCallingHandlers(do.call(fit_sparse_joint, a),
++                        karst_convergence_warning = function(w) invokeRestart("muffleWarning"))
++  }
++  stage_row <- function(stage, S) {
++    data.frame(stage = stage, S_before = paste(S, collapse = ","), chromosome = NA_integer_, R = NA_real_,
++               R1 = NA_real_, chromosome1 = NA_integer_, R2 = NA_real_, chromosome2 = NA_integer_,
++               R3 = NA_real_, chromosome3 = NA_integer_, history = NA_real_, status = NA_character_,
++               message = NA_character_, convergence = NA_integer_, min_eigen = NA_real_, kappa1 = NA_real_,
++               kappa2 = NA_real_, dof = NA_integer_, T = NA_real_, eligible = FALSE, moved = FALSE,
++               refit_status = NA_character_, refit_message = NA_character_, seconds = NA_real_,
++               V_F = NA_real_, V_G = NA_real_, constant = constant, G_k0c = NA_real_, stringsAsFactors = FALSE)
++  }
++  S <- given
++  current <- fit_at(S, history)
++  rows <- list()
++  stop_reason <- "the largest number of stages was reached"
++  for (stage in seq_len(screen$max)) {
++    stage_started <- proc.time()[["elapsed"]]
++    outside <- setdiff(seq_len(n_chr), S)
++    if (!length(outside)) {
++      stop_reason <- "no chromosome outside the set"
++      break
++    }
++    if (!all(is.finite(current$trend$covariance))) {
++      stop_reason <- "the current fit has no finite covariance"
++      break
++    }
++    sigma2 <- unname(current$trend$scales[c("dosage", "curvature")])^2
++    rank <- vapply(outside, function(j) {
++      p <- sparse_joint_chromosome_pair(current, j, n_chr)
++      sparse_joint_pair_statistic(p$theta, p$Sigma, sigma2, sigma2, 1e-4)$value
++    }, numeric(1))
++    if (!any(is.finite(rank) & rank > 0)) {
++      stop_reason <- "no ranking statistic above 0"
++      break
++    }
++    ordered <- ifelse(is.finite(rank), rank, -Inf)
++    k <- outside[[which.max(ordered)]]
++    top <- order(-ordered, outside)[seq_len(min(3L, length(outside)))]
++    h <- if (!is.null(current$diagnostics$history_profile)) current$diagnostics$history else history
++    row <- stage_row(stage, S)
++    row$chromosome <- k
++    row$R <- rank[[which.max(ordered)]]
++    for (i in seq_along(top)) {
++      row[[paste0("R", i)]] <- rank[[top[[i]]]]
++      row[[paste0("chromosome", i)]] <- outside[[top[[i]]]]
++    }
++    row$history <- if (is.null(h)) NA_real_ else as.numeric(h)[[1L]]
++    row$V_F <- as.numeric(current$diagnostics$posterior_objective)
++    test <- tryCatch(fit_at(c(S, k), h), error = function(e) e)
++    if (inherits(test, "error")) {
++      row$status <- "error"
++      row$message <- conditionMessage(test)
++      row$seconds <- proc.time()[["elapsed"]] - stage_started
++      rows[[length(rows) + 1L]] <- row
++      stop_reason <- "the test fit failed"
++      break
++    }
++    row$status <- "ok"
++    row$message <- ""
++    row$history <- as.numeric(test$diagnostics$history)[[1L]]
++    row$convergence <- as.integer(test$diagnostics$convergence)
++    row$min_eigen <- as.numeric(test$diagnostics$optimisation$min_eigen)
++    row$V_G <- as.numeric(test$diagnostics$posterior_objective)
++    row$G_k0c <- row$V_F - row$V_G + if (length(S)) 0 else constant
++    slab <- test$trend$scales[["interaction"]]^2
++    p <- sparse_joint_chromosome_pair(test, k, n_chr)
++    statistic <- sparse_joint_pair_statistic(p$theta, p$Sigma, c(slab, slab),
++                                             unname(test$trend$scales[c("dosage", "curvature")])^2, 0.5)
++    row$kappa1 <- statistic$kappa[[1L]]
++    row$kappa2 <- statistic$kappa[[2L]]
++    row$dof <- as.integer(statistic$dof)
++    row$T <- statistic$value
++    row$eligible <- isTRUE(test$diagnostics$optimisation$min_eigen >= sparse_joint_convergence_tolerance[["eigen"]]) &&
++      isTRUE(test$diagnostics$finite_uncertainty) && is.finite(statistic$value) && statistic$dof >= 1L
++    if (!(row$eligible && statistic$value > screen$threshold)) {
++      row$seconds <- proc.time()[["elapsed"]] - stage_started
++      rows[[length(rows) + 1L]] <- row
++      stop_reason <- if (row$eligible) "the statistic is not above the threshold" else "the test fit is not eligible"
++      break
++    }
++    if (is.null(current$diagnostics$history_profile)) {
++      refit <- test
++      row$refit_status <- "the test fit"
++    } else {
++      refit <- tryCatch(fit_at(c(S, k), history), error = function(e) e)
++      row$refit_status <- if (inherits(refit, "error")) "error" else "ok"
++      if (inherits(refit, "error")) row$refit_message <- conditionMessage(refit)
++    }
++    row$seconds <- proc.time()[["elapsed"]] - stage_started
++    if (inherits(refit, "error")) {
++      rows[[length(rows) + 1L]] <- row
++      stop_reason <- "the refit failed"
++      break
++    }
++    row$moved <- TRUE
++    rows[[length(rows) + 1L]] <- row
++    S <- sort(c(S, k))
++    current <- refit
++  }
++  stages <- if (length(rows)) do.call(rbind, rows) else stage_row(1L, given)[0L, , drop = FALSE]
++  rownames(stages) <- NULL
++  current$settings$chromosome_screen <- screen
++  current$diagnostics$chromosome_screen <- list(
++    threshold = screen$threshold, max = screen$max, given = given, moved = sort(setdiff(S, given)),
++    chromosomes = S, stop = stop_reason, constant = constant, stages = stages)
++  current$diagnostics$seconds <- proc.time()[["elapsed"]] - started
++  sparse_joint_convergence_warning(current$diagnostics$optimisation)
++  current
++}
++
+ #' Fit the sparse joint count model
+ #'
+ #' Fits fitness to sparse karyotype counts of one population at two or more
+@@ -1436,6 +1627,17 @@
+ #' @param chromosome_df Study build only (form L2-T). The degrees of freedom
+ #'   of that prior, one finite number above 2; required with `"student"`,
+ #'   refused otherwise.
++#' @param chromosome_screen Study build only (karst_next step D6, form L2-S).
++#'   `NULL`, the default, or `list(threshold = <a number above 0, Inf
++#'   allowed>, max = <a whole number from 1 to the number of chromosomes>)`.
++#'   Up to `max` times, the chromosome outside `driver_chromosomes` whose pair
++#'   (dosage, curvature coefficient) the shared scales explain worst is
++#'   refitted in the group of `driver_chromosomes`; when the pair's statistic
++#'   in that refit is above `threshold` it is moved there. The fit returned is
++#'   the fit with the final set as `driver_chromosomes`
++#'   (`diagnostics$chromosome_screen`). The caller's `driver_chromosomes` is the
++#'   starting set and is never tested. Not with `chromosome_prior =
++#'   "student"`. Two time points only.
+ #'
+ #' @return An `karst_sparse_joint_fit` object. `summary` has one row per
+ #'   domain karyotype, with its counts (`count_t0`, `count_t1`, ..., one
+@@ -1502,7 +1704,8 @@
+                              neighbourhood_scale = NULL,
+                              parent_shift = NULL,
+                              chromosome_prior = c("normal", "student"),  # kn-L2: new arguments, last
+-                             chromosome_df = NULL) {
++                             chromosome_df = NULL,
++                             chromosome_screen = NULL) {
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1597,6 +1800,17 @@
+   } else if (!is.null(chromosome_df)) {
+     stop("`chromosome_df` is read only with `chromosome_prior = \"student\"` (study build).", call. = FALSE)
+   }
++  # kn-L2S: checked (sparse_joint_validate_chromosome_screen()); not together
++  # with the Student-t form.
++  if (!is.null(chromosome_screen)) {
++    chromosome_screen <- sparse_joint_validate_chromosome_screen(chromosome_screen,
++                                                                 ncol(parse_karyotypes(rownames(data$counts)[1L])))
++    if (chromosome_prior != "normal") {
++      stop("`chromosome_screen` and `chromosome_prior = \"student\"` cannot be set together (study build).",
++           call. = FALSE)
++    }
++    bp_set <- c(bp_set, "chromosome_screen")
++  }
+   if (length(bp_set)) {
+     if (ncol(data$counts) != 2L || identical(getOption("karst.sparse_joint_template"), "series")) {
+       stop(sprintf("%s: implemented for two time points only (the two-time-point template; study build).",
+@@ -1606,6 +1820,14 @@
+       stop(sprintf(paste0("%s: not available with `initial_state = \"auto\"` or `balance_level = \"free\"` ",
+                           "(study build; not checked)."), sparse_joint_bp_quote(bp_set)), call. = FALSE)
+     }
++  }
++  # kn-L2S: the screen (sparse_joint_chromosome_screen()), once, after the
++  # guards above. It makes its fits by calling this function again with every
++  # argument of the call and no `chromosome_screen`: they do not screen.
++  if (!is.null(chromosome_screen)) {
++    arguments <- mget(names(formals(sys.function())), envir = environment())
++    arguments$counts <- data
++    return(sparse_joint_chromosome_screen(arguments, chromosome_screen))
+   }
+   # The choice has been checked on two time points only (and the level is
+   # implemented in the two-time-point template, which an internal option can
+diff -ruN -x *.o -x *.so -x .DS_Store a/man/fit_sparse_joint.Rd b/man/fit_sparse_joint.Rd
+--- a/man/fit_sparse_joint.Rd
++++ b/man/fit_sparse_joint.Rd
+@@ -39,7 +39,8 @@
+   neighbourhood_scale = NULL,
+   parent_shift = NULL,
+   chromosome_prior = c("normal", "student"),
+-  chromosome_df = NULL
++  chromosome_df = NULL,
++  chromosome_screen = NULL
+ )
+ }
+ \arguments{
+@@ -288,6 +289,18 @@
+ \item{chromosome_df}{Study build only (form L2-T). The degrees of freedom
+ of that prior, one finite number above 2; required with \code{"student"},
+ refused otherwise.}
++
++\item{chromosome_screen}{Study build only (karst_next step D6, form L2-S).
++\code{NULL}, the default, or \code{list(threshold = <a number above 0, Inf
++allowed>, max = <a whole number from 1 to the number of chromosomes>)}.
++Up to \code{max} times, the chromosome outside \code{driver_chromosomes} whose pair
++(dosage, curvature coefficient) the shared scales explain worst is
++refitted in the group of \code{driver_chromosomes}; when the pair's statistic
++in that refit is above \code{threshold} it is moved there. The fit returned is
++the fit with the final set as \code{driver_chromosomes}
++(\code{diagnostics$chromosome_screen}). The caller's \code{driver_chromosomes} is the
++starting set and is never tested. Not with \code{chromosome_prior =
++"student"}. Two time points only.}
+ }
+ \value{
+ An \code{karst_sparse_joint_fit} object. \code{summary} has one row per

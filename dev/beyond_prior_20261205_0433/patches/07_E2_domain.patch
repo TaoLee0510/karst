@@ -1,0 +1,196 @@
+diff -ruN -x *.o -x *.so -x .DS_Store a/R/sparse-joint.R b/R/sparse-joint.R
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -22,6 +22,18 @@
+   out[!duplicated(format_karyotypes(out)), , drop = FALSE]
+ }
+ 
++# bp-E2: the labels of the domain of the majors `major_labels`: the majors
++# first, then their one-step neighbours as before; with `steps` 2 (the option
++# `domain = "two_step"`) then the one-step neighbours of all of these that are
++# not yet in it, which are the karyotypes two steps from the nearest major.
++sparse_joint_domain_labels <- function(major_labels, min_cn, max_cn, steps = 1L) {
++  labels <- union(major_labels, format_karyotypes(one_step_neighbours(parse_karyotypes(major_labels), min_cn, max_cn)))
++  if (steps >= 2L) {
++    labels <- union(labels, format_karyotypes(one_step_neighbours(parse_karyotypes(labels), min_cn, max_cn)))
++  }
++  labels
++}
++
+ # Major karyotypes anchor the domain: at least `major_frequency` of the cells at any
+ # time point and at least `major_count` cells over all time points. The share adapts the rule to depth:
+ # one cell in 3000 may be a member of the mutational cloud around a clone.
+@@ -32,8 +44,10 @@
+ # by construction and every unobserved neighbour would look strongly unfit.
+ # Without any such karyotype the most abundant ones are used. If the domain
+ # would exceed `max_states`, the share is raised to the lowest value that fits.
++# bp-E2: the size compared with `max_states` is that of the domain that would
++# be fitted (sparse_joint_domain_labels(): with `steps` 2 the two-step domain).
+ sparse_joint_major <- function(counts, major_frequency, major_count = 3, max_states = Inf,
+-                               min_cn = 1L, max_cn = 8L) {
++                               min_cn = 1L, max_cn = 8L, steps = 1L) {
+   share <- do.call(pmax, lapply(seq_len(ncol(counts)), function(k) counts[, k] / sum(counts[, k])))
+   total <- rowSums(counts)
+   labels <- rownames(counts)
+@@ -42,7 +56,7 @@
+   tiers <- sort(unique(share[eligible]))
+   domain_size <- function(threshold) {
+     major <- labels[eligible & share >= threshold]
+-    length(union(major, format_karyotypes(one_step_neighbours(parse_karyotypes(major), min_cn, max_cn))))
++    length(sparse_joint_domain_labels(major, min_cn, max_cn, steps))
+   }
+   tier <- 1L
+   while (tier < length(tiers) && domain_size(tiers[tier]) > max_states) tier <- tier + 1L
+@@ -61,14 +75,18 @@
+ # Domain: the major karyotypes, listed first, and every one-step neighbour of
+ # one. Observed karyotypes outside it are left out with their cells. `y` has
+ # one column per timepoint; `y0` and `y1` are its first two.
++#
++# bp-E2: with `steps` 2 the domain also holds the karyotypes two steps from
++# the nearest major, listed after the one-step neighbours. Only the
++# two-time-point fit passes it; every other caller gets the domain as before.
+ sparse_joint_domain <- function(counts, major_frequency, major_count, max_states, min_cn, max_cn,
+-                                major_columns = NULL) {
++                                major_columns = NULL, steps = 1L) {
+   observed <- rownames(counts)
+   # `major_columns`: the time points the majors are chosen from (all by default).
+   from <- if (is.null(major_columns)) counts else counts[, major_columns, drop = FALSE]
+-  major_labels <- sparse_joint_major(from, major_frequency, major_count, max_states, min_cn, max_cn)
++  major_labels <- sparse_joint_major(from, major_frequency, major_count, max_states, min_cn, max_cn, steps)
+   major <- parse_karyotypes(major_labels)
+-  labels <- union(major_labels, format_karyotypes(one_step_neighbours(major, min_cn, max_cn)))
++  labels <- sparse_joint_domain_labels(major_labels, min_cn, max_cn, steps)
+   in_data <- match(labels, observed)
+   y <- matrix(0, length(labels), ncol(counts))
+   y[!is.na(in_data), ] <- counts[in_data[!is.na(in_data)], , drop = FALSE]
+@@ -141,9 +159,11 @@
+ 
+ # Coverage of a dataset's domain; an error if a timepoint in `required` (all by
+ # default) has no cell in it.
++# bp-E2: `steps` as in sparse_joint_domain().
+ sparse_joint_check_coverage <- function(counts, major_frequency, major_count, max_states, min_cn, max_cn,
+-                                        major_columns = NULL, required = NULL) {
+-  domain <- sparse_joint_domain(counts, major_frequency, major_count, max_states, min_cn, max_cn, major_columns)
++                                        major_columns = NULL, required = NULL, steps = 1L) {
++  domain <- sparse_joint_domain(counts, major_frequency, major_count, max_states, min_cn, max_cn, major_columns,
++                                steps = steps)
+   coverage <- sparse_joint_domain_coverage(counts, domain, major_frequency, major_count)
+   if (is.null(required)) required <- seq_len(nrow(coverage))
+   if (any(coverage$cells_in_domain[required] <= 0)) {
+@@ -320,7 +340,7 @@
+ # sparse_joint_problem(), sparse_joint_rebuild() and predict() read it there.
+ # Each patch adds its argument to this vector.
+ sparse_joint_bp_arguments <- c("initial_centring", "initial_prior_override", "history_combine", "driver_step",
+-                               "chromosome_effect")
++                               "chromosome_effect", "domain")
+ 
+ # beyond_prior: the study's options stored in `settings`: those not at their
+ # default.
+@@ -848,9 +868,11 @@
+   }
+   if (template == "pairwise") return(sparse_joint_pairwise_problem(data, settings))
+   if (template == "state_space") return(sparse_joint_state_space_problem(data, settings))
++  # bp-E2: `settings$domain` is stored only as "two_step".
+   domain <- sparse_joint_domain(data$counts, settings$major_frequency, settings$major_count, settings$max_states,
+                                 as.integer(settings$min_cn), as.integer(settings$max_cn),
+-                                sparse_joint_major_columns(data, settings))
++                                sparse_joint_major_columns(data, settings),
++                                steps = if (identical(settings$domain, "two_step")) 2L else 1L)
+   n <- length(domain$labels)
+   kernel <- sparse_division_kernel(domain$karyotypes, data$beta)
+   # The counts the likelihood uses: with `intermediate = "majors"`, the
+@@ -1334,6 +1356,14 @@
+ #'   dosage group and its scale (`trend$scales[["dosage"]]`), the loss
+ #'   coefficients the curvature group and its scale. `trend$columns` names
+ #'   the columns. Not with `driver_step`. Two time points only.
++#' @param domain Study build only (beyond_prior, variant E2). `"neighbours"`,
++#'   the default: the domain is the majors and their one-step neighbours.
++#'   `"two_step"`: also the karyotypes two steps from the nearest major.
++#'   `max_states` applies to that domain as it does to the default one: the
++#'   share required of a major is raised until the domain fits. A state two
++#'   steps away is not next to a major, so it has no balance prior: its
++#'   initial abundance has the prior of its kind (seen at the first time
++#'   point, seen only later, never seen). Two time points only.
+ #'
+ #' @return An `karst_sparse_joint_fit` object. `summary` has one row per
+ #'   domain karyotype, with its counts (`count_t0`, `count_t1`, ..., one
+@@ -1397,7 +1427,8 @@
+                              initial_prior_override = NULL,
+                              history_combine = c("choose", "average"),
+                              driver_step = NULL,
+-                             chromosome_effect = c("dosage_curvature", "gain_loss")) {
++                             chromosome_effect = c("dosage_curvature", "gain_loss"),
++                             domain = c("neighbours", "two_step")) {
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1486,6 +1517,10 @@
+            "and curvature terms of the driver chromosome (study build).", call. = FALSE)
+     }
+   }
++  # bp-E2: the argument `domain` is the option (a word) down to the settings
++  # of a single fit; after them the name is reused for the domain itself.
++  domain <- match.arg(domain)
++  if (domain != "neighbours") bp_set <- c(bp_set, "domain")
+   if (length(bp_set)) {
+     if (ncol(data$counts) != 2L || identical(getOption("karst.sparse_joint_template"), "series")) {
+       stop(sprintf("%s: implemented for two time points only (the two-time-point template; study build).",
+@@ -1579,10 +1614,12 @@
+                                                    as.integer(min_cn), as.integer(max_cn))
+     }
+   } else {
++    # bp-E2: the coverage is that of the domain the fit will use.
+     coverage <- sparse_joint_check_coverage(counts, major_frequency, major_count, max_states,
+                                             as.integer(min_cn), as.integer(max_cn),
+                                             sparse_joint_major_columns(data, list(intermediate = intermediate)),
+-                                            required = c(1L, n_input))
++                                            required = c(1L, n_input),
++                                            steps = if (domain == "two_step") 2L else 1L)
+     # Anchored: a time point in between with no cell on the states it counts for
+     # is left out (see sparse_joint_uncounted_samples()), and the rest fitted.
+     left_out <- sparse_joint_uncounted_samples(coverage, intermediate)
+@@ -1744,6 +1781,7 @@
+   if (!is.null(initial_prior_override)) settings$initial_prior_override <- initial_prior_override
+   if (!is.null(driver_step)) settings$driver_step <- driver_step
+   if (chromosome_effect != "dosage_curvature") settings$chromosome_effect <- chromosome_effect
++  if (domain != "neighbours") settings$domain <- domain
+   # Only with more than two time points, so that two-time-point fits stay as they were.
+   if (ncol(data$counts) > 2L && series == "anchored") {
+     settings$intermediate <- intermediate
+@@ -1758,6 +1796,7 @@
+   # gives the same fit.
+   if (identical(getOption("karst.sparse_joint_template"), "series")) settings$template <- "series"
+   problem <- sparse_joint_problem(data, settings)
++  # bp-E2: from here on `domain` is the domain, no longer the option.
+   domain <- problem$domain
+   n <- length(domain$labels)
+   kernel <- problem$kernel
+diff -ruN -x *.o -x *.so -x .DS_Store a/man/fit_sparse_joint.Rd b/man/fit_sparse_joint.Rd
+--- a/man/fit_sparse_joint.Rd
++++ b/man/fit_sparse_joint.Rd
+@@ -36,7 +36,8 @@
+   initial_prior_override = NULL,
+   history_combine = c("choose", "average"),
+   driver_step = NULL,
+-  chromosome_effect = c("dosage_curvature", "gain_loss")
++  chromosome_effect = c("dosage_curvature", "gain_loss"),
++  domain = c("neighbours", "two_step")
+ )
+ }
+ \arguments{
+@@ -261,6 +262,15 @@
+ dosage group and its scale (\code{trend$scales[["dosage"]]}), the loss
+ coefficients the curvature group and its scale. \code{trend$columns} names
+ the columns. Not with \code{driver_step}. Two time points only.}
++
++\item{domain}{Study build only (beyond_prior, variant E2). \code{"neighbours"},
++the default: the domain is the majors and their one-step neighbours.
++\code{"two_step"}: also the karyotypes two steps from the nearest major.
++\code{max_states} applies to that domain as it does to the default one: the
++share required of a major is raised until the domain fits. A state two
++steps away is not next to a major, so it has no balance prior: its
++initial abundance has the prior of its kind (seen at the first time
++point, seen only later, never seen). Two time points only.}
+ }
+ \value{
+ An \code{karst_sparse_joint_fit} object. \code{summary} has one row per

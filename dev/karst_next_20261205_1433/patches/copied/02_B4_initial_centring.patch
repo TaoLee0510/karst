@@ -1,0 +1,115 @@
+diff -ruN -x *.o -x *.so -x .DS_Store a/R/sparse-joint.R b/R/sparse-joint.R
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -207,7 +207,7 @@
+ # settings, and only then, so that other fits stay as they were;
+ # sparse_joint_problem(), sparse_joint_rebuild() and predict() read it there.
+ # Each patch adds its argument to this vector.
+-sparse_joint_bp_arguments <- character(0)
++sparse_joint_bp_arguments <- c("initial_centring")
+ 
+ # beyond_prior: the study's options stored in `settings`: those not at their
+ # default.
+@@ -243,12 +243,20 @@
+   sparse_joint_initial_prior_matrix(cbind(y0, y1), initial_frequency)
+ }
+ 
+-sparse_joint_initial_prior_matrix <- function(y, initial_frequency, depth = colSums(y)) {
++# bp-B4: `centring` "later" is the prior as described. With "none" a karyotype
++# seen only later gets the prior of one seen at no time point: the later time
++# points are not looked at, so its mean is log(depth[1]) + initial_frequency[1]
++# and its sd initial_frequency[2] (which it had already). A karyotype seen at
++# the first time point is not affected. Only the two-time-point problem passes
++# `centring` (sparse_joint_problem()); every other caller gets "later".
++sparse_joint_initial_prior_matrix <- function(y, initial_frequency, depth = colSums(y), centring = "later") {
+   y0 <- y[, 1L]
+   seen_first <- y0 > 0
+   mean <- rep(log(depth[[1L]]) + initial_frequency[[1L]], length(y0))
+   # Latest timepoint first, so that the earliest one seen is written last.
+-  for (k in rev(seq_len(ncol(y))[-1L])) {
++  # bp-B4: no later time point with `centring = "none"`.
++  later <- if (identical(centring, "none")) integer(0) else rev(seq_len(ncol(y))[-1L])
++  for (k in later) {
+     yk <- y[, k]
+     mean <- ifelse(yk > 0, log(pmax(yk, 1) * depth[[1L]] / depth[[k]]), mean)
+   }
+@@ -654,7 +662,11 @@
+   # group 3 (NULL, the default, gives the groups as before).
+   design <- sparse_joint_design(domain$karyotypes, centre, domain$major, settings$shell_power,
+                                 settings$driver_chromosomes)
+-  initial <- sparse_joint_initial_prior_matrix(used, settings$initial_frequency, depth = colSums(domain$y))
++  # bp-B4: `settings$initial_centring` is stored only as "none"; without it
++  # the prior is centred on the later frequency, as before.
++  initial <- sparse_joint_initial_prior_matrix(used, settings$initial_frequency, depth = colSums(domain$y),
++                                               centring = if (is.null(settings$initial_centring)) "later" else
++                                                 settings$initial_centring)
+   counts_data <- if (template == "pair") {
+     list(model = "sparse_joint", y0 = domain$y0, y1 = domain$y1, dt = data$dt)
+   } else {
+@@ -1051,6 +1063,11 @@
+ #'   time points only (the two-time-point template); with more time points,
+ #'   or in [fit_sparse_joint_rates()], [as_alfak()] and [alfak_compat()], it
+ #'   is an error. The indices are kept, sorted, in `settings$driver_chromosomes`.
++#' @param initial_centring Study build only (beyond_prior, variant B4).
++#'   `"later"`, the default: a karyotype seen only at the later time point has
++#'   its initial abundance centred on its later frequency, as described under
++#'   `initial_frequency`. `"none"`: it gets the prior of a karyotype seen at
++#'   no time point (`initial_frequency`). Two time points only.
+ #'
+ #' @return An `karst_sparse_joint_fit` object. `summary` has one row per
+ #'   domain karyotype, with its counts (`count_t0`, `count_t1`, ..., one
+@@ -1109,7 +1126,8 @@
+                              series = c("anchored", "pairwise", "state_space"),
+                              intermediate = c("majors", "all"),
+                              intermediate_weight = NULL,
+-                             driver_chromosomes = NULL) {  # driver_known: new argument, last
++                             driver_chromosomes = NULL,  # driver_known: new argument
++                             initial_centring = c("later", "none")) {  # beyond_prior: new arguments, last
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1165,6 +1183,9 @@
+   # free balance level). With every option at its default `bp_set` stays
+   # empty and nothing is refused.
+   bp_set <- character(0)
++  # bp-B4
++  initial_centring <- match.arg(initial_centring)
++  if (initial_centring != "later") bp_set <- c(bp_set, "initial_centring")
+   if (length(bp_set)) {
+     if (ncol(data$counts) != 2L || identical(getOption("karst.sparse_joint_template"), "series")) {
+       stop(sprintf("%s: implemented for two time points only (the two-time-point template; study build).",
+@@ -1403,6 +1424,7 @@
+   if (!is.null(driver_chromosomes)) settings$driver_chromosomes <- driver_chromosomes
+   # beyond_prior: the study's options, each stored only when it is not at its
+   # default, so that other fits stay as they were (one line per patch).
++  if (initial_centring != "later") settings$initial_centring <- initial_centring
+   # Only with more than two time points, so that two-time-point fits stay as they were.
+   if (ncol(data$counts) > 2L && series == "anchored") {
+     settings$intermediate <- intermediate
+diff -ruN -x *.o -x *.so -x .DS_Store a/man/fit_sparse_joint.Rd b/man/fit_sparse_joint.Rd
+--- a/man/fit_sparse_joint.Rd
++++ b/man/fit_sparse_joint.Rd
+@@ -31,7 +31,8 @@
+   series = c("anchored", "pairwise", "state_space"),
+   intermediate = c("majors", "all"),
+   intermediate_weight = NULL,
+-  driver_chromosomes = NULL
++  driver_chromosomes = NULL,
++  initial_centring = c("later", "none")
+ )
+ }
+ \arguments{
+@@ -210,6 +211,13 @@
+ time points only (the two-time-point template); with more time points,
+ or in \code{\link[=fit_sparse_joint_rates]{fit_sparse_joint_rates()}}, \code{\link[=as_alfak]{as_alfak()}} and \code{\link[=alfak_compat]{alfak_compat()}}, it
+ is an error. The indices are kept, sorted, in \code{settings$driver_chromosomes}.}
++
++% beyond_prior: the items below and their usage lines were added by hand (roxygen2 was not run).
++\item{initial_centring}{Study build only (beyond_prior, variant B4).
++\code{"later"}, the default: a karyotype seen only at the later time point has
++its initial abundance centred on its later frequency, as described under
++\code{initial_frequency}. \code{"none"}: it gets the prior of a karyotype seen at
++no time point (\code{initial_frequency}). Two time points only.}
+ }
+ \value{
+ An \code{karst_sparse_joint_fit} object. \code{summary} has one row per

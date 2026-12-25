@@ -1,0 +1,269 @@
+--- a/src/abm_core.cpp
++++ b/src/abm_core.cpp
+@@ -31,6 +31,16 @@
+ 
+ typedef std::unordered_map<std::vector<int>, long long, VectorHasher> PopulationMap;
+ typedef std::unordered_map<std::vector<int>, double, VectorHasher> FitnessMap;
++// karst_next speed patch: the population with each clone's fitness kept after
++// its first evaluation (fitness is a fixed function of the karyotype). Same
++// key, hasher and sequence of insertions and erasures as PopulationMap, hence
++// the same iteration order.
++struct CloneState {
++  long long n = 0;
++  double fitness = 0.0;
++  bool known = false;
++};
++typedef std::unordered_map<std::vector<int>, CloneState, VectorHasher> CloneMap;
+ 
+ // --- Helper Function Definitions ---
+ // Parse "1.2.3..." string to vector<int>
+@@ -227,6 +237,33 @@
+   if (d1_valid) result.first = daughter1_cn;
+   if (d2_valid) result.second = daughter2_cn;
+   return result;
++}
++
++// karst_next speed patch: a population as a named numeric vector, in the map's
++// iteration order, built in one pass. The original grew both vectors with
++// Rcpp's push_back(), which copies the whole vector for every clone, so a
++// snapshot cost (clones)^2. No random number is drawn here.
++inline long long clone_count(const CloneState& v) { return v.n; }
++template <typename Map>
++Rcpp::NumericVector population_record(const Map& population) {
++  const R_xlen_t n = static_cast<R_xlen_t>(population.size());
++  Rcpp::NumericVector counts(n);
++  if (n == 0) return counts;
++  Rcpp::CharacterVector names(n);
++  R_xlen_t i = 0;
++  std::string label;
++  for (const auto& entry : population) {
++    label.clear();
++    for (std::size_t c = 0; c < entry.first.size(); ++c) {
++      if (c) label.push_back('.');
++      label += std::to_string(entry.first[c]);
++    }
++    counts[i] = static_cast<double>(clone_count(entry.second));
++    SET_STRING_ELT(names, i, Rf_mkChar(label.c_str()));
++    ++i;
++  }
++  counts.names() = names;
++  return counts;
+ }
+ 
+ // [[Rcpp::export]]
+@@ -256,7 +293,7 @@
+   const std::vector<double> beta_chr_vec(beta_chr.begin(), beta_chr.end());
+   const bool use_beta_chr = !beta_chr_vec.empty();
+   std::vector<double> pass_step, pass_before, pass_after;
+-  PopulationMap population;
++  CloneMap population;
+   FitnessMap fitness_map; 
+   std::mt19937 rng_engine;
+   if (seed == -1) {
+@@ -320,9 +357,9 @@
+     
+     if(!cn.empty()) {
+       if(count_r >= 0) {
+-        population[cn] = static_cast<long long>(std::round(count_r));
++        population[cn].n = static_cast<long long>(std::round(count_r));
+       } else {
+-        population[cn] = 0LL;
++        population[cn].n = 0LL;
+       }
+     } 
+   }
+@@ -366,14 +403,14 @@
+     Rcpp::NumericVector counts_r_init;
+     Rcpp::CharacterVector names_r_init;
+     long long initial_total = 0;
+-    PopulationMap cleaned_initial_population; // To store valid initial types
++    CloneMap cleaned_initial_population; // To store valid initial types
+     
+     for(const auto& pair : population) {
+       if (use_open || fitness_map.count(pair.first)) { 
+-        if (pair.second > 0) { 
+-          counts_r_init.push_back(static_cast<double>(pair.second));
++        if (pair.second.n > 0) { 
++          counts_r_init.push_back(static_cast<double>(pair.second.n));
+           names_r_init.push_back(karyotype_to_string_abm(pair.first));
+-          initial_total += pair.second;
++          initial_total += pair.second.n;
+           cleaned_initial_population[pair.first] = pair.second; // Keep this one
+         }
+       } else if(!use_open) {     // only warn in LUT mode
+@@ -408,21 +445,22 @@
+     }
+     
+     PopulationMap net_changes_this_step;
+-    std::vector<std::vector<int>> current_karyotypes_vec; // Renamed
+-    current_karyotypes_vec.reserve(population.size());
+-    for(auto const& [cn_map_key, count_map_val] : population) { // Renamed iteration vars
+-      if (count_map_val > 0) current_karyotypes_vec.push_back(cn_map_key);
+-    }
+-    
+-    for (const auto& parent_cn : current_karyotypes_vec) {
+-      auto parent_it = population.find(parent_cn);
+-      if(parent_it == population.end() || parent_it->second <=0) continue;
+-      long long parent_count = parent_it->second;
++    // The population does not change inside this loop, so it is walked directly
++    // (the original walked a copy of its keys, in the same order).
++    for (auto& parent_entry : population) {
++      const std::vector<int>& parent_cn = parent_entry.first;
++      CloneState& parent_state = parent_entry.second;
++      if (parent_state.n <= 0) continue;
++      long long parent_count = parent_state.n;
+       
+-      double fitness = use_ls ? landscape.fitness(parent_cn)
+-      : use_grf
+-      ? grf_fitness(parent_cn, centroids_std, grf_lambda)
+-        : get_fitness_abm(parent_cn, fitness_map);
++      if (!parent_state.known) {
++        parent_state.fitness = use_ls ? landscape.fitness(parent_cn)
++        : use_grf
++        ? grf_fitness(parent_cn, centroids_std, grf_lambda)
++          : get_fitness_abm(parent_cn, fitness_map);
++        parent_state.known = true;
++      }
++      const double fitness = parent_state.fitness;
+       
+       
+       if (fitness <= 0 && parent_count > 0) { // Only process if fitness > 0 for divisions
+@@ -457,7 +495,9 @@
+         n_faithful_divs = n_divs - n_misseg_events_total_across_divs;
+       }
+       
+-      net_changes_this_step[parent_cn] += (n_faithful_divs - n_divs); // Faithful add 2, lose 1; unfaithful lose 1. Net for parent.
++      // References to map elements stay valid when the map grows.
++      long long& parent_change = net_changes_this_step[parent_cn];
++      parent_change += (n_faithful_divs - n_divs); // Faithful add 2, lose 1; unfaithful lose 1. Net for parent.
+       // Net: n_faithful_divs * 1 (parent replaced by 2 daughters, one is like parent)
+       //      + (n_divs - n_faithful_divs) * (-1) (parent lost, replaced by errant daughters)
+       // Simpler: parent_count -= n_divs; (these are "consumed")
+@@ -466,19 +506,31 @@
+       // Let's use the logic from your original C++ for num_missegs distribution.
+       // The logic below is what you had and re-implements the per-division error decision.
+       
+-      net_changes_this_step[parent_cn] -= n_divs; // All dividing parents are removed first
++      parent_change -= n_divs; // All dividing parents are removed first
+       
++      // A division without an error returns two copies of the parent: counted
++      // on the parent's entry, which exists already, without building them.
++      const bool parent_kept = (use_open || fitness_map.count(parent_cn)) && (!use_ls || landscape.viable(parent_cn));
++      // The distribution's constants once per clone; the distribution itself is
++      // still new for every division, so that it carries no state over.
++      const bool draw_errors = n_chrom_total_parent > 0 && p_missegregation > 0;
++      const std::binomial_distribution<int>::param_type error_param(
++          draw_errors ? n_chrom_total_parent : 1, draw_errors ? p_missegregation : 0.5);
+       for (long long div_idx = 0; div_idx < n_divs; ++div_idx) {
+         std::pair<std::vector<int>, std::vector<int>> daughters;
+         if (use_beta_chr) {
+           daughters = generate_misseg_daughters_chr(parent_cn, beta_chr_vec, rng_engine);
+         } else {
+         int k_errors_this_division = 0;
+-        if (n_chrom_total_parent > 0 && p_missegregation > 0) { // Only attempt binomial if possible errors
+-          std::binomial_distribution<int> division_error_count_dist(n_chrom_total_parent, p_missegregation); // Errors per chromosome
++        if (draw_errors) { // Only attempt binomial if possible errors
++          std::binomial_distribution<int> division_error_count_dist(error_param); // Errors per chromosome
+           k_errors_this_division = division_error_count_dist(rng_engine); // Number of chromosomes that missegregate
+         }
+         
++        if (k_errors_this_division == 0) {
++          if (parent_kept) parent_change += 2;
++          continue;
++        }
+         daughters =
+           generate_misseg_daughters(k_errors_this_division, parent_cn, n_chrom_total_parent, rng_engine);
+         }
+@@ -496,16 +548,16 @@
+     
+     for(const auto& pair_change : net_changes_this_step) { // Renamed pair
+       if (use_open || fitness_map.count(pair_change.first)) {
+-        population[pair_change.first] += pair_change.second;
++        population[pair_change.first].n += pair_change.second;
+       }
+     }
+     
+     long long current_total_pop = 0; // Renamed from next_total_pop
+     for (auto it = population.begin(); it != population.end(); ) {
+-      if (it->second <= 0 || (!use_open && !fitness_map.count(it->first))) {
++      if (it->second.n <= 0 || (!use_open && !fitness_map.count(it->first))) {
+         it = population.erase(it);
+       } else {
+-        current_total_pop += it->second;
++        current_total_pop += it->second.n;
+         ++it;
+       }
+     }
+@@ -513,13 +565,7 @@
+     if (max_population_size > 0 && current_total_pop > max_population_size) {
+       
+       if (record_on_cull && (cull_record_max_step < 0 || step <= cull_record_max_step)) {
+-        Rcpp::NumericVector counts_cull;
+-        Rcpp::CharacterVector names_cull;
+-        for (const auto& pair_rec : population) {
+-          counts_cull.push_back(static_cast<double>(pair_rec.second));
+-          names_cull.push_back(karyotype_to_string_abm(pair_rec.first));
+-        }
+-        if (counts_cull.length() > 0) counts_cull.names() = names_cull;
++        Rcpp::NumericVector counts_cull = population_record(population);
+         results_over_time.push_back(counts_cull, (record_requested ? "c" : "") + std::to_string(step));
+       }
+       
+@@ -530,13 +576,16 @@
+       //             << " exceeded cap " << max_population_size
+       //             << ". Culling to approx. " << static_cast<long long>(round(current_total_pop * sampling_fraction)) << " cells." << std::endl;
+       
+-      PopulationMap sampled_population;
++      CloneMap sampled_population;
+       if (sampling_fraction > 0.0 && sampling_fraction <= 1.0) {
+-        for (auto const& [cn_sample, count_sample] : population) { // Renamed iteration vars
++        for (auto const& [cn_sample, state_sample] : population) { // Renamed iteration vars
++          const long long count_sample = state_sample.n;
+           binomial_dist_ll.param(typename std::binomial_distribution<long long>::param_type(count_sample, sampling_fraction));
+           long long sampled_count = binomial_dist_ll(rng_engine);
+           if (sampled_count > 0) {
+-            sampled_population[cn_sample] = sampled_count;
++            CloneState& kept = sampled_population[cn_sample];
++            kept = state_sample;
++            kept.n = sampled_count;
+           }
+         }
+         population = std::move(sampled_population); 
+@@ -546,7 +595,7 @@
+       }
+       // Recalculate current_total_pop after culling for accurate reporting if needed immediately
+       current_total_pop = 0;
+-      for(const auto& pair_recalc : population) current_total_pop += pair_recalc.second;
++      for(const auto& pair_recalc : population) current_total_pop += pair_recalc.second.n;
+       pass_after.push_back(static_cast<double>(current_total_pop));
+     } 
+     
+@@ -556,26 +605,15 @@
+     if (record_requested) {
+       while (next_requested < static_cast<std::size_t>(record_steps.size()) && record_steps[next_requested] < step) ++next_requested;
+       if (next_requested < static_cast<std::size_t>(record_steps.size()) && record_steps[next_requested] == step) {
+-        Rcpp::NumericVector counts_req;
+-        Rcpp::CharacterVector names_req;
+-        for (const auto& pair_record : population) {
+-          counts_req.push_back(static_cast<double>(pair_record.second));
+-          names_req.push_back(karyotype_to_string_abm(pair_record.first));
+-        }
+-        if (counts_req.length() > 0) counts_req.names() = names_req;
++        Rcpp::NumericVector counts_req = population_record(population);
+         results_over_time.push_back(counts_req, "s" + std::to_string(step));
+         ++next_requested;
+       }
+     }
+     if (record_on_interval && (step % interval_every == 0 || step == n_steps)) {
+       Rcpp::NumericVector counts_r_step; // Renamed
+-      Rcpp::CharacterVector names_r_step; // Renamed
+       if (n_chr_types_sim > 0) { // Only proceed if n_chr_types_sim is valid
+-        for(const auto& pair_record : population) { // Renamed
+-          counts_r_step.push_back(static_cast<double>(pair_record.second));
+-          names_r_step.push_back(karyotype_to_string_abm(pair_record.first));
+-        }
+-        if(counts_r_step.length() > 0) counts_r_step.names() = names_r_step;
++        counts_r_step = population_record(population);
+       }
+       results_over_time.push_back(counts_r_step, std::to_string(step));
+     }

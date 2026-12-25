@@ -1,0 +1,7 @@
+source("R/kn_boot_guard.R")
+source("R/tests/kn_n6_dense_init.R")
+source("R/kn_n6_dense_moves.R")
+source("R/kn_n6_dense_sample.R")
+source("R/kn_n6_dense_score.R")
+options(warn=2)
+d6_driver(FALSE)

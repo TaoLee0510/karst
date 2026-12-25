@@ -1,0 +1,74 @@
+source("R/kn_boot_guard.R")
+source("R/kn_n2r_cost.R")
+source("R/kn_n2_integrals.R")
+source("R/kn_n2r_scales.R")
+source("R/kn_n2_moments.R")
+source("R/kn_n2r_sparse.R")
+source("R/kn_n3_multiscale.R")
+kn_run2_assert_guard()
+options(digits=12,width=220)
+stopifnot(!length(commandArgs(TRUE)))
+source("R/kn_n2r_sampling.R")
+source("R/kn_n3_validation.R")
+source("R/kn_n3_cost.R")
+source("R/kn_n4_sparse.R")
+stopifnot(nzchar(Sys.getenv("KN_N4_SO")))
+dyn.load(Sys.getenv("KN_N4_SO"))
+source("R/kn_n4_modes.R")
+source("R/kn_n4_smc.R")
+stopifnot(is.loaded("n5_cond"))
+source("R/kn_n5_cdf.R")
+source("R/kn_n5_moves.R")
+source("R/kn_n5_bridge.R")
+source("R/kn_n5_series.R")
+source("R/kn_n6_kernel.R")
+source("R/kn_n6_smc.R")
+source("R/kn_n6_series.R")
+source("R/kn_n7_path.R")
+source("R/kn_n7_alloc.R")
+source("R/kn_n7_integrate.R")
+stopifnot(is.loaded("n7_label"))
+source("R/kn_n7_series.R")
+source("R/kn_n8_cdf.R")
+source("R/kn_n8_path.R")
+source("R/kn_n8_evidence.R")
+options(digits=16,width=260)
+source("R/kn_n8_pilot.R")
+source("R/kn_n8_draw.R")
+source("R/kn_n8_measure.R")
+source("R/kn_n8_series.R")
+
+root<-"log/N9_20261216"
+f<-list.files(file.path(root,"main9"),pattern="_4096[.]rds$",full.names=TRUE)
+stopifnot(length(f)==42)
+n<-4096L
+out<-list()
+for(fn in f){
+   a<-readRDS(fn)
+   for(i in 1:4){
+      ix<-(i-1L)*n+seq_len(n)
+      stopifnot(all(a$id[ix] %in% ix))
+      w<-a$w[ix]/sum(a$w[ix])
+      for(u in a$curves)for(l in 1:2){
+         z<-w*u$individual[ix,l];z[w==0]<-0
+         stopifnot(abs(sum(z)-.025)<1e-7)
+         z<-z/sum(z)
+         share<-function(x){
+            tbl<-rowsum(z,x,reorder=FALSE);p<-tbl[,1];names(p)<-rownames(tbl)
+            c(as.numeric(names(p)[which.max(p)]),max(p),1/sum(p^2))
+         }
+         b<-share(a$id[ix]);r<-share(a$J[ix]);s<-share(a$code[ix])
+         j<-which(a$id[ix]==b[1])
+         stopifnot(length(unique(a$J[ix][j]))==1L)
+         out[[length(out)+1L]]<-data.frame(key=basename(fn),stream=i,site=u$j,side=l,root=b[1],root_share=b[2],root_ess=b[3],
+               root_parent=a$J[ix][j[1]],descendants=length(j),root_weight=sum(w[j]),parent=r[1],parent_share=r[2],
+               raw_code=s[1],raw_share=s[2],particle_ess=1/sum(z*z),particle_top=max(z))
+      }
+   }
+}
+ans<-do.call(rbind,out)
+stopifnot(nrow(ans)==1008L,all(is.finite(as.matrix(ans[,-1]))))
+write.table(ans,file.path(Sys.getenv("KN9_DIR"),"trace.tsv"),quote=FALSE,row.names=FALSE,sep="\t")
+print(ans[order(-ans$root_share)[1:6],])
+kn_run2_assert_guard()
+cat("END9 trace9\n")

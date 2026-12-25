@@ -1,0 +1,80 @@
+source("R/kn_boot_guard.R")
+source("R/kn_n2r_cost.R")
+source("R/kn_n2_integrals.R")
+source("R/kn_n2r_scales.R")
+source("R/kn_n2_moments.R")
+source("R/kn_n2r_sparse.R")
+source("R/kn_n3_multiscale.R")
+kn_run2_assert_guard()
+options(digits=12,width=220)
+stopifnot(!length(commandArgs(TRUE)))
+source("R/kn_n2r_sampling.R")
+source("R/kn_n3_validation.R")
+source("R/kn_n3_cost.R")
+source("R/kn_n4_sparse.R")
+stopifnot(nzchar(Sys.getenv("KN_N4_SO")))
+dyn.load(Sys.getenv("KN_N4_SO"))
+source("R/kn_n4_modes.R")
+source("R/kn_n4_smc.R")
+stopifnot(is.loaded("n5_cond"))
+source("R/kn_n5_cdf.R")
+source("R/kn_n5_moves.R")
+source("R/kn_n5_bridge.R")
+source("R/kn_n5_series.R")
+source("R/kn_n6_kernel.R")
+source("R/kn_n6_smc.R")
+source("R/kn_n6_series.R")
+source("R/kn_n7_path.R")
+source("R/kn_n7_alloc.R")
+source("R/kn_n7_integrate.R")
+stopifnot(is.loaded("n7_label"))
+source("R/kn_n7_series.R")
+source("R/kn_n8_cdf.R")
+source("R/kn_n8_path.R")
+source("R/kn_n8_evidence.R")
+options(digits=16,width=260)
+source("R/kn_n8_pilot.R")
+source("R/kn_n8_draw.R")
+source("R/kn_n8_measure.R")
+source("R/kn_n8_series.R")
+source("R/kn_n9_partition.R")
+source("R/kn_n9_evidence.R")
+source("R/kn_n9_train.R")
+source("R/kn_n9_kernel.R")
+source("R/kn_n9_convert.R")
+source("R/kn_n9_replay.R")
+source("R/kn_n9_runner.R")
+source("R/kn_n9_label.R")
+source("R/kn_n10_labels.R")
+source("R/kn_n10_run.R")
+
+# Terminal verification of the power-path split budgets against realized child ESS.
+base<-"log/N11_20261216"
+folder<-file.path(base,"main11")
+rows<-list()
+for(f in list.files(folder,pattern="_4096[.]rds$",full.names=TRUE)){
+ a<-strsplit(sub("[.]rds$","",basename(f)),"_")[[1]]
+ phase<-a[1];arm<-as.integer(a[4]);case<-paste(a[2:3],collapse="_")
+ z<-readRDS(f);n<-4096L
+ for(i in 1:4){
+   I<-(i-1L)*n+seq_len(n)
+   w<-z$w[I]/sum(z$w[I]);j<-z$J[I];g<-z$G[I]
+   pop<-z$pop[I];id<-z$id[I]
+   for(l in unique(g)){
+      h<-which(g==l);p<-unique(j[h])
+      stopifnot(length(p)==1,all(w[h]>=0),sum(w[h])>0,all(sort(unique(pop[h]))==1:2))
+      r<-w[h]/sum(w[h]);a0<-rowsum(r,id[h])[,1]
+      rows[[length(rows)+1L]]<-data.frame(phase=phase,case=case,arm=arm,N=n,stream=i,parent=p,child=l,
+           count=length(h),mass=sum(w[h]),distinct=length(unique(z$code[I[h]])),code=z$code[I[h[1]]],
+           ess=1/sum(r^2),founder=1/sum(a0^2),root=max(a0),top=max(r),
+           first=sum(r[pop[h]==1]),second=sum(r[pop[h]==2]))
+   }
+ }
+}
+out<-do.call(rbind,rows)
+stopifnot(nrow(unique(out[,1:5]))==192L,sum(out$count)==192L*4096L)
+dest<-file.path(Sys.getenv("KN11_DIR"),"child_ess.tsv")
+stopifnot(!file.exists(dest));write.table(out,dest,sep="\t",quote=FALSE,row.names=FALSE)
+cat("LOCAL11",nrow(out),sum(out$count),"\n")
+kn_run2_assert_guard()
+cat("END11 local11\n")

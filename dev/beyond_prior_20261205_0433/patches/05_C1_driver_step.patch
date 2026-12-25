@@ -1,0 +1,209 @@
+diff -ruN -x *.o -x *.so -x .DS_Store a/R/sparse-joint.R b/R/sparse-joint.R
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -172,7 +172,18 @@
+ # which holds no other column. The design matrix itself does not change. Only
+ # the two-time-point problem passes it (sparse_joint_problem()); every other
+ # caller leaves it NULL and gets the groups as before.
+-sparse_joint_design <- function(karyotypes, centre, major, shell_power, driver_chromosomes = NULL) {
++#
++# bp-C1: `driver_step` (NULL, or the checked list of
++# sparse_joint_validate_driver_step()) replaces, for each of its chromosomes c
++# with reference copy number r and direction d, the dosage column of c by the
++# step column u(k) = 1 if d (k_c - r) >= 1, else 0, and removes the curvature
++# column of c. The step column keeps the place and the group of the dosage
++# column: group 1, or group 3 when c is also in `driver_chromosomes`. The
++# design then has one column fewer per such chromosome; the other columns keep
++# their order. The fit and predict() pass it; every other caller leaves it
++# NULL and gets the design as before.
++sparse_joint_design <- function(karyotypes, centre, major, shell_power, driver_chromosomes = NULL,
++                                driver_step = NULL) {
+   dx <- sweep(karyotypes, 2L, centre, "-")
+   design <- cbind(1, dx, dx^2, sparse_joint_major_distance(karyotypes, major)^shell_power)
+   group <- c(0L, rep(1L, ncol(dx)), rep(2L, ncol(dx)), 4L)
+@@ -186,9 +197,64 @@
+     }
+     group[c(1L + driver_chromosomes, 1L + n_chr + driver_chromosomes)] <- 3L
+   }
++  # bp-C1: after the groups are set, so that the step column has the group
++  # of the dosage column it replaces.
++  if (!is.null(driver_step)) {
++    n_chr <- ncol(dx)
++    for (i in seq_along(driver_step$chromosome)) {
++      chr <- driver_step$chromosome[[i]]
++      design[, 1L + chr] <- as.numeric(driver_step$direction[[i]] *
++                                         (karyotypes[, chr] - driver_step$reference[[i]]) >= 1)
++    }
++    curvature <- 1L + n_chr + driver_step$chromosome
++    design <- design[, -curvature, drop = FALSE]
++    group <- group[-curvature]
++  }
+   list(design = unname(design), group = group)
+ }
+ 
++# bp-C1: `driver_step` checked and in a fixed form: a list of three integer
++# vectors of one length, `chromosome` (distinct, 1 to `n_chr`), `reference`
++# (the reference copy number of each) and `direction` (1 or -1: the favoured
++# side), ordered by chromosome. A checked list passes unchanged.
++sparse_joint_validate_driver_step <- function(step, n_chr) {
++  whole <- function(x) is.numeric(x) && length(x) > 0L && !anyNA(x) && all(is.finite(x)) && all(x == round(x))
++  parts <- c("chromosome", "reference", "direction")
++  if (!is.list(step) || !setequal(names(step), parts) || !all(vapply(step[parts], whole, logical(1))) ||
++      length(unique(lengths(step[parts]))) != 1L) {
++    stop("`driver_step` must be NULL or a list of `chromosome`, `reference` and `direction`: ",
++         "whole numbers, one of each per driver.", call. = FALSE)
++  }
++  if (any(step$chromosome < 1 | step$chromosome > n_chr) || anyDuplicated(step$chromosome)) {
++    stop(sprintf("`driver_step$chromosome` must be distinct whole numbers between 1 and %d (the chromosomes).", n_chr),
++         call. = FALSE)
++  }
++  if (any(!step$direction %in% c(-1, 1)) || any(step$reference < 0)) {
++    stop("`driver_step$direction` must be 1 or -1 and `driver_step$reference` a copy number.", call. = FALSE)
++  }
++  order <- order(step$chromosome)
++  list(chromosome = as.integer(step$chromosome)[order], reference = as.integer(step$reference)[order],
++       direction = as.integer(step$direction)[order])
++}
++
++# bp-C1: what each column of the trend design is, in the design's order, for a
++# fit whose design differs from the default (kept in the fit as
++# `trend$columns`): `name`, `term` (intercept, dosage, curvature, step,
++# shell), `chromosome` and `group` (the coefficient group of the template).
++sparse_joint_design_columns <- function(n_chr, group, driver_step = NULL) {
++  term <- c("intercept", rep("dosage", n_chr), rep("curvature", n_chr), "shell")
++  chromosome <- c(NA_integer_, seq_len(n_chr), seq_len(n_chr), NA_integer_)
++  if (!is.null(driver_step)) {
++    term[1L + driver_step$chromosome] <- "step"
++    curvature <- 1L + n_chr + driver_step$chromosome
++    term <- term[-curvature]
++    chromosome <- chromosome[-curvature]
++  }
++  if (length(term) != length(group)) stop("Internal error: the design's columns and groups do not match.", call. = FALSE)
++  data.frame(name = ifelse(is.na(chromosome), term, paste0(term, "_chr", chromosome)), term = term,
++             chromosome = chromosome, group = group, stringsAsFactors = FALSE)
++}
++
+ # driver_known: whether `dots`, the list(...) of a caller that passes its
+ # further arguments on to fit_sparse_joint(), holds a value other than NULL
+ # under a name that R would match to `driver_chromosomes` (exactly or
+@@ -207,7 +273,7 @@
+ # settings, and only then, so that other fits stay as they were;
+ # sparse_joint_problem(), sparse_joint_rebuild() and predict() read it there.
+ # Each patch adds its argument to this vector.
+-sparse_joint_bp_arguments <- c("initial_centring", "initial_prior_override", "history_combine")
++sparse_joint_bp_arguments <- c("initial_centring", "initial_prior_override", "history_combine", "driver_step")
+ 
+ # beyond_prior: the study's options stored in `settings`: those not at their
+ # default.
+@@ -747,8 +813,10 @@
+   centre <- colSums(domain$karyotypes * total) / sum(total)
+   # driver_known: the driver chromosomes' dosage and curvature columns get
+   # group 3 (NULL, the default, gives the groups as before).
++  # bp-C1: `settings$driver_step` (NULL without the option) replaces the
++  # dosage and curvature columns of its chromosomes by a step column.
+   design <- sparse_joint_design(domain$karyotypes, centre, domain$major, settings$shell_power,
+-                                settings$driver_chromosomes)
++                                settings$driver_chromosomes, driver_step = settings$driver_step)
+   # bp-B4: `settings$initial_centring` is stored only as "none"; without it
+   # the prior is centred on the later frequency, as before.
+   initial <- sparse_joint_initial_prior_matrix(used, settings$initial_frequency, depth = colSums(domain$y),
+@@ -1190,6 +1258,16 @@
+ #'   [predict()] then returns the weighted average of the candidates'
+ #'   predictions. Needs the balance prior and candidate histories. Two time
+ #'   points only.
++#' @param driver_step Study build only (beyond_prior, variant C1). `NULL`, the
++#'   default, or a list of `chromosome`, `reference` and `direction` (one of
++#'   each per driver; direction 1 or -1). For each such chromosome the trend
++#'   has, in place of its dosage and curvature terms, one step term: 1 for a
++#'   karyotype whose copy number of that chromosome is on the favoured side
++#'   of the reference, `direction * (copy number - reference) >= 1`, else 0.
++#'   Its coefficient is in the dosage group, or has the prior N(0, 1) when
++#'   the chromosome is also in `driver_chromosomes`. `trend$columns` names
++#'   the columns. Not with `chromosome_effect = "gain_loss"`. Two time points
++#'   only.
+ #'
+ #' @return An `karst_sparse_joint_fit` object. `summary` has one row per
+ #'   domain karyotype, with its counts (`count_t0`, `count_t1`, ..., one
+@@ -1251,7 +1329,8 @@
+                              driver_chromosomes = NULL,  # driver_known: new argument
+                              initial_centring = c("later", "none"),  # beyond_prior: new arguments, last
+                              initial_prior_override = NULL,
+-                             history_combine = c("choose", "average")) {
++                             history_combine = c("choose", "average"),
++                             driver_step = NULL) {
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1325,6 +1404,11 @@
+            "candidate histories (`history` NULL or several values).", call. = FALSE)
+     }
+   }
++  # bp-C1
++  if (!is.null(driver_step)) {
++    driver_step <- sparse_joint_validate_driver_step(driver_step, ncol(parse_karyotypes(rownames(data$counts)[1L])))
++    bp_set <- c(bp_set, "driver_step")
++  }
+   if (length(bp_set)) {
+     if (ncol(data$counts) != 2L || identical(getOption("karst.sparse_joint_template"), "series")) {
+       stop(sprintf("%s: implemented for two time points only (the two-time-point template; study build).",
+@@ -1581,6 +1665,7 @@
+   # default, so that other fits stay as they were (one line per patch).
+   if (initial_centring != "later") settings$initial_centring <- initial_centring
+   if (!is.null(initial_prior_override)) settings$initial_prior_override <- initial_prior_override
++  if (!is.null(driver_step)) settings$driver_step <- driver_step
+   # Only with more than two time points, so that two-time-point fits stay as they were.
+   if (ncol(data$counts) > 2L && series == "anchored") {
+     settings$intermediate <- intermediate
+@@ -1707,6 +1792,10 @@
+     }
+   }
+   if (!is.null(settings$intermediate_weight)) fit$diagnostics$intermediate_weight <- settings$intermediate_weight
++  # bp-C1: what the columns of the design are, when it is not the default one.
++  if (!is.null(settings$driver_step)) {
++    fit$trend$columns <- sparse_joint_design_columns(ncol(domain$karyotypes), design$group, settings$driver_step)
++  }
+   # bp-B7: how many karyotypes were listed and how many of them are states of
+   # the domain (only with the option).
+   if (!is.null(settings$initial_prior_override)) {
+@@ -1795,7 +1884,9 @@
+   if (length(outside)) {
+     trend <- object$trend
+     cn <- parse_karyotypes(labels[outside])
+-    design <- sparse_joint_design(cn, trend$centre, trend$major, trend$shell_power)$design
++    # bp-C1: the design of the fit (`driver_step` is NULL without the option).
++    design <- sparse_joint_design(cn, trend$centre, trend$major, trend$shell_power,
++                                  driver_step = object$settings$driver_step)$design
+     log_birth <- as.numeric(design %*% trend$coefficients)
+     log_birth_sd <- sqrt(rowSums((design %*% trend$covariance) * design) + trend$scales[["residual"]]^2)
+     left_out <- labels[outside] %in% object$dropped & !is.null(trend$observed_level)
+diff -ruN -x *.o -x *.so -x .DS_Store a/man/fit_sparse_joint.Rd b/man/fit_sparse_joint.Rd
+--- a/man/fit_sparse_joint.Rd
++++ b/man/fit_sparse_joint.Rd
+@@ -34,7 +34,8 @@
+   driver_chromosomes = NULL,
+   initial_centring = c("later", "none"),
+   initial_prior_override = NULL,
+-  history_combine = c("choose", "average")
++  history_combine = c("choose", "average"),
++  driver_step = NULL
+ )
+ }
+ \arguments{
+@@ -237,6 +238,17 @@
+ \code{\link[=predict]{predict()}} then returns the weighted average of the candidates'
+ predictions. Needs the balance prior and candidate histories. Two time
+ points only.}
++
++\item{driver_step}{Study build only (beyond_prior, variant C1). \code{NULL}, the
++default, or a list of \code{chromosome}, \code{reference} and \code{direction} (one of
++each per driver; direction 1 or -1). For each such chromosome the trend
++has, in place of its dosage and curvature terms, one step term: 1 for a
++karyotype whose copy number of that chromosome is on the favoured side
++of the reference, \code{direction * (copy number - reference) >= 1}, else 0.
++Its coefficient is in the dosage group, or has the prior N(0, 1) when
++the chromosome is also in \code{driver_chromosomes}. \code{trend$columns} names
++the columns. Not with \code{chromosome_effect = "gain_loss"}. Two time points
++only.}
+ }
+ \value{
+ An \code{karst_sparse_joint_fit} object. \code{summary} has one row per

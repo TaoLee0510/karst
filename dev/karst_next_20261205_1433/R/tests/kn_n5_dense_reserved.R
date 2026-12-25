@@ -1,0 +1,5 @@
+source("R/kn_boot_guard.R")
+source("R/tests/kn_n5_dense_init.R")
+source("R/kn_n5_dense_sampler.R")
+source("R/kn_n5_dense_score.R")
+d5_driver(TRUE)

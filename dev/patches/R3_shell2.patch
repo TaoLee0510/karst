@@ -1,0 +1,151 @@
+diff --git a/R/sparse-joint.R b/R/sparse-joint.R
+index 33560c0..2b4fa69 100644
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -239,6 +239,8 @@ sparse_joint_posterior <- function(objective, tmb_data, parameters, map, random,
+   } else {
+     expected$y0 <- exp(unname(mode[names(mode) == "zeta"]))
+     expected$y1 <- exp(as.numeric(report$log_intensity1))
++    # dev R3: the shell-2 totals at their expectations
++    if (identical(as.integer(tmb_data$shell2_on), 1L)) expected$y2 <- c(report$shell2_total0, report$shell2_total1)
+   }
+   # The balance prior on initial abundances is not log-linear either: its
+   # curvature is taken at zero residual in the same way.
+@@ -502,6 +504,44 @@ sparse_joint_used_counts <- function(domain, settings) {
+   used
+ }
+ 
++# dev R3: the states two steps from the majors (not in the domain), their
++# shell-1 parents and the cells seen on them. Off (shell2_on 0, empty inputs)
++# unless settings$shell2.
++sparse_joint_shell2_data <- function(data, domain, kernel, centre, settings) {
++  off <- list(shell2_on = 0L, design2 = matrix(0, 0, ncol(domain$karyotypes) * 2L + 2L), log_self2 = numeric(0),
++              edge2_from = integer(0), edge2_to = integer(0), edge2_log_prob = numeric(0), y2 = c(0, 0))
++  if (!isTRUE(settings$shell2)) return(off)
++  shell <- sparse_joint_major_distance(domain$karyotypes, domain$major)
++  first <- which(shell == 1)
++  if (!length(first)) return(off)
++  k1 <- domain$karyotypes[first, , drop = FALSE]
++  children <- do.call(rbind, lapply(seq_len(ncol(k1)), function(chr) {
++    up <- k1; up[, chr] <- up[, chr] + 1L
++    down <- k1; down[, chr] <- down[, chr] - 1L
++    rbind(up, down)
++  }))
++  children <- children[apply(children, 1L, function(r) all(r >= settings$min_cn & r <= settings$max_cn)), , drop = FALSE]
++  labels <- unique(format_karyotypes(children))
++  labels <- setdiff(labels, domain$labels)
++  if (!length(labels)) return(off)
++  k2 <- parse_karyotypes(labels)
++  keep <- sparse_joint_major_distance(k2, domain$major) == 2
++  k2 <- k2[keep, , drop = FALSE]
++  labels <- labels[keep]
++  combined <- rbind(k1, k2)
++  storage.mode(combined) <- "integer"
++  kern <- sparse_division_kernel(combined, data$beta)
++  n1 <- nrow(k1)
++  use <- kern$from <= n1 & kern$to > n1
++  y <- data$counts[match(labels, rownames(data$counts)), , drop = FALSE]
++  y[is.na(y)] <- 0
++  list(shell2_on = 1L,
++       design2 = sparse_joint_design(k2, centre, domain$major, settings$shell_power)$design,
++       log_self2 = kern$log_self[(n1 + 1L):nrow(combined)],
++       edge2_from = as.integer(first[kern$from[use]] - 1L), edge2_to = as.integer(kern$to[use] - n1 - 1L),
++       edge2_log_prob = kern$log_prob[use], y2 = c(sum(y[, 1L]), sum(y[, ncol(y)])))
++}
++
+ # Everything a fit needs that follows from the data and the settings alone:
+ # the domain, the division kernel, the trend design and the TMB inputs. Used by
+ # the fit and to rebuild a fit's posterior later from its stored settings.
+@@ -563,6 +603,7 @@ sparse_joint_problem <- function(data, settings) {
+   # Level of the balance prior (two time points): fixed at the balance itself,
+   # or one log factor for all fed states, estimated with the latent variables.
+   if (template == "pair") {
++    tmb_data <- c(tmb_data, sparse_joint_shell2_data(data, domain, kernel, centre, settings))
+     tmb_data$level_free <- as.integer(level_free)
+     tmb_data$level_sd <- if (is.null(settings$balance_level_sd)) 1 else settings$balance_level_sd
+     parameters$balance_level <- 0
+@@ -910,7 +951,8 @@ fit_sparse_joint <- function(counts,
+                              times = NULL,
+                              series = c("anchored", "pairwise", "state_space"),
+                              intermediate = c("majors", "all"),
+-                             intermediate_weight = NULL) {
++                             intermediate_weight = NULL,
++                             shell2 = FALSE) {
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1117,6 +1159,11 @@ fit_sparse_joint <- function(counts,
+                    shell_sd = shell_sd, initial_frequency = initial_frequency, initial_state = initial_state,
+                    history = history, balance_sd = balance_sd, calibration = calibration,
+                    inner_control = inner_control)
++  # dev R3: only when asked for, so that other fits stay as they were.
++  if (isTRUE(shell2)) {
++    if (ncol(data$counts) != 2L) stop("`shell2` is implemented for two time points only.", call. = FALSE)
++    settings$shell2 <- TRUE
++  }
+   # Only when asked for, so that other fits stay as they were.
+   if (balance_level == "free" && initial_state == "balance") {
+     settings$balance_level <- balance_level
+diff --git a/src/sparse_joint_model.h b/src/sparse_joint_model.h
+index 061e9b7..086a890 100644
+--- a/src/sparse_joint_model.h
++++ b/src/sparse_joint_model.h
+@@ -55,6 +55,14 @@ Type sparse_joint_model(objective_function<Type>* obj) {
+   DATA_SCALAR(balance_sd);            // log-scale spread around it
+   DATA_VECTOR(balance_offset);        // zero, except to evaluate the expected information
+   DATA_VECTOR(weight);                // 1: a state's counts enter the likelihood; 0: held out
++  // dev R3: aggregate of the states two steps from the majors (shell 2)
++  DATA_INTEGER(shell2_on);
++  DATA_MATRIX(design2);               // trend design of the shell-2 states
++  DATA_VECTOR(log_self2);             // their log P_kk
++  DATA_IVECTOR(edge2_from);           // domain index of a shell-1 parent
++  DATA_IVECTOR(edge2_to);             // shell-2 index of its child
++  DATA_VECTOR(edge2_log_prob);
++  DATA_VECTOR(y2);                    // cells on shell-2 states at the two time points
+   DATA_INTEGER(level_free);           // 1: the level of the balance is estimated (balance_level)
+   DATA_SCALAR(level_sd);              // prior spread of its log
+ 
+@@ -147,6 +155,43 @@ Type sparse_joint_model(objective_function<Type>* obj) {
+     nll -= weight(i) * dpois(y1(i), exp(log_intensity1(i)), true);
+   }
+ 
++  // dev R3: the shell-2 states, at the trend (no residual of their own), start
++  // at the balance fed by the shell-1 states over `history` and grow, with
++  // influx from them, over the interval; their summed expected counts meet
++  // the cells seen on them at each time point.
++  Type shell2_total0 = 0, shell2_total1 = 0;
++  if (shell2_on == 1) {
++    int m = design2.rows();
++    vector<Type> g2 = design2 * coef;
++    vector<Type> net2(m);
++    for (int k = 0; k < m; ++k) net2(k) = (Type(2) * exp(log_self2(k)) - Type(1)) * exp(g2(k));
++    vector<Type> log_n0(m), log_in(m);
++    vector<int> has(m);
++    has.setZero();
++    for (int e = 0; e < edge2_from.size(); ++e) {
++      int p = edge2_from(e), k = edge2_to(e);
++      Type base = log(Type(2)) + edge2_log_prob(e) + g(p) + zeta(p);
++      Type start = base - net(p) * history + sparse_joint_log_phi1(net2(k), net(p), history);
++      Type inflow = base + sparse_joint_log_phi1(net2(k), net(p), dt);
++      if (has(k)) {
++        log_n0(k) = logspace_add(log_n0(k), start);
++        log_in(k) = logspace_add(log_in(k), inflow);
++      } else {
++        log_n0(k) = start;
++        log_in(k) = inflow;
++        has(k) = 1;
++      }
++    }
++    for (int k = 0; k < m; ++k) {
++      if (!has(k)) continue;
++      shell2_total0 += exp(log_n0(k));
++      shell2_total1 += exp(logspace_add(log_n0(k) + net2(k) * dt, log_in(k)) - centre + theta1);
++    }
++    nll -= dpois(y2(0), shell2_total0, true);
++    nll -= dpois(y2(1), shell2_total1, true);
++  }
++  REPORT(shell2_total0);
++  REPORT(shell2_total1);
+   REPORT(net);
+   REPORT(log_intensity1);
+   REPORT(trend);

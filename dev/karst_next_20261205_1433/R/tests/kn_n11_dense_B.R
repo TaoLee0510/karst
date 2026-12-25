@@ -1,0 +1,5 @@
+source("R/tests/kn_n11_dense_init.R")
+source("R/kn_n11_dense_pilot.R")
+source("R/kn_n11_dense_moves.R")
+source("R/kn_n11_dense_screen.R")
+d11_select("B")

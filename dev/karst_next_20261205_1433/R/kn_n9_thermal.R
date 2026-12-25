@@ -1,0 +1,56 @@
+# Fresh, independent Markov chains at each node. No exchanges or SMC states.
+s9_chain<-function(B,grid,draws,seed,focus){
+ set.seed(seed)
+ g<-e8_grid(B);I<-rep(seq_len(nrow(g)),lengths(grid))
+ K<-4L;cnt<-K*lengths(grid);n<-sum(cnt)
+ tau<-rep(unlist(grid,use.names=FALSE),each=K);k<-rep(g$k,cnt);h<-rep(g$h,cnt)
+ V<-e8_pack(lapply(seq_len(nrow(g)),function(j)s6_start(B,cnt[j],g$k[j],g$h[j])))
+ L<-matrix(0,draws,n)
+ burn<-max(20L,2L*draws);jump<-numeric(length(I))
+ for(iter in seq_len(burn+draws)){
+    old<-V$L
+    V<-e8_step(B,V,tau,k,h,rep(1L,n),focus)$V
+    # A second, small step refreshes standardized residuals near narrow peaks.
+    rate<-.08
+    E<-sqrt(1-rate^2)*V$E+rate*s6_sd(V$Z,V$b)*rnorm(B$n*n)
+    Y<-s6_eval(B,V$X[B$ix,,drop=FALSE],V$Z,E,V$b)
+    V<-s6_merge(V,Y,log(runif(n))<pmin(0,tau*(Y$L-V$L)))
+    if(iter>burn){
+       L[iter-burn,]<-V$L
+       jump<-jump+colMeans(matrix(old!=V$L,nrow=K))/draws
+    }
+ }
+ stopifnot(all(is.finite(L)),all(s6_k(V$b)==k),B$fixed||all(n4_band(V$Z)==h))
+ list(L=lapply(split(seq_along(I),I),function(ix)lapply(ix,function(i)L[,(i-1L)*K+seq_len(K),drop=FALSE])),
+      jump=split(jump,I),burn=burn)
+}
+s9_temp<-function(B,P,method,n,i,stage){
+ tm<-clock_n2()
+ grid<-switch(method,original=P$grid,power=lapply(P$grid,function(x)sort(unique(c(seq(0,1,length.out=length(x))^4,e8_stops)))),refined=P$refine)
+ draws<-as.integer(8*sqrt(n/256))
+ g<-e8_grid(B)
+ id<-paste("temp9",stage,P$key,method,n,i,sep=":")
+ seeds<-vapply(c("A","B"),function(b)km_seed(paste(id,b,sep=":")),0)
+ stopifnot(length(unique(seeds))==2)
+ A<-s9_chain(B,grid,draws,seeds[1],P$focus)
+ D<-s9_chain(B,grid,draws,seeds[2],P$focus)
+ ans<-lapply(seq_len(nrow(g)),function(j){
+   q<-z9_est(grid[[j]],A$L[[j]],D$L[[j]],log(g$m[j]))
+   q$nodes$move_A<-A$jump[[j]];q$nodes$move_B<-D$jump[[j]]
+   stopifnot(all(e8_stops%in%q$nodes$t),abs(q$nodes$logZ[1]-log(g$m[j]))<1e-12)
+   cat("THERM9",id,j,as.integer(q$valid),as.integer(q$mixed),q$logZ,q$bridge,q$TI,q$reverse,q$gap,q$overlap,q$mcse,q$bridge_mcse,q$TI_mcse,q$min_ess,q$max_rhat,q$nodes$contribution[1],"\n")
+   q
+ })
+ cp<-function(field)t(vapply(ans,function(q)q$nodes[[field]][match(e8_stops,q$nodes$t)],numeric(8)))
+ L<-cp("logZ");bar<-cp("bridge");ti<-cp("TI");rev<-cp("reverse")
+ tm<-clock_n2()-tm
+ cat("THERMAL9",id,seeds,draws,A$burn,sum(lengths(grid)),tm,"\n")
+ list(key=id,seed=seeds,draws=draws,burn=A$burn,L=L,bar=bar,ti=ti,rev=rev,cost=tm,est=ans,A_L=A$L,B_L=D$L)
+}
+s9_powerstudy<-function(B){
+ P<-readRDS(s9_file(B))
+ for(m in c("original","power","refined"))for(i in 1:2){
+   z<-s9_temp(B,P,m,256L,i,"pilot")
+   saveRDS(z,file.path(Sys.getenv("KN9_DIR"),paste0(z$key,".rds")))
+ }
+}

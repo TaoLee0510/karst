@@ -1,0 +1,21 @@
+.libPaths(c("/Users/4482173/Documents/GitHub/karst/dev/driver_landscape_20261204_1610/lib_base", .libPaths()))
+library(karst)
+cat("karst", as.character(packageVersion("karst")), "\n")
+cat("path", find.package("karst"), "\n")
+cat("R", R.version.string, "\n")
+for (p in c("TMB","Rcpp","RcppEigen")) cat(p, as.character(packageVersion(p)), "\n")
+ls_ <- karst::simulate_grf_landscape(n_chr = 22, seed = 1)
+sc <- karst::simulate_sparse_counts(ls_, dt = 5, n0 = 500, n1 = 500, seed = 1)
+cat("sim names:", names(sc), "\n")
+str(sc, max.level = 1)
+counts <- sc$counts
+t0 <- system.time(fit <- karst::fit_sparse_joint(counts, dt = 5, beta = 5e-5, birth_rate = 1, min_cn = 1, max_cn = 8, initial_state = "balance"))
+cat("elapsed", t0[["elapsed"]], "\n")
+cat("convergence", fit$diagnostics$convergence, "\n")
+cat("fit names:", names(fit), "\n")
+print(names(fit$diagnostics))
+st <- NULL
+for (n in c("states","karyotypes","state_names")) if (!is.null(fit[[n]])) {st <- fit[[n]]; cat("states from", n, "\n"); break}
+cat("n states", NROW(st), "\n")
+pr <- tryCatch(predict(fit, rownames(counts)), error=function(e) conditionMessage(e))
+str(pr, max.level = 1)

@@ -1,0 +1,7 @@
+source("R/tests/kn_n8_dense_init.R")
+source("R/kn_n8_evidence.R")
+source("R/kn_n8_dense_paths.R")
+source("R/kn_n8_dense_tail.R")
+source("R/kn_n8_dense_score.R")
+source("R/kn_n9_dense_model.R")
+cat("N9 dense P0 artificial gpt-6.3-astra high\n")

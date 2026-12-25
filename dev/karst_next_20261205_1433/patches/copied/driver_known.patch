@@ -1,0 +1,234 @@
+diff -ruN -x *.o -x *.so -x .DS_Store build/src_base/DESCRIPTION build/src_known/DESCRIPTION
+--- build/src_base/DESCRIPTION	2026-12-04 12:43:37
++++ build/src_known/DESCRIPTION	2026-12-04 18:37:06
+@@ -18,6 +18,9 @@
+     from a fitted trend. It writes the outputs of alfak (the R package alfakR
+     of the ALFA-K paper), so that analyses built on alfak read its results
+     unchanged. KARST was released as alfak2 up to version 0.2.0.
++    STUDY BUILD, NOT A RELEASE: karst db9893c with driver_known.patch of
++    dev/driver_landscape_20261204_1610 (argument driver_chromosomes of
++    fit_sparse_joint()); the version number is unchanged.
+ URL: https://github.com/TaoLee0510/karst
+ BugReports: https://github.com/TaoLee0510/karst/issues
+ License: MIT + file LICENSE
+diff -ruN -x *.o -x *.so -x .DS_Store build/src_base/R/alfak-compat.R build/src_known/R/alfak-compat.R
+--- build/src_base/R/alfak-compat.R	2026-12-04 12:43:37
++++ build/src_known/R/alfak-compat.R	2026-12-04 18:36:25
+@@ -388,6 +388,11 @@
+   if (!inherits(fit, "karst_sparse_joint_fit")) {
+     stop("`fit` must come from fit_sparse_joint() or fit_sparse_joint_rates().", call. = FALSE)
+   }
++  # driver_known: the alfak outputs (posterior draws, cross-validation folds)
++  # have not been checked for a fit with `driver_chromosomes`; not offered.
++  if (!is.null(fit$settings$driver_chromosomes)) {
++    stop("as_alfak() is not available for a fit with `driver_chromosomes` (study build).", call. = FALSE)
++  }
+   validate_scalar(minobs, "minobs", lower = 0)
+   validate_scalar(nboot, "nboot", lower = 1)
+   validate_scalar(first_time, "first_time")
+@@ -644,6 +649,10 @@
+   if (length(unsupported)) {
+     stop(sprintf("karst has no counterpart of alfak's %s.", paste0("`", unsupported, "`", collapse = ", ")),
+          call. = FALSE)
++  }
++  # driver_known: refused before the fit, as as_alfak() would refuse it after.
++  if (sparse_joint_driver_given(list(...))) {
++    stop("alfak_compat() does not take `driver_chromosomes` (study build).", call. = FALSE)
+   }
+   if (!is.list(yi) || is.null(yi$x)) stop("`yi` must be a list containing a count matrix `x`.", call. = FALSE)
+   x <- yi$x
+diff -ruN -x *.o -x *.so -x .DS_Store build/src_base/R/sparse-joint-rates.R build/src_known/R/sparse-joint-rates.R
+--- build/src_base/R/sparse-joint-rates.R	2026-12-04 12:43:37
++++ build/src_known/R/sparse-joint-rates.R	2026-12-04 18:36:25
+@@ -81,6 +81,11 @@
+   if (parameter %in% names(list(...))) {
+     stop(sprintf("Give `%s`, not `%s`.", range_name, parameter), call. = FALSE)
+   }
++  # driver_known: fits over a range of rates have not been checked with
++  # `driver_chromosomes`; not offered.
++  if (sparse_joint_driver_given(list(...))) {
++    stop("fit_sparse_joint_rates() does not take `driver_chromosomes` (study build).", call. = FALSE)
++  }
+   rates <- exp(seq(log(range[[1L]]), log(range[[2L]]), length.out = as.integer(n_rates)))
+   fits <- lapply(rates, function(rate) {
+     if (parameter == "beta") fit_function(..., beta = rate) else fit_function(..., birth_rate = rate)
+diff -ruN -x *.o -x *.so -x .DS_Store build/src_base/R/sparse-joint.R build/src_known/R/sparse-joint.R
+--- build/src_base/R/sparse-joint.R	2026-12-04 12:43:37
++++ build/src_known/R/sparse-joint.R	2026-12-04 18:37:47
+@@ -165,13 +165,40 @@
+ # distance to the nearest major karyotype raised to `shell_power`. It is
+ # measured to majors only: whether a neighbour was observed must not enter its
+ # own covariates, because its count is what the likelihood explains.
+-sparse_joint_design <- function(karyotypes, centre, major, shell_power) {
++#
++# driver_known: `driver_chromosomes` (NULL, or distinct 1-based chromosome
++# indices) moves the dosage column and the curvature column of each of these
++# chromosomes from their groups (1 and 2) to group 3, the "interaction" group,
++# which holds no other column. The design matrix itself does not change. Only
++# the two-time-point problem passes it (sparse_joint_problem()); every other
++# caller leaves it NULL and gets the groups as before.
++sparse_joint_design <- function(karyotypes, centre, major, shell_power, driver_chromosomes = NULL) {
+   dx <- sweep(karyotypes, 2L, centre, "-")
+   design <- cbind(1, dx, dx^2, sparse_joint_major_distance(karyotypes, major)^shell_power)
+-  list(design = unname(design),
+-       group = c(0L, rep(1L, ncol(dx)), rep(2L, ncol(dx)), 4L))
++  group <- c(0L, rep(1L, ncol(dx)), rep(2L, ncol(dx)), 4L)
++  # driver_known: columns are 1 the intercept, 1 + c the dosage of chromosome
++  # c, 1 + n_chr + c its curvature, 2 n_chr + 2 the shell term.
++  if (!is.null(driver_chromosomes)) {
++    n_chr <- ncol(dx)
++    if (!is.integer(driver_chromosomes) || !length(driver_chromosomes) || anyNA(driver_chromosomes) ||
++        any(driver_chromosomes < 1L | driver_chromosomes > n_chr) || anyDuplicated(driver_chromosomes)) {
++      stop("Internal error: `driver_chromosomes` must be distinct chromosome indices of the design.", call. = FALSE)
++    }
++    group[c(1L + driver_chromosomes, 1L + n_chr + driver_chromosomes)] <- 3L
++  }
++  list(design = unname(design), group = group)
+ }
+ 
++# driver_known: whether `dots`, the list(...) of a caller that passes its
++# further arguments on to fit_sparse_joint(), holds a value other than NULL
++# under a name that R would match to `driver_chromosomes` (exactly or
++# partially). Such callers (fit_sparse_joint_rates(), alfak_compat()) refuse it.
++sparse_joint_driver_given <- function(dots) {
++  given <- names(dots)
++  if (is.null(given)) return(FALSE)
++  any(nzchar(given) & startsWith("driver_chromosomes", given) & !vapply(dots, is.null, logical(1)))
++}
++
+ # Prior on the log expected count at the first timepoint. Seen then: the
+ # count itself, essentially free. Seen only later: its frequency at the
+ # earliest timepoint it was seen, scaled to the depth at the first time point. Never
+@@ -563,6 +590,11 @@
+   if (level_free && template != "pair") {
+     stop("`balance_level = \"free\"` is implemented for two time points only.", call. = FALSE)
+   }
++  # driver_known: the two-time-point template only. Checked here as well as in
++  # fit_sparse_joint(), because a problem is also rebuilt from stored settings.
++  if (!is.null(settings$driver_chromosomes) && template != "pair") {
++    stop("`driver_chromosomes` is implemented for the two-time-point template only (study build).", call. = FALSE)
++  }
+   if (template == "pairwise") return(sparse_joint_pairwise_problem(data, settings))
+   if (template == "state_space") return(sparse_joint_state_space_problem(data, settings))
+   domain <- sparse_joint_domain(data$counts, settings$major_frequency, settings$major_count, settings$max_states,
+@@ -575,7 +607,10 @@
+   used <- sparse_joint_used_counts(domain, settings)
+   total <- if (ncol(domain$y) == 2L) domain$y0 + domain$y1 else rowSums(used)
+   centre <- colSums(domain$karyotypes * total) / sum(total)
+-  design <- sparse_joint_design(domain$karyotypes, centre, domain$major, settings$shell_power)
++  # driver_known: the driver chromosomes' dosage and curvature columns get
++  # group 3 (NULL, the default, gives the groups as before).
++  design <- sparse_joint_design(domain$karyotypes, centre, domain$major, settings$shell_power,
++                                settings$driver_chromosomes)
+   initial <- sparse_joint_initial_prior_matrix(used, settings$initial_frequency, depth = colSums(domain$y))
+   counts_data <- if (template == "pair") {
+     list(model = "sparse_joint", y0 = domain$y0, y1 = domain$y1, dt = data$dt)
+@@ -610,6 +645,14 @@
+   )
+   # There are no interaction terms in the design, so their scale is not free.
+   free_scale <- c(TRUE, TRUE, FALSE, TRUE)
++  # driver_known: the scale of group 3 is 1 (log scale 0) and stays fixed
++  # (`free_scale[3]` is FALSE as before), so the driver chromosomes' dosage
++  # and curvature coefficients have the prior N(0, 1). Its prior mean and sd
++  # in `tmb_data` are left as they are: the template adds the prior density of
++  # every log scale, fixed or free, so the objective gains the constant
++  # -log N(0; log 0.01, 1.5) + log N(log 0.01; log 0.01, 1.5) = 4.7128, which
++  # depends on no parameter.
++  if (!is.null(settings$driver_chromosomes)) parameters$log_scale[3L] <- 0
+   map <- list(log_scale = factor(ifelse(free_scale, cumsum(free_scale), NA)))
+   random <- c("zeta", "g", "coef", names(depth))
+   # Level of the balance prior (two time points): fixed at the balance itself,
+@@ -954,6 +997,17 @@
+ #'   drifts between time points (small passaging bottlenecks) leans on the
+ #'   first and the last; 1 if that dispersion is not finite or the posterior
+ #'   mode of that first fit cannot be found. Not used by the other two methods.
++#' @param driver_chromosomes Study build only (driver_known: patch
++#'   `driver_known.patch` of dev/driver_landscape_20261204_1610, not part of
++#'   karst). `NULL`, the default, or distinct 1-based indices of chromosomes
++#'   taken as known drivers. The dosage and the curvature coefficient of each
++#'   of these chromosomes then leave the shared dosage and curvature scales
++#'   and get the prior N(0, 1): they move to the otherwise empty
++#'   "interaction" group of coefficients, whose scale is fixed at 1
++#'   (`trend$scales[["interaction"]]`). Everything else is as without it. Two
++#'   time points only (the two-time-point template); with more time points,
++#'   or in [fit_sparse_joint_rates()], [as_alfak()] and [alfak_compat()], it
++#'   is an error. The indices are kept, sorted, in `settings$driver_chromosomes`.
+ #'
+ #' @return An `karst_sparse_joint_fit` object. `summary` has one row per
+ #'   domain karyotype, with its counts (`count_t0`, `count_t1`, ..., one
+@@ -1011,7 +1065,8 @@
+                              times = NULL,
+                              series = c("anchored", "pairwise", "state_space"),
+                              intermediate = c("majors", "all"),
+-                             intermediate_weight = NULL) {
++                             intermediate_weight = NULL,
++                             driver_chromosomes = NULL) {  # driver_known: new argument, last
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1043,6 +1098,22 @@
+   balance_level <- match.arg(balance_level)
+   validate_scalar(balance_level_sd, "balance_level_sd", lower = .Machine$double.eps)
+   validate_scalar(auto_level, "auto_level")
++  # driver_known: checked once, before any fit; the fits below that call this
++  # function again pass the checked, sorted indices on. NULL skips all of it.
++  if (!is.null(driver_chromosomes)) {
++    n_chr <- ncol(parse_karyotypes(rownames(data$counts)[1L]))
++    if (!is.numeric(driver_chromosomes) || !length(driver_chromosomes) || anyNA(driver_chromosomes) ||
++        any(!is.finite(driver_chromosomes)) || any(driver_chromosomes != round(driver_chromosomes)) ||
++        any(driver_chromosomes < 1 | driver_chromosomes > n_chr) || anyDuplicated(driver_chromosomes)) {
++      stop(sprintf("`driver_chromosomes` must be NULL or distinct whole numbers between 1 and %d (the chromosomes).",
++                   n_chr), call. = FALSE)
++    }
++    if (ncol(data$counts) != 2L || identical(getOption("karst.sparse_joint_template"), "series")) {
++      stop("`driver_chromosomes` is implemented for two time points only (the two-time-point template).",
++           call. = FALSE)
++    }
++    driver_chromosomes <- sort(as.integer(driver_chromosomes))
++  }
+   # The choice has been checked on two time points only (and the level is
+   # implemented in the two-time-point template, which an internal option can
+   # replace by the series template to check that both give the same fit).
+@@ -1266,6 +1337,9 @@
+     settings$balance_level <- balance_level
+     settings$balance_level_sd <- balance_level_sd
+   }
++  # driver_known: stored only when given, so that other fits stay as they
++  # were; sparse_joint_problem() reads it, in the fit and in every rebuild.
++  if (!is.null(driver_chromosomes)) settings$driver_chromosomes <- driver_chromosomes
+   # Only with more than two time points, so that two-time-point fits stay as they were.
+   if (ncol(data$counts) > 2L && series == "anchored") {
+     settings$intermediate <- intermediate
+diff -ruN -x *.o -x *.so -x .DS_Store build/src_base/man/fit_sparse_joint.Rd build/src_known/man/fit_sparse_joint.Rd
+--- build/src_base/man/fit_sparse_joint.Rd	2026-12-04 12:43:37
++++ build/src_known/man/fit_sparse_joint.Rd	2026-12-04 18:37:47
+@@ -30,7 +30,8 @@
+   times = NULL,
+   series = c("anchored", "pairwise", "state_space"),
+   intermediate = c("majors", "all"),
+-  intermediate_weight = NULL
++  intermediate_weight = NULL,
++  driver_chromosomes = NULL
+ )
+ }
+ \arguments{
+@@ -196,6 +197,19 @@
+ drifts between time points (small passaging bottlenecks) leans on the
+ first and the last; 1 if that dispersion is not finite or the posterior
+ mode of that first fit cannot be found. Not used by the other two methods.}
++
++% driver_known: this item and the usage line above were added by hand (roxygen2 was not run).
++\item{driver_chromosomes}{Study build only (driver_known: patch
++\code{driver_known.patch} of dev/driver_landscape_20261204_1610, not part of
++karst). \code{NULL}, the default, or distinct 1-based indices of chromosomes
++taken as known drivers. The dosage and the curvature coefficient of each
++of these chromosomes then leave the shared dosage and curvature scales
++and get the prior N(0, 1): they move to the otherwise empty
++"interaction" group of coefficients, whose scale is fixed at 1
++(\code{trend$scales[["interaction"]]}). Everything else is as without it. Two
++time points only (the two-time-point template); with more time points,
++or in \code{\link[=fit_sparse_joint_rates]{fit_sparse_joint_rates()}}, \code{\link[=as_alfak]{as_alfak()}} and \code{\link[=alfak_compat]{alfak_compat()}}, it
++is an error. The indices are kept, sorted, in \code{settings$driver_chromosomes}.}
+ }
+ \value{
+ An \code{karst_sparse_joint_fit} object. \code{summary} has one row per

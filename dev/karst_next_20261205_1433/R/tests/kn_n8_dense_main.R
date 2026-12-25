@@ -1,0 +1,6 @@
+source("R/tests/kn_n8_dense_init.R")
+source("R/kn_n8_evidence.R")
+source("R/kn_n8_dense_paths.R")
+source("R/kn_n8_dense_tail.R")
+source("R/kn_n8_dense_score.R")
+d8_driver(FALSE)

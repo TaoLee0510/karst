@@ -1,0 +1,99 @@
+--- a/R/forward-closed-form.R
++++ b/R/forward-closed-form.R
+@@ -19,10 +19,17 @@
+ # These R functions are the reference implementation. They work in log space
+ # and never form exp(d T).
+ 
++# Marker of the study copy: names the patch of sparse_division_kernel() and sparse_joint_self_probability().
++kn_l2d_rate_patch <- "D2d_RATE_M1_r2 rate1"
++
+ # One-step edges of the exact single-daughter kernel inside a domain.
+ # `karyotypes` is an integer matrix (one row per state). Simultaneous changes
+ # of two or more chromosomes (probability of order beta^2) are not edges;
+ # their mass, like mass leaving the domain, is part of the loss in `self`.
++#
++# Study copy (design/D2d_RATE_M1_r2.md 3.1, line L2d stage M1): when `beta` carries the attribute `kn_rate_w` (22
++# positive weights with mean 1), chromosome c has the rate beta * w_c, and the chromosome-level tables below are
++# built per chromosome. Without the attribute every line is the package's.
+ sparse_division_kernel <- function(karyotypes, beta) {
+   karyotypes <- as.matrix(karyotypes)
+   storage.mode(karyotypes) <- "integer"
+@@ -31,10 +38,31 @@
+   max_cn <- max(karyotypes) + 1L
+   # chromosome-level probabilities: stay, gain one copy, lose one copy
+   copies <- 0:max_cn
+-  stay <- vapply(copies, function(cn) karst_pij_cpp(cn, cn, beta), numeric(1))
+-  gain <- vapply(copies, function(cn) karst_pij_cpp(cn, cn + 1L, beta), numeric(1))
+-  lose <- vapply(copies, function(cn) if (cn > 0L) karst_pij_cpp(cn, cn - 1L, beta) else 0, numeric(1))
+-  log_stay <- matrix(log(stay)[karyotypes + 1L], nrow = n)
++  rate_w <- attr(beta, "kn_rate_w", exact = TRUE)
++  if (is.null(rate_w)) {
++    stay <- vapply(copies, function(cn) karst_pij_cpp(cn, cn, beta), numeric(1))
++    gain <- vapply(copies, function(cn) karst_pij_cpp(cn, cn + 1L, beta), numeric(1))
++    lose <- vapply(copies, function(cn) if (cn > 0L) karst_pij_cpp(cn, cn - 1L, beta) else 0, numeric(1))
++    log_stay <- matrix(log(stay)[karyotypes + 1L], nrow = n)
++  } else {
++    if (!is.numeric(beta) || length(beta) != 1L || !is.finite(beta) || beta <= 0) {
++      stop("kn_rate_w: `beta` must be one positive number.", call. = FALSE)
++    }
++    if (!is.numeric(rate_w) || length(rate_w) != 22L || anyNA(rate_w) || any(!is.finite(rate_w)) || any(rate_w <= 0) ||
++        abs(mean(rate_w) - 1) >= 1e-14) {
++      stop("kn_rate_w: the weights must be 22 finite positive numbers with mean 1 (to 1e-14).", call. = FALSE)
++    }
++    if (n_chr != 22L) stop("kn_rate_w: the karyotype matrix must have 22 columns.", call. = FALSE)
++    rate <- as.numeric(beta) * as.numeric(rate_w)
++    if (any(rate >= 1)) stop("kn_rate_w: every beta * w_c must be below 1.", call. = FALSE)
++    stay <- gain <- lose <- matrix(0, nrow = length(copies), ncol = n_chr)
++    for (chr in seq_len(n_chr)) {
++      stay[, chr] <- vapply(copies, function(cn) karst_pij_cpp(cn, cn, rate[chr]), numeric(1))
++      gain[, chr] <- vapply(copies, function(cn) karst_pij_cpp(cn, cn + 1L, rate[chr]), numeric(1))
++      lose[, chr] <- vapply(copies, function(cn) if (cn > 0L) karst_pij_cpp(cn, cn - 1L, rate[chr]) else 0, numeric(1))
++    }
++    log_stay <- matrix(vapply(seq_len(n_chr), function(chr) log(stay[, chr])[karyotypes[, chr] + 1L], numeric(n)), nrow = n)
++  }
+   log_self <- rowSums(log_stay)
+   labels <- format_karyotypes(karyotypes)
+   index_of <- stats::setNames(seq_len(n), labels)
+@@ -47,7 +75,9 @@
+       child <- unname(index_of[format_karyotypes(moved)])
+       keep <- which(!is.na(child))
+       if (!length(keep)) next
+-      step <- if (direction > 0L) gain[karyotypes[keep, chr] + 1L] else lose[karyotypes[keep, chr] + 1L]
++      gain_c <- if (is.null(rate_w)) gain else gain[, chr]
++      lose_c <- if (is.null(rate_w)) lose else lose[, chr]
++      step <- if (direction > 0L) gain_c[karyotypes[keep, chr] + 1L] else lose_c[karyotypes[keep, chr] + 1L]
+       positive <- step > 0
+       keep <- keep[positive]
+       from <- c(from, keep)
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -452,7 +452,29 @@
+ }
+ 
+ # Probability that a daughter has exactly its parent's karyotype.
++#
++# Study copy (design/D2d_RATE_M1_r2.md 3.1): with the attribute `kn_rate_w` on `beta` the probability is the product over
++# chromosomes at the rates beta * w_c (see sparse_division_kernel()). Without it the lines below are the package's.
+ sparse_joint_self_probability <- function(karyotypes, beta) {
++  rate_w <- attr(beta, "kn_rate_w", exact = TRUE)
++  if (!is.null(rate_w)) {
++    if (!is.numeric(beta) || length(beta) != 1L || !is.finite(beta) || beta <= 0) {
++      stop("kn_rate_w: `beta` must be one positive number.", call. = FALSE)
++    }
++    if (!is.numeric(rate_w) || length(rate_w) != 22L || anyNA(rate_w) || any(!is.finite(rate_w)) || any(rate_w <= 0) ||
++        abs(mean(rate_w) - 1) >= 1e-14) {
++      stop("kn_rate_w: the weights must be 22 finite positive numbers with mean 1 (to 1e-14).", call. = FALSE)
++    }
++    if (!is.matrix(karyotypes) || ncol(karyotypes) != 22L) stop("kn_rate_w: the karyotype matrix must have 22 columns.", call. = FALSE)
++    rate <- as.numeric(beta) * as.numeric(rate_w)
++    if (any(rate >= 1)) stop("kn_rate_w: every beta * w_c must be below 1.", call. = FALSE)
++    copies <- 0:max(karyotypes)
++    log_stay <- vapply(seq_len(22L), function(chr) {
++      stay_c <- vapply(copies, function(cn) karst_pij_cpp(cn, cn, rate[chr]), numeric(1))
++      log(stay_c)[karyotypes[, chr] + 1L]
++    }, numeric(nrow(karyotypes)))
++    return(exp(rowSums(matrix(log_stay, nrow = nrow(karyotypes)))))
++  }
+   stay <- vapply(0:max(karyotypes), function(cn) karst_pij_cpp(cn, cn, beta), numeric(1))
+   exp(rowSums(matrix(log(stay)[karyotypes + 1L], nrow = nrow(karyotypes))))
+ }

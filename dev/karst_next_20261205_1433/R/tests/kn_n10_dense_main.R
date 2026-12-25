@@ -1,0 +1,5 @@
+source("R/tests/kn_n10_dense_init.R")
+source("R/kn_n10_dense_pilot.R")
+source("R/kn_n10_dense_paths.R")
+source("R/kn_n10_dense_score.R")
+d10_driver(FALSE)

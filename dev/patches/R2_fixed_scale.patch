@@ -1,0 +1,20 @@
+diff --git a/R/sparse-joint.R b/R/sparse-joint.R
+index 33560c0..f64e738 100644
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -1158,7 +1158,14 @@ fit_sparse_joint <- function(counts,
+                         major = seq_len(n) <= domain$n_major, stringsAsFactors = FALSE),
+     state_index = sparse_joint_latent_states(problem, latent_names)
+   )
+-  optimum <- if (is.null(problem$scale_bounds)) {
++  # dev R2: an internal option fixes the free log scales (no optimisation), to
++  # evaluate the marginal likelihood and the posterior at given scales.
++  fixed_scale <- getOption("karst.fixed_log_scale")
++  optimum <- if (!is.null(fixed_scale)) {
++    list(par = as.numeric(fixed_scale), objective = as.numeric(objective$fn(as.numeric(fixed_scale))),
++         convergence = 0L, message = "scales fixed (dev)",
++         check = list(status = "converged", stage = "fixed", reasons = character(0)))
++  } else if (is.null(problem$scale_bounds)) {
+     sparse_joint_optimise_scales(objective, control, labels = labels)
+   } else {
+     sparse_joint_optimise_scales(objective, control, lower = problem$scale_bounds$lower,

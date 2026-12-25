@@ -1,0 +1,51 @@
+# Post-reassembly probabilities on common particles. No RNG usage.
+s7_alloc<-function(B,V){
+  R<-n4_resp(B,V$X,V$z);w<-V$w
+  P<-s7_DP(R);K<-s7_K(P)
+  k<-colSums(V$b);h<-n4_band(V$z)
+  D<-outer(k,0:B$n,"==")
+  p<-c(crossprod(w,D));q<-c(P%*%w)
+  H<-outer(h,1:4,"==");A<-sapply(1:4,function(j)K%*%(w*H[,j]))
+  code<-c(2^(seq_len(B$n)-1)%*%V$b)
+  labs<-.Call("n7_label",R,as.numeric(w),code)
+  stopifnot(max(abs(c(sum(q),sum(p),sum(A),sum(labs[,2]),sum(labs[,4]))-1))<1e-8)
+  if(B$n==12){
+    nr<-rowSums(sapply(0:11,function(j)floor(labs[,1]/2^j)%%2))
+    test<-rowsum(labs[,c(2,4)],nr)
+    stopifnot(max(abs(test-cbind(q,p)))<1e-8)
+  }else{
+    ix<-c(1,2,34);iy<-c(1,33,529)
+    for(j in 1:3)stopifnot(abs(sum(labs[ix[j]:iy[j],2])-q[j])<1e-8)
+  }
+  raw<-s6_stat(B,V)$stat
+  rb<-c(raw[1:6],rowSums(A),colSums(A),A,R%*%w,R%*%w)
+  ne<-function(x,u){r<-x>=.01;if(any(r))min(x[r]^2/u[r]) else Inf}
+  A1<-cbind(t(K),H,do.call(cbind,lapply(1:4,function(j)t(K)*H[,j])),t(R),1-t(R))
+  U<-A1*w
+  rb[6]<-min(ne(colSums(U),colSums(U*U)),ne(q,colSums((t(P)*w)^2)),ne(labs[,2],labs[,3]))
+  raw[6]<-min(raw[6],ne(p,colSums((D*w)^2)),ne(labs[,4],labs[,5]))
+  raw<-c(raw,p);rb<-c(rb,q)
+  stopifnot(length(raw)==length(rb),abs(q[1]-labs[1,2])<1e-8)
+  list(raw=raw,rb=rb,labs=labs)
+}
+s7_print<-function(key,v,show=FALSE){
+ a<-v$labs
+ cat("ALLOC7",key,nrow(a),sum(a[,4]>0),sum(a[,2]>=.01),sum(a[a[,4]==0,2]),
+     max(abs(a[,2]-a[,4])),sum(a[a[,2]<.01,2]),a[nrow(a),c(2,4)],"\n")
+ if(show)cat("LABEL7",key,as.vector(t(a)),"\n")
+ cat("RAW7",key,v$raw,"\n")
+ cat("RB7",key,v$rb,"\n")
+}
+s7_join<-function(D){
+ W<-n4_pool(D);W$b<-do.call(cbind,lapply(D,"[[","b"))
+ W
+}
+s7_common<-function(B,D,case,phase,arm,n,logall=FALSE){
+ tic<-clock_n2();W<-s7_join(D)
+ v<-lapply(c(D,list(W)),function(V)s7_alloc(B,V))
+ for(i in 1:5)s7_print(paste(phase,case,arm,n,i,sep=":"),v[[i]],logall)
+ w<-exp(vapply(D,"[[",0,"logE")-W$logE)/4
+ L<-Reduce("+",lapply(1:4,function(i)w[i]*v[[i]]$labs[,c(2,4)]))
+ stopifnot(max(abs(L-v[[5]]$labs[,c(2,4)]))<1e-9)
+ list(A=v,price=clock_n2()-tic,hash=n1_hash(list(W$X,W$b,W$z,W$w)))
+}

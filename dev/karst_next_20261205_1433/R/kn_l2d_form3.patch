@@ -1,0 +1,452 @@
+--- a/DESCRIPTION
++++ b/DESCRIPTION
+@@ -45,3 +45,4 @@
+     testthat (>= 3.0.0)
+ Config/testthat/edition: 3
+ VignetteBuilder: knitr
++KnL2dBuild: form3
+--- a/R/alfak-compat.R
++++ b/R/alfak-compat.R
+@@ -59,10 +59,14 @@
+     left_out <- labels[outside] %in% fit$dropped & !is.null(trend$observed_level)
+     from_trend <- outside[!left_out]
+     if (length(from_trend)) {
+-      design <- sparse_joint_design(parse_karyotypes(labels[from_trend]), trend$centre, trend$major,
+-                                    trend$shell_power)$design
++      trend_design <- sparse_joint_trend_design(trend, parse_karyotypes(labels[from_trend]))   # L2D-S6 change
++      design <- trend_design$design   # L2D-S6 change
++      # L2D-S6 change: under the rule "flat" the residual draw of a row beyond the fitted set is wider by the unseen steps; the
++      # same number of random numbers is drawn under either rule
++      residual <- if (is.null(trend_design$extra_variance)) trend$scales[["residual"]] else
++        sqrt(trend$scales[["residual"]]^2 + trend_design$extra_variance)
+       log_birth[from_trend, ] <- design %*% latent[coef_index, , drop = FALSE] +
+-        trend$scales[["residual"]] * matrix(stats::rnorm(length(from_trend) * k), length(from_trend), k)
++        residual * matrix(stats::rnorm(length(from_trend) * k), length(from_trend), k)   # L2D-S6 change
+     }
+     level <- outside[left_out]
+     if (length(level)) {
+@@ -158,6 +162,9 @@
+                                        stringsAsFactors = FALSE),
+                 tmp = matrix(numeric(0), ncol = 2L, dimnames = list(NULL, c("test_f", "est_f"))))
+   if (!length(fq)) return(structure(empty, folds = folds))
++  if (!is.null(fit$settings$trend_form)) {
++    stop("Held-out folds are not supported for a fit whose `trend_form` is not \"U0\".", call. = FALSE)
++  }
+   summary <- fit$summary
+   n <- nrow(summary)
+   n_major <- fit$diagnostics$n_major
+@@ -387,6 +394,10 @@
+   if (inherits(fit, "karst_sparse_joint_rate_fit")) fit <- fit$fits[[fit$point]]
+   if (!inherits(fit, "karst_sparse_joint_fit")) {
+     stop("`fit` must come from fit_sparse_joint() or fit_sparse_joint_rates().", call. = FALSE)
++  }
++  if (isTRUE(xval) && !is.null(fit$settings$trend_form)) {
++    stop("`xval = TRUE` is not supported for a fit whose `trend_form` is not \"U0\": give `xval = FALSE`.",
++         call. = FALSE)
+   }
+   validate_scalar(minobs, "minobs", lower = 0)
+   validate_scalar(nboot, "nboot", lower = 1)
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -165,12 +165,138 @@
+ # distance to the nearest major karyotype raised to `shell_power`. It is
+ # measured to majors only: whether a neighbour was observed must not enter its
+ # own covariates, because its count is what the likelihood explains.
+-sparse_joint_design <- function(karyotypes, centre, major, shell_power) {
++#
++# `form` (study copy): the trend's form. "U0", the default, is the design above.
++# "U1" has the same columns with one scale for all dosage and curvature
++# coefficients. "U2" has, per chromosome, the copies above and the copies below
++# `form_reference` (an integer vector, one entry per chromosome) and one scale.
++# L2D-S6 change: "U3" has one independent coefficient for each one-copy step of each
++# chromosome (the steps above and below the reference, out to `form_levels`, an integer
++# p x 2 matrix with the lowest and the highest copy number of the fitted set) and one scale;
++# "U4" has in addition one dosage column per chromosome, k - reference, with a scale of its own.
++# `form_outside` ("continue" or "flat") says what the outermost step column does at a copy
++# number beyond `form_levels`; inside the fitted set the two rules give the same matrix.
++sparse_joint_design <- function(karyotypes, centre, major, shell_power, form = "U0", form_reference = NULL,
++                                form_levels = NULL, form_outside = "continue") {   # L2D-S6 change
++  if (!is.character(form) || length(form) != 1L || !form %in% c("U0", "U1", "U2", "U3", "U4")) {   # L2D-S6 change
++    stop("`trend_form` must be \"U0\", \"U1\", \"U2\", \"U3\" or \"U4\".", call. = FALSE)   # L2D-S6 change
++  }
++  if (form == "U2") {
++    p <- ncol(karyotypes)
++    if (!is.numeric(form_reference) || length(form_reference) != p || anyNA(form_reference) ||
++        any(form_reference != round(form_reference))) {
++      stop("`trend_form` \"U2\" needs a reference karyotype: an integer vector with one entry per chromosome.",
++           call. = FALSE)
++    }
++    above <- sweep(karyotypes, 2L, form_reference, "-")
++    up <- pmax(above, 0)
++    down <- pmax(-above, 0)
++    design <- cbind(1, up, down, sparse_joint_major_distance(karyotypes, major)^shell_power)
++    return(list(design = unname(design), group = c(0L, rep(1L, 2L * p), 4L)))
++  }
++  # L2D-S6 change (begin): "U3" and "U4"
++  if (form %in% c("U3", "U4")) {
++    p <- ncol(karyotypes)
++    if (!is.numeric(form_reference) || length(form_reference) != p || anyNA(form_reference) ||
++        any(form_reference != round(form_reference))) {
++      stop("`trend_form` \"", form, "\" needs a reference karyotype: an integer vector with one entry per chromosome.",
++           call. = FALSE)
++    }
++    if (!is.numeric(form_levels) || !is.matrix(form_levels) || !identical(dim(form_levels), c(p, 2L)) ||
++        anyNA(form_levels) || any(form_levels != round(form_levels)) ||
++        any(form_levels[, 1L] > form_reference - 1L) || any(form_levels[, 2L] < form_reference + 1L)) {
++      stop("`trend_form` \"", form, "\" needs `form_levels`: an integer matrix with one row per chromosome, the lowest and ",
++           "the highest copy number of the fitted set, at least one copy beyond the reference on each side.", call. = FALSE)
++    }
++    if (!is.character(form_outside) || length(form_outside) != 1L || !form_outside %in% c("continue", "flat")) {
++      stop("`form_outside` must be \"continue\" or \"flat\".", call. = FALSE)
++    }
++    steps <- sparse_joint_step_columns(karyotypes, form_reference, form_levels, form_outside)
++    shell <- sparse_joint_major_distance(karyotypes, major)^shell_power
++    if (form == "U3") {
++      design <- cbind(1, steps$above, steps$below, shell)
++      group <- c(0L, rep(1L, ncol(steps$above) + ncol(steps$below)), 4L)
++    } else {
++      dosage <- sweep(karyotypes, 2L, form_reference, "-")
++      design <- cbind(1, dosage, steps$above, steps$below, shell)
++      group <- c(0L, rep(1L, p), rep(2L, ncol(steps$above) + ncol(steps$below)), 4L)
++    }
++    return(list(design = unname(design), group = group, extra_variance_steps = steps$unseen))
++  }
++  # L2D-S6 change (end)
+   dx <- sweep(karyotypes, 2L, centre, "-")
+   design <- cbind(1, dx, dx^2, sparse_joint_major_distance(karyotypes, major)^shell_power)
+   list(design = unname(design),
+-       group = c(0L, rep(1L, ncol(dx)), rep(2L, ncol(dx)), 4L))
++       group = if (form == "U1") c(0L, rep(1L, 2L * ncol(dx)), 4L) else
++         c(0L, rep(1L, ncol(dx)), rep(2L, ncol(dx)), 4L))
++}
++
++# L2D-S6 change (begin): the fitted set of the one-copy steps of "U3" and "U4".
++# `major`: the majors of the domain (rows) and `reference` the dominant state r. Anchors are the majors and r; per
++# chromosome the fitted set runs from one copy below the lowest anchor to one copy above the highest.
++# Returns the integer p x 2 matrix (lowest, highest copy number), without dimnames.
++sparse_joint_form_levels <- function(major, reference) {
++  anchors <- rbind(as.matrix(major), matrix(as.numeric(reference), nrow = 1L))
++  levels <- cbind(apply(anchors, 2L, min) - 1, apply(anchors, 2L, max) + 1)
++  matrix(as.integer(levels), ncol = 2L)
++}
++
++# The step columns of chromosome c, in the order of the note: the steps r_c, r_c + 1, ..., hi_c - 1 (value 1 when
++# k_c >= j + 1) nearest to r first, then the steps r_c - 1, ..., lo_c (value 1 when k_c <= j) nearest to r first.
++# Chromosomes follow one another within a block. "continue": at a copy number beyond the fitted set the outermost
++# column of each block keeps counting (1 + the copies beyond); "flat": it stays 1. Returns the two matrices and,
++# per row, the number of copy numbers beyond the fitted set summed over the chromosomes (the unseen steps).
++sparse_joint_step_columns <- function(karyotypes, reference, levels, outside = "continue") {
++  karyotypes <- as.matrix(karyotypes)
++  above <- list(); below <- list()
++  for (ch in seq_len(ncol(karyotypes))) {
++    k <- karyotypes[, ch]
++    r <- reference[[ch]]; lo <- levels[ch, 1L]; hi <- levels[ch, 2L]
++    for (j in seq.int(r, hi - 1L)) {
++      v <- as.numeric(k >= j + 1L)
++      if (outside == "continue" && j == hi - 1L) v <- pmax(k - j, 0)
++      above[[length(above) + 1L]] <- v
++    }
++    for (j in rev(seq.int(lo, r - 1L))) {
++      v <- as.numeric(k <= j)
++      if (outside == "continue" && j == lo) v <- pmax(j + 1L - k, 0)
++      below[[length(below) + 1L]] <- v
++    }
++  }
++  unseen <- rowSums(cbind(pmax(sweep(karyotypes, 2L, levels[, 2L], "-"), 0), pmax(sweep(-karyotypes, 2L, -levels[, 1L], "-"), 0)))
++  list(above = do.call(cbind, above), below = do.call(cbind, below), unseen = unseen)
++}
++# L2D-S6 change (end)
++
++# L2D-S6 change (begin): the trend design of a fit at new karyotypes (prediction, draws of as_alfak), from the
++# form stored with the fit. For "U3" and "U4" the fitted set is recomputed from the stored majors and reference and
++# compared with the stored one; the rule of the fit's export ("continue" or "flat") is `trend$form_outside`.
++# Returns list(design, extra_variance): the variance to add to the residual variance of each row (NULL unless the
++# rule is "flat" and a row lies beyond the fitted set), which is the unseen steps times the step scale squared.
++sparse_joint_trend_design <- function(trend, karyotypes) {
++  form <- if (is.null(trend$form)) "U0" else trend$form
++  if (!form %in% c("U3", "U4")) {
++    return(list(design = sparse_joint_design(karyotypes, trend$centre, trend$major, trend$shell_power,
++                                             form, trend$form_reference)$design,
++                extra_variance = NULL))
++  }
++  levels <- sparse_joint_form_levels(trend$major, trend$form_reference)
++  if (!identical(matrix(as.integer(trend$form_levels), ncol = 2L), levels)) {
++    stop("The fitted set (`form_levels`) stored with the \"", form, "\" fit is not the one its majors and reference give.",
++         call. = FALSE)
++  }
++  outside <- trend$form_outside
++  if (!is.character(outside) || length(outside) != 1L || !outside %in% c("continue", "flat")) {
++    stop("`trend$form_outside` must be \"continue\" or \"flat\".", call. = FALSE)
++  }
++  built <- sparse_joint_design(karyotypes, trend$centre, trend$major, trend$shell_power, form,
++                               trend$form_reference, levels, outside)
++  extra <- if (outside == "flat") {
++    built$extra_variance_steps * trend$scales[[if (form == "U3") "dosage" else "curvature"]]^2
++  }
++  list(design = built$design, extra_variance = extra)
+ }
++# L2D-S6 change (end)
+ 
+ # Prior on the log expected count at the first timepoint. Seen then: the
+ # count itself, essentially free. Seen only later: its frequency at the
+@@ -559,6 +685,24 @@
+ # the fit and to rebuild a fit's posterior later from its stored settings.
+ sparse_joint_problem <- function(data, settings) {
+   template <- sparse_joint_template(data, settings)
++  # Study copy: the form of the trend; without a stored form it is "U0".
++  form <- if (is.null(settings$trend_form)) "U0" else settings$trend_form
++  if (!is.character(form) || length(form) != 1L || !form %in% c("U0", "U1", "U2", "U3", "U4")) {   # L2D-S6 change
++    stop("`trend_form` must be \"U0\", \"U1\", \"U2\", \"U3\" or \"U4\".", call. = FALSE)   # L2D-S6 change
++  }
++  # L2D-S6 change (begin): the share of "U4" is part of the settings and the problem's own check
++  share <- settings$trend_share
++  if (form == "U4") {
++    if (!is.numeric(share) || length(share) != 1L || !is.finite(share) || share <= 0 || share >= 1) {
++      stop("`trend_form` \"U4\" needs `trend_share`: one number strictly between 0 and 1.", call. = FALSE)
++    }
++  } else if (!is.null(share)) {
++    stop("`trend_share` is given with a `trend_form` other than \"U4\".", call. = FALSE)
++  }
++  # L2D-S6 change (end)
++  if (form != "U0" && template != "pair") {
++    stop("`trend_form` other than \"U0\" is implemented for the two-time-point template only.", call. = FALSE)
++  }
+   level_free <- identical(settings$balance_level, "free") && settings$initial_state == "balance"
+   if (level_free && template != "pair") {
+     stop("`balance_level = \"free\"` is implemented for two time points only.", call. = FALSE)
+@@ -575,7 +719,29 @@
+   used <- sparse_joint_used_counts(domain, settings)
+   total <- if (ncol(domain$y) == 2L) domain$y0 + domain$y1 else rowSums(used)
+   centre <- colSums(domain$karyotypes * total) / sum(total)
+-  design <- sparse_joint_design(domain$karyotypes, centre, domain$major, settings$shell_power)
++  # "U2": the reference is the dominant state of the domain (the first of tied states), the one passed as
++  # `reference` below. A stored reference must be the same one.
++  form_reference <- NULL
++  form_levels <- NULL   # L2D-S6 change
++  if (form %in% c("U2", "U3", "U4")) {   # L2D-S6 change
++    form_reference <- as.integer(unname(domain$karyotypes[which.max(total), ]))
++    if (!is.null(settings$trend_form_reference) &&
++        !identical(as.integer(unname(settings$trend_form_reference)), form_reference)) {
++      stop("The stored reference karyotype of the \"", form, "\" trend is not the dominant state of the domain.",   # L2D-S6 change
++           call. = FALSE)
++    }
++  }
++  # L2D-S6 change (begin): the fitted set of the steps of "U3" and "U4"; a stored one must be the same
++  if (form %in% c("U3", "U4")) {
++    form_levels <- sparse_joint_form_levels(domain$major, form_reference)
++    if (!is.null(settings$trend_form_levels) &&
++        !identical(matrix(as.integer(settings$trend_form_levels), ncol = 2L), form_levels)) {
++      stop("The stored fitted set (`form_levels`) of the \"", form, "\" trend is not the one the domain gives.", call. = FALSE)
++    }
++  }
++  # L2D-S6 change (end)
++  design <- sparse_joint_design(domain$karyotypes, centre, domain$major, settings$shell_power, form, form_reference,
++                                form_levels, "continue")   # L2D-S6 change
+   initial <- sparse_joint_initial_prior_matrix(used, settings$initial_frequency, depth = colSums(domain$y))
+   counts_data <- if (template == "pair") {
+     list(model = "sparse_joint", y0 = domain$y0, y1 = domain$y1, dt = data$dt)
+@@ -592,7 +758,9 @@
+     intercept_mean = log(settings$birth_rate), intercept_sd = settings$birth_rate_log_sd,
+     shell_sd = settings$shell_sd,
+     # Centred on a 1% effect per step; wide enough to reach 0.05% and 20%.
+-    log_scale_prior_mean = rep(log(0.01), 4L),
++    log_scale_prior_mean = if (form %in% c("U2", "U3")) c(log(0.01 * sqrt(2)), rep(log(0.01), 3L)) else   # L2D-S6 change
++      if (form == "U4") c(log(0.01 * sqrt(2) * sqrt(share)), log(0.01 * sqrt(2) * sqrt(1 - share)), rep(log(0.01), 2L)) else   # L2D-S6 change
++        rep(log(0.01), 4L),
+     log_scale_prior_sd = rep(1.5, 4L),
+     n_major = domain$n_major, balance = as.integer(settings$initial_state == "balance"),
+     history = settings$history, balance_sd = settings$balance_sd, balance_offset = rep(0, n),
+@@ -608,8 +776,32 @@
+     depth,
+     list(log_scale = tmb_data$log_scale_prior_mean)
+   )
+-  # There are no interaction terms in the design, so their scale is not free.
+-  free_scale <- c(TRUE, TRUE, FALSE, TRUE)
++  # There are no interaction terms in the design, so their scale is not free. "U1" and "U2" have one trend
++  # scale (slot 1): the curvature scale is not free either.
++  free_scale <- if (form %in% c("U0", "U4")) c(TRUE, TRUE, FALSE, TRUE) else c(TRUE, FALSE, FALSE, TRUE)   # L2D-S6 change
++  # A start for the trend coefficients and the scales (study copy; for the mode check only): the 2p trend
++  # coefficients start at `coef`, the states on the trend they give, the log scales at their prior means
++  # plus `log_scale_shift`.
++  if (!is.null(settings$trend_start)) {
++    start <- settings$trend_start
++    n_trend <- ncol(design$design) - 2L   # L2D-S6 change: the trend coefficients, not 2p of them
++    # L2D-S6 change: a start may be a function of the number of trend coefficients (known only here); the list it returns
++    # is returned with the problem so that the fit can store it
++    if (is.function(start)) start <- start(n_trend)
++    shift <- if (is.list(start)) start$log_scale_shift
++    if (!is.list(start) || !setequal(names(start), c("coef", "log_scale_shift")) ||
++        !is.numeric(start$coef) || length(start$coef) != n_trend || any(!is.finite(start$coef)) ||
++        !is.numeric(shift) || length(shift) != 4L || any(!is.finite(shift))) {
++      stop("`trend_start` must be list(coef = <one number per trend coefficient>, log_scale_shift = <4 numbers>), all finite.",   # L2D-S6 change
++           call. = FALSE)
++    }
++    if (any(shift[!free_scale] != 0)) {
++      stop("`trend_start` shifts a log scale that is not free.", call. = FALSE)
++    }
++    parameters$coef[seq_len(n_trend) + 1L] <- as.numeric(start$coef)   # L2D-S6 change
++    parameters$g <- as.numeric(design$design %*% parameters$coef)
++    parameters$log_scale <- parameters$log_scale + as.numeric(shift)
++  }
+   map <- list(log_scale = factor(ifelse(free_scale, cumsum(free_scale), NA)))
+   random <- c("zeta", "g", "coef", names(depth))
+   # Level of the balance prior (two time points): fixed at the balance itself,
+@@ -620,9 +812,17 @@
+     parameters$balance_level <- 0
+     if (level_free) random <- c(random, "balance_level") else map$balance_level <- factor(NA)
+   }
+-  list(domain = domain, kernel = kernel, total = total, centre = centre, design = design, used = used,
+-       tmb_data = tmb_data, parameters = parameters, free_scale = free_scale, template = template,
+-       map = map, random = random)
++  out <- list(domain = domain, kernel = kernel, total = total, centre = centre, design = design, used = used,
++              tmb_data = tmb_data, parameters = parameters, free_scale = free_scale, template = template,
++              map = map, random = random)
++  if (form != "U0") {
++    out$form <- form
++    out$form_reference <- form_reference
++    if (!is.null(form_levels)) out$form_levels <- form_levels   # L2D-S6 change
++    if (form == "U4") out$form_share <- share   # L2D-S6 change
++  }
++  if (!is.null(settings$trend_start)) out$trend_start <- start   # L2D-S6 change
++  out
+ }
+ 
+ # The posterior of a fitted model, rebuilt from its stored settings and mode
+@@ -639,6 +839,38 @@
+     stop("This fit predates stored settings; refit it with the current karst.", call. = FALSE)
+   }
+   problem <- sparse_joint_problem(fit$data, fit$settings)
++  # Study copy: the form of the fit is in its settings, so the problem has the fit's columns, groups, free
++  # scales and prior means. A fit with a form other than "U0" keeps its own design, and its stored reference
++  # (form "U2") must be the one the problem has.
++  if (!is.null(fit$settings$trend_form)) {
++    if (!is.null(design)) {
++      stop("A replaced `design` is not supported for a fit whose `trend_form` is not \"U0\".", call. = FALSE)
++    }
++    if (fit$settings$trend_form %in% c("U2", "U3", "U4") &&   # L2D-S6 change
++        !identical(as.integer(unname(fit$trend$form_reference)), problem$form_reference)) {
++      stop("The reference karyotype stored with the \"", fit$settings$trend_form, "\" fit is not the one its rebuilt problem has.", call. = FALSE)   # L2D-S6 change
++    }
++    # L2D-S6 change (begin): the fitted set, the share and the rule of the export of "U3" and "U4"
++    if (fit$settings$trend_form %in% c("U3", "U4")) {
++      if (!identical(matrix(as.integer(fit$trend$form_levels), ncol = 2L), problem$form_levels)) {
++        stop("The fitted set (`form_levels`) stored with the \"", fit$settings$trend_form, "\" fit is not the one its rebuilt problem has.", call. = FALSE)
++      }
++      outside <- if (is.null(fit$settings$trend_outside)) "continue" else fit$settings$trend_outside
++      if (!identical(fit$trend$form_outside, outside)) {
++        stop("`trend$form_outside` of the fit differs from `settings$trend_outside`.", call. = FALSE)
++      }
++    }
++    if (identical(fit$settings$trend_form, "U4")) {
++      share <- fit$settings$trend_share
++      want <- c(log(0.01 * sqrt(2) * sqrt(share)), log(0.01 * sqrt(2) * sqrt(1 - share)))
++      if (!identical(fit$trend$form_share, share) ||
++          !identical(log(fit$trend$form_prior_median), want) ||
++          !identical(want, problem$tmb_data$log_scale_prior_mean[1:2])) {
++        stop("The share of the \"U4\" fit, its prior medians and the rebuilt problem's prior means do not agree.", call. = FALSE)
++      }
++    }
++    # L2D-S6 change (end)
++  }
+   tmb_data <- problem$tmb_data
+   if (!is.null(weight)) tmb_data$weight <- as.numeric(weight)
+   # A matrix keeps its shape (pairwise method: one column per pair).
+@@ -1011,7 +1243,11 @@
+                              times = NULL,
+                              series = c("anchored", "pairwise", "state_space"),
+                              intermediate = c("majors", "all"),
+-                             intermediate_weight = NULL) {
++                             intermediate_weight = NULL,
++                             trend_form = c("U0", "U1", "U2", "U3", "U4"),   # L2D-S6 change
++                             trend_start = NULL,
++                             trend_share = NULL,   # L2D-S6 change
++                             trend_outside = c("continue", "flat")) {   # L2D-S6 change
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1041,6 +1277,25 @@
+   }
+   initial_state <- match.arg(initial_state)
+   balance_level <- match.arg(balance_level)
++  # Study copy: resolved here, before the first place that collects the arguments for a nested call.
++  trend_form <- match.arg(trend_form)
++  if (trend_form != "U0" && ncol(data$counts) > 2L) {
++    stop("`trend_form` other than \"U0\" is implemented for two time points only.", call. = FALSE)
++  }
++  # L2D-S6 change (begin): the share of "U4" and the rule of the exports of "U3" and "U4"
++  trend_outside <- match.arg(trend_outside)
++  if (trend_form == "U4") {
++    if (!is.numeric(trend_share) || length(trend_share) != 1L || !is.finite(trend_share) ||
++        trend_share <= 0 || trend_share >= 1) {
++      stop("`trend_form` \"U4\" needs `trend_share`: one number strictly between 0 and 1.", call. = FALSE)
++    }
++  } else if (!is.null(trend_share)) {
++    stop("`trend_share` is given with a `trend_form` other than \"U4\".", call. = FALSE)
++  }
++  if (trend_outside == "flat" && !trend_form %in% c("U3", "U4")) {
++    stop("`trend_outside = \"flat\"` is given with a `trend_form` other than \"U3\" or \"U4\".", call. = FALSE)
++  }
++  # L2D-S6 change (end)
+   validate_scalar(balance_level_sd, "balance_level_sd", lower = .Machine$double.eps)
+   validate_scalar(auto_level, "auto_level")
+   # The choice has been checked on two time points only (and the level is
+@@ -1266,6 +1521,10 @@
+     settings$balance_level <- balance_level
+     settings$balance_level_sd <- balance_level_sd
+   }
++  # Study copy, likewise only when not the default.
++  if (trend_form != "U0") settings$trend_form <- trend_form
++  if (!is.null(trend_share)) settings$trend_share <- trend_share   # L2D-S6 change
++  if (!is.null(trend_start)) settings$trend_start <- trend_start
+   # Only with more than two time points, so that two-time-point fits stay as they were.
+   if (ncol(data$counts) > 2L && series == "anchored") {
+     settings$intermediate <- intermediate
+@@ -1280,6 +1539,13 @@
+   # gives the same fit.
+   if (identical(getOption("karst.sparse_joint_template"), "series")) settings$template <- "series"
+   problem <- sparse_joint_problem(data, settings)
++  # Study copy: the reference karyotype of a "U2" trend is part of the fit's settings.
++  if (trend_form %in% c("U2", "U3", "U4")) settings$trend_form_reference <- problem$form_reference   # L2D-S6 change
++  # L2D-S6 change (begin): the fitted set and, last, the rule of the exports (the rule does not enter the fit)
++  if (is.function(settings$trend_start)) settings$trend_start <- problem$trend_start   # L2D-S6 change
++  if (trend_form %in% c("U3", "U4")) settings$trend_form_levels <- problem$form_levels
++  if (trend_outside == "flat") settings$trend_outside <- trend_outside
++  # L2D-S6 change (end)
+   domain <- problem$domain
+   n <- length(domain$labels)
+   kernel <- problem$kernel
+@@ -1375,6 +1641,20 @@
+       seconds = proc.time()[["elapsed"]] - started
+     )
+   ), class = "karst_sparse_joint_fit")
++  if (trend_form != "U0") {
++    fit$trend$form <- trend_form
++    if (trend_form %in% c("U2", "U3", "U4")) fit$trend$form_reference <- problem$form_reference   # L2D-S6 change
++    # L2D-S6 change (begin)
++    if (trend_form %in% c("U3", "U4")) {
++      fit$trend$form_levels <- problem$form_levels
++      fit$trend$form_outside <- if (is.null(settings$trend_outside)) "continue" else settings$trend_outside
++    }
++    if (trend_form == "U4") {
++      fit$trend$form_share <- trend_share
++      fit$trend$form_prior_median <- c(0.01 * sqrt(2) * sqrt(trend_share), 0.01 * sqrt(2) * sqrt(1 - trend_share))
++    }
++    # L2D-S6 change (end)
++  }
+   if (n_time > 2L) {
+     if (!is.null(settings$series)) {
+       fit$diagnostics$series <- settings$series
+@@ -1447,9 +1727,11 @@
+   if (length(outside)) {
+     trend <- object$trend
+     cn <- parse_karyotypes(labels[outside])
+-    design <- sparse_joint_design(cn, trend$centre, trend$major, trend$shell_power)$design
++    trend_design <- sparse_joint_trend_design(trend, cn)   # L2D-S6 change
++    design <- trend_design$design   # L2D-S6 change
+     log_birth <- as.numeric(design %*% trend$coefficients)
+-    log_birth_sd <- sqrt(rowSums((design %*% trend$covariance) * design) + trend$scales[["residual"]]^2)
++    log_birth_sd <- sqrt(rowSums((design %*% trend$covariance) * design) + trend$scales[["residual"]]^2 +
++                           if (is.null(trend_design$extra_variance)) 0 else trend_design$extra_variance)   # L2D-S6 change
+     left_out <- labels[outside] %in% object$dropped & !is.null(trend$observed_level)
+     if (any(left_out)) {
+       log_birth[left_out] <- trend$observed_level[["log_birth"]]

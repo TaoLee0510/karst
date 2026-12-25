@@ -1,0 +1,101 @@
+diff --git a/R/sparse-joint.R b/R/sparse-joint.R
+index 33560c0..cf6e711 100644
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -240,6 +240,12 @@ sparse_joint_posterior <- function(objective, tmb_data, parameters, map, random,
+     expected$y0 <- exp(unname(mode[names(mode) == "zeta"]))
+     expected$y1 <- exp(as.numeric(report$log_intensity1))
+   }
++  # A negative binomial later count (dev R1): its expected information for the
++  # log intensity is mu / (1 + phi), a Poisson curvature scaled by 1 / (1 + phi).
++  if (!is.null(expected$nb_phi) && any(expected$nb_phi > 0)) {
++    expected$info_scale1 <- 1 / (1 + expected$nb_phi)
++    expected$nb_phi <- rep(0, length(expected$nb_phi))
++  }
+   # The balance prior on initial abundances is not log-linear either: its
+   # curvature is taken at zero residual in the same way.
+   if (!series_method) expected$balance_offset <- as.numeric(report$balance_residual)
+@@ -563,6 +569,13 @@ sparse_joint_problem <- function(data, settings) {
+   # Level of the balance prior (two time points): fixed at the balance itself,
+   # or one log factor for all fed states, estimated with the latent variables.
+   if (template == "pair") {
++    # Drift (dev R1): the later counts are Dirichlet-multinomial after a
++    # drift of variance F p (1 - p) per state, i.e. negative binomial with
++    # variance mu (1 + (N1 - 1) F (1 - p)), p the observed frequency there.
++    drift_variance <- if (is.null(settings$drift_variance)) 0 else settings$drift_variance
++    n1 <- sum(domain$y1)
++    tmb_data$nb_phi <- if (drift_variance > 0) (n1 - 1) * drift_variance * (1 - domain$y1 / n1) else rep(0, n)
++    tmb_data$info_scale1 <- rep(1, n)
+     tmb_data$level_free <- as.integer(level_free)
+     tmb_data$level_sd <- if (is.null(settings$balance_level_sd)) 1 else settings$balance_level_sd
+     parameters$balance_level <- 0
+@@ -847,6 +860,12 @@ sparse_joint_rebuild <- function(fit, weight = NULL, zeta_prior_mean = NULL, zet
+ #'   weight `intermediate_weight`; the other karyotypes are fitted to the first
+ #'   and the last time point. `"all"`: like the first and the last, for every
+ #'   state, with the majors chosen from every time point. See Details.
++#' @param drift dev (R1): with two time points, the variance F of genetic drift
++#'   between them, as a fraction of p (1 - p) for a type at frequency p (for
++#'   serial passaging, F = 1 - prod_k (1 - c / B_k) over the passages, B_k the
++#'   cells that survive passage k). The later counts are then negative
++#'   binomial with variance mu (1 + (N1 - 1) F (1 - p)). `NULL` or 0: Poisson,
++#'   the fit as before.
+ #' @param intermediate_weight With `intermediate = "majors"` (anchored), the
+ #'   weight of the time points in between, in (0, 1]. `NULL` estimates it: the
+ #'   inverse of the dispersion of the majors' counts at those time points in a
+@@ -910,7 +929,13 @@ fit_sparse_joint <- function(counts,
+                              times = NULL,
+                              series = c("anchored", "pairwise", "state_space"),
+                              intermediate = c("majors", "all"),
+-                             intermediate_weight = NULL) {
++                             intermediate_weight = NULL,
++                             drift = NULL) {
++  if (!is.null(drift)) {
++    if (!is.numeric(drift) || length(drift) != 1L || !is.finite(drift) || drift < 0 || drift >= 1) {
++      stop("`drift` must be one number in [0, 1).", call. = FALSE)
++    }
++  }
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1117,6 +1142,12 @@ fit_sparse_joint <- function(counts,
+                    shell_sd = shell_sd, initial_frequency = initial_frequency, initial_state = initial_state,
+                    history = history, balance_sd = balance_sd, calibration = calibration,
+                    inner_control = inner_control)
++  # Drift between two time points (dev R1): only when given, so that other
++  # fits stay as they were.
++  if (!is.null(drift) && drift > 0) {
++    if (ncol(data$counts) != 2L) stop("`drift` is implemented for two time points only.", call. = FALSE)
++    settings$drift_variance <- drift
++  }
+   # Only when asked for, so that other fits stay as they were.
+   if (balance_level == "free" && initial_state == "balance") {
+     settings$balance_level <- balance_level
+diff --git a/src/sparse_joint_model.h b/src/sparse_joint_model.h
+index 061e9b7..37bf74f 100644
+--- a/src/sparse_joint_model.h
++++ b/src/sparse_joint_model.h
+@@ -55,6 +55,10 @@ Type sparse_joint_model(objective_function<Type>* obj) {
+   DATA_SCALAR(balance_sd);            // log-scale spread around it
+   DATA_VECTOR(balance_offset);        // zero, except to evaluate the expected information
+   DATA_VECTOR(weight);                // 1: a state's counts enter the likelihood; 0: held out
++  DATA_VECTOR(nb_phi);                // drift between the time points: the later count is negative
++                                      // binomial with variance mu (1 + nb_phi); 0: Poisson
++  DATA_VECTOR(info_scale1);           // 1, except for the expected information of a negative
++                                      // binomial count: Poisson curvature times 1 / (1 + nb_phi)
+   DATA_INTEGER(level_free);           // 1: the level of the balance is estimated (balance_level)
+   DATA_SCALAR(level_sd);              // prior spread of its log
+ 
+@@ -144,7 +148,12 @@ Type sparse_joint_model(objective_function<Type>* obj) {
+   for (int i = 0; i < n; ++i) {
+     if (weight(i) == Type(0)) continue;
+     nll -= weight(i) * dpois(y0(i), exp(zeta(i)), true);
+-    nll -= weight(i) * dpois(y1(i), exp(log_intensity1(i)), true);
++    if (nb_phi(i) > Type(0)) {
++      Type mu = exp(log_intensity1(i));
++      nll -= weight(i) * dnbinom2(y1(i), mu, mu * (Type(1) + nb_phi(i)), true);
++    } else {
++      nll -= weight(i) * info_scale1(i) * dpois(y1(i), exp(log_intensity1(i)), true);
++    }
+   }
+ 
+   REPORT(net);

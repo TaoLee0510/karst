@@ -1,0 +1,220 @@
+diff -ruN -x *.o -x *.so -x .DS_Store a/R/sparse-joint.R b/R/sparse-joint.R
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -354,7 +354,7 @@
+                                "chromosome_effect", "domain", "domain_observed", "major_residual_scale",
+                                # bp3: the step-3 candidate forms (patches/step3/ of the study)
+                                "coefficient_prior", "coefficient_df", "coefficient_scales", "driver_screen",
+-                               "scale_search")
++                               "scale_search", "initial_pool")
+ 
+ # beyond_prior: the study's options stored in `settings`: those not at their
+ # default.
+@@ -1069,10 +1069,42 @@
+     tmb_data$level_sd <- if (is.null(settings$balance_level_sd)) 1 else settings$balance_level_sd
+     parameters$balance_level <- 0
+     if (level_free) random <- c(random, "balance_level") else map$balance_level <- factor(NA)
++    # bp3-K1a: `settings$initial_pool` is stored only as "majors". The pool U
++    # is then every state that is not fed (no edge from a major, as the
++    # template defines it) and was seen only at the later time point
++    # (y0 = 0 < y1); with the balance prior and the default domain, the majors
++    # seen only later. A state of U has the prior N(zeta; mu, tau^2), tau = 1,
++    # in place of the prior of its kind; mu, one latent variable per fit, has
++    # the prior N(m0, s0^2): m0 is the package's own level of a karyotype seen
++    # at no time point, log(depth at the first time point) +
++    # initial_frequency[1] with the depth of sparse_joint_initial_prior_matrix()
++    # above (colSums(domain$y)[1], the cells of the domain at the first time
++    # point), and s0 = initial_frequency[2]. A pooled state and mu start at m0.
++    # If U is empty, mu is mapped off and has no prior: the default fit.
++    # Without the option the flags are all 0 and mu is mapped off.
++    fed <- seq_len(n) %in% kernel$to[kernel$from <= domain$n_major & kernel$to > domain$n_major]
++    pool <- if (is.null(settings$initial_pool)) rep(FALSE, n) else
++      domain$y0 == 0 & domain$y1 > 0 & !fed
++    pool_mean <- log(colSums(domain$y)[[1L]]) + settings$initial_frequency[[1L]]
++    tmb_data$zeta_pool <- as.integer(pool)
++    tmb_data$pool_level <- as.integer(any(pool))
++    tmb_data$pool_sd <- 1
++    tmb_data$pool_mean <- pool_mean
++    tmb_data$pool_mean_sd <- settings$initial_frequency[[2L]]
++    parameters$zeta_level <- pool_mean
++    if (any(pool)) {
++      parameters$zeta[pool] <- pool_mean
++      random <- c(random, "zeta_level")
++    } else {
++      map$zeta_level <- factor(NA)
++    }
++    initial_pool <- list(pool = pool, fed = fed, mean = pool_mean)
+   }
+   list(domain = domain, kernel = kernel, total = total, centre = centre, design = design, used = used,
+        tmb_data = tmb_data, parameters = parameters, free_scale = free_scale, template = template,
+        map = map, random = random,
++       # bp3-K1a: the pool, the fed states and m0 (two-time-point template only).
++       initial_pool = if (template == "pair") initial_pool,
+        # bp-B7: which states have an overridden prior (for the fit's diagnostics).
+        zeta_override = zeta_override,
+        # bp-C2: the modal copy numbers of the design (NULL without the option).
+@@ -1769,6 +1801,16 @@
+ #'   (`diagnostics$scale_search`, `scale_search_fits`). `"second_start"`: the
+ #'   second fit alone. Only alone: not with `driver_chromosomes` or another
+ #'   study option. Two time points only.
++#' @param initial_pool Study build only (beyond_prior step 3, form K1a).
++#'   `"none"`, the default: a karyotype seen only at the later time point has
++#'   the prior of its kind (centred on its later frequency, or the balance
++#'   prior if a major feeds it). `"majors"`: the states not fed by a major
++#'   and seen only later (the majors seen only later) share a level: each has
++#'   the prior N(mu, 1) and mu, a latent variable, the prior of a karyotype
++#'   seen at no time point (`initial_frequency`) (`posterior$zeta_level`,
++#'   `diagnostics$initial_pool`, `diagnostics$initial_pool_states`). Needs
++#'   the balance prior; not with `initial_prior_override` or
++#'   `initial_centring = "none"`. Two time points only.
+ #'
+ #' @return An `karst_sparse_joint_fit` object. `summary` has one row per
+ #'   domain karyotype, with its counts (`count_t0`, `count_t1`, ..., one
+@@ -1840,7 +1882,8 @@
+                              coefficient_df = 5,
+                              coefficient_scales = c("shared", "chromosome"),
+                              driver_screen = NULL,
+-                             scale_search = c("single", "two_starts", "second_start")) {
++                             scale_search = c("single", "two_starts", "second_start"),
++                             initial_pool = c("none", "majors")) {
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1983,6 +2026,21 @@
+            "(study build: not designed).", call. = FALSE)
+     }
+   }
++  # bp3-K1a. Not with "free" (not designed), not with `initial_prior_override`
++  # (B7, B7b: a state would be named twice) or `initial_centring = "none"`
++  # (B4: the same states). "auto" is refused below, as for every option.
++  initial_pool <- match.arg(initial_pool)
++  if (initial_pool != "none") {
++    bp_set <- c(bp_set, "initial_pool")
++    if (initial_state == "free") {
++      stop("`initial_pool` needs the balance prior: not with `initial_state = \"free\"` (study build).",
++           call. = FALSE)
++    }
++    if (!is.null(initial_prior_override) || initial_centring != "later") {
++      stop("`initial_pool` cannot be combined with `initial_prior_override` or `initial_centring = \"none\"`: ",
++           "they set the prior of the same states (study build).", call. = FALSE)
++    }
++  }
+   # bp3-A0s: only alone (main session 2026-12-06, ruling Q1 (a)): not with
+   # `driver_chromosomes` or another study option. Checked after every option.
+   scale_search <- match.arg(scale_search)
+@@ -2280,6 +2338,8 @@
+   if (coefficient_scales != "shared") settings$coefficient_scales <- coefficient_scales
+   # bp3-A0s ("second_start" here; sparse_joint_two_starts() writes "two_starts")
+   if (scale_search != "single") settings$scale_search <- scale_search
++  # bp3-K1a
++  if (initial_pool != "none") settings$initial_pool <- initial_pool
+   # Only with more than two time points, so that two-time-point fits stay as they were.
+   if (ncol(data$counts) > 2L && series == "anchored") {
+     settings$intermediate <- intermediate
+@@ -2326,6 +2386,8 @@
+   # Uncertainty is conditional on the fitted scales: the marginal likelihood
+   # is often flat in a scale.
+   solver <- sparse_joint_posterior(objective, tmb_data, parameters, map, random, optimum$par, inner_control)
++  # bp3-K1a: the balance residuals at the posterior mode (only with the option).
++  pool_report <- if (!is.null(settings$initial_pool)) objective$report(objective$env$last.par)
+   g_index <- which(solver$names == "g")
+   g_hat <- cbind(solver$mode[g_index], sqrt(solver$variance(g_index)))
+   coef_hat <- cbind(solver$mode[solver$names == "coef"])
+@@ -2421,6 +2483,21 @@
+                                                 in_domain = sum(problem$zeta_override))
+   }
+   if (is.finite(dispersion)) fit$diagnostics$intermediate_dispersion <- dispersion
++  # bp3-K1a: the size of the pool, the level mu and its posterior sd (NA when
++  # the pool is empty), and the pooled states with their balance residual at
++  # the mode (0 by construction).
++  if (!is.null(settings$initial_pool)) {
++    pooled <- problem$initial_pool$pool
++    pool_index <- which(solver$names == "zeta_level")
++    fit$diagnostics$initial_pool <- c(
++      pooled = sum(pooled),
++      level = if (length(pool_index)) solver$mode[[pool_index]] else NA_real_,
++      level_sd = if (length(pool_index)) sqrt(solver$variance(pool_index)) else NA_real_)
++    fit$diagnostics$initial_pool_states <- data.frame(
++      karyotype = domain$labels[pooled], major = (seq_len(n) <= domain$n_major)[pooled],
++      fed = problem$initial_pool$fed[pooled], balance_residual = as.numeric(pool_report$balance_residual)[pooled],
++      stringsAsFactors = FALSE)
++  }
+   # Only when the posterior mode was found from the initial latent values
+   # alone (sparse_joint_inner_mode()): the objective at that mode.
+   if (!is.null(solver$restart)) fit$diagnostics$posterior_restart <- solver$restart
+diff -ruN -x *.o -x *.so -x .DS_Store a/man/fit_sparse_joint.Rd b/man/fit_sparse_joint.Rd
+--- a/man/fit_sparse_joint.Rd
++++ b/man/fit_sparse_joint.Rd
+@@ -44,7 +44,8 @@
+   coefficient_df = 5,
+   coefficient_scales = c("shared", "chromosome"),
+   driver_screen = NULL,
+-  scale_search = c("single", "two_starts", "second_start")
++  scale_search = c("single", "two_starts", "second_start"),
++  initial_pool = c("none", "majors")
+ )
+ }
+ \arguments{
+@@ -337,6 +338,15 @@
+ Hessian, else the lower objective (\code{diagnostics$scale_search},
+ \code{scale_search_fits}). \code{"second_start"}: the second fit alone. Only
+ alone. Two time points only.}
++
++\item{initial_pool}{Study build only (beyond_prior step 3, form K1a).
++\code{"none"}, the default: a karyotype seen only at the later time point has
++the prior of its kind. \code{"majors"}: the states not fed by a major and seen
++only later share a level: each has the prior N(mu, 1) and mu, a latent
++variable, the prior of a karyotype seen at no time point
++(\code{initial_frequency}). Needs the balance prior; not with
++\code{initial_prior_override} or \code{initial_centring = "none"}. Two time
++points only.}
+ }
+ \value{
+ An \code{karst_sparse_joint_fit} object. \code{summary} has one row per
+diff -ruN -x *.o -x *.so -x .DS_Store a/src/sparse_joint_model.h b/src/sparse_joint_model.h
+--- a/src/sparse_joint_model.h
++++ b/src/sparse_joint_model.h
+@@ -65,12 +65,19 @@
+   DATA_VECTOR(coef_weight);           // bp3-K0a: there, the t term of coefficient k is N(0, scale^2 / coef_weight(k))
+   DATA_IVECTOR(coef_scale);           // bp3-K0b: the entry of log_scale that scales coefficient k (group - 1 without the option; not read for groups 0 and 4)
+ 
++  DATA_IVECTOR(zeta_pool);            // bp3-K1a: 1: zeta has the pooled prior N(zeta_level, pool_sd) and no other prior
++  DATA_INTEGER(pool_level);           // bp3-K1a: 1: the level zeta_level is a latent variable with the prior N(pool_mean, pool_mean_sd)
++  DATA_SCALAR(pool_sd);               // bp3-K1a: tau
++  DATA_SCALAR(pool_mean);             // bp3-K1a: m0
++  DATA_SCALAR(pool_mean_sd);          // bp3-K1a: s0
++
+   PARAMETER_VECTOR(zeta);             // log expected count at the first timepoint
+   PARAMETER_VECTOR(g);                // log birth rate
+   PARAMETER_VECTOR(coef);             // trend coefficients
+   PARAMETER(theta1);                  // log depth ratio, centred on the reference state
+   PARAMETER_VECTOR(log_scale);
+   PARAMETER(balance_level);           // log factor between the fed abundances and the balance
++  PARAMETER(zeta_level);              // bp3-K1a: the pooled level (mapped off without the option)
+ 
+   int n = y0.size();
+   Type nll = 0;
+@@ -157,14 +164,22 @@
+     // bp-B7: a fed state with zeta_override 1 takes the other branch: the
+     // prior N(zeta_prior_mean, zeta_prior_sd) in place of the balance prior
+     // (its balance_residual stays 0). With all flags 0 the code is as before.
++    // bp3-K1a: a state with zeta_pool 1 takes the pooled prior
++    // N(zeta_level, pool_sd) before any other branch, in place of the prior of
++    // its kind and of the balance prior (its balance_residual stays 0). With
++    // all flags 0 the code is as before.
+     for (int i = 0; i < n; ++i) {
+-      if (fed(i) && zeta_override(i) == 0) {
++      if (zeta_pool(i) == 1) {
++        nll -= dnorm(zeta(i), zeta_level, pool_sd, true);
++      } else if (fed(i) && zeta_override(i) == 0) {
+         balance_residual(i) = zeta(i) - log_start(i) - balance_level;
+         nll -= dnorm(balance_residual(i) - balance_offset(i), Type(0), balance_sd, true);
+       } else {
+         nll -= dnorm(zeta(i), zeta_prior_mean(i), zeta_prior_sd(i), true);
+       }
+     }
++    // bp3-K1a: the hyperprior of the level, when it is a latent variable.
++    if (pool_level == 1) nll -= dnorm(zeta_level, pool_mean, pool_mean_sd, true);
+   } else {
+     for (int i = 0; i < n; ++i) nll -= dnorm(zeta(i), zeta_prior_mean(i), zeta_prior_sd(i), true);
+   }

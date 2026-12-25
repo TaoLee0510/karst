@@ -1,0 +1,212 @@
+diff -ruN -x *.o -x *.so -x .DS_Store a/R/sparse-joint.R b/R/sparse-joint.R
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -207,7 +207,7 @@
+ # settings, and only then, so that other fits stay as they were;
+ # sparse_joint_problem(), sparse_joint_rebuild() and predict() read it there.
+ # Each patch adds its argument to this vector.
+-sparse_joint_bp_arguments <- c("initial_centring", "initial_prior_override")
++sparse_joint_bp_arguments <- c("initial_centring", "initial_prior_override", "residual_wide")
+ 
+ # beyond_prior: the study's options stored in `settings`: those not at their
+ # default.
+@@ -258,7 +258,7 @@
+ # cross-validation folds (`xval = TRUE`) replace the prior of the initial
+ # abundance of the held-out states and rebuild the design without the groups;
+ # that has not been checked with any option and stays refused.
+-sparse_joint_kn_alfak_options <- c("driver_chromosomes", "initial_prior_override")
++sparse_joint_kn_alfak_options <- c("driver_chromosomes", "initial_prior_override", "residual_wide")
+ sparse_joint_kn_alfak_allowed <- function(settings, xval) {
+   set <- c(if (!is.null(settings$driver_chromosomes)) "driver_chromosomes", sparse_joint_bp_set(settings))
+   identical(xval, FALSE) && all(set %in% sparse_joint_kn_alfak_options)
+@@ -317,6 +317,19 @@
+              stringsAsFactors = FALSE)
+ }
+ 
++# kn-OL1: `residual_wide` checked and in a fixed form: karyotype labels as the
++# fit writes them, each once, at least one. Checked labels pass unchanged.
++sparse_joint_validate_residual_wide <- function(wide) {
++  if (!is.character(wide) || !length(wide) || anyNA(wide)) {
++    stop("`residual_wide` must be NULL or karyotype labels, at least one.", call. = FALSE)
++  }
++  wide <- canonical_karyotype_labels(wide)
++  if (anyDuplicated(wide)) {
++    stop(sprintf("`residual_wide` lists karyotype %s more than once.", wide[duplicated(wide)][[1L]]), call. = FALSE)
++  }
++  wide
++}
++
+ # Scale parameters: sparse_joint_optimise_scales() in sparse-joint-convergence.R.
+ 
+ # Finds the posterior mode of the latent variables at the scales `par_fixed`
+@@ -734,6 +747,22 @@
+     initial$sd[at[inside]] <- listed$sd[inside]
+     zeta_override[at[inside]] <- 1L
+   }
++  # kn-OL1: the residual scale of each state. Mode 0: the shared, fitted
++  # scale, as before. A state of the domain listed in `settings$residual_wide`
++  # has mode 1 and the fixed scale `settings$residual_wide_sd` in
++  # `residual_scale_value`: the prior of its residual (its log birth rate
++  # minus the trend) is N(0, residual_wide_sd^2). Listed karyotypes outside
++  # the domain have no state and are ignored. Without the option the modes are
++  # all 0, the values are not read, and nothing changes.
++  residual_scale_mode <- rep(0L, n)
++  residual_scale_value <- rep(0, n)
++  if (!is.null(settings$residual_wide)) {
++    at <- match(settings$residual_wide, domain$labels)
++    at <- at[!is.na(at)]
++    if (!length(at)) stop("`residual_wide` lists no state of the model domain.", call. = FALSE)
++    residual_scale_mode[at] <- 1L
++    residual_scale_value[at] <- settings$residual_wide_sd
++  }
+   counts_data <- if (template == "pair") {
+     list(model = "sparse_joint", y0 = domain$y0, y1 = domain$y1, dt = data$dt)
+   } else {
+@@ -782,6 +811,9 @@
+   if (template == "pair") {
+     # bp-B7: read by the two-time-point template only (all 0 without the option).
+     tmb_data$zeta_override <- zeta_override
++    # kn-OL1: read by the two-time-point template only (all 0 without the option).
++    tmb_data$residual_scale_mode <- residual_scale_mode
++    tmb_data$residual_scale_value <- residual_scale_value
+     tmb_data$level_free <- as.integer(level_free)
+     tmb_data$level_sd <- if (is.null(settings$balance_level_sd)) 1 else settings$balance_level_sd
+     parameters$balance_level <- 0
+@@ -791,7 +823,9 @@
+        tmb_data = tmb_data, parameters = parameters, free_scale = free_scale, template = template,
+        map = map, random = random,
+        # bp-B7: which states have an overridden prior (for the fit's diagnostics).
+-       zeta_override = zeta_override)
++       zeta_override = zeta_override,
++       # kn-OL1: the residual scale mode of each state (for the fit's diagnostics).
++       residual_scale_mode = residual_scale_mode)
+ }
+ 
+ # The posterior of a fitted model, rebuilt from its stored settings and mode
+@@ -1146,6 +1180,16 @@
+ #'   other prior on it (the balance prior too). States not listed keep their
+ #'   prior; listed karyotypes outside the domain are ignored
+ #'   (`diagnostics$initial_prior_override`). Two time points only.
++#' @param residual_wide Study build only (karst_next step D2, oracle O-L1).
++#'   `NULL`, the default, or karyotype labels. A state of the domain that is
++#'   listed gets the fixed residual scale `residual_wide_sd` in place of the
++#'   shared, fitted one: the prior of its log birth rate is N(trend,
++#'   `residual_wide_sd`^2). States not listed keep the shared scale, which is
++#'   then fitted to them alone; listed karyotypes outside the domain are
++#'   ignored (`diagnostics$residual_wide`). Two time points only.
++#' @param residual_wide_sd The fixed residual scale of the states listed in
++#'   `residual_wide`, on the scale of the log birth rate. The default, 1, is
++#'   the scale `driver_chromosomes` gives a known driver's coefficients.
+ #'
+ #' @return An `karst_sparse_joint_fit` object. `summary` has one row per
+ #'   domain karyotype, with its counts (`count_t0`, `count_t1`, ..., one
+@@ -1206,7 +1250,9 @@
+                              intermediate_weight = NULL,
+                              driver_chromosomes = NULL,  # driver_known: new argument
+                              initial_centring = c("later", "none"),  # beyond_prior: new arguments, last
+-                             initial_prior_override = NULL) {
++                             initial_prior_override = NULL,
++                             residual_wide = NULL,  # kn-D2: new arguments, last
++                             residual_wide_sd = 1) {
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1270,6 +1316,12 @@
+     initial_prior_override <- sparse_joint_validate_prior_override(initial_prior_override)
+     bp_set <- c(bp_set, "initial_prior_override")
+   }
++  # kn-OL1
++  validate_scalar(residual_wide_sd, "residual_wide_sd", lower = .Machine$double.eps)
++  if (!is.null(residual_wide)) {
++    residual_wide <- sparse_joint_validate_residual_wide(residual_wide)
++    bp_set <- c(bp_set, "residual_wide")
++  }
+   if (length(bp_set)) {
+     if (ncol(data$counts) != 2L || identical(getOption("karst.sparse_joint_template"), "series")) {
+       stop(sprintf("%s: implemented for two time points only (the two-time-point template; study build).",
+@@ -1510,6 +1562,11 @@
+   # default, so that other fits stay as they were (one line per patch).
+   if (initial_centring != "later") settings$initial_centring <- initial_centring
+   if (!is.null(initial_prior_override)) settings$initial_prior_override <- initial_prior_override
++  # kn-D2: the oracle options of karst_next, stored the same way (one block per patch).
++  if (!is.null(residual_wide)) {
++    settings$residual_wide <- residual_wide
++    settings$residual_wide_sd <- residual_wide_sd
++  }
+   # Only with more than two time points, so that two-time-point fits stay as they were.
+   if (ncol(data$counts) > 2L && series == "anchored") {
+     settings$intermediate <- intermediate
+@@ -1641,6 +1698,12 @@
+   if (!is.null(settings$initial_prior_override)) {
+     fit$diagnostics$initial_prior_override <- c(listed = nrow(settings$initial_prior_override),
+                                                 in_domain = sum(problem$zeta_override))
++  }
++  # kn-OL1: how many karyotypes were listed and how many of them are states of
++  # the domain (only with the option).
++  if (!is.null(settings$residual_wide)) {
++    fit$diagnostics$residual_wide <- c(listed = length(settings$residual_wide),
++                                       in_domain = sum(problem$residual_scale_mode == 1L))
+   }
+   if (is.finite(dispersion)) fit$diagnostics$intermediate_dispersion <- dispersion
+   # Only when the posterior mode was found from the initial latent values
+diff -ruN -x *.o -x *.so -x .DS_Store a/man/fit_sparse_joint.Rd b/man/fit_sparse_joint.Rd
+--- a/man/fit_sparse_joint.Rd
++++ b/man/fit_sparse_joint.Rd
+@@ -33,7 +33,9 @@
+   intermediate_weight = NULL,
+   driver_chromosomes = NULL,
+   initial_centring = c("later", "none"),
+-  initial_prior_override = NULL
++  initial_prior_override = NULL,
++  residual_wide = NULL,
++  residual_wide_sd = 1
+ )
+ }
+ \arguments{
+@@ -227,6 +229,19 @@
+ other prior on it (the balance prior too). States not listed keep their
+ prior; listed karyotypes outside the domain are ignored
+ (\code{diagnostics$initial_prior_override}). Two time points only.}
++
++% kn-D2: the items below and their usage lines were added by hand (roxygen2 was not run).
++\item{residual_wide}{Study build only (karst_next step D2, oracle O-L1).
++\code{NULL}, the default, or karyotype labels. A state of the domain that is
++listed gets the fixed residual scale \code{residual_wide_sd} in place of the
++shared, fitted one: the prior of its log birth rate is N(trend,
++\code{residual_wide_sd}^2). States not listed keep the shared scale, which is
++then fitted to them alone; listed karyotypes outside the domain are
++ignored (\code{diagnostics$residual_wide}). Two time points only.}
++
++\item{residual_wide_sd}{The fixed residual scale of the states listed in
++\code{residual_wide}, on the scale of the log birth rate. The default, 1, is
++the scale \code{driver_chromosomes} gives a known driver's coefficients.}
+ }
+ \value{
+ An \code{karst_sparse_joint_fit} object. \code{summary} has one row per
+diff -ruN -x *.o -x *.so -x .DS_Store a/src/sparse_joint_model.h b/src/sparse_joint_model.h
+--- a/src/sparse_joint_model.h
++++ b/src/sparse_joint_model.h
+@@ -58,6 +58,8 @@
+   DATA_INTEGER(level_free);           // 1: the level of the balance is estimated (balance_level)
+   DATA_SCALAR(level_sd);              // prior spread of its log
+   DATA_IVECTOR(zeta_override);        // bp-B7: 1: zeta has its own prior (zeta_prior_mean, zeta_prior_sd) and no balance prior; 0 otherwise
++  DATA_IVECTOR(residual_scale_mode);  // kn-OL1: 0: the residual of a state has the shared, fitted scale; 1: its own fixed scale
++  DATA_VECTOR(residual_scale_value);  // kn-OL1: that fixed scale (read only where the mode is not 0)
+ 
+   PARAMETER_VECTOR(zeta);             // log expected count at the first timepoint
+   PARAMETER_VECTOR(g);                // log birth rate
+@@ -79,7 +81,13 @@
+     else nll -= dnorm(coef(k), Type(0), scale(coef_group(k) - 1), true);
+   }
+   vector<Type> trend = design * coef;
+-  for (int i = 0; i < n; ++i) nll -= dnorm(g(i), trend(i), scale(3), true);
++  // kn-OL1: a state with residual_scale_mode 0 has the shared, fitted residual
++  // scale, as before; any other mode gives it its own fixed scale,
++  // residual_scale_value. With all modes 0 the code is as before.
++  for (int i = 0; i < n; ++i) {
++    if (residual_scale_mode(i) == 0) nll -= dnorm(g(i), trend(i), scale(3), true);
++    else nll -= dnorm(g(i), trend(i), residual_scale_value(i), true);
++  }
+ 
+   // Dynamics, in log space.
+   vector<Type> net(n);
