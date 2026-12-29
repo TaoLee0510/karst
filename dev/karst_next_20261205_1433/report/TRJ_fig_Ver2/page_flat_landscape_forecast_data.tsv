@@ -1,0 +1,265 @@
+block	source	key	measure	case	rate_key	method	level	low	high	n_pop	n_base	published_label	plotted_value	beyond_axis
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|r1|pooled|change_cor|M-dev	change_cor	A	r1	KARST	-0.847545226806	-0.896171671532	-0.776590268399	           20	           15	worse	        -0.79	below
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit1|pooled|change_cor|M-dev	change_cor	A	lit1	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit2|pooled|change_cor|M-dev	change_cor	A	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit3|pooled|change_cor|M-dev	change_cor	A	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit4|pooled|change_cor|M-dev	change_cor	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|r1|pooled|cosine_pred|M-dev	cosine_pred	A	r1	KARST	0.998186544695	0.997976289327	0.998575892217	           20	           15	better	0.998186544695	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit1|pooled|cosine_pred|M-dev	cosine_pred	A	lit1	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit2|pooled|cosine_pred|M-dev	cosine_pred	A	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit3|pooled|cosine_pred|M-dev	cosine_pred	A	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit4|pooled|cosine_pred|M-dev	cosine_pred	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|r1|pooled|ratio|M-dev	ratio	A	r1	KARST	0.401276881168	0.389129436931	0.481111643201	           20	           15	better	0.401276881168	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit1|pooled|ratio|M-dev	ratio	A	lit1	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit2|pooled|ratio|M-dev	ratio	A	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit3|pooled|ratio|M-dev	ratio	A	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit4|pooled|ratio|M-dev	ratio	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|r1|pooled|change_cor|M-dev	change_cor	B	r1	KARST	-0.749441509252	-0.902815900695	-0.597259937596	           20	           15	worse	-0.749441509252	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit1|pooled|change_cor|M-dev	change_cor	B	lit1	KARST	NA	NA	NA	            4	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit2|pooled|change_cor|M-dev	change_cor	B	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit3|pooled|change_cor|M-dev	change_cor	B	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit4|pooled|change_cor|M-dev	change_cor	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|r1|pooled|cosine_pred|M-dev	cosine_pred	B	r1	KARST	0.997235213898	0.996899679983	0.998161163413	           20	           15	better	0.997235213898	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit1|pooled|cosine_pred|M-dev	cosine_pred	B	lit1	KARST	NA	NA	NA	            4	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit2|pooled|cosine_pred|M-dev	cosine_pred	B	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit3|pooled|cosine_pred|M-dev	cosine_pred	B	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit4|pooled|cosine_pred|M-dev	cosine_pred	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|r1|pooled|ratio|M-dev	ratio	B	r1	KARST	0.545193657431	0.520706020488	0.596698698469	           20	           15	better	0.545193657431	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit1|pooled|ratio|M-dev	ratio	B	lit1	KARST	NA	NA	NA	            4	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit2|pooled|ratio|M-dev	ratio	B	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit3|pooled|ratio|M-dev	ratio	B	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit4|pooled|ratio|M-dev	ratio	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|r1|pooled|change_cor|M-dev	change_cor	C	r1	KARST	-0.76097004575	-0.910534814561	-0.588222846617	           20	           15	worse	-0.76097004575	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit1|pooled|change_cor|M-dev	change_cor	C	lit1	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit2|pooled|change_cor|M-dev	change_cor	C	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit3|pooled|change_cor|M-dev	change_cor	C	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit4|pooled|change_cor|M-dev	change_cor	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|r1|pooled|cosine_pred|M-dev	cosine_pred	C	r1	KARST	0.99721597973	0.996948703496	0.997961144207	           20	           15	better	0.99721597973	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit1|pooled|cosine_pred|M-dev	cosine_pred	C	lit1	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit2|pooled|cosine_pred|M-dev	cosine_pred	C	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit3|pooled|cosine_pred|M-dev	cosine_pred	C	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit4|pooled|cosine_pred|M-dev	cosine_pred	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|r1|pooled|ratio|M-dev	ratio	C	r1	KARST	0.586017302778	0.516197458531	0.628825189119	           20	           15	better	0.586017302778	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit1|pooled|ratio|M-dev	ratio	C	lit1	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit2|pooled|ratio|M-dev	ratio	C	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit3|pooled|ratio|M-dev	ratio	C	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit4|pooled|ratio|M-dev	ratio	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|r1|pooled|change_cor|M-main	change_cor	A	r1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit1|pooled|change_cor|M-main	change_cor	A	lit1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit2|pooled|change_cor|M-main	change_cor	A	lit2	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit3|pooled|change_cor|M-main	change_cor	A	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit4|pooled|change_cor|M-main	change_cor	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|r1|pooled|cosine_pred|M-main	cosine_pred	A	r1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit1|pooled|cosine_pred|M-main	cosine_pred	A	lit1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit2|pooled|cosine_pred|M-main	cosine_pred	A	lit2	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit3|pooled|cosine_pred|M-main	cosine_pred	A	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit4|pooled|cosine_pred|M-main	cosine_pred	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|r1|pooled|ratio|M-main	ratio	A	r1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit1|pooled|ratio|M-main	ratio	A	lit1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit2|pooled|ratio|M-main	ratio	A	lit2	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit3|pooled|ratio|M-main	ratio	A	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit4|pooled|ratio|M-main	ratio	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|r1|pooled|change_cor|M-main	change_cor	B	r1	KARST	NA	NA	NA	            1	            1	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit1|pooled|change_cor|M-main	change_cor	B	lit1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit2|pooled|change_cor|M-main	change_cor	B	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit3|pooled|change_cor|M-main	change_cor	B	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit4|pooled|change_cor|M-main	change_cor	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|r1|pooled|cosine_pred|M-main	cosine_pred	B	r1	KARST	NA	NA	NA	            1	            1	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit1|pooled|cosine_pred|M-main	cosine_pred	B	lit1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit2|pooled|cosine_pred|M-main	cosine_pred	B	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit3|pooled|cosine_pred|M-main	cosine_pred	B	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit4|pooled|cosine_pred|M-main	cosine_pred	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|r1|pooled|ratio|M-main	ratio	B	r1	KARST	NA	NA	NA	            1	            1	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit1|pooled|ratio|M-main	ratio	B	lit1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit2|pooled|ratio|M-main	ratio	B	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit3|pooled|ratio|M-main	ratio	B	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit4|pooled|ratio|M-main	ratio	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|r1|pooled|change_cor|M-main	change_cor	C	r1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit1|pooled|change_cor|M-main	change_cor	C	lit1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit2|pooled|change_cor|M-main	change_cor	C	lit2	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit3|pooled|change_cor|M-main	change_cor	C	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit4|pooled|change_cor|M-main	change_cor	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|r1|pooled|cosine_pred|M-main	cosine_pred	C	r1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit1|pooled|cosine_pred|M-main	cosine_pred	C	lit1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit2|pooled|cosine_pred|M-main	cosine_pred	C	lit2	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit3|pooled|cosine_pred|M-main	cosine_pred	C	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit4|pooled|cosine_pred|M-main	cosine_pred	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|r1|pooled|ratio|M-main	ratio	C	r1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit1|pooled|ratio|M-main	ratio	C	lit1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit2|pooled|ratio|M-main	ratio	C	lit2	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit3|pooled|ratio|M-main	ratio	C	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit4|pooled|ratio|M-main	ratio	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|r1|pooled|change_cor|M-dev	change_cor	A	r1	alfak-dev	0.685849078426	0.677485176192	0.71407010049	           20	           15	worse	0.685849078426	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit1|pooled|change_cor|M-dev	change_cor	A	lit1	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit2|pooled|change_cor|M-dev	change_cor	A	lit2	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit3|pooled|change_cor|M-dev	change_cor	A	lit3	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit4|pooled|change_cor|M-dev	change_cor	A	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|r1|pooled|cosine_pred|M-dev	cosine_pred	A	r1	alfak-dev	0.0313613601431	0.0144782613064	0.0493047872415	           20	           15	better	0.0313613601431	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit1|pooled|cosine_pred|M-dev	cosine_pred	A	lit1	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit2|pooled|cosine_pred|M-dev	cosine_pred	A	lit2	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit3|pooled|cosine_pred|M-dev	cosine_pred	A	lit3	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit4|pooled|cosine_pred|M-dev	cosine_pred	A	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|r1|pooled|ratio|M-dev	ratio	A	r1	alfak-dev	6.61546012263	5.97177714874	 7.9811594201	           20	           15	better	          2.5	above
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit1|pooled|ratio|M-dev	ratio	A	lit1	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit2|pooled|ratio|M-dev	ratio	A	lit2	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit3|pooled|ratio|M-dev	ratio	A	lit3	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit4|pooled|ratio|M-dev	ratio	A	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|r1|pooled|change_cor|M-dev	change_cor	B	r1	alfak-dev	0.716005448793	0.62836326051	0.780574375948	           20	           15	worse	0.716005448793	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit1|pooled|change_cor|M-dev	change_cor	B	lit1	alfak-dev	NA	NA	NA	            4	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit2|pooled|change_cor|M-dev	change_cor	B	lit2	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit3|pooled|change_cor|M-dev	change_cor	B	lit3	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit4|pooled|change_cor|M-dev	change_cor	B	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|r1|pooled|cosine_pred|M-dev	cosine_pred	B	r1	alfak-dev	0.274225400516	0.243447870368	0.432397820364	           20	           15	better	0.274225400516	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit1|pooled|cosine_pred|M-dev	cosine_pred	B	lit1	alfak-dev	NA	NA	NA	            4	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit2|pooled|cosine_pred|M-dev	cosine_pred	B	lit2	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit3|pooled|cosine_pred|M-dev	cosine_pred	B	lit3	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit4|pooled|cosine_pred|M-dev	cosine_pred	B	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|r1|pooled|ratio|M-dev	ratio	B	r1	alfak-dev	5.49385979205	5.03857231459	6.22583646724	           20	           15	better	          2.5	above
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit1|pooled|ratio|M-dev	ratio	B	lit1	alfak-dev	NA	NA	NA	            4	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit2|pooled|ratio|M-dev	ratio	B	lit2	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit3|pooled|ratio|M-dev	ratio	B	lit3	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit4|pooled|ratio|M-dev	ratio	B	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|r1|pooled|change_cor|M-dev	change_cor	C	r1	alfak-dev	0.625380474053	0.472313654024	0.745156941939	           20	           15	worse	0.625380474053	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit1|pooled|change_cor|M-dev	change_cor	C	lit1	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit2|pooled|change_cor|M-dev	change_cor	C	lit2	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit3|pooled|change_cor|M-dev	change_cor	C	lit3	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit4|pooled|change_cor|M-dev	change_cor	C	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|r1|pooled|cosine_pred|M-dev	cosine_pred	C	r1	alfak-dev	0.234004345055	0.201736292394	0.27059344553	           20	           15	better	0.234004345055	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit1|pooled|cosine_pred|M-dev	cosine_pred	C	lit1	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit2|pooled|cosine_pred|M-dev	cosine_pred	C	lit2	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit3|pooled|cosine_pred|M-dev	cosine_pred	C	lit3	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit4|pooled|cosine_pred|M-dev	cosine_pred	C	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|r1|pooled|ratio|M-dev	ratio	C	r1	alfak-dev	6.03395661288	5.71127606667	  6.499966411	           20	           15	better	          2.5	above
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit1|pooled|ratio|M-dev	ratio	C	lit1	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit2|pooled|ratio|M-dev	ratio	C	lit2	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit3|pooled|ratio|M-dev	ratio	C	lit3	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit4|pooled|ratio|M-dev	ratio	C	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|r1|pooled|change_cor|M-main	change_cor	A	r1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit1|pooled|change_cor|M-main	change_cor	A	lit1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit2|pooled|change_cor|M-main	change_cor	A	lit2	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit3|pooled|change_cor|M-main	change_cor	A	lit3	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit4|pooled|change_cor|M-main	change_cor	A	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|r1|pooled|cosine_pred|M-main	cosine_pred	A	r1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit1|pooled|cosine_pred|M-main	cosine_pred	A	lit1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit2|pooled|cosine_pred|M-main	cosine_pred	A	lit2	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit3|pooled|cosine_pred|M-main	cosine_pred	A	lit3	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit4|pooled|cosine_pred|M-main	cosine_pred	A	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|r1|pooled|ratio|M-main	ratio	A	r1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit1|pooled|ratio|M-main	ratio	A	lit1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit2|pooled|ratio|M-main	ratio	A	lit2	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit3|pooled|ratio|M-main	ratio	A	lit3	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit4|pooled|ratio|M-main	ratio	A	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|r1|pooled|change_cor|M-main	change_cor	B	r1	alfak-main	NA	NA	NA	            1	            1	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit1|pooled|change_cor|M-main	change_cor	B	lit1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit2|pooled|change_cor|M-main	change_cor	B	lit2	alfak-main	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit3|pooled|change_cor|M-main	change_cor	B	lit3	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit4|pooled|change_cor|M-main	change_cor	B	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|r1|pooled|cosine_pred|M-main	cosine_pred	B	r1	alfak-main	NA	NA	NA	            1	            1	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit1|pooled|cosine_pred|M-main	cosine_pred	B	lit1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit2|pooled|cosine_pred|M-main	cosine_pred	B	lit2	alfak-main	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit3|pooled|cosine_pred|M-main	cosine_pred	B	lit3	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit4|pooled|cosine_pred|M-main	cosine_pred	B	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|r1|pooled|ratio|M-main	ratio	B	r1	alfak-main	NA	NA	NA	            1	            1	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit1|pooled|ratio|M-main	ratio	B	lit1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit2|pooled|ratio|M-main	ratio	B	lit2	alfak-main	NA	NA	NA	            5	            4	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit3|pooled|ratio|M-main	ratio	B	lit3	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit4|pooled|ratio|M-main	ratio	B	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|r1|pooled|change_cor|M-main	change_cor	C	r1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit1|pooled|change_cor|M-main	change_cor	C	lit1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit2|pooled|change_cor|M-main	change_cor	C	lit2	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit3|pooled|change_cor|M-main	change_cor	C	lit3	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit4|pooled|change_cor|M-main	change_cor	C	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|r1|pooled|cosine_pred|M-main	cosine_pred	C	r1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit1|pooled|cosine_pred|M-main	cosine_pred	C	lit1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit2|pooled|cosine_pred|M-main	cosine_pred	C	lit2	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit3|pooled|cosine_pred|M-main	cosine_pred	C	lit3	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit4|pooled|cosine_pred|M-main	cosine_pred	C	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|r1|pooled|ratio|M-main	ratio	C	r1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit1|pooled|ratio|M-main	ratio	C	lit1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit2|pooled|ratio|M-main	ratio	C	lit2	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit3|pooled|ratio|M-main	ratio	C	lit3	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit4|pooled|ratio|M-main	ratio	C	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+similarity, direction, distance	trj_levels.tsv	1|N|A|default|N-flat|r1|pooled|all|NA|change_cor	change_cor	A	r1	flat-landscape forecast	0.938900307537	0.926046132366	0.977640058984	           20	           15	NA	0.938900307537	
+similarity, direction, distance	trj_levels.tsv	1|N|A|default|N-flat|r1|pooled|all|NA|cosine_pred	cosine_pred	A	r1	flat-landscape forecast	0.999093110384	0.999006083345	0.999190875603	           20	           15	NA	0.999093110384	
+similarity, direction, distance	trj_levels.tsv	1|T|A|default|N-flat|r1|pooled|all|NA|change_cor	change_cor	A	r1	true-landscape forecast	0.938900307537	0.926046132366	0.978114413236	           20	           15	NA	0.938900307537	
+similarity, direction, distance	trj_levels.tsv	1|T|A|default|N-flat|r1|pooled|all|NA|cosine_pred	cosine_pred	A	r1	true-landscape forecast	0.999093110384	0.999006083345	0.99919290665	           20	           15	NA	0.999093110384	
+similarity, direction, distance	trj_levels.tsv	1|N|B|default|N-flat|r1|pooled|all|NA|change_cor	change_cor	B	r1	flat-landscape forecast	0.896301196897	0.838696077351	0.96009821542	           20	           15	NA	0.896301196897	
+similarity, direction, distance	trj_levels.tsv	1|N|B|default|N-flat|r1|pooled|all|NA|cosine_pred	cosine_pred	B	r1	flat-landscape forecast	0.998676426369	 0.9981983567	0.998899017452	           20	           15	NA	0.998676426369	
+similarity, direction, distance	trj_levels.tsv	1|T|B|default|N-flat|r1|pooled|all|NA|change_cor	change_cor	B	r1	true-landscape forecast	0.896301196897	0.691534553503	0.96009821542	           20	           15	NA	0.896301196897	
+similarity, direction, distance	trj_levels.tsv	1|T|B|default|N-flat|r1|pooled|all|NA|cosine_pred	cosine_pred	B	r1	true-landscape forecast	0.998676426369	0.998359225387	0.998899017452	           20	           15	NA	0.998676426369	
+similarity, direction, distance	trj_levels.tsv	1|N|C|default|N-flat|r1|pooled|all|NA|change_cor	change_cor	C	r1	flat-landscape forecast	0.896301196897	0.691534553503	0.96009821542	           20	           15	NA	0.896301196897	
+similarity, direction, distance	trj_levels.tsv	1|N|C|default|N-flat|r1|pooled|all|NA|cosine_pred	cosine_pred	C	r1	flat-landscape forecast	0.998676426369	 0.9981983567	0.998899017452	           20	           15	NA	0.998676426369	
+similarity, direction, distance	trj_levels.tsv	1|T|C|default|N-flat|r1|pooled|all|NA|change_cor	change_cor	C	r1	true-landscape forecast	0.896301196897	0.691534553503	0.948513866913	           20	           15	NA	0.896301196897	
+similarity, direction, distance	trj_levels.tsv	1|T|C|default|N-flat|r1|pooled|all|NA|cosine_pred	cosine_pred	C	r1	true-landscape forecast	0.998676426369	0.998363350225	0.998850540788	           20	           15	NA	0.998676426369	
+similarity, direction, distance	trj_ratio.tsv	TRJ|levels|N|A|default|N-flat|r1|pooled|ratio	ratio	A	r1	flat-landscape forecast	0.720972494332	0.700322961492	0.744188511846	           20	           15	NA	0.720972494332	
+similarity, direction, distance	trj_ratio.tsv	TRJ|levels|T|A|default|N-flat|r1|pooled|ratio	ratio	A	r1	true-landscape forecast	0.720972493998	0.697694747266	0.758110700167	           20	           15	NA	0.720972493998	
+similarity, direction, distance	trj_ratio.tsv	TRJ|levels|N|B|default|N-flat|r1|pooled|ratio	ratio	B	r1	flat-landscape forecast	0.482054324057	0.46628421274	0.535206821814	           20	           15	NA	0.482054324057	
+similarity, direction, distance	trj_ratio.tsv	TRJ|levels|T|B|default|N-flat|r1|pooled|ratio	ratio	B	r1	true-landscape forecast	0.482054324364	0.45470428844	0.535206820669	           20	           15	NA	0.482054324364	
+similarity, direction, distance	trj_ratio.tsv	TRJ|levels|N|C|default|N-flat|r1|pooled|ratio	ratio	C	r1	flat-landscape forecast	0.482054324461	0.454704288537	0.535206820138	           20	           15	NA	0.482054324461	
+similarity, direction, distance	trj_ratio.tsv	TRJ|levels|T|C|default|N-flat|r1|pooled|ratio	ratio	C	r1	true-landscape forecast	0.482054324383	0.454704287755	0.520769063973	           20	           15	NA	0.482054324383	
+log score	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|r1|pooled|log_score|M-dev	log_score	A	r1	KARST	-2.15357971305	-2.3136688426	-2.07249875424	           20	           15	better	-2.15357971305	
+log score	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit1|pooled|log_score|M-dev	log_score	A	lit1	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit2|pooled|log_score|M-dev	log_score	A	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit3|pooled|log_score|M-dev	log_score	A	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit4|pooled|log_score|M-dev	log_score	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|r1|pooled|log_score|M-dev	log_score	B	r1	KARST	-2.39392772364	-2.56635719473	-2.30137507427	           20	           15	better	-2.39392772364	
+log score	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit1|pooled|log_score|M-dev	log_score	B	lit1	KARST	NA	NA	NA	            4	            4	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit2|pooled|log_score|M-dev	log_score	B	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit3|pooled|log_score|M-dev	log_score	B	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit4|pooled|log_score|M-dev	log_score	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|r1|pooled|log_score|M-dev	log_score	C	r1	KARST	-2.53401133818	-2.7210566944	-2.40252116912	           20	           15	better	-2.53401133818	
+log score	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit1|pooled|log_score|M-dev	log_score	C	lit1	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit2|pooled|log_score|M-dev	log_score	C	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit3|pooled|log_score|M-dev	log_score	C	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit4|pooled|log_score|M-dev	log_score	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|r1|pooled|log_score|M-main	log_score	A	r1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit1|pooled|log_score|M-main	log_score	A	lit1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit2|pooled|log_score|M-main	log_score	A	lit2	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit3|pooled|log_score|M-main	log_score	A	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit4|pooled|log_score|M-main	log_score	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|r1|pooled|log_score|M-main	log_score	B	r1	KARST	NA	NA	NA	            1	            1	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit1|pooled|log_score|M-main	log_score	B	lit1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit2|pooled|log_score|M-main	log_score	B	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit3|pooled|log_score|M-main	log_score	B	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit4|pooled|log_score|M-main	log_score	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|r1|pooled|log_score|M-main	log_score	C	r1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit1|pooled|log_score|M-main	log_score	C	lit1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit2|pooled|log_score|M-main	log_score	C	lit2	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit3|pooled|log_score|M-main	log_score	C	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit4|pooled|log_score|M-main	log_score	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|r1|pooled|log_score|M-dev	log_score	A	r1	alfak-dev	-10.9702272449	-11.1376187502	-10.603971331	           20	           15	better	-10.9702272449	
+log score	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit1|pooled|log_score|M-dev	log_score	A	lit1	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit2|pooled|log_score|M-dev	log_score	A	lit2	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit3|pooled|log_score|M-dev	log_score	A	lit3	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit4|pooled|log_score|M-dev	log_score	A	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|r1|pooled|log_score|M-dev	log_score	B	r1	alfak-dev	-7.11750061792	-8.46097355378	-5.03743914842	           20	           15	better	-7.11750061792	
+log score	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit1|pooled|log_score|M-dev	log_score	B	lit1	alfak-dev	NA	NA	NA	            4	            4	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit2|pooled|log_score|M-dev	log_score	B	lit2	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit3|pooled|log_score|M-dev	log_score	B	lit3	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit4|pooled|log_score|M-dev	log_score	B	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|r1|pooled|log_score|M-dev	log_score	C	r1	alfak-dev	-8.65291792347	-9.41669464119	-7.45599585542	           20	           15	better	-8.65291792347	
+log score	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit1|pooled|log_score|M-dev	log_score	C	lit1	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit2|pooled|log_score|M-dev	log_score	C	lit2	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit3|pooled|log_score|M-dev	log_score	C	lit3	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit4|pooled|log_score|M-dev	log_score	C	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|r1|pooled|log_score|M-main	log_score	A	r1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit1|pooled|log_score|M-main	log_score	A	lit1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit2|pooled|log_score|M-main	log_score	A	lit2	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit3|pooled|log_score|M-main	log_score	A	lit3	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit4|pooled|log_score|M-main	log_score	A	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|r1|pooled|log_score|M-main	log_score	B	r1	alfak-main	NA	NA	NA	            1	            1	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit1|pooled|log_score|M-main	log_score	B	lit1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit2|pooled|log_score|M-main	log_score	B	lit2	alfak-main	NA	NA	NA	            5	            4	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit3|pooled|log_score|M-main	log_score	B	lit3	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit4|pooled|log_score|M-main	log_score	B	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|r1|pooled|log_score|M-main	log_score	C	r1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit1|pooled|log_score|M-main	log_score	C	lit1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit2|pooled|log_score|M-main	log_score	C	lit2	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit3|pooled|log_score|M-main	log_score	C	lit3	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit4|pooled|log_score|M-main	log_score	C	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+log score	trj_levels.tsv	1|N|A|default|N-flat|r1|pooled|all|NA|log_score	log_score	A	r1	flat-landscape forecast	-1.74085585355	-1.99453751608	-1.67763224921	           20	           15	NA	-1.74085585355	
+log score	trj_levels.tsv	1|T|A|default|N-flat|r1|pooled|all|NA|log_score	log_score	A	r1	true-landscape forecast	-1.74085585355	-1.97733240142	 -1.719642379	           20	           15	NA	-1.74085585355	
+log score	trj_levels.tsv	1|N|B|default|N-flat|r1|pooled|all|NA|log_score	log_score	B	r1	flat-landscape forecast	-2.03288918355	-2.26110167859	-1.9606571326	           20	           15	NA	-2.03288918355	
+log score	trj_levels.tsv	1|T|B|default|N-flat|r1|pooled|all|NA|log_score	log_score	B	r1	true-landscape forecast	-2.03288918355	-2.30670513275	-1.99244868899	           20	           15	NA	-2.03288918355	
+log score	trj_levels.tsv	1|N|C|default|N-flat|r1|pooled|all|NA|log_score	log_score	C	r1	flat-landscape forecast	-2.03288918355	-2.26110167859	-1.99244868899	           20	           15	NA	-2.03288918355	
+log score	trj_levels.tsv	1|T|C|default|N-flat|r1|pooled|all|NA|log_score	log_score	C	r1	true-landscape forecast	-2.03288918355	-2.26110167859	-1.9606571326	           20	           15	NA	-2.03288918355	

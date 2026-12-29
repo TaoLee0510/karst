@@ -1,0 +1,617 @@
+source	key	member	case	arm	type	rate_set	points	measure	n_units	n_base	median	low	high
+trj_levels_tp.tsv	1|K|B|default|M-D|lit1|tp5|all|NA|change_cor	K	B	default	M-D	lit1	tp5	change_cor	              66	               8	  0.388609597278	  0.347435843549	  0.754553439789
+trj_levels_tp.tsv	1|K|B|default|M-D|lit1|tp6|all|NA|change_cor	K	B	default	M-D	lit1	tp6	change_cor	              66	               8	  0.353523315735	  0.232774102235	  0.747598117561
+trj_levels_tp.tsv	1|K|B|default|M-D|lit1|tp7|all|NA|change_cor	K	B	default	M-D	lit1	tp7	change_cor	              66	               8	  0.364795433991	  0.105471457741	  0.700250740762
+trj_levels_tp.tsv	1|K|B|default|M-D|lit1|tp8|all|NA|change_cor	K	B	default	M-D	lit1	tp8	change_cor	              66	               8	  0.313115650252	 0.0421761416332	  0.468800987288
+trj_levels_tp.tsv	1|K|B|default|M-D|lit2|tp5|all|NA|change_cor	K	B	default	M-D	lit2	tp5	change_cor	              54	               7	  0.012971986834	-0.0181896928448	  0.197955342784
+trj_levels_tp.tsv	1|K|B|default|M-D|lit2|tp6|all|NA|change_cor	K	B	default	M-D	lit2	tp6	change_cor	              54	               7	  0.101630507129	  0.021937969809	  0.269151163996
+trj_levels_tp.tsv	1|K|B|default|M-D|lit2|tp7|all|NA|change_cor	K	B	default	M-D	lit2	tp7	change_cor	              54	               7	  0.128005202515	 -0.085863282515	   0.20931020881
+trj_levels_tp.tsv	1|K|B|default|M-D|lit2|tp8|all|NA|change_cor	K	B	default	M-D	lit2	tp8	change_cor	              54	               7	  0.122743786867	 -0.123095902092	  0.171006478795
+trj_levels_tp.tsv	1|K|B|default|M-D|lit3|tp5|all|NA|change_cor	K	B	default	M-D	lit3	tp5	change_cor	              23	               8	-0.0446136901553	 -0.204766517822	  0.425383330162
+trj_levels_tp.tsv	1|K|B|default|M-D|lit3|tp6|all|NA|change_cor	K	B	default	M-D	lit3	tp6	change_cor	              23	               8	 0.0710127259859	 -0.381511888751	  0.238616804608
+trj_levels_tp.tsv	1|K|B|default|M-D|lit3|tp7|all|NA|change_cor	K	B	default	M-D	lit3	tp7	change_cor	              23	               8	 0.0815603575358	 -0.242147025354	  0.147298110841
+trj_levels_tp.tsv	1|K|B|default|M-D|lit3|tp8|all|NA|change_cor	K	B	default	M-D	lit3	tp8	change_cor	              23	               8	-0.00667048454017	 -0.190684432958	   0.17858320449
+trj_levels_tp.tsv	1|K|B|default|M-D|r1|tp5|all|NA|change_cor	K	B	default	M-D	r1	tp5	change_cor	              80	              30	  0.766858220901	   0.67508224337	  0.853562569657
+trj_levels_tp.tsv	1|K|B|default|M-D|r1|tp6|all|NA|change_cor	K	B	default	M-D	r1	tp6	change_cor	              80	              30	  0.628852767259	  0.509883216701	  0.747636160917
+trj_levels_tp.tsv	1|K|B|default|M-D|r1|tp7|all|NA|change_cor	K	B	default	M-D	r1	tp7	change_cor	              80	              30	  0.506647866916	  0.376516446726	  0.626320802209
+trj_levels_tp.tsv	1|K|B|default|M-D|r1|tp8|all|NA|change_cor	K	B	default	M-D	r1	tp8	change_cor	              80	              30	  0.462695586669	  0.215677681049	  0.573049447439
+trj_levels_tp.tsv	1|K|B|default|M-F|lit1|tp5|all|NA|change_cor	K	B	default	M-F	lit1	tp5	change_cor	             108	              19	  0.735465323458	  0.569461815648	  0.821092791342
+trj_levels_tp.tsv	1|K|B|default|M-F|lit1|tp6|all|NA|change_cor	K	B	default	M-F	lit1	tp6	change_cor	             108	              19	  0.576356869136	  0.466136537286	  0.649340590189
+trj_levels_tp.tsv	1|K|B|default|M-F|lit1|tp7|all|NA|change_cor	K	B	default	M-F	lit1	tp7	change_cor	             108	              19	  0.390716175649	  0.286933695353	  0.569589615352
+trj_levels_tp.tsv	1|K|B|default|M-F|lit1|tp8|all|NA|change_cor	K	B	default	M-F	lit1	tp8	change_cor	             108	              19	  0.312790586883	  0.240183706186	  0.455180094206
+trj_levels_tp.tsv	1|K|B|default|M-F|lit2|tp5|all|NA|change_cor	K	B	default	M-F	lit2	tp5	change_cor	              99	              20	  0.466702222407	  0.239846476435	  0.600874379636
+trj_levels_tp.tsv	1|K|B|default|M-F|lit2|tp6|all|NA|change_cor	K	B	default	M-F	lit2	tp6	change_cor	              97	              20	  0.394053129917	  0.255225360733	  0.676825481285
+trj_levels_tp.tsv	1|K|B|default|M-F|lit2|tp7|all|NA|change_cor	K	B	default	M-F	lit2	tp7	change_cor	              94	              20	  0.445798358024	  0.336751825547	  0.637999382587
+trj_levels_tp.tsv	1|K|B|default|M-F|lit2|tp8|all|NA|change_cor	K	B	default	M-F	lit2	tp8	change_cor	              94	              20	   0.46226611273	  0.278394649123	  0.521384067616
+trj_levels_tp.tsv	1|K|B|default|M-F|lit3|tp5|all|NA|change_cor	K	B	default	M-F	lit3	tp5	change_cor	              69	              16	0.00347778984442	-0.0139961094821	  0.105997613532
+trj_levels_tp.tsv	1|K|B|default|M-F|lit3|tp6|all|NA|change_cor	K	B	default	M-F	lit3	tp6	change_cor	              69	              16	 0.0123655746569	-0.0199533263415	  0.150003066068
+trj_levels_tp.tsv	1|K|B|default|M-F|lit3|tp7|all|NA|change_cor	K	B	default	M-F	lit3	tp7	change_cor	              69	              16	 0.0575437685695	-0.0054616823394	  0.114066444016
+trj_levels_tp.tsv	1|K|B|default|M-F|lit3|tp8|all|NA|change_cor	K	B	default	M-F	lit3	tp8	change_cor	              69	              16	 0.0712115774946	0.00639685343653	  0.186238525454
+trj_levels_tp.tsv	1|K|B|default|M-F|lit4|tp5|all|NA|change_cor	K	B	default	M-F	lit4	tp5	change_cor	               9	               7	-0.0164586455409	 -0.034238730711	 0.0656954700274
+trj_levels_tp.tsv	1|K|B|default|M-F|lit4|tp6|all|NA|change_cor	K	B	default	M-F	lit4	tp6	change_cor	               9	               7	-0.0182643865147	-0.0408559127026	  0.053874822722
+trj_levels_tp.tsv	1|K|B|default|M-F|lit4|tp7|all|NA|change_cor	K	B	default	M-F	lit4	tp7	change_cor	               9	               7	 0.0456115821787	-0.00797935187744	 0.0603851155533
+trj_levels_tp.tsv	1|K|B|default|M-F|lit4|tp8|all|NA|change_cor	K	B	default	M-F	lit4	tp8	change_cor	               9	               7	 0.0641956119998	 0.0218502283129	 0.0892903426202
+trj_levels_tp.tsv	1|K|B|default|M-F|r1|tp5|all|NA|change_cor	K	B	default	M-F	r1	tp5	change_cor	             100	              75	  0.788285420724	  0.649340839169	  0.881662548124
+trj_levels_tp.tsv	1|K|B|default|M-F|r1|tp6|all|NA|change_cor	K	B	default	M-F	r1	tp6	change_cor	             100	              75	  0.617717534982	  0.419924374156	  0.869101752673
+trj_levels_tp.tsv	1|K|B|default|M-F|r1|tp7|all|NA|change_cor	K	B	default	M-F	r1	tp7	change_cor	             100	              75	  0.615224429939	  0.289294190373	  0.790021359368
+trj_levels_tp.tsv	1|K|B|default|M-F|r1|tp8|all|NA|change_cor	K	B	default	M-F	r1	tp8	change_cor	             100	              75	  0.500692502461	  0.277786119741	  0.659507019747
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit1|tp5|all|NA|change_cor	K	B	default	M-G controls	lit1	tp5	change_cor	              21	              16	  0.869272482192	  0.518260112094	  0.921739578897
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit1|tp6|all|NA|change_cor	K	B	default	M-G controls	lit1	tp6	change_cor	              21	              16	  0.647971878435	  0.474328806576	  0.843174856176
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit1|tp7|all|NA|change_cor	K	B	default	M-G controls	lit1	tp7	change_cor	              21	              16	  0.436751754458	-0.0866705370286	   0.69932597365
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit1|tp8|all|NA|change_cor	K	B	default	M-G controls	lit1	tp8	change_cor	              21	              16	  0.395644981166	 -0.133926859044	   0.61083650331
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit2|tp5|all|NA|change_cor	K	B	default	M-G controls	lit2	tp5	change_cor	              20	              15	 0.0107408635832	 -0.130942640789	  0.678164645591
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit2|tp6|all|NA|change_cor	K	B	default	M-G controls	lit2	tp6	change_cor	              20	              15	-0.0419665267786	 -0.219148669043	  0.640676582218
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit2|tp7|all|NA|change_cor	K	B	default	M-G controls	lit2	tp7	change_cor	              20	              15	 -0.036610154743	 -0.138971698571	  0.481838415339
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit2|tp8|all|NA|change_cor	K	B	default	M-G controls	lit2	tp8	change_cor	              20	              15	 0.0613467944791	-0.0384760394206	  0.254422820655
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit3|tp5|all|NA|change_cor	K	B	default	M-G controls	lit3	tp5	change_cor	               7	               5	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit3|tp6|all|NA|change_cor	K	B	default	M-G controls	lit3	tp6	change_cor	               7	               5	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit3|tp7|all|NA|change_cor	K	B	default	M-G controls	lit3	tp7	change_cor	               7	               5	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit3|tp8|all|NA|change_cor	K	B	default	M-G controls	lit3	tp8	change_cor	               7	               5	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|M-G controls|r1|tp5|all|NA|change_cor	K	B	default	M-G controls	r1	tp5	change_cor	              20	              15	  0.642532902548	  0.587449790948	  0.852827919227
+trj_levels_tp.tsv	1|K|B|default|M-G controls|r1|tp6|all|NA|change_cor	K	B	default	M-G controls	r1	tp6	change_cor	              20	              15	  0.451607395807	  0.209289039787	  0.621766604587
+trj_levels_tp.tsv	1|K|B|default|M-G controls|r1|tp7|all|NA|change_cor	K	B	default	M-G controls	r1	tp7	change_cor	              20	              15	  0.312213175685	   0.16314420039	  0.433012259405
+trj_levels_tp.tsv	1|K|B|default|M-G controls|r1|tp8|all|NA|change_cor	K	B	default	M-G controls	r1	tp8	change_cor	              20	              15	  0.225321038375	  0.187409051652	  0.352716516049
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit1|tp5|all|NA|change_cor	K	B	default	M-G global	lit1	tp5	change_cor	              16	              12	  0.530303342626	 0.0189347135305	  0.895193634744
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit1|tp6|all|NA|change_cor	K	B	default	M-G global	lit1	tp6	change_cor	              16	              12	  0.460044986124	 -0.337974007019	  0.923492459902
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit1|tp7|all|NA|change_cor	K	B	default	M-G global	lit1	tp7	change_cor	              16	              12	  0.575591697562	 -0.267344697274	  0.841229289612
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit1|tp8|all|NA|change_cor	K	B	default	M-G global	lit1	tp8	change_cor	              16	              12	  0.297831102113	 -0.310782206354	  0.708593577171
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit2|tp5|all|NA|change_cor	K	B	default	M-G global	lit2	tp5	change_cor	              14	              11	  0.742997067471	-0.0561032987353	  0.782670691574
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit2|tp6|all|NA|change_cor	K	B	default	M-G global	lit2	tp6	change_cor	              14	              11	  0.623335066278	 0.0746602375441	  0.814825689385
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit2|tp7|all|NA|change_cor	K	B	default	M-G global	lit2	tp7	change_cor	              14	              11	  0.451757889662	  0.274959219276	  0.777432645758
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit2|tp8|all|NA|change_cor	K	B	default	M-G global	lit2	tp8	change_cor	              14	              11	   0.44533676915	  0.370912801607	  0.739299862612
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit3|tp5|all|NA|change_cor	K	B	default	M-G global	lit3	tp5	change_cor	              16	              12	-4.96191345995e-05	-0.0514874612917	  0.213139327389
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit3|tp6|all|NA|change_cor	K	B	default	M-G global	lit3	tp6	change_cor	              16	              12	-0.0419457382739	   -0.1100761995	0.00395062710252
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit3|tp7|all|NA|change_cor	K	B	default	M-G global	lit3	tp7	change_cor	              16	              12	-0.0352953650317	-0.0758993680702	  0.086958310024
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit3|tp8|all|NA|change_cor	K	B	default	M-G global	lit3	tp8	change_cor	              16	              12	-0.0123526107494	-0.0318815307444	0.00617571748674
+trj_levels_tp.tsv	1|K|B|default|M-G global|r1|tp5|all|NA|change_cor	K	B	default	M-G global	r1	tp5	change_cor	              20	              15	  0.934476321976	  0.746388497719	   0.98903809727
+trj_levels_tp.tsv	1|K|B|default|M-G global|r1|tp6|all|NA|change_cor	K	B	default	M-G global	r1	tp6	change_cor	              20	              15	  0.943775230427	  0.163926780274	  0.986927220152
+trj_levels_tp.tsv	1|K|B|default|M-G global|r1|tp7|all|NA|change_cor	K	B	default	M-G global	r1	tp7	change_cor	              20	              15	  0.811874806003	  0.621176270477	  0.971633779008
+trj_levels_tp.tsv	1|K|B|default|M-G global|r1|tp8|all|NA|change_cor	K	B	default	M-G global	r1	tp8	change_cor	              20	              15	  0.734719365513	 0.0453091054885	  0.921035511635
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit1|tp5|all|NA|change_cor	K	B	default	M-G patchy	lit1	tp5	change_cor	              94	              36	  0.643748388726	  0.449765978696	  0.856705297511
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit1|tp6|all|NA|change_cor	K	B	default	M-G patchy	lit1	tp6	change_cor	              94	              36	   0.48965297232	   0.32737322178	  0.676591128278
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit1|tp7|all|NA|change_cor	K	B	default	M-G patchy	lit1	tp7	change_cor	              94	              36	  0.357872028659	  0.257176092015	   0.47124611133
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit1|tp8|all|NA|change_cor	K	B	default	M-G patchy	lit1	tp8	change_cor	              94	              36	  0.287231947022	  0.186831839577	     0.423721064
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit2|tp5|all|NA|change_cor	K	B	default	M-G patchy	lit2	tp5	change_cor	              86	              33	  0.285181240172	   0.21133592575	  0.633061977537
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit2|tp6|all|NA|change_cor	K	B	default	M-G patchy	lit2	tp6	change_cor	              86	              33	  0.248378121576	 0.0480112801284	  0.472501428986
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit2|tp7|all|NA|change_cor	K	B	default	M-G patchy	lit2	tp7	change_cor	              86	              33	  0.136628638607	-0.0133032568315	  0.228343184952
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit2|tp8|all|NA|change_cor	K	B	default	M-G patchy	lit2	tp8	change_cor	              86	              33	    0.1305371783	 -0.000242333801	  0.236369474324
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit3|tp5|all|NA|change_cor	K	B	default	M-G patchy	lit3	tp5	change_cor	              53	              22	-0.0496451587287	 -0.162032152796	  0.306314848794
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit3|tp6|all|NA|change_cor	K	B	default	M-G patchy	lit3	tp6	change_cor	              53	              22	-0.0771067612147	 -0.190210502752	  0.124415778607
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit3|tp7|all|NA|change_cor	K	B	default	M-G patchy	lit3	tp7	change_cor	              53	              22	 -0.103784478517	 -0.202746246919	 0.0694591183126
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit3|tp8|all|NA|change_cor	K	B	default	M-G patchy	lit3	tp8	change_cor	              53	              22	-0.0754109779356	 -0.161060540921	 0.0080342991419
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|r1|tp5|all|NA|change_cor	K	B	default	M-G patchy	r1	tp5	change_cor	             120	              45	  0.699553282586	  0.645296539376	  0.851465553347
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|r1|tp6|all|NA|change_cor	K	B	default	M-G patchy	r1	tp6	change_cor	             120	              45	   0.60208295467	  0.488781051272	    0.6859219506
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|r1|tp7|all|NA|change_cor	K	B	default	M-G patchy	r1	tp7	change_cor	             120	              45	  0.426363567956	   0.34487304213	  0.540141425543
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|r1|tp8|all|NA|change_cor	K	B	default	M-G patchy	r1	tp8	change_cor	             120	              45	  0.357271239996	  0.192561668049	  0.456621912932
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit1|tp5|all|NA|change_cor	K	B	default	M-G variants	lit1	tp5	change_cor	              17	               8	  0.171104110077	 -0.517414231339	  0.836612867486
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit1|tp6|all|NA|change_cor	K	B	default	M-G variants	lit1	tp6	change_cor	              17	               8	  0.353046560716	 -0.270608282389	  0.802445014338
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit1|tp7|all|NA|change_cor	K	B	default	M-G variants	lit1	tp7	change_cor	              17	               8	  0.207724582616	 -0.125970150497	  0.726128034667
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit1|tp8|all|NA|change_cor	K	B	default	M-G variants	lit1	tp8	change_cor	              17	               8	  0.170174366559	-0.0731998213925	  0.491895921416
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit2|tp5|all|NA|change_cor	K	B	default	M-G variants	lit2	tp5	change_cor	              16	               8	  0.717166272739	   0.28435341831	  0.948460332131
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit2|tp6|all|NA|change_cor	K	B	default	M-G variants	lit2	tp6	change_cor	              16	               8	   0.33847971006	  0.180936560907	  0.761447544733
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit2|tp7|all|NA|change_cor	K	B	default	M-G variants	lit2	tp7	change_cor	              16	               8	  0.106955251948	-0.0793917787118	   0.88067100346
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit2|tp8|all|NA|change_cor	K	B	default	M-G variants	lit2	tp8	change_cor	              16	               8	  0.116262292829	 -0.187228560035	  0.712129024306
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit3|tp5|all|NA|change_cor	K	B	default	M-G variants	lit3	tp5	change_cor	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit3|tp6|all|NA|change_cor	K	B	default	M-G variants	lit3	tp6	change_cor	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit3|tp7|all|NA|change_cor	K	B	default	M-G variants	lit3	tp7	change_cor	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit3|tp8|all|NA|change_cor	K	B	default	M-G variants	lit3	tp8	change_cor	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|M-G variants|r1|tp5|all|NA|change_cor	K	B	default	M-G variants	r1	tp5	change_cor	              20	              15	  0.857005590986	  0.430129946706	  0.947711226345
+trj_levels_tp.tsv	1|K|B|default|M-G variants|r1|tp6|all|NA|change_cor	K	B	default	M-G variants	r1	tp6	change_cor	              20	              15	  0.485182993995	  0.335215157257	  0.957856410901
+trj_levels_tp.tsv	1|K|B|default|M-G variants|r1|tp7|all|NA|change_cor	K	B	default	M-G variants	r1	tp7	change_cor	              20	              15	  0.312144323274	  0.223205243152	  0.868781985465
+trj_levels_tp.tsv	1|K|B|default|M-G variants|r1|tp8|all|NA|change_cor	K	B	default	M-G variants	r1	tp8	change_cor	              20	              15	  0.293876832491	  0.194440697482	  0.459151088214
+trj_levels_tp.tsv	1|K|B|default|N-flat|lit1|tp5|all|NA|change_cor	K	B	default	N-flat	lit1	tp5	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|N-flat|lit1|tp6|all|NA|change_cor	K	B	default	N-flat	lit1	tp6	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|N-flat|lit1|tp7|all|NA|change_cor	K	B	default	N-flat	lit1	tp7	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|N-flat|lit1|tp8|all|NA|change_cor	K	B	default	N-flat	lit1	tp8	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|N-flat|lit2|tp5|all|NA|change_cor	K	B	default	N-flat	lit2	tp5	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|N-flat|lit2|tp6|all|NA|change_cor	K	B	default	N-flat	lit2	tp6	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|N-flat|lit2|tp7|all|NA|change_cor	K	B	default	N-flat	lit2	tp7	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|N-flat|lit2|tp8|all|NA|change_cor	K	B	default	N-flat	lit2	tp8	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|N-flat|r1|tp5|all|NA|change_cor	K	B	default	N-flat	r1	tp5	change_cor	              20	              15	 -0.669946461382	 -0.842696786947	 -0.115245912355
+trj_levels_tp.tsv	1|K|B|default|N-flat|r1|tp6|all|NA|change_cor	K	B	default	N-flat	r1	tp6	change_cor	              20	              15	 -0.845048212056	 -0.913951577272	 -0.781288610802
+trj_levels_tp.tsv	1|K|B|default|N-flat|r1|tp7|all|NA|change_cor	K	B	default	N-flat	r1	tp7	change_cor	              20	              15	 -0.809919216197	 -0.884031531823	 -0.775531725966
+trj_levels_tp.tsv	1|K|B|default|N-flat|r1|tp8|all|NA|change_cor	K	B	default	N-flat	r1	tp8	change_cor	              20	              15	 -0.784646757785	 -0.911299259761	 -0.657822247098
+trj_levels_tp.tsv	1|K-pw|B|default|M-D|lit1|tp5|all|NA|change_cor	K-pw	B	default	M-D	lit1	tp5	change_cor	              66	               8	  0.447411513103	  0.333850517444	  0.692974196829
+trj_levels_tp.tsv	1|K-pw|B|default|M-D|lit1|tp6|all|NA|change_cor	K-pw	B	default	M-D	lit1	tp6	change_cor	              66	               8	  0.357968044585	  0.244392014392	  0.658814895163
+trj_levels_tp.tsv	1|K-pw|B|default|M-D|lit1|tp7|all|NA|change_cor	K-pw	B	default	M-D	lit1	tp7	change_cor	              66	               8	  0.327408120427	  0.116809351103	  0.569273947055
+trj_levels_tp.tsv	1|K-pw|B|default|M-D|lit1|tp8|all|NA|change_cor	K-pw	B	default	M-D	lit1	tp8	change_cor	              66	               8	   0.22865197357	 0.0458954656793	  0.447717981808
+trj_levels_tp.tsv	1|K-pw|B|default|M-D|lit2|tp5|all|NA|change_cor	K-pw	B	default	M-D	lit2	tp5	change_cor	              54	               7	 0.0141034211185	-0.0169302482093	  0.191708580498
+trj_levels_tp.tsv	1|K-pw|B|default|M-D|lit2|tp6|all|NA|change_cor	K-pw	B	default	M-D	lit2	tp6	change_cor	              54	               7	 0.0793894824913	 0.0249089703515	  0.282773537132
+trj_levels_tp.tsv	1|K-pw|B|default|M-D|lit2|tp7|all|NA|change_cor	K-pw	B	default	M-D	lit2	tp7	change_cor	              54	               7	  0.130394376774	 0.0902808815243	  0.241386249898
+trj_levels_tp.tsv	1|K-pw|B|default|M-D|lit2|tp8|all|NA|change_cor	K-pw	B	default	M-D	lit2	tp8	change_cor	              54	               7	 0.0896411331881	 0.0271699912288	  0.160666329147
+trj_levels_tp.tsv	1|K-pw|B|default|M-D|lit3|tp5|all|NA|change_cor	K-pw	B	default	M-D	lit3	tp5	change_cor	              23	               8	 0.0203618598315	 -0.253092875114	  0.406139941251
+trj_levels_tp.tsv	1|K-pw|B|default|M-D|lit3|tp6|all|NA|change_cor	K-pw	B	default	M-D	lit3	tp6	change_cor	              23	               8	-0.00187553353008	 -0.398092605176	  0.184511578845
+trj_levels_tp.tsv	1|K-pw|B|default|M-D|lit3|tp7|all|NA|change_cor	K-pw	B	default	M-D	lit3	tp7	change_cor	              23	               8	 0.0241819257858	 -0.412118847771	  0.307284119218
+trj_levels_tp.tsv	1|K-pw|B|default|M-D|lit3|tp8|all|NA|change_cor	K-pw	B	default	M-D	lit3	tp8	change_cor	              23	               8	-0.0221404664656	  -0.35067143651	   0.20129123043
+trj_levels_tp.tsv	1|K-pw|B|default|M-D|r1|tp5|all|NA|change_cor	K-pw	B	default	M-D	r1	tp5	change_cor	              80	              30	  0.693317728712	  0.611269303069	  0.826246116555
+trj_levels_tp.tsv	1|K-pw|B|default|M-D|r1|tp6|all|NA|change_cor	K-pw	B	default	M-D	r1	tp6	change_cor	              80	              30	  0.664325043279	  0.464665280467	  0.772007489989
+trj_levels_tp.tsv	1|K-pw|B|default|M-D|r1|tp7|all|NA|change_cor	K-pw	B	default	M-D	r1	tp7	change_cor	              80	              30	  0.534710566356	  0.376852078322	  0.675006565413
+trj_levels_tp.tsv	1|K-pw|B|default|M-D|r1|tp8|all|NA|change_cor	K-pw	B	default	M-D	r1	tp8	change_cor	              80	              30	  0.420155740998	  0.245901885102	  0.602101013873
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|lit1|tp5|all|NA|change_cor	K-pw	B	default	M-F	lit1	tp5	change_cor	             108	              19	  0.648586926832	  0.419513273351	  0.741910458018
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|lit1|tp6|all|NA|change_cor	K-pw	B	default	M-F	lit1	tp6	change_cor	             108	              19	  0.579035288586	  0.360725989755	  0.653748606378
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|lit1|tp7|all|NA|change_cor	K-pw	B	default	M-F	lit1	tp7	change_cor	             108	              19	  0.405010645108	  0.273901542957	  0.529957939148
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|lit1|tp8|all|NA|change_cor	K-pw	B	default	M-F	lit1	tp8	change_cor	             108	              19	  0.319837628033	  0.201930488401	  0.469918099888
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|lit2|tp5|all|NA|change_cor	K-pw	B	default	M-F	lit2	tp5	change_cor	              99	              20	  0.453792424284	  0.206193334897	  0.526325587336
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|lit2|tp6|all|NA|change_cor	K-pw	B	default	M-F	lit2	tp6	change_cor	              97	              20	  0.373923282305	  0.244806899262	  0.562581916278
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|lit2|tp7|all|NA|change_cor	K-pw	B	default	M-F	lit2	tp7	change_cor	              94	              20	  0.439550832381	  0.325088225947	  0.580137721063
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|lit2|tp8|all|NA|change_cor	K-pw	B	default	M-F	lit2	tp8	change_cor	              94	              20	  0.410534532816	  0.278590664325	  0.466240895366
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|lit3|tp5|all|NA|change_cor	K-pw	B	default	M-F	lit3	tp5	change_cor	              69	              16	 0.0152257023938	-0.0288206114031	 0.0961250426378
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|lit3|tp6|all|NA|change_cor	K-pw	B	default	M-F	lit3	tp6	change_cor	              69	              16	 0.0247240945847	-0.0247638871767	  0.123103621026
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|lit3|tp7|all|NA|change_cor	K-pw	B	default	M-F	lit3	tp7	change_cor	              69	              16	 0.0665900210294	0.00466386611275	  0.174493579529
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|lit3|tp8|all|NA|change_cor	K-pw	B	default	M-F	lit3	tp8	change_cor	              69	              16	  0.101021036109	-0.00296582741742	  0.233032235835
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|lit4|tp5|all|NA|change_cor	K-pw	B	default	M-F	lit4	tp5	change_cor	               9	               7	-0.0360445239635	-0.0438927739107	 0.0808248871417
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|lit4|tp6|all|NA|change_cor	K-pw	B	default	M-F	lit4	tp6	change_cor	               9	               7	 0.0169383998793	-0.0512976663852	 0.0382345859317
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|lit4|tp7|all|NA|change_cor	K-pw	B	default	M-F	lit4	tp7	change_cor	               9	               7	 0.0643987830053	-0.0260222393395	 0.0758145108056
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|lit4|tp8|all|NA|change_cor	K-pw	B	default	M-F	lit4	tp8	change_cor	               9	               7	 0.0425004999232	-0.00815288436618	 0.0808956837062
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|r1|tp5|all|NA|change_cor	K-pw	B	default	M-F	r1	tp5	change_cor	             100	              75	  0.663249393959	  0.479640459272	  0.837343902401
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|r1|tp6|all|NA|change_cor	K-pw	B	default	M-F	r1	tp6	change_cor	             100	              75	  0.425404689998	  0.260938552617	   0.63783718811
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|r1|tp7|all|NA|change_cor	K-pw	B	default	M-F	r1	tp7	change_cor	             100	              75	  0.295746306043	  0.233520057926	  0.598296440728
+trj_levels_tp.tsv	1|K-pw|B|default|M-F|r1|tp8|all|NA|change_cor	K-pw	B	default	M-F	r1	tp8	change_cor	             100	              75	  0.292944593346	  0.180682187062	  0.459671812336
+trj_levels_tp.tsv	1|K-pw|B|default|M-G controls|lit1|tp5|all|NA|change_cor	K-pw	B	default	M-G controls	lit1	tp5	change_cor	              21	              16	  0.640281587236	  0.203931936045	   0.91870344267
+trj_levels_tp.tsv	1|K-pw|B|default|M-G controls|lit1|tp6|all|NA|change_cor	K-pw	B	default	M-G controls	lit1	tp6	change_cor	              21	              16	  0.638204897702	  0.369056469286	  0.767078802045
+trj_levels_tp.tsv	1|K-pw|B|default|M-G controls|lit1|tp7|all|NA|change_cor	K-pw	B	default	M-G controls	lit1	tp7	change_cor	              21	              16	  0.368058427455	 0.0373314983393	  0.605847187932
+trj_levels_tp.tsv	1|K-pw|B|default|M-G controls|lit1|tp8|all|NA|change_cor	K-pw	B	default	M-G controls	lit1	tp8	change_cor	              21	              16	  0.440673316952	-0.0142404207985	  0.602337763322
+trj_levels_tp.tsv	1|K-pw|B|default|M-G controls|lit2|tp5|all|NA|change_cor	K-pw	B	default	M-G controls	lit2	tp5	change_cor	              20	              15	    0.2369942222	-0.0970956390429	  0.672809269816
+trj_levels_tp.tsv	1|K-pw|B|default|M-G controls|lit2|tp6|all|NA|change_cor	K-pw	B	default	M-G controls	lit2	tp6	change_cor	              20	              15	 0.0271472425447	 -0.136705682166	  0.526744017051
+trj_levels_tp.tsv	1|K-pw|B|default|M-G controls|lit2|tp7|all|NA|change_cor	K-pw	B	default	M-G controls	lit2	tp7	change_cor	              20	              15	-0.00415637050968	 -0.224030897773	   0.53465999511
+trj_levels_tp.tsv	1|K-pw|B|default|M-G controls|lit2|tp8|all|NA|change_cor	K-pw	B	default	M-G controls	lit2	tp8	change_cor	              20	              15	  0.175061057646	-0.0733893949795	   0.39923463048
+trj_levels_tp.tsv	1|K-pw|B|default|M-G controls|lit3|tp5|all|NA|change_cor	K-pw	B	default	M-G controls	lit3	tp5	change_cor	               7	               5	NA	NA	NA
+trj_levels_tp.tsv	1|K-pw|B|default|M-G controls|lit3|tp6|all|NA|change_cor	K-pw	B	default	M-G controls	lit3	tp6	change_cor	               7	               5	NA	NA	NA
+trj_levels_tp.tsv	1|K-pw|B|default|M-G controls|lit3|tp7|all|NA|change_cor	K-pw	B	default	M-G controls	lit3	tp7	change_cor	               7	               5	NA	NA	NA
+trj_levels_tp.tsv	1|K-pw|B|default|M-G controls|lit3|tp8|all|NA|change_cor	K-pw	B	default	M-G controls	lit3	tp8	change_cor	               7	               5	NA	NA	NA
+trj_levels_tp.tsv	1|K-pw|B|default|M-G controls|r1|tp5|all|NA|change_cor	K-pw	B	default	M-G controls	r1	tp5	change_cor	              20	              15	  0.588828492174	  0.212295519644	  0.777580563726
+trj_levels_tp.tsv	1|K-pw|B|default|M-G controls|r1|tp6|all|NA|change_cor	K-pw	B	default	M-G controls	r1	tp6	change_cor	              20	              15	  0.258769736419	  0.092953154296	  0.647804833748
+trj_levels_tp.tsv	1|K-pw|B|default|M-G controls|r1|tp7|all|NA|change_cor	K-pw	B	default	M-G controls	r1	tp7	change_cor	              20	              15	  0.226054338161	   0.12672567088	  0.396964932338
+trj_levels_tp.tsv	1|K-pw|B|default|M-G controls|r1|tp8|all|NA|change_cor	K-pw	B	default	M-G controls	r1	tp8	change_cor	              20	              15	  0.156999188595	  0.066667714517	  0.301596990732
+trj_levels_tp.tsv	1|K-pw|B|default|M-G global|lit1|tp5|all|NA|change_cor	K-pw	B	default	M-G global	lit1	tp5	change_cor	              16	              12	  0.451259599162	 -0.122382032792	  0.855324797527
+trj_levels_tp.tsv	1|K-pw|B|default|M-G global|lit1|tp6|all|NA|change_cor	K-pw	B	default	M-G global	lit1	tp6	change_cor	              16	              12	   0.22862535351	  -0.33066535222	  0.805615390112
+trj_levels_tp.tsv	1|K-pw|B|default|M-G global|lit1|tp7|all|NA|change_cor	K-pw	B	default	M-G global	lit1	tp7	change_cor	              16	              12	  0.255460069344	 -0.402878881848	  0.819236266909
+trj_levels_tp.tsv	1|K-pw|B|default|M-G global|lit1|tp8|all|NA|change_cor	K-pw	B	default	M-G global	lit1	tp8	change_cor	              16	              12	-0.0515981072124	 -0.508278951835	  0.520768053582
+trj_levels_tp.tsv	1|K-pw|B|default|M-G global|lit2|tp5|all|NA|change_cor	K-pw	B	default	M-G global	lit2	tp5	change_cor	              14	              11	   0.53194965221	 -0.308972968856	  0.791579529435
+trj_levels_tp.tsv	1|K-pw|B|default|M-G global|lit2|tp6|all|NA|change_cor	K-pw	B	default	M-G global	lit2	tp6	change_cor	              14	              11	  0.404823830338	-0.0653178729528	  0.725893186978
+trj_levels_tp.tsv	1|K-pw|B|default|M-G global|lit2|tp7|all|NA|change_cor	K-pw	B	default	M-G global	lit2	tp7	change_cor	              14	              11	  0.295463603171	  0.187569104451	  0.437839238217
+trj_levels_tp.tsv	1|K-pw|B|default|M-G global|lit2|tp8|all|NA|change_cor	K-pw	B	default	M-G global	lit2	tp8	change_cor	              14	              11	  0.251940550002	  0.114322182309	  0.399332723594
+trj_levels_tp.tsv	1|K-pw|B|default|M-G global|lit3|tp5|all|NA|change_cor	K-pw	B	default	M-G global	lit3	tp5	change_cor	              16	              12	-5.7581842432e-05	-0.0585572550188	  0.206074707326
+trj_levels_tp.tsv	1|K-pw|B|default|M-G global|lit3|tp6|all|NA|change_cor	K-pw	B	default	M-G global	lit3	tp6	change_cor	              16	              12	-0.0495509576963	 -0.159461599381	0.00396713755028
+trj_levels_tp.tsv	1|K-pw|B|default|M-G global|lit3|tp7|all|NA|change_cor	K-pw	B	default	M-G global	lit3	tp7	change_cor	              16	              12	-0.0313690463044	-0.0990285848119	 0.0318592082075
+trj_levels_tp.tsv	1|K-pw|B|default|M-G global|lit3|tp8|all|NA|change_cor	K-pw	B	default	M-G global	lit3	tp8	change_cor	              16	              12	-0.00588927120157	-0.0820317063777	 0.0276076323204
+trj_levels_tp.tsv	1|K-pw|B|default|M-G global|r1|tp5|all|NA|change_cor	K-pw	B	default	M-G global	r1	tp5	change_cor	              20	              15	  0.803406505409	  0.215257249018	  0.990817168558
+trj_levels_tp.tsv	1|K-pw|B|default|M-G global|r1|tp6|all|NA|change_cor	K-pw	B	default	M-G global	r1	tp6	change_cor	              20	              15	  0.938023156328	  0.159251564723	  0.983272218296
+trj_levels_tp.tsv	1|K-pw|B|default|M-G global|r1|tp7|all|NA|change_cor	K-pw	B	default	M-G global	r1	tp7	change_cor	              20	              15	  0.659860646563	  0.148394539993	  0.978339623519
+trj_levels_tp.tsv	1|K-pw|B|default|M-G global|r1|tp8|all|NA|change_cor	K-pw	B	default	M-G global	r1	tp8	change_cor	              20	              15	  0.456543044966	  0.044363297288	  0.959585971798
+trj_levels_tp.tsv	1|K-pw|B|default|M-G patchy|lit1|tp5|all|NA|change_cor	K-pw	B	default	M-G patchy	lit1	tp5	change_cor	              94	              36	  0.608009717738	  0.413032861287	  0.794031874153
+trj_levels_tp.tsv	1|K-pw|B|default|M-G patchy|lit1|tp6|all|NA|change_cor	K-pw	B	default	M-G patchy	lit1	tp6	change_cor	              94	              36	  0.516705807622	  0.289992203517	  0.704076767629
+trj_levels_tp.tsv	1|K-pw|B|default|M-G patchy|lit1|tp7|all|NA|change_cor	K-pw	B	default	M-G patchy	lit1	tp7	change_cor	              94	              36	  0.370908074661	  0.196187557455	  0.504354911169
+trj_levels_tp.tsv	1|K-pw|B|default|M-G patchy|lit1|tp8|all|NA|change_cor	K-pw	B	default	M-G patchy	lit1	tp8	change_cor	              94	              36	  0.252174286513	  0.167620018951	  0.449842656741
+trj_levels_tp.tsv	1|K-pw|B|default|M-G patchy|lit2|tp5|all|NA|change_cor	K-pw	B	default	M-G patchy	lit2	tp5	change_cor	              86	              33	   0.38740113923	  0.238675587056	  0.620246077368
+trj_levels_tp.tsv	1|K-pw|B|default|M-G patchy|lit2|tp6|all|NA|change_cor	K-pw	B	default	M-G patchy	lit2	tp6	change_cor	              86	              33	   0.23480214777	 0.0985667127055	  0.343202742763
+trj_levels_tp.tsv	1|K-pw|B|default|M-G patchy|lit2|tp7|all|NA|change_cor	K-pw	B	default	M-G patchy	lit2	tp7	change_cor	              86	              33	  0.129542639268	 0.0155045032845	  0.263760552606
+trj_levels_tp.tsv	1|K-pw|B|default|M-G patchy|lit2|tp8|all|NA|change_cor	K-pw	B	default	M-G patchy	lit2	tp8	change_cor	              86	              33	 0.0744183749486	   0.02047832834	  0.224297031467
+trj_levels_tp.tsv	1|K-pw|B|default|M-G patchy|lit3|tp5|all|NA|change_cor	K-pw	B	default	M-G patchy	lit3	tp5	change_cor	              53	              22	-0.0021458598266	 -0.168724746034	  0.381898665765
+trj_levels_tp.tsv	1|K-pw|B|default|M-G patchy|lit3|tp6|all|NA|change_cor	K-pw	B	default	M-G patchy	lit3	tp6	change_cor	              53	              22	-0.0412271253689	  -0.16448418128	  0.155749952321
+trj_levels_tp.tsv	1|K-pw|B|default|M-G patchy|lit3|tp7|all|NA|change_cor	K-pw	B	default	M-G patchy	lit3	tp7	change_cor	              53	              22	 -0.100051953479	 -0.153255844505	-0.00513442532641
+trj_levels_tp.tsv	1|K-pw|B|default|M-G patchy|lit3|tp8|all|NA|change_cor	K-pw	B	default	M-G patchy	lit3	tp8	change_cor	              53	              22	-0.0684174034143	 -0.133429725244	-0.0391560085204
+trj_levels_tp.tsv	1|K-pw|B|default|M-G patchy|r1|tp5|all|NA|change_cor	K-pw	B	default	M-G patchy	r1	tp5	change_cor	             120	              45	  0.686488180518	  0.518949029612	  0.820721742529
+trj_levels_tp.tsv	1|K-pw|B|default|M-G patchy|r1|tp6|all|NA|change_cor	K-pw	B	default	M-G patchy	r1	tp6	change_cor	             120	              45	   0.50531511156	  0.400909963014	  0.625626912726
+trj_levels_tp.tsv	1|K-pw|B|default|M-G patchy|r1|tp7|all|NA|change_cor	K-pw	B	default	M-G patchy	r1	tp7	change_cor	             120	              45	  0.345038492725	  0.131901089991	  0.455366493276
+trj_levels_tp.tsv	1|K-pw|B|default|M-G patchy|r1|tp8|all|NA|change_cor	K-pw	B	default	M-G patchy	r1	tp8	change_cor	             120	              45	  0.220171064285	  0.076197828665	  0.373348236935
+trj_levels_tp.tsv	1|K-pw|B|default|M-G variants|lit1|tp5|all|NA|change_cor	K-pw	B	default	M-G variants	lit1	tp5	change_cor	              17	               8	   0.11353807788	 -0.585716160197	  0.810986581126
+trj_levels_tp.tsv	1|K-pw|B|default|M-G variants|lit1|tp6|all|NA|change_cor	K-pw	B	default	M-G variants	lit1	tp6	change_cor	              17	               8	  0.166860431339	 -0.470798096846	  0.768191774216
+trj_levels_tp.tsv	1|K-pw|B|default|M-G variants|lit1|tp7|all|NA|change_cor	K-pw	B	default	M-G variants	lit1	tp7	change_cor	              17	               8	  0.133729159961	 -0.175152508396	  0.554414789787
+trj_levels_tp.tsv	1|K-pw|B|default|M-G variants|lit1|tp8|all|NA|change_cor	K-pw	B	default	M-G variants	lit1	tp8	change_cor	              17	               8	  0.097320086348	-0.0204878584488	  0.442712854794
+trj_levels_tp.tsv	1|K-pw|B|default|M-G variants|lit2|tp5|all|NA|change_cor	K-pw	B	default	M-G variants	lit2	tp5	change_cor	              16	               8	  0.738823894558	  0.407896765966	   0.92772269904
+trj_levels_tp.tsv	1|K-pw|B|default|M-G variants|lit2|tp6|all|NA|change_cor	K-pw	B	default	M-G variants	lit2	tp6	change_cor	              16	               8	  0.414723404209	  0.212147872544	  0.883680202085
+trj_levels_tp.tsv	1|K-pw|B|default|M-G variants|lit2|tp7|all|NA|change_cor	K-pw	B	default	M-G variants	lit2	tp7	change_cor	              16	               8	  0.213699940558	-0.0840383756271	  0.822619511195
+trj_levels_tp.tsv	1|K-pw|B|default|M-G variants|lit2|tp8|all|NA|change_cor	K-pw	B	default	M-G variants	lit2	tp8	change_cor	              16	               8	  0.086209909438	-0.0749970736006	  0.709388262966
+trj_levels_tp.tsv	1|K-pw|B|default|M-G variants|lit3|tp5|all|NA|change_cor	K-pw	B	default	M-G variants	lit3	tp5	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-pw|B|default|M-G variants|lit3|tp6|all|NA|change_cor	K-pw	B	default	M-G variants	lit3	tp6	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-pw|B|default|M-G variants|lit3|tp7|all|NA|change_cor	K-pw	B	default	M-G variants	lit3	tp7	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-pw|B|default|M-G variants|lit3|tp8|all|NA|change_cor	K-pw	B	default	M-G variants	lit3	tp8	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-pw|B|default|M-G variants|r1|tp5|all|NA|change_cor	K-pw	B	default	M-G variants	r1	tp5	change_cor	              20	              15	     0.676659774	  0.370041443935	  0.934295157391
+trj_levels_tp.tsv	1|K-pw|B|default|M-G variants|r1|tp6|all|NA|change_cor	K-pw	B	default	M-G variants	r1	tp6	change_cor	              20	              15	  0.771346487894	  0.188455948909	  0.957765356186
+trj_levels_tp.tsv	1|K-pw|B|default|M-G variants|r1|tp7|all|NA|change_cor	K-pw	B	default	M-G variants	r1	tp7	change_cor	              20	              15	  0.425985145987	  0.129619566349	  0.804502610831
+trj_levels_tp.tsv	1|K-pw|B|default|M-G variants|r1|tp8|all|NA|change_cor	K-pw	B	default	M-G variants	r1	tp8	change_cor	              20	              15	 0.0677985294434	-0.0739144637912	  0.561590563111
+trj_levels_tp.tsv	1|K-pw|B|default|N-flat|lit1|tp5|all|NA|change_cor	K-pw	B	default	N-flat	lit1	tp5	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-pw|B|default|N-flat|lit1|tp6|all|NA|change_cor	K-pw	B	default	N-flat	lit1	tp6	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-pw|B|default|N-flat|lit1|tp7|all|NA|change_cor	K-pw	B	default	N-flat	lit1	tp7	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-pw|B|default|N-flat|lit1|tp8|all|NA|change_cor	K-pw	B	default	N-flat	lit1	tp8	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-pw|B|default|N-flat|lit2|tp5|all|NA|change_cor	K-pw	B	default	N-flat	lit2	tp5	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-pw|B|default|N-flat|lit2|tp6|all|NA|change_cor	K-pw	B	default	N-flat	lit2	tp6	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-pw|B|default|N-flat|lit2|tp7|all|NA|change_cor	K-pw	B	default	N-flat	lit2	tp7	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-pw|B|default|N-flat|lit2|tp8|all|NA|change_cor	K-pw	B	default	N-flat	lit2	tp8	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-pw|B|default|N-flat|r1|tp5|all|NA|change_cor	K-pw	B	default	N-flat	r1	tp5	change_cor	              20	              15	 -0.627647180784	 -0.841207877616	 -0.405672376709
+trj_levels_tp.tsv	1|K-pw|B|default|N-flat|r1|tp6|all|NA|change_cor	K-pw	B	default	N-flat	r1	tp6	change_cor	              20	              15	 -0.863213622119	 -0.903445124043	 -0.826101644759
+trj_levels_tp.tsv	1|K-pw|B|default|N-flat|r1|tp7|all|NA|change_cor	K-pw	B	default	N-flat	r1	tp7	change_cor	              20	              15	 -0.880879940914	  -0.92282984781	  -0.84800923938
+trj_levels_tp.tsv	1|K-pw|B|default|N-flat|r1|tp8|all|NA|change_cor	K-pw	B	default	N-flat	r1	tp8	change_cor	              20	              15	 -0.912311852039	 -0.921207113514	 -0.887667569338
+trj_levels_tp.tsv	1|K-ss|B|default|M-D|lit1|tp5|all|NA|change_cor	K-ss	B	default	M-D	lit1	tp5	change_cor	              66	               8	  0.551437462052	  0.370680733129	  0.712443580146
+trj_levels_tp.tsv	1|K-ss|B|default|M-D|lit1|tp6|all|NA|change_cor	K-ss	B	default	M-D	lit1	tp6	change_cor	              66	               8	  0.435737158437	   0.22697978318	  0.701198046331
+trj_levels_tp.tsv	1|K-ss|B|default|M-D|lit1|tp7|all|NA|change_cor	K-ss	B	default	M-D	lit1	tp7	change_cor	              66	               8	  0.420144405781	  0.051015102252	  0.708336616441
+trj_levels_tp.tsv	1|K-ss|B|default|M-D|lit1|tp8|all|NA|change_cor	K-ss	B	default	M-D	lit1	tp8	change_cor	              66	               8	  0.293589644829	 0.0104839321443	  0.516708640167
+trj_levels_tp.tsv	1|K-ss|B|default|M-D|lit2|tp5|all|NA|change_cor	K-ss	B	default	M-D	lit2	tp5	change_cor	              54	               7	 0.0866878579903	 0.0335681211538	  0.200741562847
+trj_levels_tp.tsv	1|K-ss|B|default|M-D|lit2|tp6|all|NA|change_cor	K-ss	B	default	M-D	lit2	tp6	change_cor	              54	               7	  0.144548568476	  0.100150277981	  0.317788470939
+trj_levels_tp.tsv	1|K-ss|B|default|M-D|lit2|tp7|all|NA|change_cor	K-ss	B	default	M-D	lit2	tp7	change_cor	              54	               7	  0.225136310212	  0.147095040877	  0.240378037383
+trj_levels_tp.tsv	1|K-ss|B|default|M-D|lit2|tp8|all|NA|change_cor	K-ss	B	default	M-D	lit2	tp8	change_cor	              54	               7	  0.148240935871	  0.096427369682	  0.184221175571
+trj_levels_tp.tsv	1|K-ss|B|default|M-D|lit3|tp5|all|NA|change_cor	K-ss	B	default	M-D	lit3	tp5	change_cor	              23	               8	 0.0953071054264	 -0.130953234601	  0.430803620996
+trj_levels_tp.tsv	1|K-ss|B|default|M-D|lit3|tp6|all|NA|change_cor	K-ss	B	default	M-D	lit3	tp6	change_cor	              23	               8	  0.218031622435	 -0.328436641732	  0.270192179332
+trj_levels_tp.tsv	1|K-ss|B|default|M-D|lit3|tp7|all|NA|change_cor	K-ss	B	default	M-D	lit3	tp7	change_cor	              23	               8	  0.290378684358	 -0.234056296277	  0.513197870242
+trj_levels_tp.tsv	1|K-ss|B|default|M-D|lit3|tp8|all|NA|change_cor	K-ss	B	default	M-D	lit3	tp8	change_cor	              23	               8	  0.186380444518	 -0.170774225337	  0.461698543465
+trj_levels_tp.tsv	1|K-ss|B|default|M-D|r1|tp5|all|NA|change_cor	K-ss	B	default	M-D	r1	tp5	change_cor	              80	              30	  0.840500926102	  0.754184536071	  0.886966633531
+trj_levels_tp.tsv	1|K-ss|B|default|M-D|r1|tp6|all|NA|change_cor	K-ss	B	default	M-D	r1	tp6	change_cor	              80	              30	  0.696861562603	  0.645659979984	  0.809496910416
+trj_levels_tp.tsv	1|K-ss|B|default|M-D|r1|tp7|all|NA|change_cor	K-ss	B	default	M-D	r1	tp7	change_cor	              80	              30	  0.580950915228	  0.469874143649	  0.749245273529
+trj_levels_tp.tsv	1|K-ss|B|default|M-D|r1|tp8|all|NA|change_cor	K-ss	B	default	M-D	r1	tp8	change_cor	              80	              30	  0.463966880873	  0.314722217603	  0.642564956999
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|lit1|tp5|all|NA|change_cor	K-ss	B	default	M-F	lit1	tp5	change_cor	             108	              19	  0.754093813515	   0.65005593066	  0.784509513097
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|lit1|tp6|all|NA|change_cor	K-ss	B	default	M-F	lit1	tp6	change_cor	             108	              19	  0.651280723185	  0.479391605507	   0.72690392842
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|lit1|tp7|all|NA|change_cor	K-ss	B	default	M-F	lit1	tp7	change_cor	             108	              19	  0.541023455055	  0.387449644484	  0.635196359598
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|lit1|tp8|all|NA|change_cor	K-ss	B	default	M-F	lit1	tp8	change_cor	             108	              19	  0.443872699923	  0.281219240586	  0.558251995283
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|lit2|tp5|all|NA|change_cor	K-ss	B	default	M-F	lit2	tp5	change_cor	              99	              20	  0.529456380238	  0.217145958871	  0.598490464597
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|lit2|tp6|all|NA|change_cor	K-ss	B	default	M-F	lit2	tp6	change_cor	              97	              20	  0.438932945841	  0.331968747568	  0.693651407734
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|lit2|tp7|all|NA|change_cor	K-ss	B	default	M-F	lit2	tp7	change_cor	              94	              20	  0.531450979146	  0.373905408303	  0.668597424088
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|lit2|tp8|all|NA|change_cor	K-ss	B	default	M-F	lit2	tp8	change_cor	              94	              20	  0.515739589195	  0.319396254602	  0.577152079338
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|lit3|tp5|all|NA|change_cor	K-ss	B	default	M-F	lit3	tp5	change_cor	              69	              16	0.00548791807208	 -0.031394903764	   0.11219735052
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|lit3|tp6|all|NA|change_cor	K-ss	B	default	M-F	lit3	tp6	change_cor	              69	              16	 0.0208851470153	  -0.03858370573	  0.142326133569
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|lit3|tp7|all|NA|change_cor	K-ss	B	default	M-F	lit3	tp7	change_cor	              69	              16	 0.0672677621862	0.00330321038246	  0.175552073257
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|lit3|tp8|all|NA|change_cor	K-ss	B	default	M-F	lit3	tp8	change_cor	              69	              16	 0.0792389158717	 0.0208781209701	  0.195834006762
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|lit4|tp5|all|NA|change_cor	K-ss	B	default	M-F	lit4	tp5	change_cor	               9	               7	-0.00381567880305	-0.0343268988036	 0.0668565932954
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|lit4|tp6|all|NA|change_cor	K-ss	B	default	M-F	lit4	tp6	change_cor	               9	               7	0.00910338797471	-0.0249818867855	 0.0590695000563
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|lit4|tp7|all|NA|change_cor	K-ss	B	default	M-F	lit4	tp7	change_cor	               9	               7	 0.0658190081478	-0.0161040683195	 0.0690802113251
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|lit4|tp8|all|NA|change_cor	K-ss	B	default	M-F	lit4	tp8	change_cor	               9	               7	 0.0716626999162	0.00599709857518	 0.0906032031259
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|r1|tp5|all|NA|change_cor	K-ss	B	default	M-F	r1	tp5	change_cor	             100	              75	  0.838036301478	  0.682028720245	  0.904573199388
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|r1|tp6|all|NA|change_cor	K-ss	B	default	M-F	r1	tp6	change_cor	             100	              75	  0.703175729129	  0.505640576706	  0.884915411451
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|r1|tp7|all|NA|change_cor	K-ss	B	default	M-F	r1	tp7	change_cor	             100	              75	  0.675469236933	  0.354036893582	  0.813852310345
+trj_levels_tp.tsv	1|K-ss|B|default|M-F|r1|tp8|all|NA|change_cor	K-ss	B	default	M-F	r1	tp8	change_cor	             100	              75	  0.550498776989	  0.335327424263	  0.722092302758
+trj_levels_tp.tsv	1|K-ss|B|default|M-G controls|lit1|tp5|all|NA|change_cor	K-ss	B	default	M-G controls	lit1	tp5	change_cor	              21	              16	  0.870624217814	  0.552432990499	  0.925035074358
+trj_levels_tp.tsv	1|K-ss|B|default|M-G controls|lit1|tp6|all|NA|change_cor	K-ss	B	default	M-G controls	lit1	tp6	change_cor	              21	              16	  0.635303510988	  0.387911656009	  0.833982566054
+trj_levels_tp.tsv	1|K-ss|B|default|M-G controls|lit1|tp7|all|NA|change_cor	K-ss	B	default	M-G controls	lit1	tp7	change_cor	              21	              16	  0.367650804869	 0.0503425149827	    0.6878732882
+trj_levels_tp.tsv	1|K-ss|B|default|M-G controls|lit1|tp8|all|NA|change_cor	K-ss	B	default	M-G controls	lit1	tp8	change_cor	              21	              16	   0.38752410289	 0.0438663304868	   0.61574644843
+trj_levels_tp.tsv	1|K-ss|B|default|M-G controls|lit2|tp5|all|NA|change_cor	K-ss	B	default	M-G controls	lit2	tp5	change_cor	              20	              15	  0.253387694531	-0.0824537171027	  0.709551420472
+trj_levels_tp.tsv	1|K-ss|B|default|M-G controls|lit2|tp6|all|NA|change_cor	K-ss	B	default	M-G controls	lit2	tp6	change_cor	              20	              15	 0.0552800375404	-0.0277981055381	  0.719284244284
+trj_levels_tp.tsv	1|K-ss|B|default|M-G controls|lit2|tp7|all|NA|change_cor	K-ss	B	default	M-G controls	lit2	tp7	change_cor	              20	              15	  0.222257560417	-0.0475475054059	  0.416914156833
+trj_levels_tp.tsv	1|K-ss|B|default|M-G controls|lit2|tp8|all|NA|change_cor	K-ss	B	default	M-G controls	lit2	tp8	change_cor	              20	              15	  0.273590908652	-0.00681023555306	  0.511094622675
+trj_levels_tp.tsv	1|K-ss|B|default|M-G controls|lit3|tp5|all|NA|change_cor	K-ss	B	default	M-G controls	lit3	tp5	change_cor	               7	               5	NA	NA	NA
+trj_levels_tp.tsv	1|K-ss|B|default|M-G controls|lit3|tp6|all|NA|change_cor	K-ss	B	default	M-G controls	lit3	tp6	change_cor	               7	               5	NA	NA	NA
+trj_levels_tp.tsv	1|K-ss|B|default|M-G controls|lit3|tp7|all|NA|change_cor	K-ss	B	default	M-G controls	lit3	tp7	change_cor	               7	               5	NA	NA	NA
+trj_levels_tp.tsv	1|K-ss|B|default|M-G controls|lit3|tp8|all|NA|change_cor	K-ss	B	default	M-G controls	lit3	tp8	change_cor	               7	               5	NA	NA	NA
+trj_levels_tp.tsv	1|K-ss|B|default|M-G controls|r1|tp5|all|NA|change_cor	K-ss	B	default	M-G controls	r1	tp5	change_cor	              20	              15	  0.767060279592	  0.539626612756	  0.816089599033
+trj_levels_tp.tsv	1|K-ss|B|default|M-G controls|r1|tp6|all|NA|change_cor	K-ss	B	default	M-G controls	r1	tp6	change_cor	              20	              15	  0.573078902731	  0.475852295377	  0.678314504351
+trj_levels_tp.tsv	1|K-ss|B|default|M-G controls|r1|tp7|all|NA|change_cor	K-ss	B	default	M-G controls	r1	tp7	change_cor	              20	              15	  0.386621801844	  0.359946461961	  0.573003139293
+trj_levels_tp.tsv	1|K-ss|B|default|M-G controls|r1|tp8|all|NA|change_cor	K-ss	B	default	M-G controls	r1	tp8	change_cor	              20	              15	  0.367012873156	  0.221785204303	  0.425122199198
+trj_levels_tp.tsv	1|K-ss|B|default|M-G global|lit1|tp5|all|NA|change_cor	K-ss	B	default	M-G global	lit1	tp5	change_cor	              16	              12	  0.419662986194	 0.0662559942163	   0.90548962285
+trj_levels_tp.tsv	1|K-ss|B|default|M-G global|lit1|tp6|all|NA|change_cor	K-ss	B	default	M-G global	lit1	tp6	change_cor	              16	              12	   0.52125771589	 -0.151776332049	  0.899329618045
+trj_levels_tp.tsv	1|K-ss|B|default|M-G global|lit1|tp7|all|NA|change_cor	K-ss	B	default	M-G global	lit1	tp7	change_cor	              16	              12	  0.644400800172	 0.0140444849193	  0.887700655019
+trj_levels_tp.tsv	1|K-ss|B|default|M-G global|lit1|tp8|all|NA|change_cor	K-ss	B	default	M-G global	lit1	tp8	change_cor	              16	              12	  0.398382283851	 0.0363730264107	  0.773330617502
+trj_levels_tp.tsv	1|K-ss|B|default|M-G global|lit2|tp5|all|NA|change_cor	K-ss	B	default	M-G global	lit2	tp5	change_cor	              14	              11	  0.721983815852	  0.206851238575	  0.841147092166
+trj_levels_tp.tsv	1|K-ss|B|default|M-G global|lit2|tp6|all|NA|change_cor	K-ss	B	default	M-G global	lit2	tp6	change_cor	              14	              11	  0.672145391572	  0.365960882251	  0.739088411353
+trj_levels_tp.tsv	1|K-ss|B|default|M-G global|lit2|tp7|all|NA|change_cor	K-ss	B	default	M-G global	lit2	tp7	change_cor	              14	              11	  0.481309930275	  0.301647970277	  0.763789606873
+trj_levels_tp.tsv	1|K-ss|B|default|M-G global|lit2|tp8|all|NA|change_cor	K-ss	B	default	M-G global	lit2	tp8	change_cor	              14	              11	  0.400734908063	  0.183626587996	  0.688018460948
+trj_levels_tp.tsv	1|K-ss|B|default|M-G global|lit3|tp5|all|NA|change_cor	K-ss	B	default	M-G global	lit3	tp5	change_cor	              16	              12	 -4.83407051e-05	-0.0471135433018	  0.192079960821
+trj_levels_tp.tsv	1|K-ss|B|default|M-G global|lit3|tp6|all|NA|change_cor	K-ss	B	default	M-G global	lit3	tp6	change_cor	              16	              12	-0.0320892967009	 -0.116083720527	0.00393449456843
+trj_levels_tp.tsv	1|K-ss|B|default|M-G global|lit3|tp7|all|NA|change_cor	K-ss	B	default	M-G global	lit3	tp7	change_cor	              16	              12	-0.0272864574837	 -0.053472687768	  0.077986606533
+trj_levels_tp.tsv	1|K-ss|B|default|M-G global|lit3|tp8|all|NA|change_cor	K-ss	B	default	M-G global	lit3	tp8	change_cor	              16	              12	 0.0015128000382	-0.0208650745214	 0.0142463568814
+trj_levels_tp.tsv	1|K-ss|B|default|M-G global|r1|tp5|all|NA|change_cor	K-ss	B	default	M-G global	r1	tp5	change_cor	              20	              15	  0.935415394302	  0.643699246422	  0.988483346935
+trj_levels_tp.tsv	1|K-ss|B|default|M-G global|r1|tp6|all|NA|change_cor	K-ss	B	default	M-G global	r1	tp6	change_cor	              20	              15	  0.956295109066	  0.308980226402	  0.984602733296
+trj_levels_tp.tsv	1|K-ss|B|default|M-G global|r1|tp7|all|NA|change_cor	K-ss	B	default	M-G global	r1	tp7	change_cor	              20	              15	  0.808145364456	  0.614819697688	  0.979987076287
+trj_levels_tp.tsv	1|K-ss|B|default|M-G global|r1|tp8|all|NA|change_cor	K-ss	B	default	M-G global	r1	tp8	change_cor	              20	              15	  0.741139389776	  0.480259025206	  0.977134304272
+trj_levels_tp.tsv	1|K-ss|B|default|M-G patchy|lit1|tp5|all|NA|change_cor	K-ss	B	default	M-G patchy	lit1	tp5	change_cor	              94	              36	  0.747568344456	  0.552189501743	  0.857322407937
+trj_levels_tp.tsv	1|K-ss|B|default|M-G patchy|lit1|tp6|all|NA|change_cor	K-ss	B	default	M-G patchy	lit1	tp6	change_cor	              94	              36	   0.64800076943	  0.494066138087	  0.735611983709
+trj_levels_tp.tsv	1|K-ss|B|default|M-G patchy|lit1|tp7|all|NA|change_cor	K-ss	B	default	M-G patchy	lit1	tp7	change_cor	              94	              36	  0.473251304344	  0.274028892786	  0.611647273088
+trj_levels_tp.tsv	1|K-ss|B|default|M-G patchy|lit1|tp8|all|NA|change_cor	K-ss	B	default	M-G patchy	lit1	tp8	change_cor	              94	              36	   0.38617955682	  0.230838299867	  0.520388270077
+trj_levels_tp.tsv	1|K-ss|B|default|M-G patchy|lit2|tp5|all|NA|change_cor	K-ss	B	default	M-G patchy	lit2	tp5	change_cor	              86	              33	  0.427641023086	  0.270639579331	   0.70052789219
+trj_levels_tp.tsv	1|K-ss|B|default|M-G patchy|lit2|tp6|all|NA|change_cor	K-ss	B	default	M-G patchy	lit2	tp6	change_cor	              86	              33	  0.314984150935	  0.189571635101	  0.498972764153
+trj_levels_tp.tsv	1|K-ss|B|default|M-G patchy|lit2|tp7|all|NA|change_cor	K-ss	B	default	M-G patchy	lit2	tp7	change_cor	              86	              33	  0.245724498062	  0.124077323357	  0.277664407838
+trj_levels_tp.tsv	1|K-ss|B|default|M-G patchy|lit2|tp8|all|NA|change_cor	K-ss	B	default	M-G patchy	lit2	tp8	change_cor	              86	              33	  0.206945548975	  0.128934992561	  0.300740261534
+trj_levels_tp.tsv	1|K-ss|B|default|M-G patchy|lit3|tp5|all|NA|change_cor	K-ss	B	default	M-G patchy	lit3	tp5	change_cor	              53	              22	-0.0538003656977	 -0.194092235429	  0.393678486428
+trj_levels_tp.tsv	1|K-ss|B|default|M-G patchy|lit3|tp6|all|NA|change_cor	K-ss	B	default	M-G patchy	lit3	tp6	change_cor	              53	              22	-0.0535075002744	  -0.13152039109	  0.196295557847
+trj_levels_tp.tsv	1|K-ss|B|default|M-G patchy|lit3|tp7|all|NA|change_cor	K-ss	B	default	M-G patchy	lit3	tp7	change_cor	              53	              22	-0.0129209744774	  -0.09605090627	 0.0490395460395
+trj_levels_tp.tsv	1|K-ss|B|default|M-G patchy|lit3|tp8|all|NA|change_cor	K-ss	B	default	M-G patchy	lit3	tp8	change_cor	              53	              22	-0.00835430842551	-0.0420624706502	 0.0429255960123
+trj_levels_tp.tsv	1|K-ss|B|default|M-G patchy|r1|tp5|all|NA|change_cor	K-ss	B	default	M-G patchy	r1	tp5	change_cor	             120	              45	   0.86225562292	  0.737007446465	  0.901720434339
+trj_levels_tp.tsv	1|K-ss|B|default|M-G patchy|r1|tp6|all|NA|change_cor	K-ss	B	default	M-G patchy	r1	tp6	change_cor	             120	              45	  0.628987514202	  0.570020226221	  0.761763840643
+trj_levels_tp.tsv	1|K-ss|B|default|M-G patchy|r1|tp7|all|NA|change_cor	K-ss	B	default	M-G patchy	r1	tp7	change_cor	             120	              45	  0.506169109858	  0.401823262462	  0.585970614489
+trj_levels_tp.tsv	1|K-ss|B|default|M-G patchy|r1|tp8|all|NA|change_cor	K-ss	B	default	M-G patchy	r1	tp8	change_cor	             120	              45	  0.411084191496	  0.325622936544	  0.504455711652
+trj_levels_tp.tsv	1|K-ss|B|default|M-G variants|lit1|tp5|all|NA|change_cor	K-ss	B	default	M-G variants	lit1	tp5	change_cor	              17	               8	  0.154139877331	 -0.410742611132	  0.833970484731
+trj_levels_tp.tsv	1|K-ss|B|default|M-G variants|lit1|tp6|all|NA|change_cor	K-ss	B	default	M-G variants	lit1	tp6	change_cor	              17	               8	  0.343530690202	 -0.066526341499	  0.845511596821
+trj_levels_tp.tsv	1|K-ss|B|default|M-G variants|lit1|tp7|all|NA|change_cor	K-ss	B	default	M-G variants	lit1	tp7	change_cor	              17	               8	  0.301109661411	 -0.003648208296	  0.748030047599
+trj_levels_tp.tsv	1|K-ss|B|default|M-G variants|lit1|tp8|all|NA|change_cor	K-ss	B	default	M-G variants	lit1	tp8	change_cor	              17	               8	   0.22007147823	-0.0207145442105	  0.522444990725
+trj_levels_tp.tsv	1|K-ss|B|default|M-G variants|lit2|tp5|all|NA|change_cor	K-ss	B	default	M-G variants	lit2	tp5	change_cor	              16	               8	    0.7835644338	  0.450637430126	   0.92420833008
+trj_levels_tp.tsv	1|K-ss|B|default|M-G variants|lit2|tp6|all|NA|change_cor	K-ss	B	default	M-G variants	lit2	tp6	change_cor	              16	               8	  0.454344544118	  0.244134356054	  0.877955272795
+trj_levels_tp.tsv	1|K-ss|B|default|M-G variants|lit2|tp7|all|NA|change_cor	K-ss	B	default	M-G variants	lit2	tp7	change_cor	              16	               8	  0.302355343768	-0.0755934775956	  0.741371445057
+trj_levels_tp.tsv	1|K-ss|B|default|M-G variants|lit2|tp8|all|NA|change_cor	K-ss	B	default	M-G variants	lit2	tp8	change_cor	              16	               8	   0.18272291437	-0.0689469109653	   0.68226422553
+trj_levels_tp.tsv	1|K-ss|B|default|M-G variants|lit3|tp5|all|NA|change_cor	K-ss	B	default	M-G variants	lit3	tp5	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-ss|B|default|M-G variants|lit3|tp6|all|NA|change_cor	K-ss	B	default	M-G variants	lit3	tp6	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-ss|B|default|M-G variants|lit3|tp7|all|NA|change_cor	K-ss	B	default	M-G variants	lit3	tp7	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-ss|B|default|M-G variants|lit3|tp8|all|NA|change_cor	K-ss	B	default	M-G variants	lit3	tp8	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-ss|B|default|M-G variants|r1|tp5|all|NA|change_cor	K-ss	B	default	M-G variants	r1	tp5	change_cor	              20	              15	  0.857406595154	  0.706690522715	  0.954976636071
+trj_levels_tp.tsv	1|K-ss|B|default|M-G variants|r1|tp6|all|NA|change_cor	K-ss	B	default	M-G variants	r1	tp6	change_cor	              20	              15	  0.750275642992	  0.585949821181	  0.980842654314
+trj_levels_tp.tsv	1|K-ss|B|default|M-G variants|r1|tp7|all|NA|change_cor	K-ss	B	default	M-G variants	r1	tp7	change_cor	              20	              15	   0.51679841735	  0.383483747738	  0.871599709673
+trj_levels_tp.tsv	1|K-ss|B|default|M-G variants|r1|tp8|all|NA|change_cor	K-ss	B	default	M-G variants	r1	tp8	change_cor	              20	              15	  0.490455092777	  0.300538910837	  0.671961357539
+trj_levels_tp.tsv	1|K-ss|B|default|N-flat|lit1|tp5|all|NA|change_cor	K-ss	B	default	N-flat	lit1	tp5	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-ss|B|default|N-flat|lit1|tp6|all|NA|change_cor	K-ss	B	default	N-flat	lit1	tp6	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-ss|B|default|N-flat|lit1|tp7|all|NA|change_cor	K-ss	B	default	N-flat	lit1	tp7	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-ss|B|default|N-flat|lit1|tp8|all|NA|change_cor	K-ss	B	default	N-flat	lit1	tp8	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-ss|B|default|N-flat|lit2|tp5|all|NA|change_cor	K-ss	B	default	N-flat	lit2	tp5	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-ss|B|default|N-flat|lit2|tp6|all|NA|change_cor	K-ss	B	default	N-flat	lit2	tp6	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-ss|B|default|N-flat|lit2|tp7|all|NA|change_cor	K-ss	B	default	N-flat	lit2	tp7	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-ss|B|default|N-flat|lit2|tp8|all|NA|change_cor	K-ss	B	default	N-flat	lit2	tp8	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K-ss|B|default|N-flat|r1|tp5|all|NA|change_cor	K-ss	B	default	N-flat	r1	tp5	change_cor	              20	              15	 -0.632802046563	 -0.838130134695	 -0.442718396673
+trj_levels_tp.tsv	1|K-ss|B|default|N-flat|r1|tp6|all|NA|change_cor	K-ss	B	default	N-flat	r1	tp6	change_cor	              20	              15	 -0.824488507783	 -0.895659665514	 -0.705742679965
+trj_levels_tp.tsv	1|K-ss|B|default|N-flat|r1|tp7|all|NA|change_cor	K-ss	B	default	N-flat	r1	tp7	change_cor	              20	              15	 -0.815875915733	 -0.876515128116	 -0.552095361954
+trj_levels_tp.tsv	1|K-ss|B|default|N-flat|r1|tp8|all|NA|change_cor	K-ss	B	default	N-flat	r1	tp8	change_cor	              20	              15	 -0.701057328682	 -0.858560738816	 -0.341167479841
+trj_levels_tp.tsv	1|N|B|default|M-D|lit1|tp5|all|NA|change_cor	N	B	default	M-D	lit1	tp5	change_cor	              66	               8	  0.284082855355	  0.051023570224	  0.392756576128
+trj_levels_tp.tsv	1|N|B|default|M-D|lit1|tp6|all|NA|change_cor	N	B	default	M-D	lit1	tp6	change_cor	              66	               8	  0.370560849686	    0.2956820591	  0.509141974182
+trj_levels_tp.tsv	1|N|B|default|M-D|lit1|tp7|all|NA|change_cor	N	B	default	M-D	lit1	tp7	change_cor	              66	               8	  0.473980265405	  0.323542076486	  0.583474909549
+trj_levels_tp.tsv	1|N|B|default|M-D|lit1|tp8|all|NA|change_cor	N	B	default	M-D	lit1	tp8	change_cor	              66	               8	  0.525676154694	  0.398972287734	  0.638931033423
+trj_levels_tp.tsv	1|N|B|default|M-D|lit2|tp5|all|NA|change_cor	N	B	default	M-D	lit2	tp5	change_cor	              54	               7	  0.398497286636	  0.169139141151	   0.47661995383
+trj_levels_tp.tsv	1|N|B|default|M-D|lit2|tp6|all|NA|change_cor	N	B	default	M-D	lit2	tp6	change_cor	              54	               7	   0.41023200702	  0.267441393262	  0.451730468747
+trj_levels_tp.tsv	1|N|B|default|M-D|lit2|tp7|all|NA|change_cor	N	B	default	M-D	lit2	tp7	change_cor	              54	               7	  0.463608428261	  0.405759518073	  0.554403944165
+trj_levels_tp.tsv	1|N|B|default|M-D|lit2|tp8|all|NA|change_cor	N	B	default	M-D	lit2	tp8	change_cor	              54	               7	  0.526342511245	  0.376356704906	  0.593383288306
+trj_levels_tp.tsv	1|N|B|default|M-D|lit3|tp5|all|NA|change_cor	N	B	default	M-D	lit3	tp5	change_cor	              60	               8	  0.374556044653	  0.249780961653	  0.491742131391
+trj_levels_tp.tsv	1|N|B|default|M-D|lit3|tp6|all|NA|change_cor	N	B	default	M-D	lit3	tp6	change_cor	              60	               8	  0.475987334109	  0.325451462211	   0.52032558955
+trj_levels_tp.tsv	1|N|B|default|M-D|lit3|tp7|all|NA|change_cor	N	B	default	M-D	lit3	tp7	change_cor	              60	               8	  0.508011536066	  0.364797143782	  0.596595221339
+trj_levels_tp.tsv	1|N|B|default|M-D|lit3|tp8|all|NA|change_cor	N	B	default	M-D	lit3	tp8	change_cor	              60	               8	  0.524632723063	   0.41832133686	  0.633001570106
+trj_levels_tp.tsv	1|N|B|default|M-D|lit4|tp5|all|NA|change_cor	N	B	default	M-D	lit4	tp5	change_cor	              60	               7	  0.429661875659	  0.382684727763	  0.437890368494
+trj_levels_tp.tsv	1|N|B|default|M-D|lit4|tp6|all|NA|change_cor	N	B	default	M-D	lit4	tp6	change_cor	              60	               7	  0.515867147439	  0.476551766497	  0.525951244902
+trj_levels_tp.tsv	1|N|B|default|M-D|lit4|tp7|all|NA|change_cor	N	B	default	M-D	lit4	tp7	change_cor	              60	               7	  0.564689683621	  0.524359060016	  0.577592528646
+trj_levels_tp.tsv	1|N|B|default|M-D|lit4|tp8|all|NA|change_cor	N	B	default	M-D	lit4	tp8	change_cor	              60	               7	  0.599811636291	  0.560182993072	  0.614647363142
+trj_levels_tp.tsv	1|N|B|default|M-D|r1|tp5|all|NA|change_cor	N	B	default	M-D	r1	tp5	change_cor	              80	              30	  0.391639331981	  0.175239244307	  0.563988210103
+trj_levels_tp.tsv	1|N|B|default|M-D|r1|tp6|all|NA|change_cor	N	B	default	M-D	r1	tp6	change_cor	              80	              30	  0.529888785791	  0.232079034214	  0.583595794836
+trj_levels_tp.tsv	1|N|B|default|M-D|r1|tp7|all|NA|change_cor	N	B	default	M-D	r1	tp7	change_cor	              80	              30	  0.528699301784	  0.461013123063	  0.623277370007
+trj_levels_tp.tsv	1|N|B|default|M-D|r1|tp8|all|NA|change_cor	N	B	default	M-D	r1	tp8	change_cor	              80	              30	  0.585862753081	  0.481209794814	  0.624211401351
+trj_levels_tp.tsv	1|N|B|default|M-F|lit1|tp5|all|NA|change_cor	N	B	default	M-F	lit1	tp5	change_cor	             108	              19	   0.27485331148	  0.161116540312	  0.465059128636
+trj_levels_tp.tsv	1|N|B|default|M-F|lit1|tp6|all|NA|change_cor	N	B	default	M-F	lit1	tp6	change_cor	             108	              19	  0.406593957419	  0.241914554746	  0.556177181566
+trj_levels_tp.tsv	1|N|B|default|M-F|lit1|tp7|all|NA|change_cor	N	B	default	M-F	lit1	tp7	change_cor	             108	              19	  0.500960402952	  0.406694993646	  0.633644333126
+trj_levels_tp.tsv	1|N|B|default|M-F|lit1|tp8|all|NA|change_cor	N	B	default	M-F	lit1	tp8	change_cor	             108	              19	  0.542644093433	  0.473302552654	  0.623756966095
+trj_levels_tp.tsv	1|N|B|default|M-F|lit2|tp5|all|NA|change_cor	N	B	default	M-F	lit2	tp5	change_cor	             100	              20	  0.342263374295	  0.218596060879	  0.469302881463
+trj_levels_tp.tsv	1|N|B|default|M-F|lit2|tp6|all|NA|change_cor	N	B	default	M-F	lit2	tp6	change_cor	              98	              20	  0.423659031822	  0.344395352483	  0.521790727367
+trj_levels_tp.tsv	1|N|B|default|M-F|lit2|tp7|all|NA|change_cor	N	B	default	M-F	lit2	tp7	change_cor	              95	              20	  0.488329486549	   0.38896931274	  0.545316137679
+trj_levels_tp.tsv	1|N|B|default|M-F|lit2|tp8|all|NA|change_cor	N	B	default	M-F	lit2	tp8	change_cor	              95	              20	  0.562633728951	  0.400061880295	   0.61430787876
+trj_levels_tp.tsv	1|N|B|default|M-F|lit3|tp5|all|NA|change_cor	N	B	default	M-F	lit3	tp5	change_cor	              91	              18	  0.407765678307	  0.305201302865	  0.460599273488
+trj_levels_tp.tsv	1|N|B|default|M-F|lit3|tp6|all|NA|change_cor	N	B	default	M-F	lit3	tp6	change_cor	              91	              18	  0.439562238746	  0.380550906074	  0.522200434079
+trj_levels_tp.tsv	1|N|B|default|M-F|lit3|tp7|all|NA|change_cor	N	B	default	M-F	lit3	tp7	change_cor	              91	              18	  0.513940464926	  0.426957488154	   0.59098559161
+trj_levels_tp.tsv	1|N|B|default|M-F|lit3|tp8|all|NA|change_cor	N	B	default	M-F	lit3	tp8	change_cor	              91	              18	  0.558787735746	  0.461427684908	  0.602982484274
+trj_levels_tp.tsv	1|N|B|default|M-F|lit4|tp5|all|NA|change_cor	N	B	default	M-F	lit4	tp5	change_cor	              93	              18	  0.304545931868	  0.255423318445	  0.333014260954
+trj_levels_tp.tsv	1|N|B|default|M-F|lit4|tp6|all|NA|change_cor	N	B	default	M-F	lit4	tp6	change_cor	              93	              18	  0.384217652349	  0.338030192085	  0.415629652542
+trj_levels_tp.tsv	1|N|B|default|M-F|lit4|tp7|all|NA|change_cor	N	B	default	M-F	lit4	tp7	change_cor	              93	              18	  0.445160318547	  0.384756840221	  0.468672510823
+trj_levels_tp.tsv	1|N|B|default|M-F|lit4|tp8|all|NA|change_cor	N	B	default	M-F	lit4	tp8	change_cor	              93	              18	  0.477515368456	  0.432031183046	  0.503249040885
+trj_levels_tp.tsv	1|N|B|default|M-F|r1|tp5|all|NA|change_cor	N	B	default	M-F	r1	tp5	change_cor	             100	              75	  0.576767076188	    0.4200145249	  0.627280658497
+trj_levels_tp.tsv	1|N|B|default|M-F|r1|tp6|all|NA|change_cor	N	B	default	M-F	r1	tp6	change_cor	             100	              75	  0.630716015359	  0.524642246141	  0.695181205237
+trj_levels_tp.tsv	1|N|B|default|M-F|r1|tp7|all|NA|change_cor	N	B	default	M-F	r1	tp7	change_cor	             100	              75	  0.639456903488	  0.554769975488	  0.691629626546
+trj_levels_tp.tsv	1|N|B|default|M-F|r1|tp8|all|NA|change_cor	N	B	default	M-F	r1	tp8	change_cor	             100	              75	  0.632377229829	  0.579477058867	  0.667848812303
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit1|tp5|all|NA|change_cor	N	B	default	M-G controls	lit1	tp5	change_cor	              21	              16	  0.479712759329	 0.0281087143135	  0.630229496722
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit1|tp6|all|NA|change_cor	N	B	default	M-G controls	lit1	tp6	change_cor	              21	              16	  0.510572517536	  0.182234855805	  0.656091404509
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit1|tp7|all|NA|change_cor	N	B	default	M-G controls	lit1	tp7	change_cor	              21	              16	   0.57728230695	  0.461573525752	  0.728230440798
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit1|tp8|all|NA|change_cor	N	B	default	M-G controls	lit1	tp8	change_cor	              21	              16	  0.629665713008	  0.511721562238	  0.740209305181
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit2|tp5|all|NA|change_cor	N	B	default	M-G controls	lit2	tp5	change_cor	              20	              15	  0.507860584837	  0.127133313504	  0.538036505697
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit2|tp6|all|NA|change_cor	N	B	default	M-G controls	lit2	tp6	change_cor	              20	              15	  0.592622008647	  0.141898235002	  0.687217787169
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit2|tp7|all|NA|change_cor	N	B	default	M-G controls	lit2	tp7	change_cor	              20	              15	  0.628022629054	  0.357301208126	  0.674173911764
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit2|tp8|all|NA|change_cor	N	B	default	M-G controls	lit2	tp8	change_cor	              20	              15	  0.560248141034	  0.504729854861	  0.723815950942
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit3|tp5|all|NA|change_cor	N	B	default	M-G controls	lit3	tp5	change_cor	              17	              13	  0.358092922883	  0.328784551574	  0.371256384673
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit3|tp6|all|NA|change_cor	N	B	default	M-G controls	lit3	tp6	change_cor	              17	              13	  0.453716283506	  0.409685517838	  0.473746128125
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit3|tp7|all|NA|change_cor	N	B	default	M-G controls	lit3	tp7	change_cor	              17	              13	  0.501372106922	  0.475361368374	  0.540985211365
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit3|tp8|all|NA|change_cor	N	B	default	M-G controls	lit3	tp8	change_cor	              17	              13	  0.550113095982	   0.49980582066	  0.570604061596
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit4|tp5|all|NA|change_cor	N	B	default	M-G controls	lit4	tp5	change_cor	              22	              16	   0.34398954813	  0.256646696116	  0.388466460184
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit4|tp6|all|NA|change_cor	N	B	default	M-G controls	lit4	tp6	change_cor	              22	              16	  0.428158083148	  0.345961066139	  0.469340558429
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit4|tp7|all|NA|change_cor	N	B	default	M-G controls	lit4	tp7	change_cor	              22	              16	  0.478154628177	  0.419513966673	  0.516058930282
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit4|tp8|all|NA|change_cor	N	B	default	M-G controls	lit4	tp8	change_cor	              22	              16	  0.510990712644	  0.453123594197	  0.553067353403
+trj_levels_tp.tsv	1|N|B|default|M-G controls|r1|tp5|all|NA|change_cor	N	B	default	M-G controls	r1	tp5	change_cor	              20	              15	  0.561325758969	  0.345987976271	  0.639891255101
+trj_levels_tp.tsv	1|N|B|default|M-G controls|r1|tp6|all|NA|change_cor	N	B	default	M-G controls	r1	tp6	change_cor	              20	              15	  0.636720864454	  0.517498719556	  0.763357414027
+trj_levels_tp.tsv	1|N|B|default|M-G controls|r1|tp7|all|NA|change_cor	N	B	default	M-G controls	r1	tp7	change_cor	              20	              15	  0.672469362941	  0.605813137159	  0.687772998831
+trj_levels_tp.tsv	1|N|B|default|M-G controls|r1|tp8|all|NA|change_cor	N	B	default	M-G controls	r1	tp8	change_cor	              20	              15	  0.669742304954	  0.546810794627	  0.756354503695
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit1|tp5|all|NA|change_cor	N	B	default	M-G global	lit1	tp5	change_cor	              16	              12	  0.296503482398	 0.0351715169018	  0.557991460098
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit1|tp6|all|NA|change_cor	N	B	default	M-G global	lit1	tp6	change_cor	              16	              12	  0.470404128447	  0.100683898165	  0.595649453777
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit1|tp7|all|NA|change_cor	N	B	default	M-G global	lit1	tp7	change_cor	              16	              12	  0.456686936762	  0.144059870082	  0.727356328743
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit1|tp8|all|NA|change_cor	N	B	default	M-G global	lit1	tp8	change_cor	              16	              12	   0.56894813002	  0.433647731916	  0.725936676207
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit2|tp5|all|NA|change_cor	N	B	default	M-G global	lit2	tp5	change_cor	              14	              11	  0.588974803365	   0.31825839341	  0.635749883398
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit2|tp6|all|NA|change_cor	N	B	default	M-G global	lit2	tp6	change_cor	              14	              11	  0.603288528929	  0.359238184541	  0.662896403917
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit2|tp7|all|NA|change_cor	N	B	default	M-G global	lit2	tp7	change_cor	              14	              11	  0.603728768775	  0.455774316875	  0.732537734772
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit2|tp8|all|NA|change_cor	N	B	default	M-G global	lit2	tp8	change_cor	              14	              11	  0.597641235596	  0.531881060012	  0.835814834448
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit3|tp5|all|NA|change_cor	N	B	default	M-G global	lit3	tp5	change_cor	              17	              12	  0.350317768199	  0.180044942789	  0.431488520986
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit3|tp6|all|NA|change_cor	N	B	default	M-G global	lit3	tp6	change_cor	              17	              12	  0.442785816642	  0.352636722061	  0.541056008637
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit3|tp7|all|NA|change_cor	N	B	default	M-G global	lit3	tp7	change_cor	              17	              12	   0.48092741615	  0.384697652745	  0.614589066967
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit3|tp8|all|NA|change_cor	N	B	default	M-G global	lit3	tp8	change_cor	              17	              12	  0.477726613707	   0.34949213421	  0.635258755647
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit4|tp5|all|NA|change_cor	N	B	default	M-G global	lit4	tp5	change_cor	              13	              10	  0.258235293422	  0.247994883329	  0.273786180791
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit4|tp6|all|NA|change_cor	N	B	default	M-G global	lit4	tp6	change_cor	              13	              10	  0.335340973197	  0.315469436095	  0.367965935617
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit4|tp7|all|NA|change_cor	N	B	default	M-G global	lit4	tp7	change_cor	              13	              10	  0.405373351163	  0.371438647086	  0.424259810695
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit4|tp8|all|NA|change_cor	N	B	default	M-G global	lit4	tp8	change_cor	              13	              10	  0.452503791722	   0.41520903453	  0.465443224517
+trj_levels_tp.tsv	1|N|B|default|M-G global|r1|tp5|all|NA|change_cor	N	B	default	M-G global	r1	tp5	change_cor	              20	              15	  0.537956924847	  0.286034262279	  0.747463699005
+trj_levels_tp.tsv	1|N|B|default|M-G global|r1|tp6|all|NA|change_cor	N	B	default	M-G global	r1	tp6	change_cor	              20	              15	  0.668835136987	 0.0362762946028	  0.730735017507
+trj_levels_tp.tsv	1|N|B|default|M-G global|r1|tp7|all|NA|change_cor	N	B	default	M-G global	r1	tp7	change_cor	              20	              15	  0.669134374996	  0.342652391204	  0.761742081761
+trj_levels_tp.tsv	1|N|B|default|M-G global|r1|tp8|all|NA|change_cor	N	B	default	M-G global	r1	tp8	change_cor	              20	              15	   0.68462417171	  0.446750784636	  0.753743308171
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit1|tp5|all|NA|change_cor	N	B	default	M-G patchy	lit1	tp5	change_cor	              94	              36	  0.483883720842	  0.148907909098	  0.561073474643
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit1|tp6|all|NA|change_cor	N	B	default	M-G patchy	lit1	tp6	change_cor	              94	              36	  0.593883484755	  0.377782403182	  0.679177281229
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit1|tp7|all|NA|change_cor	N	B	default	M-G patchy	lit1	tp7	change_cor	              94	              36	  0.625869114644	  0.504174189427	  0.688506136161
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit1|tp8|all|NA|change_cor	N	B	default	M-G patchy	lit1	tp8	change_cor	              94	              36	  0.612543657662	  0.574823915056	  0.676986042736
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit2|tp5|all|NA|change_cor	N	B	default	M-G patchy	lit2	tp5	change_cor	              86	              33	  0.324766145803	 0.0904661232513	  0.478086287349
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit2|tp6|all|NA|change_cor	N	B	default	M-G patchy	lit2	tp6	change_cor	              86	              33	  0.424625754999	  0.197819268703	  0.632260727331
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit2|tp7|all|NA|change_cor	N	B	default	M-G patchy	lit2	tp7	change_cor	              86	              33	   0.51185749043	  0.366826719552	  0.618358040345
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit2|tp8|all|NA|change_cor	N	B	default	M-G patchy	lit2	tp8	change_cor	              86	              33	  0.532199337427	  0.426412950393	  0.678319339409
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit3|tp5|all|NA|change_cor	N	B	default	M-G patchy	lit3	tp5	change_cor	              92	              32	  0.383916852575	  0.320070187709	  0.409004270187
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit3|tp6|all|NA|change_cor	N	B	default	M-G patchy	lit3	tp6	change_cor	              92	              32	  0.459494893818	  0.387853510807	   0.50832404623
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit3|tp7|all|NA|change_cor	N	B	default	M-G patchy	lit3	tp7	change_cor	              92	              32	   0.53859658772	  0.462268235546	  0.577829038607
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit3|tp8|all|NA|change_cor	N	B	default	M-G patchy	lit3	tp8	change_cor	              92	              32	  0.580754509319	  0.491395171165	  0.606238578699
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit4|tp5|all|NA|change_cor	N	B	default	M-G patchy	lit4	tp5	change_cor	              88	              34	  0.416982205594	  0.397127737899	  0.432202094963
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit4|tp6|all|NA|change_cor	N	B	default	M-G patchy	lit4	tp6	change_cor	              88	              34	  0.504287359522	  0.492931229238	  0.518152639255
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit4|tp7|all|NA|change_cor	N	B	default	M-G patchy	lit4	tp7	change_cor	              88	              34	  0.552484527945	  0.539301724354	  0.572923941882
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit4|tp8|all|NA|change_cor	N	B	default	M-G patchy	lit4	tp8	change_cor	              88	              34	   0.59002147937	  0.572378540982	  0.602262201843
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|r1|tp5|all|NA|change_cor	N	B	default	M-G patchy	r1	tp5	change_cor	             120	              45	  0.271718511534	  0.154817515342	  0.443250168753
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|r1|tp6|all|NA|change_cor	N	B	default	M-G patchy	r1	tp6	change_cor	             120	              45	  0.458748104799	  0.390328004106	  0.565145176874
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|r1|tp7|all|NA|change_cor	N	B	default	M-G patchy	r1	tp7	change_cor	             120	              45	  0.563205202456	  0.445173994016	  0.644055046427
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|r1|tp8|all|NA|change_cor	N	B	default	M-G patchy	r1	tp8	change_cor	             120	              45	  0.632148675234	  0.564890417245	  0.672532815081
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit1|tp5|all|NA|change_cor	N	B	default	M-G variants	lit1	tp5	change_cor	              17	               8	  0.593658171526	  0.337715317463	  0.767013001597
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit1|tp6|all|NA|change_cor	N	B	default	M-G variants	lit1	tp6	change_cor	              17	               8	  0.601330096765	  0.360812375218	  0.760890285786
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit1|tp7|all|NA|change_cor	N	B	default	M-G variants	lit1	tp7	change_cor	              17	               8	  0.701166984322	  0.648041752438	  0.749509629946
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit1|tp8|all|NA|change_cor	N	B	default	M-G variants	lit1	tp8	change_cor	              17	               8	   0.71093361863	  0.504956890984	  0.762109303927
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit2|tp5|all|NA|change_cor	N	B	default	M-G variants	lit2	tp5	change_cor	              16	               8	  0.235724591757	-0.0655057748315	  0.594980459034
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit2|tp6|all|NA|change_cor	N	B	default	M-G variants	lit2	tp6	change_cor	              16	               8	  0.366526735643	-0.0296136050842	  0.751944534364
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit2|tp7|all|NA|change_cor	N	B	default	M-G variants	lit2	tp7	change_cor	              16	               8	  0.557682832712	  0.036520137956	  0.832946124928
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit2|tp8|all|NA|change_cor	N	B	default	M-G variants	lit2	tp8	change_cor	              16	               8	  0.622135974141	  0.143242364089	  0.764984518623
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit3|tp5|all|NA|change_cor	N	B	default	M-G variants	lit3	tp5	change_cor	              15	               8	  0.433794976072	  0.370109962695	  0.555449265921
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit3|tp6|all|NA|change_cor	N	B	default	M-G variants	lit3	tp6	change_cor	              15	               8	  0.516065315463	  0.471573719694	  0.628808190719
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit3|tp7|all|NA|change_cor	N	B	default	M-G variants	lit3	tp7	change_cor	              15	               8	  0.569106217522	  0.517773445539	  0.672241858136
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit3|tp8|all|NA|change_cor	N	B	default	M-G variants	lit3	tp8	change_cor	              15	               8	  0.610177016046	  0.563826982909	  0.698214022187
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit4|tp5|all|NA|change_cor	N	B	default	M-G variants	lit4	tp5	change_cor	              12	               6	   0.39919066691	  0.358782675845	  0.432602881793
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit4|tp6|all|NA|change_cor	N	B	default	M-G variants	lit4	tp6	change_cor	              12	               6	  0.500809885281	  0.456724975468	  0.546555179583
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit4|tp7|all|NA|change_cor	N	B	default	M-G variants	lit4	tp7	change_cor	              12	               6	  0.559508039439	  0.507357076273	  0.597269135705
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit4|tp8|all|NA|change_cor	N	B	default	M-G variants	lit4	tp8	change_cor	              12	               6	  0.595000335397	  0.543914684449	  0.625689116326
+trj_levels_tp.tsv	1|N|B|default|M-G variants|r1|tp5|all|NA|change_cor	N	B	default	M-G variants	r1	tp5	change_cor	              20	              15	  0.405198121851	  -0.29143200817	  0.637097791932
+trj_levels_tp.tsv	1|N|B|default|M-G variants|r1|tp6|all|NA|change_cor	N	B	default	M-G variants	r1	tp6	change_cor	              20	              15	  0.525344108237	  0.335993082286	  0.717056048459
+trj_levels_tp.tsv	1|N|B|default|M-G variants|r1|tp7|all|NA|change_cor	N	B	default	M-G variants	r1	tp7	change_cor	              20	              15	  0.624200263627	  0.098866055868	  0.721193835961
+trj_levels_tp.tsv	1|N|B|default|M-G variants|r1|tp8|all|NA|change_cor	N	B	default	M-G variants	r1	tp8	change_cor	              20	              15	  0.613726869718	  0.382953193287	  0.745971600556
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit1|tp5|all|NA|change_cor	N	B	default	N-flat	lit1	tp5	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit1|tp6|all|NA|change_cor	N	B	default	N-flat	lit1	tp6	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit1|tp7|all|NA|change_cor	N	B	default	N-flat	lit1	tp7	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit1|tp8|all|NA|change_cor	N	B	default	N-flat	lit1	tp8	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit2|tp5|all|NA|change_cor	N	B	default	N-flat	lit2	tp5	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit2|tp6|all|NA|change_cor	N	B	default	N-flat	lit2	tp6	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit2|tp7|all|NA|change_cor	N	B	default	N-flat	lit2	tp7	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit2|tp8|all|NA|change_cor	N	B	default	N-flat	lit2	tp8	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit3|tp5|all|NA|change_cor	N	B	default	N-flat	lit3	tp5	change_cor	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit3|tp6|all|NA|change_cor	N	B	default	N-flat	lit3	tp6	change_cor	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit3|tp7|all|NA|change_cor	N	B	default	N-flat	lit3	tp7	change_cor	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit3|tp8|all|NA|change_cor	N	B	default	N-flat	lit3	tp8	change_cor	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit4|tp5|all|NA|change_cor	N	B	default	N-flat	lit4	tp5	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit4|tp6|all|NA|change_cor	N	B	default	N-flat	lit4	tp6	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit4|tp7|all|NA|change_cor	N	B	default	N-flat	lit4	tp7	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit4|tp8|all|NA|change_cor	N	B	default	N-flat	lit4	tp8	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|r1|tp5|all|NA|change_cor	N	B	default	N-flat	r1	tp5	change_cor	              20	              15	  0.720315046497	  0.126854492722	  0.926262547841
+trj_levels_tp.tsv	1|N|B|default|N-flat|r1|tp6|all|NA|change_cor	N	B	default	N-flat	r1	tp6	change_cor	              20	              15	   0.93493158774	  0.893153250824	   0.96438300523
+trj_levels_tp.tsv	1|N|B|default|N-flat|r1|tp7|all|NA|change_cor	N	B	default	N-flat	r1	tp7	change_cor	              20	              15	  0.935860072407	  0.920102412248	  0.969530730966
+trj_levels_tp.tsv	1|N|B|default|N-flat|r1|tp8|all|NA|change_cor	N	B	default	N-flat	r1	tp8	change_cor	              20	              15	   0.96662730809	  0.940843730518	   0.98239306044
+trj_levels_tp.tsv	1|T|B|default|M-D|lit1|tp5|all|NA|change_cor	T	B	default	M-D	lit1	tp5	change_cor	              66	               8	  0.906018609979	   0.89170234473	  0.926905097628
+trj_levels_tp.tsv	1|T|B|default|M-D|lit1|tp6|all|NA|change_cor	T	B	default	M-D	lit1	tp6	change_cor	              66	               8	  0.877949302594	  0.760148070692	  0.926320385157
+trj_levels_tp.tsv	1|T|B|default|M-D|lit1|tp7|all|NA|change_cor	T	B	default	M-D	lit1	tp7	change_cor	              66	               8	  0.826734650471	  0.647757383602	  0.903167111506
+trj_levels_tp.tsv	1|T|B|default|M-D|lit1|tp8|all|NA|change_cor	T	B	default	M-D	lit1	tp8	change_cor	              66	               8	  0.804703515282	  0.656372103761	  0.850481787997
+trj_levels_tp.tsv	1|T|B|default|M-D|lit2|tp5|all|NA|change_cor	T	B	default	M-D	lit2	tp5	change_cor	              54	               7	  0.749077489694	  0.609628627563	  0.851092995903
+trj_levels_tp.tsv	1|T|B|default|M-D|lit2|tp6|all|NA|change_cor	T	B	default	M-D	lit2	tp6	change_cor	              54	               7	  0.625700431863	  0.604412326778	  0.856526472699
+trj_levels_tp.tsv	1|T|B|default|M-D|lit2|tp7|all|NA|change_cor	T	B	default	M-D	lit2	tp7	change_cor	              54	               7	  0.608108348536	  0.483072631365	  0.867076659061
+trj_levels_tp.tsv	1|T|B|default|M-D|lit2|tp8|all|NA|change_cor	T	B	default	M-D	lit2	tp8	change_cor	              54	               7	  0.546480347889	  0.454383287866	  0.798204896119
+trj_levels_tp.tsv	1|T|B|default|M-D|lit3|tp5|all|NA|change_cor	T	B	default	M-D	lit3	tp5	change_cor	              60	               8	   0.49035263955	  0.428655067737	  0.571906793939
+trj_levels_tp.tsv	1|T|B|default|M-D|lit3|tp6|all|NA|change_cor	T	B	default	M-D	lit3	tp6	change_cor	              60	               8	  0.463183118533	  0.324838668071	  0.488760163294
+trj_levels_tp.tsv	1|T|B|default|M-D|lit3|tp7|all|NA|change_cor	T	B	default	M-D	lit3	tp7	change_cor	              60	               8	   0.34802311376	   0.26824353065	  0.429540133606
+trj_levels_tp.tsv	1|T|B|default|M-D|lit3|tp8|all|NA|change_cor	T	B	default	M-D	lit3	tp8	change_cor	              60	               8	  0.277900963481	  0.196672162459	  0.361893964418
+trj_levels_tp.tsv	1|T|B|default|M-D|lit4|tp5|all|NA|change_cor	T	B	default	M-D	lit4	tp5	change_cor	              60	               7	  0.436233173034	  0.381417316224	  0.513591268475
+trj_levels_tp.tsv	1|T|B|default|M-D|lit4|tp6|all|NA|change_cor	T	B	default	M-D	lit4	tp6	change_cor	              60	               7	  0.252478035418	  0.196142006232	  0.261257995385
+trj_levels_tp.tsv	1|T|B|default|M-D|lit4|tp7|all|NA|change_cor	T	B	default	M-D	lit4	tp7	change_cor	              60	               7	   0.17748386226	  0.149141315734	  0.179266004454
+trj_levels_tp.tsv	1|T|B|default|M-D|lit4|tp8|all|NA|change_cor	T	B	default	M-D	lit4	tp8	change_cor	              60	               7	  0.149433015967	  0.130724649396	   0.15084988402
+trj_levels_tp.tsv	1|T|B|default|M-D|r1|tp5|all|NA|change_cor	T	B	default	M-D	r1	tp5	change_cor	              80	              30	  0.926686268874	  0.902598997758	  0.955250898158
+trj_levels_tp.tsv	1|T|B|default|M-D|r1|tp6|all|NA|change_cor	T	B	default	M-D	r1	tp6	change_cor	              80	              30	  0.910779033622	  0.851256433511	  0.968172186433
+trj_levels_tp.tsv	1|T|B|default|M-D|r1|tp7|all|NA|change_cor	T	B	default	M-D	r1	tp7	change_cor	              80	              30	  0.889411821443	  0.831186633495	  0.920440014819
+trj_levels_tp.tsv	1|T|B|default|M-D|r1|tp8|all|NA|change_cor	T	B	default	M-D	r1	tp8	change_cor	              80	              30	  0.844627783098	  0.772488749331	  0.868657333027
+trj_levels_tp.tsv	1|T|B|default|M-F|lit1|tp5|all|NA|change_cor	T	B	default	M-F	lit1	tp5	change_cor	             108	              19	  0.914456023842	  0.855503772802	  0.928686200807
+trj_levels_tp.tsv	1|T|B|default|M-F|lit1|tp6|all|NA|change_cor	T	B	default	M-F	lit1	tp6	change_cor	             108	              19	  0.913233042658	   0.83364874733	  0.925678223622
+trj_levels_tp.tsv	1|T|B|default|M-F|lit1|tp7|all|NA|change_cor	T	B	default	M-F	lit1	tp7	change_cor	             108	              19	   0.91055872567	  0.830902300807	  0.952780032272
+trj_levels_tp.tsv	1|T|B|default|M-F|lit1|tp8|all|NA|change_cor	T	B	default	M-F	lit1	tp8	change_cor	             108	              19	  0.870624706548	  0.767181222369	  0.918888675124
+trj_levels_tp.tsv	1|T|B|default|M-F|lit2|tp5|all|NA|change_cor	T	B	default	M-F	lit2	tp5	change_cor	             100	              20	  0.787962265665	  0.677653487641	  0.856920123179
+trj_levels_tp.tsv	1|T|B|default|M-F|lit2|tp6|all|NA|change_cor	T	B	default	M-F	lit2	tp6	change_cor	              98	              20	  0.824726613845	  0.745721061929	  0.902256591948
+trj_levels_tp.tsv	1|T|B|default|M-F|lit2|tp7|all|NA|change_cor	T	B	default	M-F	lit2	tp7	change_cor	              95	              20	  0.886932331233	  0.750496352037	  0.919107537124
+trj_levels_tp.tsv	1|T|B|default|M-F|lit2|tp8|all|NA|change_cor	T	B	default	M-F	lit2	tp8	change_cor	              95	              20	  0.884194686697	  0.707975318906	  0.924704983901
+trj_levels_tp.tsv	1|T|B|default|M-F|lit3|tp5|all|NA|change_cor	T	B	default	M-F	lit3	tp5	change_cor	              91	              18	  0.487698710048	  0.380090091595	  0.685451169774
+trj_levels_tp.tsv	1|T|B|default|M-F|lit3|tp6|all|NA|change_cor	T	B	default	M-F	lit3	tp6	change_cor	              91	              18	  0.451955181488	  0.334916359762	  0.710799254086
+trj_levels_tp.tsv	1|T|B|default|M-F|lit3|tp7|all|NA|change_cor	T	B	default	M-F	lit3	tp7	change_cor	              91	              18	  0.419663851191	  0.299621832431	  0.707478261559
+trj_levels_tp.tsv	1|T|B|default|M-F|lit3|tp8|all|NA|change_cor	T	B	default	M-F	lit3	tp8	change_cor	              91	              18	  0.436099309483	  0.295871506055	   0.70773490139
+trj_levels_tp.tsv	1|T|B|default|M-F|lit4|tp5|all|NA|change_cor	T	B	default	M-F	lit4	tp5	change_cor	              93	              18	   0.57435762568	  0.521427806351	  0.617391353537
+trj_levels_tp.tsv	1|T|B|default|M-F|lit4|tp6|all|NA|change_cor	T	B	default	M-F	lit4	tp6	change_cor	              93	              18	  0.416693588429	  0.346171301549	  0.515950159118
+trj_levels_tp.tsv	1|T|B|default|M-F|lit4|tp7|all|NA|change_cor	T	B	default	M-F	lit4	tp7	change_cor	              93	              18	  0.301845952244	  0.275480778598	  0.432404432801
+trj_levels_tp.tsv	1|T|B|default|M-F|lit4|tp8|all|NA|change_cor	T	B	default	M-F	lit4	tp8	change_cor	              93	              18	  0.244581584405	  0.231131097934	   0.37167908178
+trj_levels_tp.tsv	1|T|B|default|M-F|r1|tp5|all|NA|change_cor	T	B	default	M-F	r1	tp5	change_cor	             100	              75	  0.954300276888	   0.92651684586	  0.969868628237
+trj_levels_tp.tsv	1|T|B|default|M-F|r1|tp6|all|NA|change_cor	T	B	default	M-F	r1	tp6	change_cor	             100	              75	  0.967986501703	  0.945559741004	    0.9857059518
+trj_levels_tp.tsv	1|T|B|default|M-F|r1|tp7|all|NA|change_cor	T	B	default	M-F	r1	tp7	change_cor	             100	              75	  0.955243100836	  0.929262965942	  0.980839880526
+trj_levels_tp.tsv	1|T|B|default|M-F|r1|tp8|all|NA|change_cor	T	B	default	M-F	r1	tp8	change_cor	             100	              75	  0.942884919298	  0.912198859605	  0.969315095828
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit1|tp5|all|NA|change_cor	T	B	default	M-G controls	lit1	tp5	change_cor	              21	              16	  0.942390964494	  0.883597206535	  0.978220679898
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit1|tp6|all|NA|change_cor	T	B	default	M-G controls	lit1	tp6	change_cor	              21	              16	  0.903494060494	   0.82426932881	  0.963997523254
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit1|tp7|all|NA|change_cor	T	B	default	M-G controls	lit1	tp7	change_cor	              21	              16	  0.881312588127	  0.734305564651	  0.953458838855
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit1|tp8|all|NA|change_cor	T	B	default	M-G controls	lit1	tp8	change_cor	              21	              16	  0.872766274825	   0.67516129515	  0.957558408214
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit2|tp5|all|NA|change_cor	T	B	default	M-G controls	lit2	tp5	change_cor	              20	              15	  0.809535156153	  0.402126557396	    0.9509634253
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit2|tp6|all|NA|change_cor	T	B	default	M-G controls	lit2	tp6	change_cor	              20	              15	  0.804225040108	   0.39994500166	   0.93956193725
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit2|tp7|all|NA|change_cor	T	B	default	M-G controls	lit2	tp7	change_cor	              20	              15	  0.784660866885	   0.29922425718	   0.92586015827
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit2|tp8|all|NA|change_cor	T	B	default	M-G controls	lit2	tp8	change_cor	              20	              15	  0.681590061012	  0.345755140262	  0.978646494819
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit3|tp5|all|NA|change_cor	T	B	default	M-G controls	lit3	tp5	change_cor	              17	              13	   0.44942910687	  0.396388713128	  0.588569755963
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit3|tp6|all|NA|change_cor	T	B	default	M-G controls	lit3	tp6	change_cor	              17	              13	  0.388224651036	  0.328899457991	  0.636014101197
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit3|tp7|all|NA|change_cor	T	B	default	M-G controls	lit3	tp7	change_cor	              17	              13	   0.31765009222	  0.261256152028	  0.420218697936
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit3|tp8|all|NA|change_cor	T	B	default	M-G controls	lit3	tp8	change_cor	              17	              13	  0.261827368925	  0.229667873253	  0.370226669963
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit4|tp5|all|NA|change_cor	T	B	default	M-G controls	lit4	tp5	change_cor	              22	              16	  0.577752399178	  0.423928429186	  0.628970102206
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit4|tp6|all|NA|change_cor	T	B	default	M-G controls	lit4	tp6	change_cor	              22	              16	  0.331510506965	  0.264348314043	  0.422626123085
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit4|tp7|all|NA|change_cor	T	B	default	M-G controls	lit4	tp7	change_cor	              22	              16	  0.245634342275	  0.171238119799	  0.305049372934
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit4|tp8|all|NA|change_cor	T	B	default	M-G controls	lit4	tp8	change_cor	              22	              16	  0.204364076018	  0.139350476235	  0.247334923181
+trj_levels_tp.tsv	1|T|B|default|M-G controls|r1|tp5|all|NA|change_cor	T	B	default	M-G controls	r1	tp5	change_cor	              20	              15	  0.940401099473	  0.901163691074	   0.96537758855
+trj_levels_tp.tsv	1|T|B|default|M-G controls|r1|tp6|all|NA|change_cor	T	B	default	M-G controls	r1	tp6	change_cor	              20	              15	  0.942503588875	  0.863837701268	  0.968135258916
+trj_levels_tp.tsv	1|T|B|default|M-G controls|r1|tp7|all|NA|change_cor	T	B	default	M-G controls	r1	tp7	change_cor	              20	              15	  0.915254097517	  0.747189951177	  0.982649775593
+trj_levels_tp.tsv	1|T|B|default|M-G controls|r1|tp8|all|NA|change_cor	T	B	default	M-G controls	r1	tp8	change_cor	              20	              15	  0.906919500657	  0.751351126097	  0.983249739386
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit1|tp5|all|NA|change_cor	T	B	default	M-G global	lit1	tp5	change_cor	              16	              12	  0.888794730252	  0.826278646886	  0.957757470661
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit1|tp6|all|NA|change_cor	T	B	default	M-G global	lit1	tp6	change_cor	              16	              12	  0.954830053148	  0.855935924237	  0.980405392684
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit1|tp7|all|NA|change_cor	T	B	default	M-G global	lit1	tp7	change_cor	              16	              12	  0.966592701469	  0.929111720775	  0.990149028693
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit1|tp8|all|NA|change_cor	T	B	default	M-G global	lit1	tp8	change_cor	              16	              12	  0.913245703134	   0.85582552312	  0.996933916498
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit2|tp5|all|NA|change_cor	T	B	default	M-G global	lit2	tp5	change_cor	              14	              11	  0.914999549195	  0.821860978922	  0.932685435521
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit2|tp6|all|NA|change_cor	T	B	default	M-G global	lit2	tp6	change_cor	              14	              11	  0.890194821129	  0.764745829476	  0.953241136453
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit2|tp7|all|NA|change_cor	T	B	default	M-G global	lit2	tp7	change_cor	              14	              11	  0.884454902317	  0.632842031285	  0.966222830899
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit2|tp8|all|NA|change_cor	T	B	default	M-G global	lit2	tp8	change_cor	              14	              11	   0.77939654119	   0.50566874752	  0.958912153336
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit3|tp5|all|NA|change_cor	T	B	default	M-G global	lit3	tp5	change_cor	              17	              12	  0.476094761965	  0.341259622156	  0.678429363068
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit3|tp6|all|NA|change_cor	T	B	default	M-G global	lit3	tp6	change_cor	              17	              12	  0.380123961816	  0.257628212026	  0.741592089134
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit3|tp7|all|NA|change_cor	T	B	default	M-G global	lit3	tp7	change_cor	              17	              12	  0.381159370921	  0.158689362665	  0.762011621137
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit3|tp8|all|NA|change_cor	T	B	default	M-G global	lit3	tp8	change_cor	              17	              12	  0.338849619777	  0.153697920075	  0.747326484346
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit4|tp5|all|NA|change_cor	T	B	default	M-G global	lit4	tp5	change_cor	              13	              10	    0.6202435681	  0.483850225524	  0.655970412512
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit4|tp6|all|NA|change_cor	T	B	default	M-G global	lit4	tp6	change_cor	              13	              10	  0.421474095786	  0.265019590372	  0.518156041458
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit4|tp7|all|NA|change_cor	T	B	default	M-G global	lit4	tp7	change_cor	              13	              10	  0.260738877583	   0.17786174057	  0.391551755108
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit4|tp8|all|NA|change_cor	T	B	default	M-G global	lit4	tp8	change_cor	              13	              10	  0.190721781826	  0.139394639887	  0.287029425058
+trj_levels_tp.tsv	1|T|B|default|M-G global|r1|tp5|all|NA|change_cor	T	B	default	M-G global	r1	tp5	change_cor	              20	              15	  0.988077163862	  0.916933493533	  0.996624218756
+trj_levels_tp.tsv	1|T|B|default|M-G global|r1|tp6|all|NA|change_cor	T	B	default	M-G global	r1	tp6	change_cor	              20	              15	  0.997294703169	   0.96905678924	  0.998460573544
+trj_levels_tp.tsv	1|T|B|default|M-G global|r1|tp7|all|NA|change_cor	T	B	default	M-G global	r1	tp7	change_cor	              20	              15	  0.989745820535	  0.981588287037	  0.998787137964
+trj_levels_tp.tsv	1|T|B|default|M-G global|r1|tp8|all|NA|change_cor	T	B	default	M-G global	r1	tp8	change_cor	              20	              15	  0.982366813517	  0.901928982047	    0.9976990192
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit1|tp5|all|NA|change_cor	T	B	default	M-G patchy	lit1	tp5	change_cor	              94	              36	  0.927357077431	  0.899544828166	  0.949346498644
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit1|tp6|all|NA|change_cor	T	B	default	M-G patchy	lit1	tp6	change_cor	              94	              36	  0.921830103497	  0.868543684579	  0.951235790909
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit1|tp7|all|NA|change_cor	T	B	default	M-G patchy	lit1	tp7	change_cor	              94	              36	  0.838192829875	  0.798921306372	   0.91658180155
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit1|tp8|all|NA|change_cor	T	B	default	M-G patchy	lit1	tp8	change_cor	              94	              36	  0.808387656807	   0.74890169733	  0.873398786727
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit2|tp5|all|NA|change_cor	T	B	default	M-G patchy	lit2	tp5	change_cor	              86	              33	  0.874421272684	  0.806864812612	  0.941042451491
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit2|tp6|all|NA|change_cor	T	B	default	M-G patchy	lit2	tp6	change_cor	              86	              33	  0.789482662148	  0.717819176878	  0.885844615138
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit2|tp7|all|NA|change_cor	T	B	default	M-G patchy	lit2	tp7	change_cor	              86	              33	  0.730390881615	  0.616851208641	  0.927081963766
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit2|tp8|all|NA|change_cor	T	B	default	M-G patchy	lit2	tp8	change_cor	              86	              33	   0.62639098597	  0.538965436785	  0.853127274034
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit3|tp5|all|NA|change_cor	T	B	default	M-G patchy	lit3	tp5	change_cor	              92	              32	  0.348024646398	  0.284450246331	  0.608509470064
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit3|tp6|all|NA|change_cor	T	B	default	M-G patchy	lit3	tp6	change_cor	              92	              32	  0.233643680148	  0.196829603038	  0.519241620447
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit3|tp7|all|NA|change_cor	T	B	default	M-G patchy	lit3	tp7	change_cor	              92	              32	   0.22750903537	  0.163722607799	  0.412910893372
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit3|tp8|all|NA|change_cor	T	B	default	M-G patchy	lit3	tp8	change_cor	              92	              32	  0.159419879614	  0.117171634779	  0.257750071244
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit4|tp5|all|NA|change_cor	T	B	default	M-G patchy	lit4	tp5	change_cor	              88	              34	  0.475317778294	  0.409197380674	  0.553984030239
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit4|tp6|all|NA|change_cor	T	B	default	M-G patchy	lit4	tp6	change_cor	              88	              34	  0.252996587558	  0.213366516722	  0.329648119013
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit4|tp7|all|NA|change_cor	T	B	default	M-G patchy	lit4	tp7	change_cor	              88	              34	  0.184961373627	  0.167007649581	  0.229876284341
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit4|tp8|all|NA|change_cor	T	B	default	M-G patchy	lit4	tp8	change_cor	              88	              34	  0.168037923634	  0.145517027523	  0.186884908159
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|r1|tp5|all|NA|change_cor	T	B	default	M-G patchy	r1	tp5	change_cor	             120	              45	  0.947323305886	  0.932676478401	  0.969197427495
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|r1|tp6|all|NA|change_cor	T	B	default	M-G patchy	r1	tp6	change_cor	             120	              45	  0.930651770981	  0.894931875029	  0.957161658176
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|r1|tp7|all|NA|change_cor	T	B	default	M-G patchy	r1	tp7	change_cor	             120	              45	  0.904697984395	  0.874782362825	  0.940858049738
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|r1|tp8|all|NA|change_cor	T	B	default	M-G patchy	r1	tp8	change_cor	             120	              45	  0.866047651671	   0.80623461764	  0.901657584251
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit1|tp5|all|NA|change_cor	T	B	default	M-G variants	lit1	tp5	change_cor	              17	               8	  0.912731848329	  0.685786515952	  0.969372592556
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit1|tp6|all|NA|change_cor	T	B	default	M-G variants	lit1	tp6	change_cor	              17	               8	  0.903897837065	  0.696756864477	  0.947364698235
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit1|tp7|all|NA|change_cor	T	B	default	M-G variants	lit1	tp7	change_cor	              17	               8	  0.830568059784	  0.660797630298	  0.922771060413
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit1|tp8|all|NA|change_cor	T	B	default	M-G variants	lit1	tp8	change_cor	              17	               8	  0.741319905103	  0.591872485127	  0.853015151125
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit2|tp5|all|NA|change_cor	T	B	default	M-G variants	lit2	tp5	change_cor	              16	               8	  0.935903189975	  0.703737596874	  0.982670334581
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit2|tp6|all|NA|change_cor	T	B	default	M-G variants	lit2	tp6	change_cor	              16	               8	   0.83697165206	  0.438560041643	  0.994068267753
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit2|tp7|all|NA|change_cor	T	B	default	M-G variants	lit2	tp7	change_cor	              16	               8	  0.789676167777	  0.607206025623	  0.941982708409
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit2|tp8|all|NA|change_cor	T	B	default	M-G variants	lit2	tp8	change_cor	              16	               8	  0.727316571947	  0.445819078752	  0.974737279736
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit3|tp5|all|NA|change_cor	T	B	default	M-G variants	lit3	tp5	change_cor	              15	               8	  0.270820955456	  0.210138321742	  0.339759979971
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit3|tp6|all|NA|change_cor	T	B	default	M-G variants	lit3	tp6	change_cor	              15	               8	  0.215718005929	  0.117305602906	  0.251132634883
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit3|tp7|all|NA|change_cor	T	B	default	M-G variants	lit3	tp7	change_cor	              15	               8	  0.182159258604	  0.100110908039	   0.20350261636
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit3|tp8|all|NA|change_cor	T	B	default	M-G variants	lit3	tp8	change_cor	              15	               8	   0.15556955954	 0.0648999083616	  0.166787782088
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit4|tp5|all|NA|change_cor	T	B	default	M-G variants	lit4	tp5	change_cor	              12	               6	  0.590752737033	  0.512903384541	   0.61587617108
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit4|tp6|all|NA|change_cor	T	B	default	M-G variants	lit4	tp6	change_cor	              12	               6	  0.353106607917	  0.321129018563	  0.407010808611
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit4|tp7|all|NA|change_cor	T	B	default	M-G variants	lit4	tp7	change_cor	              12	               6	  0.261149836577	  0.226086591471	  0.294177340994
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit4|tp8|all|NA|change_cor	T	B	default	M-G variants	lit4	tp8	change_cor	              12	               6	  0.219238092439	  0.177005719976	  0.245735953843
+trj_levels_tp.tsv	1|T|B|default|M-G variants|r1|tp5|all|NA|change_cor	T	B	default	M-G variants	r1	tp5	change_cor	              20	              15	  0.979373370131	   0.94286782669	  0.986747624146
+trj_levels_tp.tsv	1|T|B|default|M-G variants|r1|tp6|all|NA|change_cor	T	B	default	M-G variants	r1	tp6	change_cor	              20	              15	   0.95832697833	  0.857488217698	  0.996355606001
+trj_levels_tp.tsv	1|T|B|default|M-G variants|r1|tp7|all|NA|change_cor	T	B	default	M-G variants	r1	tp7	change_cor	              20	              15	  0.933743390459	  0.825957866785	  0.984584001438
+trj_levels_tp.tsv	1|T|B|default|M-G variants|r1|tp8|all|NA|change_cor	T	B	default	M-G variants	r1	tp8	change_cor	              20	              15	   0.82556790659	  0.665347225494	  0.979313996569
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit1|tp5|all|NA|change_cor	T	B	default	N-flat	lit1	tp5	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit1|tp6|all|NA|change_cor	T	B	default	N-flat	lit1	tp6	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit1|tp7|all|NA|change_cor	T	B	default	N-flat	lit1	tp7	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit1|tp8|all|NA|change_cor	T	B	default	N-flat	lit1	tp8	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit2|tp5|all|NA|change_cor	T	B	default	N-flat	lit2	tp5	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit2|tp6|all|NA|change_cor	T	B	default	N-flat	lit2	tp6	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit2|tp7|all|NA|change_cor	T	B	default	N-flat	lit2	tp7	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit2|tp8|all|NA|change_cor	T	B	default	N-flat	lit2	tp8	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit3|tp5|all|NA|change_cor	T	B	default	N-flat	lit3	tp5	change_cor	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit3|tp6|all|NA|change_cor	T	B	default	N-flat	lit3	tp6	change_cor	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit3|tp7|all|NA|change_cor	T	B	default	N-flat	lit3	tp7	change_cor	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit3|tp8|all|NA|change_cor	T	B	default	N-flat	lit3	tp8	change_cor	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit4|tp5|all|NA|change_cor	T	B	default	N-flat	lit4	tp5	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit4|tp6|all|NA|change_cor	T	B	default	N-flat	lit4	tp6	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit4|tp7|all|NA|change_cor	T	B	default	N-flat	lit4	tp7	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit4|tp8|all|NA|change_cor	T	B	default	N-flat	lit4	tp8	change_cor	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|r1|tp5|all|NA|change_cor	T	B	default	N-flat	r1	tp5	change_cor	              20	              15	  0.720315046497	  0.516086116309	  0.926262547841
+trj_levels_tp.tsv	1|T|B|default|N-flat|r1|tp6|all|NA|change_cor	T	B	default	N-flat	r1	tp6	change_cor	              20	              15	   0.93493158774	  0.893153250824	  0.954603308091
+trj_levels_tp.tsv	1|T|B|default|N-flat|r1|tp7|all|NA|change_cor	T	B	default	N-flat	r1	tp7	change_cor	              20	              15	  0.935860072407	  0.916311167564	  0.975788248852
+trj_levels_tp.tsv	1|T|B|default|N-flat|r1|tp8|all|NA|change_cor	T	B	default	N-flat	r1	tp8	change_cor	              20	              15	   0.96662730809	  0.940843730518	   0.98239306044

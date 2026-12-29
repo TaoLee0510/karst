@@ -1,0 +1,334 @@
+source	key	member	case	arm	type	rate_set	measure	support	n_units	n_base	median	low	high
+trj_levels.tsv	2|K|A|default|M-G controls|lit1|NA|all|record|sign_acc_01	K	A	default	M-G controls	lit1	sign_acc_01	record	              21	              16	   0.74238724334	  0.662123677787	   0.77500511352
+trj_levels.tsv	2|K|A|default|M-G controls|lit2|NA|all|record|sign_acc_01	K	A	default	M-G controls	lit2	sign_acc_01	record	              20	              15	  0.539141029546	  0.502759381898	  0.630625832224
+trj_levels.tsv	2|K|A|default|M-G controls|lit3|NA|all|record|sign_acc_01	K	A	default	M-G controls	lit3	sign_acc_01	record	              16	              13	  0.353744493392	   0.28416988417	  0.434294721278
+trj_levels.tsv	2|K|A|default|M-G controls|lit4|NA|all|record|sign_acc_01	K	A	default	M-G controls	lit4	sign_acc_01	record	              10	               9	  0.576855447276	  0.319694868239	           0.648
+trj_levels.tsv	2|K|A|default|M-G controls|r1|NA|all|record|sign_acc_01	K	A	default	M-G controls	r1	sign_acc_01	record	              20	              15	  0.742613087227	   0.64243697479	  0.792304672163
+trj_levels.tsv	2|K|A|default|N-flat|lit1|NA|all|record|sign_acc_01	K	A	default	N-flat	lit1	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K|A|default|N-flat|lit2|NA|all|record|sign_acc_01	K	A	default	N-flat	lit2	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K|A|default|N-flat|lit3|NA|all|record|sign_acc_01	K	A	default	N-flat	lit3	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K|A|default|N-flat|lit4|NA|all|record|sign_acc_01	K	A	default	N-flat	lit4	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K|A|default|N-flat|r1|NA|all|record|sign_acc_01	K	A	default	N-flat	r1	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K|A|default|M-G global|lit1|NA|all|record|sign_acc_01	K	A	default	M-G global	lit1	sign_acc_01	record	              16	              12	  0.775189171701	  0.760316950438	  0.796739101845
+trj_levels.tsv	2|K|A|default|M-G global|lit2|NA|all|record|sign_acc_01	K	A	default	M-G global	lit2	sign_acc_01	record	              14	              11	  0.519117325759	  0.417731532644	  0.611823175517
+trj_levels.tsv	2|K|A|default|M-G global|lit3|NA|all|record|sign_acc_01	K	A	default	M-G global	lit3	sign_acc_01	record	              17	              12	  0.321473148336	  0.251531353776	   0.34089872097
+trj_levels.tsv	2|K|A|default|M-G global|lit4|NA|all|record|sign_acc_01	K	A	default	M-G global	lit4	sign_acc_01	record	               9	               7	  0.584623065402	  0.335900261744	  0.612568306011
+trj_levels.tsv	2|K|A|default|M-G global|r1|NA|all|record|sign_acc_01	K	A	default	M-G global	r1	sign_acc_01	record	              20	              15	  0.769942196532	  0.754989351993	   0.77169042619
+trj_levels.tsv	2|K|A|default|M-G patchy|lit1|NA|all|record|sign_acc_01	K	A	default	M-G patchy	lit1	sign_acc_01	record	              94	              36	  0.710642982401	  0.684343465269	  0.727395248474
+trj_levels.tsv	2|K|A|default|M-G patchy|lit2|NA|all|record|sign_acc_01	K	A	default	M-G patchy	lit2	sign_acc_01	record	              86	              33	  0.500191528156	  0.460694134516	  0.556726440501
+trj_levels.tsv	2|K|A|default|M-G patchy|lit3|NA|all|record|sign_acc_01	K	A	default	M-G patchy	lit3	sign_acc_01	record	              87	              32	  0.334629491721	  0.306401199295	   0.34787978592
+trj_levels.tsv	2|K|A|default|M-G patchy|lit4|NA|all|record|sign_acc_01	K	A	default	M-G patchy	lit4	sign_acc_01	record	              54	              29	  0.642875260881	  0.627930682977	   0.65451577802
+trj_levels.tsv	2|K|A|default|M-G patchy|r1|NA|all|record|sign_acc_01	K	A	default	M-G patchy	r1	sign_acc_01	record	             120	              45	  0.696126098098	  0.674782223442	  0.711598202449
+trj_levels.tsv	2|K|A|default|M-G variants|lit1|NA|all|record|sign_acc_01	K	A	default	M-G variants	lit1	sign_acc_01	record	              17	               8	  0.686600900808	  0.653434747576	  0.709742120676
+trj_levels.tsv	2|K|A|default|M-G variants|lit2|NA|all|record|sign_acc_01	K	A	default	M-G variants	lit2	sign_acc_01	record	              16	               8	  0.583853389194	  0.464014221921	  0.663517060367
+trj_levels.tsv	2|K|A|default|M-G variants|lit3|NA|all|record|sign_acc_01	K	A	default	M-G variants	lit3	sign_acc_01	record	              15	               8	  0.358268620847	   0.32734754957	  0.396619539054
+trj_levels.tsv	2|K|A|default|M-G variants|lit4|NA|all|record|sign_acc_01	K	A	default	M-G variants	lit4	sign_acc_01	record	               5	               4	NA	NA	NA
+trj_levels.tsv	2|K|A|default|M-G variants|r1|NA|all|record|sign_acc_01	K	A	default	M-G variants	r1	sign_acc_01	record	              20	              15	  0.705017301038	  0.681285112599	   0.71452991453
+trj_levels.tsv	2|K|A|default|M-F|lit1|NA|all|record|sign_acc_01	K	A	default	M-F	lit1	sign_acc_01	record	             108	              19	  0.876304388119	  0.804779132823	  0.894074767579
+trj_levels.tsv	2|K|A|default|M-F|lit2|NA|all|record|sign_acc_01	K	A	default	M-F	lit2	sign_acc_01	record	             100	              20	  0.488714508912	   0.47158888902	   0.54255806664
+trj_levels.tsv	2|K|A|default|M-F|lit3|NA|all|record|sign_acc_01	K	A	default	M-F	lit3	sign_acc_01	record	              90	              18	  0.249479234617	  0.213249040904	  0.330318753121
+trj_levels.tsv	2|K|A|default|M-F|lit4|NA|all|record|sign_acc_01	K	A	default	M-F	lit4	sign_acc_01	record	              54	              17	  0.503850951201	  0.401541668191	  0.573570381476
+trj_levels.tsv	2|K|A|default|M-F|r1|NA|all|record|sign_acc_01	K	A	default	M-F	r1	sign_acc_01	record	             100	              75	  0.865443425076	  0.824604141291	  0.878858637276
+trj_levels.tsv	2|K|A|default|M-D|lit1|NA|all|record|sign_acc_01	K	A	default	M-D	lit1	sign_acc_01	record	              66	               8	  0.707704706423	  0.668936891465	  0.730587454969
+trj_levels.tsv	2|K|A|default|M-D|lit2|NA|all|record|sign_acc_01	K	A	default	M-D	lit2	sign_acc_01	record	              54	               7	  0.478888451341	  0.455486162726	  0.552958187558
+trj_levels.tsv	2|K|A|default|M-D|lit3|NA|all|record|sign_acc_01	K	A	default	M-D	lit3	sign_acc_01	record	              51	               8	  0.382397176697	  0.354630309782	  0.427556788062
+trj_levels.tsv	2|K|A|default|M-D|lit4|NA|all|record|sign_acc_01	K	A	default	M-D	lit4	sign_acc_01	record	              32	               7	  0.645324630763	  0.630280113051	  0.652615730898
+trj_levels.tsv	2|K|A|default|M-D|r1|NA|all|record|sign_acc_01	K	A	default	M-D	r1	sign_acc_01	record	              80	              30	  0.696361017829	  0.672803664169	  0.715221135968
+trj_levels.tsv	2|A-dev|A|default|M-G controls|lit1|NA|all|record|sign_acc_01	A-dev	A	default	M-G controls	lit1	sign_acc_01	record	              15	              13	  0.588638035243	  0.522167487685	  0.615596524687
+trj_levels.tsv	2|A-dev|A|default|M-G controls|lit2|NA|all|record|sign_acc_01	A-dev	A	default	M-G controls	lit2	sign_acc_01	record	              20	              15	  0.505568814017	  0.479435957697	  0.582191780822
+trj_levels.tsv	2|A-dev|A|default|M-G controls|lit3|NA|all|record|sign_acc_01	A-dev	A	default	M-G controls	lit3	sign_acc_01	record	               9	               7	  0.434496795082	   0.38328280641	  0.521115211152
+trj_levels.tsv	2|A-dev|A|default|M-G controls|r1|NA|all|record|sign_acc_01	A-dev	A	default	M-G controls	r1	sign_acc_01	record	              20	              15	  0.562513978976	  0.532054679922	  0.640486725664
+trj_levels.tsv	2|A-dev|A|default|N-flat|lit1|NA|all|record|sign_acc_01	A-dev	A	default	N-flat	lit1	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|A-dev|A|default|N-flat|lit2|NA|all|record|sign_acc_01	A-dev	A	default	N-flat	lit2	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|A-dev|A|default|N-flat|r1|NA|all|record|sign_acc_01	A-dev	A	default	N-flat	r1	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|A-dev|A|default|M-G global|lit1|NA|all|record|sign_acc_01	A-dev	A	default	M-G global	lit1	sign_acc_01	record	              12	               9	   0.46450287641	  0.316624040921	  0.582038212481
+trj_levels.tsv	2|A-dev|A|default|M-G global|lit2|NA|all|record|sign_acc_01	A-dev	A	default	M-G global	lit2	sign_acc_01	record	              14	              11	  0.407321201862	  0.337338868254	  0.452334385793
+trj_levels.tsv	2|A-dev|A|default|M-G global|lit3|NA|all|record|sign_acc_01	A-dev	A	default	M-G global	lit3	sign_acc_01	record	              16	              11	  0.435905747603	  0.352482960078	  0.541048824593
+trj_levels.tsv	2|A-dev|A|default|M-G global|r1|NA|all|record|sign_acc_01	A-dev	A	default	M-G global	r1	sign_acc_01	record	              17	              12	  0.546211209533	  0.508151330729	  0.588621765424
+trj_levels.tsv	2|A-dev|A|default|M-G patchy|lit1|NA|all|record|sign_acc_01	A-dev	A	default	M-G patchy	lit1	sign_acc_01	record	              80	              33	  0.491267521595	  0.452531500681	  0.542374651684
+trj_levels.tsv	2|A-dev|A|default|M-G patchy|lit2|NA|all|record|sign_acc_01	A-dev	A	default	M-G patchy	lit2	sign_acc_01	record	              84	              33	  0.483239780914	  0.473574476608	  0.518100435477
+trj_levels.tsv	2|A-dev|A|default|M-G patchy|lit3|NA|all|record|sign_acc_01	A-dev	A	default	M-G patchy	lit3	sign_acc_01	record	              79	              29	  0.510627886268	  0.484041582473	  0.538070719261
+trj_levels.tsv	2|A-dev|A|default|M-G patchy|r1|NA|all|record|sign_acc_01	A-dev	A	default	M-G patchy	r1	sign_acc_01	record	             103	              43	  0.516553559457	  0.501771178776	  0.531272554624
+trj_levels.tsv	2|A-dev|A|default|M-G variants|lit1|NA|all|record|sign_acc_01	A-dev	A	default	M-G variants	lit1	sign_acc_01	record	              14	               6	  0.488705550227	  0.418258973558	  0.530124690046
+trj_levels.tsv	2|A-dev|A|default|M-G variants|lit2|NA|all|record|sign_acc_01	A-dev	A	default	M-G variants	lit2	sign_acc_01	record	              16	               8	  0.486261533793	  0.423717610625	  0.535459522159
+trj_levels.tsv	2|A-dev|A|default|M-G variants|lit3|NA|all|record|sign_acc_01	A-dev	A	default	M-G variants	lit3	sign_acc_01	record	              12	               7	  0.530667816017	  0.475126161556	  0.571028691393
+trj_levels.tsv	2|A-dev|A|default|M-G variants|r1|NA|all|record|sign_acc_01	A-dev	A	default	M-G variants	r1	sign_acc_01	record	              13	               9	  0.546712802768	  0.457728437233	  0.644859813084
+trj_levels.tsv	2|A-dev|A|default|M-F|lit1|NA|all|record|sign_acc_01	A-dev	A	default	M-F	lit1	sign_acc_01	record	             100	              19	  0.489225168863	  0.435571779607	  0.533637059584
+trj_levels.tsv	2|A-dev|A|default|M-F|lit2|NA|all|record|sign_acc_01	A-dev	A	default	M-F	lit2	sign_acc_01	record	              99	              20	  0.447662418255	  0.362997070746	  0.484654041881
+trj_levels.tsv	2|A-dev|A|default|M-F|lit3|NA|all|record|sign_acc_01	A-dev	A	default	M-F	lit3	sign_acc_01	record	              65	              17	  0.513768171573	  0.437180092649	  0.535606052083
+trj_levels.tsv	2|A-dev|A|default|M-F|lit4|NA|all|record|sign_acc_01	A-dev	A	default	M-F	lit4	sign_acc_01	record	               4	               4	NA	NA	NA
+trj_levels.tsv	2|A-dev|A|default|M-F|r1|NA|all|record|sign_acc_01	A-dev	A	default	M-F	r1	sign_acc_01	record	              91	              70	  0.543253252557	  0.513911572201	  0.575113307727
+trj_levels.tsv	2|A-dev|A|default|M-D|lit1|NA|all|record|sign_acc_01	A-dev	A	default	M-D	lit1	sign_acc_01	record	              62	               8	  0.495399710878	  0.462164175387	  0.583977631757
+trj_levels.tsv	2|A-dev|A|default|M-D|lit2|NA|all|record|sign_acc_01	A-dev	A	default	M-D	lit2	sign_acc_01	record	              52	               7	  0.516434756898	  0.490637524192	  0.574746819255
+trj_levels.tsv	2|A-dev|A|default|M-D|lit3|NA|all|record|sign_acc_01	A-dev	A	default	M-D	lit3	sign_acc_01	record	              28	               8	  0.535433532741	  0.503454937322	  0.569166647382
+trj_levels.tsv	2|A-dev|A|default|M-D|r1|NA|all|record|sign_acc_01	A-dev	A	default	M-D	r1	sign_acc_01	record	              66	              28	  0.568885543166	  0.532506509759	  0.613892209149
+trj_levels.tsv	2|A-main|A|default|M-G controls|lit1|NA|all|record|sign_acc_01	A-main	A	default	M-G controls	lit1	sign_acc_01	record	              13	              11	  0.696988707654	  0.649502013138	  0.716925784688
+trj_levels.tsv	2|A-main|A|default|M-G controls|lit2|NA|all|record|sign_acc_01	A-main	A	default	M-G controls	lit2	sign_acc_01	record	              17	              13	  0.614239488799	  0.557102182854	  0.666340508806
+trj_levels.tsv	2|A-main|A|default|M-G controls|lit3|NA|all|record|sign_acc_01	A-main	A	default	M-G controls	lit3	sign_acc_01	record	               4	               3	NA	NA	NA
+trj_levels.tsv	2|A-main|A|default|M-G controls|r1|NA|all|record|sign_acc_01	A-main	A	default	M-G controls	r1	sign_acc_01	record	              18	              13	  0.764291307753	  0.707106399686	  0.799848610163
+trj_levels.tsv	2|A-main|A|default|M-G global|lit1|NA|all|record|sign_acc_01	A-main	A	default	M-G global	lit1	sign_acc_01	record	               4	               4	NA	NA	NA
+trj_levels.tsv	2|A-main|A|default|M-G global|lit2|NA|all|record|sign_acc_01	A-main	A	default	M-G global	lit2	sign_acc_01	record	              14	              11	  0.593296171967	  0.574367312804	  0.697409027799
+trj_levels.tsv	2|A-main|A|default|M-G global|lit3|NA|all|record|sign_acc_01	A-main	A	default	M-G global	lit3	sign_acc_01	record	              10	               8	  0.545594868142	   0.52696474815	   0.55381667199
+trj_levels.tsv	2|A-main|A|default|M-G global|r1|NA|all|record|sign_acc_01	A-main	A	default	M-G global	r1	sign_acc_01	record	               1	               1	NA	NA	NA
+trj_levels.tsv	2|A-main|A|default|M-G patchy|lit1|NA|all|record|sign_acc_01	A-main	A	default	M-G patchy	lit1	sign_acc_01	record	              63	              27	  0.642453475841	  0.626195028681	  0.659381663113
+trj_levels.tsv	2|A-main|A|default|M-G patchy|lit2|NA|all|record|sign_acc_01	A-main	A	default	M-G patchy	lit2	sign_acc_01	record	              82	              33	  0.626444543763	  0.567209653814	   0.64535332994
+trj_levels.tsv	2|A-main|A|default|M-G patchy|lit3|NA|all|record|sign_acc_01	A-main	A	default	M-G patchy	lit3	sign_acc_01	record	              38	              20	  0.539104610294	  0.520806307556	  0.571805042945
+trj_levels.tsv	2|A-main|A|default|M-G patchy|r1|NA|all|record|sign_acc_01	A-main	A	default	M-G patchy	r1	sign_acc_01	record	              67	              32	  0.660617707344	  0.645307769929	  0.688382575758
+trj_levels.tsv	2|A-main|A|default|M-G variants|lit1|NA|all|record|sign_acc_01	A-main	A	default	M-G variants	lit1	sign_acc_01	record	              12	               6	     0.587043616	  0.563999397124	  0.660264950984
+trj_levels.tsv	2|A-main|A|default|M-G variants|lit2|NA|all|record|sign_acc_01	A-main	A	default	M-G variants	lit2	sign_acc_01	record	              15	               7	  0.586235613564	  0.527296587927	  0.621559661878
+trj_levels.tsv	2|A-main|A|default|M-G variants|lit3|NA|all|record|sign_acc_01	A-main	A	default	M-G variants	lit3	sign_acc_01	record	               4	               3	NA	NA	NA
+trj_levels.tsv	2|A-main|A|default|M-G variants|r1|NA|all|record|sign_acc_01	A-main	A	default	M-G variants	r1	sign_acc_01	record	               6	               4	NA	NA	NA
+trj_levels.tsv	2|A-main|A|default|M-F|lit1|NA|all|record|sign_acc_01	A-main	A	default	M-F	lit1	sign_acc_01	record	              61	              17	  0.654166706275	  0.599493928531	  0.700382359899
+trj_levels.tsv	2|A-main|A|default|M-F|lit2|NA|all|record|sign_acc_01	A-main	A	default	M-F	lit2	sign_acc_01	record	              89	              20	  0.586135132821	  0.555149789719	  0.630756141534
+trj_levels.tsv	2|A-main|A|default|M-F|lit3|NA|all|record|sign_acc_01	A-main	A	default	M-F	lit3	sign_acc_01	record	              32	              12	  0.529662549464	  0.492093523885	  0.565930192533
+trj_levels.tsv	2|A-main|A|default|M-F|r1|NA|all|record|sign_acc_01	A-main	A	default	M-F	r1	sign_acc_01	record	              34	              25	  0.640215198386	   0.56880733945	  0.736662898671
+trj_levels.tsv	2|A-main|A|default|M-D|lit1|NA|all|record|sign_acc_01	A-main	A	default	M-D	lit1	sign_acc_01	record	              57	               8	  0.660276766455	  0.582603462722	  0.721926506994
+trj_levels.tsv	2|A-main|A|default|M-D|lit2|NA|all|record|sign_acc_01	A-main	A	default	M-D	lit2	sign_acc_01	record	              49	               7	  0.621109142583	  0.614902940643	  0.645964287724
+trj_levels.tsv	2|A-main|A|default|M-D|lit3|NA|all|record|sign_acc_01	A-main	A	default	M-D	lit3	sign_acc_01	record	              16	               6	  0.550532380897	  0.529654580213	  0.597150461096
+trj_levels.tsv	2|A-main|A|default|M-D|r1|NA|all|record|sign_acc_01	A-main	A	default	M-D	r1	sign_acc_01	record	              51	              26	  0.687962829053	  0.662663185379	  0.722560209574
+trj_levels.tsv	2|K|B|default|M-G controls|lit1|NA|all|record|sign_acc_01	K	B	default	M-G controls	lit1	sign_acc_01	record	              21	              16	  0.762586110318	  0.734936831876	  0.780516431925
+trj_levels.tsv	2|K|B|default|M-G controls|lit2|NA|all|record|sign_acc_01	K	B	default	M-G controls	lit2	sign_acc_01	record	              20	              15	  0.653063663806	  0.638769053782	  0.724949172234
+trj_levels.tsv	2|K|B|default|M-G controls|lit3|NA|all|record|sign_acc_01	K	B	default	M-G controls	lit3	sign_acc_01	record	              11	               9	  0.609930513974	   0.26378600823	   0.66862745098
+trj_levels.tsv	2|K|B|default|M-G controls|lit4|NA|all|record|sign_acc_01	K	B	default	M-G controls	lit4	sign_acc_01	record	              13	              11	  0.613193403298	           0.568	  0.645981655861
+trj_levels.tsv	2|K|B|default|M-G controls|r1|NA|all|record|sign_acc_01	K	B	default	M-G controls	r1	sign_acc_01	record	              20	              15	  0.750620081182	  0.706293706294	  0.788199070294
+trj_levels.tsv	2|K|B|default|N-flat|lit1|NA|all|record|sign_acc_01	K	B	default	N-flat	lit1	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K|B|default|N-flat|lit2|NA|all|record|sign_acc_01	K	B	default	N-flat	lit2	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K|B|default|N-flat|lit3|NA|all|record|sign_acc_01	K	B	default	N-flat	lit3	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K|B|default|N-flat|lit4|NA|all|record|sign_acc_01	K	B	default	N-flat	lit4	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K|B|default|N-flat|r1|NA|all|record|sign_acc_01	K	B	default	N-flat	r1	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K|B|default|M-G global|lit1|NA|all|record|sign_acc_01	K	B	default	M-G global	lit1	sign_acc_01	record	              16	              12	  0.778627398609	  0.751525767696	  0.791678888726
+trj_levels.tsv	2|K|B|default|M-G global|lit2|NA|all|record|sign_acc_01	K	B	default	M-G global	lit2	sign_acc_01	record	              14	              11	  0.719521820535	  0.613998533508	  0.748385660209
+trj_levels.tsv	2|K|B|default|M-G global|lit3|NA|all|record|sign_acc_01	K	B	default	M-G global	lit3	sign_acc_01	record	              16	              12	   0.38376988188	  0.337916512072	  0.453974486946
+trj_levels.tsv	2|K|B|default|M-G global|lit4|NA|all|record|sign_acc_01	K	B	default	M-G global	lit4	sign_acc_01	record	               4	               4	NA	NA	NA
+trj_levels.tsv	2|K|B|default|M-G global|r1|NA|all|record|sign_acc_01	K	B	default	M-G global	r1	sign_acc_01	record	              20	              15	  0.766855378281	   0.74305275876	  0.780215159458
+trj_levels.tsv	2|K|B|default|M-G patchy|lit1|NA|all|record|sign_acc_01	K	B	default	M-G patchy	lit1	sign_acc_01	record	              94	              36	  0.719216928356	  0.712952086121	  0.734239076113
+trj_levels.tsv	2|K|B|default|M-G patchy|lit2|NA|all|record|sign_acc_01	K	B	default	M-G patchy	lit2	sign_acc_01	record	              86	              33	  0.649847799891	  0.619210148959	  0.680824750337
+trj_levels.tsv	2|K|B|default|M-G patchy|lit3|NA|all|record|sign_acc_01	K	B	default	M-G patchy	lit3	sign_acc_01	record	              67	              26	  0.476636952646	  0.349876412429	  0.574757638707
+trj_levels.tsv	2|K|B|default|M-G patchy|lit4|NA|all|record|sign_acc_01	K	B	default	M-G patchy	lit4	sign_acc_01	record	              51	              29	  0.632622494534	  0.624667729931	  0.648808180349
+trj_levels.tsv	2|K|B|default|M-G patchy|r1|NA|all|record|sign_acc_01	K	B	default	M-G patchy	r1	sign_acc_01	record	             120	              45	  0.700649821508	  0.691639636601	  0.709280784942
+trj_levels.tsv	2|K|B|default|M-G variants|lit1|NA|all|record|sign_acc_01	K	B	default	M-G variants	lit1	sign_acc_01	record	              17	               8	  0.701906251265	  0.674191527839	  0.723967297762
+trj_levels.tsv	2|K|B|default|M-G variants|lit2|NA|all|record|sign_acc_01	K	B	default	M-G variants	lit2	sign_acc_01	record	              16	               8	  0.647513534433	  0.628742143542	  0.671075859672
+trj_levels.tsv	2|K|B|default|M-G variants|lit3|NA|all|record|sign_acc_01	K	B	default	M-G variants	lit3	sign_acc_01	record	               7	               6	  0.387645424815	  0.315216470596	  0.624350725068
+trj_levels.tsv	2|K|B|default|M-G variants|lit4|NA|all|record|sign_acc_01	K	B	default	M-G variants	lit4	sign_acc_01	record	               8	               5	NA	NA	NA
+trj_levels.tsv	2|K|B|default|M-G variants|r1|NA|all|record|sign_acc_01	K	B	default	M-G variants	r1	sign_acc_01	record	              20	              15	  0.709787816564	  0.685421994885	  0.736191297162
+trj_levels.tsv	2|K|B|default|M-F|lit1|NA|all|record|sign_acc_01	K	B	default	M-F	lit1	sign_acc_01	record	             108	              19	  0.875023611969	  0.851866940291	  0.893761781371
+trj_levels.tsv	2|K|B|default|M-F|lit2|NA|all|record|sign_acc_01	K	B	default	M-F	lit2	sign_acc_01	record	             100	              20	  0.734082372962	  0.671911102984	  0.785125641465
+trj_levels.tsv	2|K|B|default|M-F|lit3|NA|all|record|sign_acc_01	K	B	default	M-F	lit3	sign_acc_01	record	              82	              17	  0.321499123659	  0.223634012224	  0.482612239947
+trj_levels.tsv	2|K|B|default|M-F|lit4|NA|all|record|sign_acc_01	K	B	default	M-F	lit4	sign_acc_01	record	              47	              17	  0.540952739295	  0.440095352542	           0.605
+trj_levels.tsv	2|K|B|default|M-F|r1|NA|all|record|sign_acc_01	K	B	default	M-F	r1	sign_acc_01	record	             100	              75	  0.857473928158	  0.840425531915	  0.883781763827
+trj_levels.tsv	2|K|B|default|M-D|lit1|NA|all|record|sign_acc_01	K	B	default	M-D	lit1	sign_acc_01	record	              66	               8	  0.709289237273	  0.695304581601	  0.724924121007
+trj_levels.tsv	2|K|B|default|M-D|lit2|NA|all|record|sign_acc_01	K	B	default	M-D	lit2	sign_acc_01	record	              54	               7	  0.569913813113	   0.53333594245	  0.619502309604
+trj_levels.tsv	2|K|B|default|M-D|lit3|NA|all|record|sign_acc_01	K	B	default	M-D	lit3	sign_acc_01	record	              35	               8	  0.548120793624	  0.500095344723	  0.634165214637
+trj_levels.tsv	2|K|B|default|M-D|lit4|NA|all|record|sign_acc_01	K	B	default	M-D	lit4	sign_acc_01	record	              29	               7	  0.634182908546	  0.625564387097	   0.65465390085
+trj_levels.tsv	2|K|B|default|M-D|r1|NA|all|record|sign_acc_01	K	B	default	M-D	r1	sign_acc_01	record	              80	              30	  0.692023626609	  0.670483408347	  0.721400654012
+trj_levels.tsv	2|K-pw|B|default|M-G controls|lit1|NA|all|record|sign_acc_01	K-pw	B	default	M-G controls	lit1	sign_acc_01	record	              21	              16	  0.770935661429	  0.753772615884	  0.780601197984
+trj_levels.tsv	2|K-pw|B|default|M-G controls|lit2|NA|all|record|sign_acc_01	K-pw	B	default	M-G controls	lit2	sign_acc_01	record	              20	              15	  0.685739180947	  0.661334138243	  0.703767615761
+trj_levels.tsv	2|K-pw|B|default|M-G controls|lit3|NA|all|record|sign_acc_01	K-pw	B	default	M-G controls	lit3	sign_acc_01	record	              16	              13	  0.554436265014	  0.403191030617	  0.640962671906
+trj_levels.tsv	2|K-pw|B|default|M-G controls|lit4|NA|all|record|sign_acc_01	K-pw	B	default	M-G controls	lit4	sign_acc_01	record	              14	              12	  0.645859717956	  0.588556415654	  0.671495980133
+trj_levels.tsv	2|K-pw|B|default|M-G controls|r1|NA|all|record|sign_acc_01	K-pw	B	default	M-G controls	r1	sign_acc_01	record	              20	              15	   0.74606419955	  0.720897116412	  0.769223655635
+trj_levels.tsv	2|K-pw|B|default|N-flat|lit1|NA|all|record|sign_acc_01	K-pw	B	default	N-flat	lit1	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K-pw|B|default|N-flat|lit2|NA|all|record|sign_acc_01	K-pw	B	default	N-flat	lit2	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K-pw|B|default|N-flat|lit3|NA|all|record|sign_acc_01	K-pw	B	default	N-flat	lit3	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K-pw|B|default|N-flat|lit4|NA|all|record|sign_acc_01	K-pw	B	default	N-flat	lit4	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K-pw|B|default|N-flat|r1|NA|all|record|sign_acc_01	K-pw	B	default	N-flat	r1	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K-pw|B|default|M-G global|lit1|NA|all|record|sign_acc_01	K-pw	B	default	M-G global	lit1	sign_acc_01	record	              16	              12	  0.781708774728	  0.762969515241	  0.799234728832
+trj_levels.tsv	2|K-pw|B|default|M-G global|lit2|NA|all|record|sign_acc_01	K-pw	B	default	M-G global	lit2	sign_acc_01	record	              14	              11	  0.742835595777	  0.654009720535	  0.755676442763
+trj_levels.tsv	2|K-pw|B|default|M-G global|lit3|NA|all|record|sign_acc_01	K-pw	B	default	M-G global	lit3	sign_acc_01	record	              17	              12	  0.400948769457	  0.335864476868	  0.499340534192
+trj_levels.tsv	2|K-pw|B|default|M-G global|lit4|NA|all|record|sign_acc_01	K-pw	B	default	M-G global	lit4	sign_acc_01	record	               6	               6	  0.635587390955	  0.591670569918	  0.682899009667
+trj_levels.tsv	2|K-pw|B|default|M-G global|r1|NA|all|record|sign_acc_01	K-pw	B	default	M-G global	r1	sign_acc_01	record	              20	              15	  0.772058823529	  0.754295290041	  0.784595300261
+trj_levels.tsv	2|K-pw|B|default|M-G patchy|lit1|NA|all|record|sign_acc_01	K-pw	B	default	M-G patchy	lit1	sign_acc_01	record	              94	              36	  0.732390248591	  0.724472629812	  0.750743607241
+trj_levels.tsv	2|K-pw|B|default|M-G patchy|lit2|NA|all|record|sign_acc_01	K-pw	B	default	M-G patchy	lit2	sign_acc_01	record	              86	              33	  0.659111906933	  0.650099471398	  0.702928236213
+trj_levels.tsv	2|K-pw|B|default|M-G patchy|lit3|NA|all|record|sign_acc_01	K-pw	B	default	M-G patchy	lit3	sign_acc_01	record	              83	              31	  0.495321075549	  0.416541206557	  0.553758722182
+trj_levels.tsv	2|K-pw|B|default|M-G patchy|lit4|NA|all|record|sign_acc_01	K-pw	B	default	M-G patchy	lit4	sign_acc_01	record	              52	              30	  0.644135179703	  0.628288809628	  0.660681549771
+trj_levels.tsv	2|K-pw|B|default|M-G patchy|r1|NA|all|record|sign_acc_01	K-pw	B	default	M-G patchy	r1	sign_acc_01	record	             120	              45	   0.70805229118	   0.68779630185	  0.724247224856
+trj_levels.tsv	2|K-pw|B|default|M-G variants|lit1|NA|all|record|sign_acc_01	K-pw	B	default	M-G variants	lit1	sign_acc_01	record	              17	               8	  0.705610904662	  0.694368536421	       0.7578125
+trj_levels.tsv	2|K-pw|B|default|M-G variants|lit2|NA|all|record|sign_acc_01	K-pw	B	default	M-G variants	lit2	sign_acc_01	record	              16	               8	  0.660973920923	  0.624218757045	  0.742962378321
+trj_levels.tsv	2|K-pw|B|default|M-G variants|lit3|NA|all|record|sign_acc_01	K-pw	B	default	M-G variants	lit3	sign_acc_01	record	              14	               8	  0.429814620963	  0.352963382408	  0.572494318069
+trj_levels.tsv	2|K-pw|B|default|M-G variants|lit4|NA|all|record|sign_acc_01	K-pw	B	default	M-G variants	lit4	sign_acc_01	record	               8	               5	NA	NA	NA
+trj_levels.tsv	2|K-pw|B|default|M-G variants|r1|NA|all|record|sign_acc_01	K-pw	B	default	M-G variants	r1	sign_acc_01	record	              20	              15	  0.710232158212	  0.674009845777	  0.724544480171
+trj_levels.tsv	2|K-pw|B|default|M-F|lit1|NA|all|record|sign_acc_01	K-pw	B	default	M-F	lit1	sign_acc_01	record	             108	              19	  0.886056056514	  0.855984525039	  0.895697678528
+trj_levels.tsv	2|K-pw|B|default|M-F|lit2|NA|all|record|sign_acc_01	K-pw	B	default	M-F	lit2	sign_acc_01	record	             100	              20	  0.752065417022	   0.69914027837	  0.782920103217
+trj_levels.tsv	2|K-pw|B|default|M-F|lit3|NA|all|record|sign_acc_01	K-pw	B	default	M-F	lit3	sign_acc_01	record	              88	              18	  0.455805657637	  0.300987287298	  0.536167345261
+trj_levels.tsv	2|K-pw|B|default|M-F|lit4|NA|all|record|sign_acc_01	K-pw	B	default	M-F	lit4	sign_acc_01	record	              52	              17	  0.562295960521	  0.436644814688	  0.691345672836
+trj_levels.tsv	2|K-pw|B|default|M-F|r1|NA|all|record|sign_acc_01	K-pw	B	default	M-F	r1	sign_acc_01	record	             100	              75	  0.874359582881	  0.853678474114	  0.887258656732
+trj_levels.tsv	2|K-pw|B|default|M-D|lit1|NA|all|record|sign_acc_01	K-pw	B	default	M-D	lit1	sign_acc_01	record	              66	               8	  0.734499648178	  0.711074347044	  0.750239974431
+trj_levels.tsv	2|K-pw|B|default|M-D|lit2|NA|all|record|sign_acc_01	K-pw	B	default	M-D	lit2	sign_acc_01	record	              54	               7	  0.580885518767	  0.552747071683	   0.65879633804
+trj_levels.tsv	2|K-pw|B|default|M-D|lit3|NA|all|record|sign_acc_01	K-pw	B	default	M-D	lit3	sign_acc_01	record	              47	               8	  0.572756852958	  0.503263065375	  0.651314729908
+trj_levels.tsv	2|K-pw|B|default|M-D|lit4|NA|all|record|sign_acc_01	K-pw	B	default	M-D	lit4	sign_acc_01	record	              32	               7	  0.637609260749	  0.618610407385	  0.657069668671
+trj_levels.tsv	2|K-pw|B|default|M-D|r1|NA|all|record|sign_acc_01	K-pw	B	default	M-D	r1	sign_acc_01	record	              80	              30	  0.702085438861	  0.688379854751	  0.721370292966
+trj_levels.tsv	2|K-ss|B|default|M-G controls|lit1|NA|all|record|sign_acc_01	K-ss	B	default	M-G controls	lit1	sign_acc_01	record	              21	              16	  0.773328642144	  0.749643675749	  0.797561667139
+trj_levels.tsv	2|K-ss|B|default|M-G controls|lit2|NA|all|record|sign_acc_01	K-ss	B	default	M-G controls	lit2	sign_acc_01	record	              20	              15	  0.672538301864	  0.594493116395	  0.726488352028
+trj_levels.tsv	2|K-ss|B|default|M-G controls|lit3|NA|all|record|sign_acc_01	K-ss	B	default	M-G controls	lit3	sign_acc_01	record	              16	              13	  0.454545454545	  0.371376811594	  0.645874263261
+trj_levels.tsv	2|K-ss|B|default|M-G controls|lit4|NA|all|record|sign_acc_01	K-ss	B	default	M-G controls	lit4	sign_acc_01	record	              14	              12	  0.644375248923	  0.588306914656	  0.674818239269
+trj_levels.tsv	2|K-ss|B|default|M-G controls|r1|NA|all|record|sign_acc_01	K-ss	B	default	M-G controls	r1	sign_acc_01	record	              20	              15	  0.754495504496	   0.74254079068	  0.788538626884
+trj_levels.tsv	2|K-ss|B|default|N-flat|lit1|NA|all|record|sign_acc_01	K-ss	B	default	N-flat	lit1	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K-ss|B|default|N-flat|lit2|NA|all|record|sign_acc_01	K-ss	B	default	N-flat	lit2	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K-ss|B|default|N-flat|lit3|NA|all|record|sign_acc_01	K-ss	B	default	N-flat	lit3	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K-ss|B|default|N-flat|lit4|NA|all|record|sign_acc_01	K-ss	B	default	N-flat	lit4	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K-ss|B|default|N-flat|r1|NA|all|record|sign_acc_01	K-ss	B	default	N-flat	r1	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K-ss|B|default|M-G global|lit1|NA|all|record|sign_acc_01	K-ss	B	default	M-G global	lit1	sign_acc_01	record	              16	              12	  0.781955187076	  0.763104587976	  0.797534736588
+trj_levels.tsv	2|K-ss|B|default|M-G global|lit2|NA|all|record|sign_acc_01	K-ss	B	default	M-G global	lit2	sign_acc_01	record	              14	              11	  0.732856290996	  0.613999971245	  0.741012298959
+trj_levels.tsv	2|K-ss|B|default|M-G global|lit3|NA|all|record|sign_acc_01	K-ss	B	default	M-G global	lit3	sign_acc_01	record	              17	              12	  0.396818441183	  0.324952958336	  0.431583032184
+trj_levels.tsv	2|K-ss|B|default|M-G global|lit4|NA|all|record|sign_acc_01	K-ss	B	default	M-G global	lit4	sign_acc_01	record	               6	               6	  0.635835400911	  0.592418326648	  0.682899009667
+trj_levels.tsv	2|K-ss|B|default|M-G global|r1|NA|all|record|sign_acc_01	K-ss	B	default	M-G global	r1	sign_acc_01	record	              20	              15	  0.771568627451	  0.755725273535	  0.790640030253
+trj_levels.tsv	2|K-ss|B|default|M-G patchy|lit1|NA|all|record|sign_acc_01	K-ss	B	default	M-G patchy	lit1	sign_acc_01	record	              94	              36	  0.730842470168	  0.725045182327	  0.743374812003
+trj_levels.tsv	2|K-ss|B|default|M-G patchy|lit2|NA|all|record|sign_acc_01	K-ss	B	default	M-G patchy	lit2	sign_acc_01	record	              86	              33	  0.650529670211	  0.638207445749	  0.689478541187
+trj_levels.tsv	2|K-ss|B|default|M-G patchy|lit3|NA|all|record|sign_acc_01	K-ss	B	default	M-G patchy	lit3	sign_acc_01	record	              83	              31	  0.494962064778	   0.42927767851	  0.535106701297
+trj_levels.tsv	2|K-ss|B|default|M-G patchy|lit4|NA|all|record|sign_acc_01	K-ss	B	default	M-G patchy	lit4	sign_acc_01	record	              52	              30	  0.644199428353	  0.628025513156	  0.660681549771
+trj_levels.tsv	2|K-ss|B|default|M-G patchy|r1|NA|all|record|sign_acc_01	K-ss	B	default	M-G patchy	r1	sign_acc_01	record	             120	              45	  0.716374052771	   0.70359000627	  0.724638252134
+trj_levels.tsv	2|K-ss|B|default|M-G variants|lit1|NA|all|record|sign_acc_01	K-ss	B	default	M-G variants	lit1	sign_acc_01	record	              17	               8	  0.709294881933	  0.697713801863	      0.75078125
+trj_levels.tsv	2|K-ss|B|default|M-G variants|lit2|NA|all|record|sign_acc_01	K-ss	B	default	M-G variants	lit2	sign_acc_01	record	              16	               8	  0.639019575477	  0.578067585318	  0.724809260721
+trj_levels.tsv	2|K-ss|B|default|M-G variants|lit3|NA|all|record|sign_acc_01	K-ss	B	default	M-G variants	lit3	sign_acc_01	record	              14	               8	  0.376480982412	   0.35711589279	  0.564111261872
+trj_levels.tsv	2|K-ss|B|default|M-G variants|lit4|NA|all|record|sign_acc_01	K-ss	B	default	M-G variants	lit4	sign_acc_01	record	               8	               5	NA	NA	NA
+trj_levels.tsv	2|K-ss|B|default|M-G variants|r1|NA|all|record|sign_acc_01	K-ss	B	default	M-G variants	r1	sign_acc_01	record	              20	              15	  0.707931404073	  0.683064700654	   0.71447902571
+trj_levels.tsv	2|K-ss|B|default|M-F|lit1|NA|all|record|sign_acc_01	K-ss	B	default	M-F	lit1	sign_acc_01	record	             108	              19	  0.883192121374	  0.851222411387	  0.907361523434
+trj_levels.tsv	2|K-ss|B|default|M-F|lit2|NA|all|record|sign_acc_01	K-ss	B	default	M-F	lit2	sign_acc_01	record	             100	              20	  0.736437574832	  0.682157602502	  0.766769869926
+trj_levels.tsv	2|K-ss|B|default|M-F|lit3|NA|all|record|sign_acc_01	K-ss	B	default	M-F	lit3	sign_acc_01	record	              88	              18	    0.3259807237	  0.270074580765	  0.494934515236
+trj_levels.tsv	2|K-ss|B|default|M-F|lit4|NA|all|record|sign_acc_01	K-ss	B	default	M-F	lit4	sign_acc_01	record	              52	              17	            0.55	  0.439201314399	  0.691845922961
+trj_levels.tsv	2|K-ss|B|default|M-F|r1|NA|all|record|sign_acc_01	K-ss	B	default	M-F	r1	sign_acc_01	record	             100	              75	  0.877996575342	  0.861393891934	   0.89246031746
+trj_levels.tsv	2|K-ss|B|default|M-D|lit1|NA|all|record|sign_acc_01	K-ss	B	default	M-D	lit1	sign_acc_01	record	              66	               8	  0.729249313274	  0.710984651018	  0.751243475252
+trj_levels.tsv	2|K-ss|B|default|M-D|lit2|NA|all|record|sign_acc_01	K-ss	B	default	M-D	lit2	sign_acc_01	record	              54	               7	  0.586140922856	  0.549639196933	  0.645198807915
+trj_levels.tsv	2|K-ss|B|default|M-D|lit3|NA|all|record|sign_acc_01	K-ss	B	default	M-D	lit3	sign_acc_01	record	              47	               8	  0.545654363132	  0.496754675965	  0.635175568972
+trj_levels.tsv	2|K-ss|B|default|M-D|lit4|NA|all|record|sign_acc_01	K-ss	B	default	M-D	lit4	sign_acc_01	record	              32	               7	  0.637609260749	  0.629229988236	    0.6574521266
+trj_levels.tsv	2|K-ss|B|default|M-D|r1|NA|all|record|sign_acc_01	K-ss	B	default	M-D	r1	sign_acc_01	record	              80	              30	  0.715019320209	  0.693024847574	  0.737758673172
+trj_levels.tsv	2|A-dev|B|default|M-G controls|lit1|NA|all|record|sign_acc_01	A-dev	B	default	M-G controls	lit1	sign_acc_01	record	              21	              16	  0.508866166192	  0.453632478632	  0.586245156657
+trj_levels.tsv	2|A-dev|B|default|M-G controls|lit2|NA|all|record|sign_acc_01	A-dev	B	default	M-G controls	lit2	sign_acc_01	record	              20	              15	  0.496226984606	  0.456965088144	  0.601215438712
+trj_levels.tsv	2|A-dev|B|default|M-G controls|lit3|NA|all|record|sign_acc_01	A-dev	B	default	M-G controls	lit3	sign_acc_01	record	              10	               7	  0.407610915867	  0.360454545455	  0.434552416643
+trj_levels.tsv	2|A-dev|B|default|M-G controls|r1|NA|all|record|sign_acc_01	A-dev	B	default	M-G controls	r1	sign_acc_01	record	              19	              14	  0.583974776955	  0.523985723479	  0.623742196848
+trj_levels.tsv	2|A-dev|B|default|N-flat|lit1|NA|all|record|sign_acc_01	A-dev	B	default	N-flat	lit1	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|A-dev|B|default|N-flat|lit2|NA|all|record|sign_acc_01	A-dev	B	default	N-flat	lit2	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|A-dev|B|default|N-flat|r1|NA|all|record|sign_acc_01	A-dev	B	default	N-flat	r1	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|A-dev|B|default|M-G global|lit1|NA|all|record|sign_acc_01	A-dev	B	default	M-G global	lit1	sign_acc_01	record	              16	              12	   0.37448785782	  0.339862088541	  0.501854591592
+trj_levels.tsv	2|A-dev|B|default|M-G global|lit2|NA|all|record|sign_acc_01	A-dev	B	default	M-G global	lit2	sign_acc_01	record	              14	              11	  0.399934154776	  0.353443941679	  0.470908230842
+trj_levels.tsv	2|A-dev|B|default|M-G global|lit3|NA|all|record|sign_acc_01	A-dev	B	default	M-G global	lit3	sign_acc_01	record	              17	              12	  0.400018502791	   0.35340517089	  0.444654320807
+trj_levels.tsv	2|A-dev|B|default|M-G global|r1|NA|all|record|sign_acc_01	A-dev	B	default	M-G global	r1	sign_acc_01	record	              17	              13	  0.413057124922	  0.393667952832	  0.467863346844
+trj_levels.tsv	2|A-dev|B|default|M-G patchy|lit1|NA|all|record|sign_acc_01	A-dev	B	default	M-G patchy	lit1	sign_acc_01	record	              93	              36	  0.461553412076	  0.451217050298	  0.505650184359
+trj_levels.tsv	2|A-dev|B|default|M-G patchy|lit2|NA|all|record|sign_acc_01	A-dev	B	default	M-G patchy	lit2	sign_acc_01	record	              86	              33	  0.481941237993	  0.445397212578	  0.514335342667
+trj_levels.tsv	2|A-dev|B|default|M-G patchy|lit3|NA|all|record|sign_acc_01	A-dev	B	default	M-G patchy	lit3	sign_acc_01	record	              82	              30	  0.510126147643	  0.483852974474	  0.536433870452
+trj_levels.tsv	2|A-dev|B|default|M-G patchy|r1|NA|all|record|sign_acc_01	A-dev	B	default	M-G patchy	r1	sign_acc_01	record	             117	              45	  0.481788217287	  0.470087391013	  0.508798347597
+trj_levels.tsv	2|A-dev|B|default|M-G variants|lit1|NA|all|record|sign_acc_01	A-dev	B	default	M-G variants	lit1	sign_acc_01	record	              17	               8	  0.448214061604	   0.41378598912	   0.48013412408
+trj_levels.tsv	2|A-dev|B|default|M-G variants|lit2|NA|all|record|sign_acc_01	A-dev	B	default	M-G variants	lit2	sign_acc_01	record	              16	               8	  0.489479824831	  0.363294105722	  0.540957577692
+trj_levels.tsv	2|A-dev|B|default|M-G variants|lit3|NA|all|record|sign_acc_01	A-dev	B	default	M-G variants	lit3	sign_acc_01	record	              12	               7	   0.52408412483	  0.479294880183	  0.557459893273
+trj_levels.tsv	2|A-dev|B|default|M-G variants|r1|NA|all|record|sign_acc_01	A-dev	B	default	M-G variants	r1	sign_acc_01	record	              18	              14	   0.44472402835	   0.39907072793	  0.481401384083
+trj_levels.tsv	2|A-dev|B|default|M-F|lit1|NA|all|record|sign_acc_01	A-dev	B	default	M-F	lit1	sign_acc_01	record	             107	              19	  0.429977705186	  0.405648657766	   0.46892255215
+trj_levels.tsv	2|A-dev|B|default|M-F|lit2|NA|all|record|sign_acc_01	A-dev	B	default	M-F	lit2	sign_acc_01	record	              99	              20	  0.379810498854	  0.341454622237	  0.464059273518
+trj_levels.tsv	2|A-dev|B|default|M-F|lit3|NA|all|record|sign_acc_01	A-dev	B	default	M-F	lit3	sign_acc_01	record	              77	              17	  0.444923160338	  0.346355327815	  0.502719886683
+trj_levels.tsv	2|A-dev|B|default|M-F|lit4|NA|all|record|sign_acc_01	A-dev	B	default	M-F	lit4	sign_acc_01	record	              10	               7	  0.494221295135	  0.474249173838	  0.525785656728
+trj_levels.tsv	2|A-dev|B|default|M-F|r1|NA|all|record|sign_acc_01	A-dev	B	default	M-F	r1	sign_acc_01	record	              92	              71	  0.462820512821	  0.424887892377	  0.498792847174
+trj_levels.tsv	2|A-dev|B|default|M-D|lit1|NA|all|record|sign_acc_01	A-dev	B	default	M-D	lit1	sign_acc_01	record	              66	               8	  0.480111883615	  0.459791707282	  0.537517463218
+trj_levels.tsv	2|A-dev|B|default|M-D|lit2|NA|all|record|sign_acc_01	A-dev	B	default	M-D	lit2	sign_acc_01	record	              54	               7	  0.542904503902	  0.513789981272	  0.570826296553
+trj_levels.tsv	2|A-dev|B|default|M-D|lit3|NA|all|record|sign_acc_01	A-dev	B	default	M-D	lit3	sign_acc_01	record	              28	               8	  0.515923055738	  0.461762258583	  0.573304184913
+trj_levels.tsv	2|A-dev|B|default|M-D|r1|NA|all|record|sign_acc_01	A-dev	B	default	M-D	r1	sign_acc_01	record	              78	              30	  0.546717111149	   0.51989469322	  0.573330282033
+trj_levels.tsv	2|A-main|B|default|M-G controls|lit1|NA|all|record|sign_acc_01	A-main	B	default	M-G controls	lit1	sign_acc_01	record	              20	              16	  0.711894691259	  0.701162461015	  0.738482384824
+trj_levels.tsv	2|A-main|B|default|M-G controls|lit2|NA|all|record|sign_acc_01	A-main	B	default	M-G controls	lit2	sign_acc_01	record	              19	              14	  0.687737471935	  0.629894255502	  0.718397997497
+trj_levels.tsv	2|A-main|B|default|M-G controls|lit3|NA|all|record|sign_acc_01	A-main	B	default	M-G controls	lit3	sign_acc_01	record	               6	               4	NA	NA	NA
+trj_levels.tsv	2|A-main|B|default|M-G controls|r1|NA|all|record|sign_acc_01	A-main	B	default	M-G controls	r1	sign_acc_01	record	              19	              14	  0.777289519775	  0.745173247139	  0.802947052947
+trj_levels.tsv	2|A-main|B|default|N-flat|lit2|NA|all|record|sign_acc_01	A-main	B	default	N-flat	lit2	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|A-main|B|default|N-flat|r1|NA|all|record|sign_acc_01	A-main	B	default	N-flat	r1	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|A-main|B|default|M-G global|lit1|NA|all|record|sign_acc_01	A-main	B	default	M-G global	lit1	sign_acc_01	record	              13	              10	  0.545681505593	  0.510036885334	  0.580457916801
+trj_levels.tsv	2|A-main|B|default|M-G global|lit2|NA|all|record|sign_acc_01	A-main	B	default	M-G global	lit2	sign_acc_01	record	              14	              11	  0.629886171397	    0.5588017887	    0.6695018226
+trj_levels.tsv	2|A-main|B|default|M-G global|lit3|NA|all|record|sign_acc_01	A-main	B	default	M-G global	lit3	sign_acc_01	record	              15	              11	  0.502937578355	  0.484781811514	  0.538331071913
+trj_levels.tsv	2|A-main|B|default|M-G global|r1|NA|all|record|sign_acc_01	A-main	B	default	M-G global	r1	sign_acc_01	record	              16	              12	  0.547512554928	  0.514412674714	  0.614524804608
+trj_levels.tsv	2|A-main|B|default|M-G patchy|lit1|NA|all|record|sign_acc_01	A-main	B	default	M-G patchy	lit1	sign_acc_01	record	              89	              35	  0.617317478059	   0.59970757315	  0.662478259466
+trj_levels.tsv	2|A-main|B|default|M-G patchy|lit2|NA|all|record|sign_acc_01	A-main	B	default	M-G patchy	lit2	sign_acc_01	record	              85	              33	  0.636223165479	  0.597592960906	  0.659252988369
+trj_levels.tsv	2|A-main|B|default|M-G patchy|lit3|NA|all|record|sign_acc_01	A-main	B	default	M-G patchy	lit3	sign_acc_01	record	              53	              22	  0.541673104443	  0.526100111863	   0.54750345925
+trj_levels.tsv	2|A-main|B|default|M-G patchy|r1|NA|all|record|sign_acc_01	A-main	B	default	M-G patchy	r1	sign_acc_01	record	             110	              44	  0.638010690039	  0.615083754741	  0.657620517904
+trj_levels.tsv	2|A-main|B|default|M-G variants|lit1|NA|all|record|sign_acc_01	A-main	B	default	M-G variants	lit1	sign_acc_01	record	              17	               8	  0.599546088438	  0.575505247948	  0.614316294927
+trj_levels.tsv	2|A-main|B|default|M-G variants|lit2|NA|all|record|sign_acc_01	A-main	B	default	M-G variants	lit2	sign_acc_01	record	              16	               8	  0.572737632581	  0.541472148811	  0.683413098311
+trj_levels.tsv	2|A-main|B|default|M-G variants|lit3|NA|all|record|sign_acc_01	A-main	B	default	M-G variants	lit3	sign_acc_01	record	               4	               3	NA	NA	NA
+trj_levels.tsv	2|A-main|B|default|M-G variants|r1|NA|all|record|sign_acc_01	A-main	B	default	M-G variants	r1	sign_acc_01	record	              18	              14	  0.640045713075	  0.587059329321	  0.669331555489
+trj_levels.tsv	2|A-main|B|default|M-F|lit1|NA|all|record|sign_acc_01	A-main	B	default	M-F	lit1	sign_acc_01	record	              98	              19	  0.604173900131	  0.516868647358	  0.648907958311
+trj_levels.tsv	2|A-main|B|default|M-F|lit2|NA|all|record|sign_acc_01	A-main	B	default	M-F	lit2	sign_acc_01	record	              99	              20	   0.62851692532	   0.57898326055	  0.639074586588
+trj_levels.tsv	2|A-main|B|default|M-F|lit3|NA|all|record|sign_acc_01	A-main	B	default	M-F	lit3	sign_acc_01	record	              58	              15	  0.566841186736	  0.511667375894	  0.596430110794
+trj_levels.tsv	2|A-main|B|default|M-F|r1|NA|all|record|sign_acc_01	A-main	B	default	M-F	r1	sign_acc_01	record	              76	              59	  0.586248989493	  0.527559055118	  0.635153429603
+trj_levels.tsv	2|A-main|B|default|M-D|lit1|NA|all|record|sign_acc_01	A-main	B	default	M-D	lit1	sign_acc_01	record	              63	               8	  0.685865464267	  0.597084203387	  0.739095994226
+trj_levels.tsv	2|A-main|B|default|M-D|lit2|NA|all|record|sign_acc_01	A-main	B	default	M-D	lit2	sign_acc_01	record	              53	               7	  0.632743134939	  0.616404061415	  0.646469490431
+trj_levels.tsv	2|A-main|B|default|M-D|lit3|NA|all|record|sign_acc_01	A-main	B	default	M-D	lit3	sign_acc_01	record	              22	               8	  0.564690160752	  0.530368378101	  0.600952701614
+trj_levels.tsv	2|A-main|B|default|M-D|r1|NA|all|record|sign_acc_01	A-main	B	default	M-D	r1	sign_acc_01	record	              75	              30	  0.670226066166	  0.635317394464	   0.70676221575
+trj_levels.tsv	2|K|C|default|M-G controls|lit1|NA|all|record|sign_acc_01	K	C	default	M-G controls	lit1	sign_acc_01	record	              21	              16	  0.764286701953	   0.74477328265	  0.783521385463
+trj_levels.tsv	2|K|C|default|M-G controls|lit2|NA|all|record|sign_acc_01	K	C	default	M-G controls	lit2	sign_acc_01	record	              20	              15	  0.655900636567	   0.53023722018	   0.70294280955
+trj_levels.tsv	2|K|C|default|M-G controls|lit3|NA|all|record|sign_acc_01	K	C	default	M-G controls	lit3	sign_acc_01	record	              11	               9	    0.6029315103	  0.251697792869	  0.689638076351
+trj_levels.tsv	2|K|C|default|M-G controls|lit4|NA|all|record|sign_acc_01	K	C	default	M-G controls	lit4	sign_acc_01	record	              13	              11	  0.623843782117	           0.545	  0.661340121141
+trj_levels.tsv	2|K|C|default|M-G controls|r1|NA|all|record|sign_acc_01	K	C	default	M-G controls	r1	sign_acc_01	record	              20	              15	  0.750765094335	  0.686316287879	  0.778881111697
+trj_levels.tsv	2|K|C|default|N-flat|lit1|NA|all|record|sign_acc_01	K	C	default	N-flat	lit1	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K|C|default|N-flat|lit2|NA|all|record|sign_acc_01	K	C	default	N-flat	lit2	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K|C|default|N-flat|lit3|NA|all|record|sign_acc_01	K	C	default	N-flat	lit3	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K|C|default|N-flat|lit4|NA|all|record|sign_acc_01	K	C	default	N-flat	lit4	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K|C|default|N-flat|r1|NA|all|record|sign_acc_01	K	C	default	N-flat	r1	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|K|C|default|M-G global|lit1|NA|all|record|sign_acc_01	K	C	default	M-G global	lit1	sign_acc_01	record	              16	              12	   0.77912668968	  0.763703730291	  0.806716308188
+trj_levels.tsv	2|K|C|default|M-G global|lit2|NA|all|record|sign_acc_01	K	C	default	M-G global	lit2	sign_acc_01	record	              14	              11	  0.720646738657	  0.612791924776	  0.762333965844
+trj_levels.tsv	2|K|C|default|M-G global|lit3|NA|all|record|sign_acc_01	K	C	default	M-G global	lit3	sign_acc_01	record	              16	              12	  0.374208732916	  0.323081868271	  0.456495978557
+trj_levels.tsv	2|K|C|default|M-G global|lit4|NA|all|record|sign_acc_01	K	C	default	M-G global	lit4	sign_acc_01	record	               4	               4	NA	NA	NA
+trj_levels.tsv	2|K|C|default|M-G global|r1|NA|all|record|sign_acc_01	K	C	default	M-G global	r1	sign_acc_01	record	              20	              15	  0.766658792754	  0.737749789324	  0.785714285714
+trj_levels.tsv	2|K|C|default|M-G patchy|lit1|NA|all|record|sign_acc_01	K	C	default	M-G patchy	lit1	sign_acc_01	record	              94	              36	  0.721267546349	  0.707190451275	  0.742592697018
+trj_levels.tsv	2|K|C|default|M-G patchy|lit2|NA|all|record|sign_acc_01	K	C	default	M-G patchy	lit2	sign_acc_01	record	              86	              33	  0.648837678961	  0.615927889854	  0.672926070807
+trj_levels.tsv	2|K|C|default|M-G patchy|lit3|NA|all|record|sign_acc_01	K	C	default	M-G patchy	lit3	sign_acc_01	record	              67	              26	  0.469485357164	  0.384124126293	  0.567062323716
+trj_levels.tsv	2|K|C|default|M-G patchy|lit4|NA|all|record|sign_acc_01	K	C	default	M-G patchy	lit4	sign_acc_01	record	              51	              29	  0.656298600311	  0.639618069068	  0.671031953903
+trj_levels.tsv	2|K|C|default|M-G patchy|r1|NA|all|record|sign_acc_01	K	C	default	M-G patchy	r1	sign_acc_01	record	             120	              45	  0.706981828161	  0.693662447257	  0.726499741837
+trj_levels.tsv	2|K|C|default|M-G variants|lit1|NA|all|record|sign_acc_01	K	C	default	M-G variants	lit1	sign_acc_01	record	              17	               8	  0.707823071302	  0.693254680687	   0.74435066703
+trj_levels.tsv	2|K|C|default|M-G variants|lit2|NA|all|record|sign_acc_01	K	C	default	M-G variants	lit2	sign_acc_01	record	              16	               8	  0.637696334979	  0.588877516794	  0.746306602421
+trj_levels.tsv	2|K|C|default|M-G variants|lit3|NA|all|record|sign_acc_01	K	C	default	M-G variants	lit3	sign_acc_01	record	               7	               6	  0.373658467397	  0.320941614418	  0.581731906692
+trj_levels.tsv	2|K|C|default|M-G variants|lit4|NA|all|record|sign_acc_01	K	C	default	M-G variants	lit4	sign_acc_01	record	               8	               5	NA	NA	NA
+trj_levels.tsv	2|K|C|default|M-G variants|r1|NA|all|record|sign_acc_01	K	C	default	M-G variants	r1	sign_acc_01	record	              20	              15	  0.709832134293	  0.682403433476	  0.732771154405
+trj_levels.tsv	2|K|C|default|M-F|lit1|NA|all|record|sign_acc_01	K	C	default	M-F	lit1	sign_acc_01	record	             108	              19	  0.887204500919	  0.854894917375	  0.898146607672
+trj_levels.tsv	2|K|C|default|M-F|lit2|NA|all|record|sign_acc_01	K	C	default	M-F	lit2	sign_acc_01	record	             100	              20	  0.735774363409	  0.660808499263	  0.775361057495
+trj_levels.tsv	2|K|C|default|M-F|lit3|NA|all|record|sign_acc_01	K	C	default	M-F	lit3	sign_acc_01	record	              82	              17	  0.298348862696	   0.18953628329	  0.511918066563
+trj_levels.tsv	2|K|C|default|M-F|lit4|NA|all|record|sign_acc_01	K	C	default	M-F	lit4	sign_acc_01	record	              47	              17	  0.536285816602	  0.426612832526	  0.595702148926
+trj_levels.tsv	2|K|C|default|M-F|r1|NA|all|record|sign_acc_01	K	C	default	M-F	r1	sign_acc_01	record	             100	              75	  0.844767150726	  0.825916230366	  0.876863741751
+trj_levels.tsv	2|K|C|default|M-D|lit1|NA|all|record|sign_acc_01	K	C	default	M-D	lit1	sign_acc_01	record	              66	               8	  0.718666099661	  0.694625601069	  0.742355139226
+trj_levels.tsv	2|K|C|default|M-D|lit2|NA|all|record|sign_acc_01	K	C	default	M-D	lit2	sign_acc_01	record	              54	               7	  0.564414256418	  0.537731340953	  0.609026316529
+trj_levels.tsv	2|K|C|default|M-D|lit3|NA|all|record|sign_acc_01	K	C	default	M-D	lit3	sign_acc_01	record	              35	               8	  0.546803289323	  0.520464289401	  0.634976954673
+trj_levels.tsv	2|K|C|default|M-D|lit4|NA|all|record|sign_acc_01	K	C	default	M-D	lit4	sign_acc_01	record	              29	               7	  0.649769243135	  0.631295164918	  0.663273971732
+trj_levels.tsv	2|K|C|default|M-D|r1|NA|all|record|sign_acc_01	K	C	default	M-D	r1	sign_acc_01	record	              80	              30	  0.704001505703	  0.661896518279	  0.729431342212
+trj_levels.tsv	2|A-dev|C|default|M-G controls|lit1|NA|all|record|sign_acc_01	A-dev	C	default	M-G controls	lit1	sign_acc_01	record	              20	              16	  0.582885678593	  0.506325869592	  0.601771921854
+trj_levels.tsv	2|A-dev|C|default|M-G controls|lit2|NA|all|record|sign_acc_01	A-dev	C	default	M-G controls	lit2	sign_acc_01	record	              17	              14	  0.543178642402	  0.477005105314	  0.605610421555
+trj_levels.tsv	2|A-dev|C|default|M-G controls|lit3|NA|all|record|sign_acc_01	A-dev	C	default	M-G controls	lit3	sign_acc_01	record	               9	               7	  0.590407470289	  0.496678389996	  0.612716763006
+trj_levels.tsv	2|A-dev|C|default|M-G controls|r1|NA|all|record|sign_acc_01	A-dev	C	default	M-G controls	r1	sign_acc_01	record	              17	              12	  0.645061111183	  0.582879585722	  0.684464915472
+trj_levels.tsv	2|A-dev|C|default|N-flat|lit1|NA|all|record|sign_acc_01	A-dev	C	default	N-flat	lit1	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|A-dev|C|default|N-flat|lit2|NA|all|record|sign_acc_01	A-dev	C	default	N-flat	lit2	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|A-dev|C|default|N-flat|r1|NA|all|record|sign_acc_01	A-dev	C	default	N-flat	r1	sign_acc_01	record	               0	               0	NA	NA	NA
+trj_levels.tsv	2|A-dev|C|default|M-G global|lit1|NA|all|record|sign_acc_01	A-dev	C	default	M-G global	lit1	sign_acc_01	record	              14	              11	  0.400735792474	  0.324189526185	  0.514245014245
+trj_levels.tsv	2|A-dev|C|default|M-G global|lit2|NA|all|record|sign_acc_01	A-dev	C	default	M-G global	lit2	sign_acc_01	record	              14	              11	  0.491585425815	  0.383776091082	  0.535214753391
+trj_levels.tsv	2|A-dev|C|default|M-G global|lit3|NA|all|record|sign_acc_01	A-dev	C	default	M-G global	lit3	sign_acc_01	record	              16	              11	  0.512231282431	  0.474333983106	  0.559878865776
+trj_levels.tsv	2|A-dev|C|default|M-G global|r1|NA|all|record|sign_acc_01	A-dev	C	default	M-G global	r1	sign_acc_01	record	              14	              10	  0.454448518722	  0.395377257335	  0.508888335271
+trj_levels.tsv	2|A-dev|C|default|M-G patchy|lit1|NA|all|record|sign_acc_01	A-dev	C	default	M-G patchy	lit1	sign_acc_01	record	              89	              35	   0.51539118224	  0.489690721649	  0.546557067492
+trj_levels.tsv	2|A-dev|C|default|M-G patchy|lit2|NA|all|record|sign_acc_01	A-dev	C	default	M-G patchy	lit2	sign_acc_01	record	              86	              33	  0.527229333946	  0.509061242383	  0.548661884481
+trj_levels.tsv	2|A-dev|C|default|M-G patchy|lit3|NA|all|record|sign_acc_01	A-dev	C	default	M-G patchy	lit3	sign_acc_01	record	              80	              29	  0.544451009615	  0.517955876334	  0.569946314426
+trj_levels.tsv	2|A-dev|C|default|M-G patchy|r1|NA|all|record|sign_acc_01	A-dev	C	default	M-G patchy	r1	sign_acc_01	record	             111	              44	  0.519356624666	  0.495005299552	  0.560406594727
+trj_levels.tsv	2|A-dev|C|default|M-G variants|lit1|NA|all|record|sign_acc_01	A-dev	C	default	M-G variants	lit1	sign_acc_01	record	              17	               8	  0.456392409225	  0.433767944352	  0.517055655296
+trj_levels.tsv	2|A-dev|C|default|M-G variants|lit2|NA|all|record|sign_acc_01	A-dev	C	default	M-G variants	lit2	sign_acc_01	record	              16	               8	  0.491062945844	  0.451968640805	  0.547954173486
+trj_levels.tsv	2|A-dev|C|default|M-G variants|lit3|NA|all|record|sign_acc_01	A-dev	C	default	M-G variants	lit3	sign_acc_01	record	              12	               7	  0.575272479564	  0.564353508007	  0.613121835496
+trj_levels.tsv	2|A-dev|C|default|M-G variants|r1|NA|all|record|sign_acc_01	A-dev	C	default	M-G variants	r1	sign_acc_01	record	              18	              14	  0.515567771082	  0.468172787041	  0.549418937717
+trj_levels.tsv	2|A-dev|C|default|M-F|lit1|NA|all|record|sign_acc_01	A-dev	C	default	M-F	lit1	sign_acc_01	record	             106	              19	  0.469125062371	  0.415470802505	    0.5055799982
+trj_levels.tsv	2|A-dev|C|default|M-F|lit2|NA|all|record|sign_acc_01	A-dev	C	default	M-F	lit2	sign_acc_01	record	              97	              20	   0.47820437205	     0.416066023	  0.507150371521
+trj_levels.tsv	2|A-dev|C|default|M-F|lit3|NA|all|record|sign_acc_01	A-dev	C	default	M-F	lit3	sign_acc_01	record	              69	              16	  0.518644177512	  0.422365743896	  0.563028524749
+trj_levels.tsv	2|A-dev|C|default|M-F|lit4|NA|all|record|sign_acc_01	A-dev	C	default	M-F	lit4	sign_acc_01	record	               2	               2	NA	NA	NA
+trj_levels.tsv	2|A-dev|C|default|M-F|r1|NA|all|record|sign_acc_01	A-dev	C	default	M-F	r1	sign_acc_01	record	              90	              70	  0.532945455585	  0.467054834149	  0.553549654331
+trj_levels.tsv	2|A-dev|C|default|M-D|lit1|NA|all|record|sign_acc_01	A-dev	C	default	M-D	lit1	sign_acc_01	record	              66	               8	    0.5269290606	  0.489679289058	  0.651733075791
+trj_levels.tsv	2|A-dev|C|default|M-D|lit2|NA|all|record|sign_acc_01	A-dev	C	default	M-D	lit2	sign_acc_01	record	              54	               7	  0.561898286024	  0.543736135236	  0.576230125185
+trj_levels.tsv	2|A-dev|C|default|M-D|lit3|NA|all|record|sign_acc_01	A-dev	C	default	M-D	lit3	sign_acc_01	record	              29	               8	  0.520497582385	  0.479680165804	  0.562684144102
+trj_levels.tsv	2|A-dev|C|default|M-D|r1|NA|all|record|sign_acc_01	A-dev	C	default	M-D	r1	sign_acc_01	record	              75	              30	  0.560907644967	  0.519622630857	  0.588532693666
+trj_levels.tsv	2|A-main|C|default|M-G controls|lit1|NA|all|record|sign_acc_01	A-main	C	default	M-G controls	lit1	sign_acc_01	record	              19	              15	   0.70295954385	  0.585243553009	  0.734431291817
+trj_levels.tsv	2|A-main|C|default|M-G controls|lit2|NA|all|record|sign_acc_01	A-main	C	default	M-G controls	lit2	sign_acc_01	record	              15	              12	  0.576079957273	  0.552096197278	  0.639063293887
+trj_levels.tsv	2|A-main|C|default|M-G controls|lit3|NA|all|record|sign_acc_01	A-main	C	default	M-G controls	lit3	sign_acc_01	record	               4	               3	NA	NA	NA
+trj_levels.tsv	2|A-main|C|default|M-G controls|r1|NA|all|record|sign_acc_01	A-main	C	default	M-G controls	r1	sign_acc_01	record	              16	              12	  0.765230860851	  0.745027899002	   0.79226291282
+trj_levels.tsv	2|A-main|C|default|M-G global|lit1|NA|all|record|sign_acc_01	A-main	C	default	M-G global	lit1	sign_acc_01	record	               8	               7	  0.588807785888	  0.554420570623	  0.608872793119
+trj_levels.tsv	2|A-main|C|default|M-G global|lit2|NA|all|record|sign_acc_01	A-main	C	default	M-G global	lit2	sign_acc_01	record	              14	              11	  0.590309142947	  0.558314855876	  0.612259790805
+trj_levels.tsv	2|A-main|C|default|M-G global|lit3|NA|all|record|sign_acc_01	A-main	C	default	M-G global	lit3	sign_acc_01	record	               8	               6	  0.523785264379	  0.502114718674	  0.553857666132
+trj_levels.tsv	2|A-main|C|default|M-G global|r1|NA|all|record|sign_acc_01	A-main	C	default	M-G global	r1	sign_acc_01	record	              10	               8	  0.627997047009	             0.6	  0.698852784672
+trj_levels.tsv	2|A-main|C|default|M-G patchy|lit1|NA|all|record|sign_acc_01	A-main	C	default	M-G patchy	lit1	sign_acc_01	record	              85	              34	  0.626238895168	  0.594517609251	  0.653739467782
+trj_levels.tsv	2|A-main|C|default|M-G patchy|lit2|NA|all|record|sign_acc_01	A-main	C	default	M-G patchy	lit2	sign_acc_01	record	              83	              33	   0.59510757215	  0.568839377566	  0.609109720922
+trj_levels.tsv	2|A-main|C|default|M-G patchy|lit3|NA|all|record|sign_acc_01	A-main	C	default	M-G patchy	lit3	sign_acc_01	record	              40	              20	  0.529078266167	  0.516773614075	  0.547740770808
+trj_levels.tsv	2|A-main|C|default|M-G patchy|r1|NA|all|record|sign_acc_01	A-main	C	default	M-G patchy	r1	sign_acc_01	record	              99	              42	  0.651792919018	  0.621103061667	  0.676167400067
+trj_levels.tsv	2|A-main|C|default|M-G variants|lit1|NA|all|record|sign_acc_01	A-main	C	default	M-G variants	lit1	sign_acc_01	record	              17	               8	  0.590543968906	  0.537827906688	  0.628556424297
+trj_levels.tsv	2|A-main|C|default|M-G variants|lit2|NA|all|record|sign_acc_01	A-main	C	default	M-G variants	lit2	sign_acc_01	record	              14	               7	  0.552184466019	  0.533511030039	  0.593209682934
+trj_levels.tsv	2|A-main|C|default|M-G variants|lit3|NA|all|record|sign_acc_01	A-main	C	default	M-G variants	lit3	sign_acc_01	record	               3	               3	NA	NA	NA
+trj_levels.tsv	2|A-main|C|default|M-G variants|r1|NA|all|record|sign_acc_01	A-main	C	default	M-G variants	r1	sign_acc_01	record	              17	              14	  0.632979564711	  0.585585585586	  0.673473640342
+trj_levels.tsv	2|A-main|C|default|M-F|lit1|NA|all|record|sign_acc_01	A-main	C	default	M-F	lit1	sign_acc_01	record	              92	              19	  0.594933511035	  0.562414123371	  0.643894775358
+trj_levels.tsv	2|A-main|C|default|M-F|lit2|NA|all|record|sign_acc_01	A-main	C	default	M-F	lit2	sign_acc_01	record	              87	              20	  0.620782213451	  0.536745651585	  0.659944498578
+trj_levels.tsv	2|A-main|C|default|M-F|lit3|NA|all|record|sign_acc_01	A-main	C	default	M-F	lit3	sign_acc_01	record	              35	              10	  0.528606848552	  0.489067192125	  0.573378585141
+trj_levels.tsv	2|A-main|C|default|M-F|r1|NA|all|record|sign_acc_01	A-main	C	default	M-F	r1	sign_acc_01	record	              67	              52	  0.613619601753	  0.595152061665	  0.659475948652
+trj_levels.tsv	2|A-main|C|default|M-D|lit1|NA|all|record|sign_acc_01	A-main	C	default	M-D	lit1	sign_acc_01	record	              62	               8	  0.646511681241	  0.606498613403	  0.703224442524
+trj_levels.tsv	2|A-main|C|default|M-D|lit2|NA|all|record|sign_acc_01	A-main	C	default	M-D	lit2	sign_acc_01	record	              47	               7	  0.602717627919	  0.571606783512	  0.622742021128
+trj_levels.tsv	2|A-main|C|default|M-D|lit3|NA|all|record|sign_acc_01	A-main	C	default	M-D	lit3	sign_acc_01	record	              19	               7	   0.52604754262	  0.515138515554	  0.559857787211
+trj_levels.tsv	2|A-main|C|default|M-D|r1|NA|all|record|sign_acc_01	A-main	C	default	M-D	r1	sign_acc_01	record	              71	              30	  0.650653331089	  0.628079458033	  0.680615685024

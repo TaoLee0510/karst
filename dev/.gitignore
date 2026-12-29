@@ -1,5 +1,5 @@
-# dev/: code and plans are tracked, nothing else.
-# Results, reports, HTML, logs, briefs, hand-offs and prompts stay local.
+# dev/: code and plans are tracked, and the report folder of KARST-next (last block); nothing else.
+# Results, other reports, HTML, logs, briefs, hand-offs and prompts stay local.
 *
 !*/
 !/.gitignore
@@ -48,3 +48,7 @@ __pycache__/
 
 # Copies of alfakR's simulator source (not ours to publish); the patches against it are tracked
 /karst_next_20261205_1433/sideline_alfak_lit4/speed/src/
+
+# The report folder of KARST-next is tracked whole: reports, notes, figures and their tables (Tao, 2026-12-29)
+!/karst_next_20261205_1433/report/**
+.DS_Store

@@ -1,0 +1,2 @@
+figure	expected	in_source	drawn	marked_not_evaluable	missing	reason
+fig2o_rmse_rel_zero_d1	168	168	98	70	0	not evaluable: fewer than 6 base landscapes with a unit value (N 8.4); for N-flat the landscape measures do not exist

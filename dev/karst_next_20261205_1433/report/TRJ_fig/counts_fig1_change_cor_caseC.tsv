@@ -1,0 +1,2 @@
+figure	expected	in_source	drawn	absent_in_source	median_NA_below_6_base	reason
+fig1_change_cor_caseC	840	740	644	100	96	absent: member has no evaluable unit in the cell (e.g. no record at that rate or the reference has no value); NA: fewer than 6 base landscapes

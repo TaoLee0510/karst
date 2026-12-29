@@ -1,0 +1,2 @@
+figure	expected	in_source	drawn	median_NA	missing	reason
+fig3_rmse_rel_zero_d0_d1	770	666	558	108	104	missing or NA: fewer than 6 base landscapes, or the method has no record in the cell; N-flat has no landscape measures

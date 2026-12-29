@@ -1,0 +1,1135 @@
+landscape	missegregation rate	rate given to the methods	method	compared	measure	populations	base landscapes	difference positive is 1 to 4 better	difference low	difference high	label
+Random, one length scale	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	20	15	0.061401333156	0.0307968267454	0.228217585833	better
+Random, one length scale	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	20	15	0.00969938839941	-0.00329139960561	0.0369913066094	unclear
+Random, one length scale	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	20	15	0.211193664499	0.0552930044288	0.254571875362	better
+Random, one length scale	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	17	12	0.103016284121	-0.0491948383573	0.235511699327	unclear
+Random, one length scale	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	17	12	0.165139195359	-0.0642482045993	0.296380088293	unclear
+Random, one length scale	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	17	12	0.817809390248	-1.08736896701	4.78095168351	unclear
+Random, one length scale	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	16	12	0.108235285103	-0.0633159377532	0.23651729576	unclear
+Random, one length scale	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	16	12	0.102048977212	-0.094198561057	0.297619709508	unclear
+Random, one length scale	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	16	12	1.08778527695	-0.342879042671	3.67864315749	unclear
+Random, one length scale	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	20	15	0.0795340628608	0.0169608639046	0.144038211641	better
+Random, one length scale	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	20	15	0.0379583014053	-0.0162306607431	0.084487386839	unclear
+Random, one length scale	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	20	15	0.00453242227067	0	0.0197145789169	unclear
+Random, one length scale	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	17	12	1.55898122461	0.513666407631	3.1370023208	better
+Random, one length scale	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	17	12	1.31351874378	0.597187532016	3.09462793868	better
+Random, one length scale	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	17	12	-0.0312358511915	-0.0760068459527	-0.00709573505695	worse
+Random, one length scale	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	15	11	0.583104205156	0.264780991101	1.90709961932	better
+Random, one length scale	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	15	11	0.30690271067	0.131918991586	1.53093354398	better
+Random, one length scale	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	15	11	0.00546448087432	-0.0390775966184	0.0816326530612	unclear
+Random, one length scale	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	21	16	0.0475845836911	0.00649381733683	0.18478449475	better
+Random, one length scale	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	21	16	0.00497295913416	-1.47260344197e-06	0.0589695880294	unclear
+Random, one length scale	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	21	16	0.218558821543	0.133743181005	0.416472129491	better
+Random, one length scale	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	20	16	-0.00942638273499	-0.0418790898143	0.123882216941	unclear
+Random, one length scale	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	20	16	0.0690834606131	-0.0280170638104	0.213812150431	unclear
+Random, one length scale	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	20	16	0.500116169921	0.0786936682974	2.52489546573	better
+Random, one length scale	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	19	15	0.105766478096	-0.00319151371926	0.191324004985	unclear
+Random, one length scale	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	19	15	0.147379179209	0.0426194037078	0.329932757816	better
+Random, one length scale	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	19	15	1.03393788736	0.209807170558	7.47406903375	better
+Random, one length scale	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	21	16	0.0415202340557	0.0162367517909	0.124549600186	better
+Random, one length scale	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	21	16	0.0257099627194	0.00565119594964	0.0638933907027	better
+Random, one length scale	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	21	16	0.00465150297495	-0.00554016620499	0.0167064439141	unclear
+Random, one length scale	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	15	13	0.11527465562	-0.00188919340572	0.321388432756	unclear
+Random, one length scale	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	15	13	0.117771752309	-0.0244245108705	0.329689857066	unclear
+Random, one length scale	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	15	13	-0.0343137254902	-0.099173553719	0.0272585669782	unclear
+Random, one length scale	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	13	11	0.402256792881	0.142601077622	1.14201094637	better
+Random, one length scale	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	13	11	0.20766592275	0.00590904024591	0.731488018118	better
+Random, one length scale	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	13	11	0.0584077719735	-0.0245775729647	0.194756554307	unclear
+Random, one length scale	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	21	16	0.0374054162048	0.00195128491514	0.192120717134	better
+Random, one length scale	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	21	16	0.00276485118304	-0.00782592752767	0.0448962607114	unclear
+Random, one length scale	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	log score	21	16	0.192757098287	0.119295460481	0.384299836129	better
+Random, one length scale	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	20	16	0.00556306159123	-0.0131095122996	0.15508254655	unclear
+Random, one length scale	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	20	16	0.0875207189594	-0.0146755339066	0.228189440419	unclear
+Random, one length scale	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	20	16	0.715665574863	0.184179638176	2.50462953582	better
+Random, one length scale	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	19	15	0.10550029698	-0.0197999728265	0.24811909409	unclear
+Random, one length scale	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	19	15	0.138373098254	0.0475480462937	0.317537252396	better
+Random, one length scale	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	19	15	1.81289098104	0.135810064428	7.06537147049	better
+Random, one length scale	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	21	16	0.0868791906558	0.00796315672843	0.158253915363	better
+Random, one length scale	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	21	16	0.034601249214	0.00894548505706	0.0972531770854	better
+Random, one length scale	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	21	16	0.00981849876948	0.00273597811218	0.027593639064	better
+Random, one length scale	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	15	13	0.135172474733	-0.067940830593	0.36174076755	unclear
+Random, one length scale	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	15	13	0.123365735295	-0.0239740945976	0.355011035818	unclear
+Random, one length scale	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	15	13	-0.0220588235294	-0.0898785518936	0.0523339011925	unclear
+Random, one length scale	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	13	11	0.359036102361	0.124867570517	1.12106874617	better
+Random, one length scale	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	13	11	0.192860576981	0.00783563216291	0.679567450645	better
+Random, one length scale	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	13	11	0.0517194704991	-0.048275862069	0.149812734082	unclear
+Random, one length scale	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	18	14	0.0462954858477	0.00347948820105	0.163751528519	better
+Random, one length scale	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	18	14	0.0155878166113	0.000290138793185	0.0524402030321	better
+Random, one length scale	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	18	14	0.0662869441681	0.0278034383324	0.340153772559	better
+Random, one length scale	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	16	13	-0.0190873356523	-0.12807739181	0.0596190668207	unclear
+Random, one length scale	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	16	13	0.0718864130546	-0.0339160278896	0.0985590850975	unclear
+Random, one length scale	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	16	13	0.0585702097132	-0.119036549566	0.531112623737	unclear
+Random, one length scale	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	15	12	-0.138633896994	-0.283355207291	0.123592445596	unclear
+Random, one length scale	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	15	12	0.0383356264586	-0.143260076964	0.228377118317	unclear
+Random, one length scale	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	15	12	-0.0108943726519	-0.303082158963	2.17273602092	unclear
+Random, one length scale	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	20	15	0.0226946952281	0.0121503510058	0.0664805673367	better
+Random, one length scale	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	20	15	0.0483434030368	0.0106644493583	0.0722545546115	better
+Random, one length scale	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	20	15	0.00671140939597	0	0.0245810055866	unclear
+Random, one length scale	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	17	14	0.1544476223	-0.0026462345305	190.873117542	unclear
+Random, one length scale	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	17	14	0.0615933140341	-0.0210106523131	206.107833856	unclear
+Random, one length scale	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	17	14	0.00396174863388	-0.120689655172	0.0618954419473	unclear
+Random, one length scale	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	14	11	1.81866808796	0.00078983158326	1376.38947354	better
+Random, one length scale	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	14	11	1.73030663386	-0.0561205944262	1095.64637326	unclear
+Random, one length scale	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	14	11	0.0234010270775	-0.056	0.0705882352941	unclear
+Random, one length scale	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	18	14	0.0777924656262	0.00930393701371	0.205668385855	better
+Random, one length scale	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	18	14	0.0306989529839	0.00677367111311	0.0511133976359	better
+Random, one length scale	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	log score	18	14	0.164937880738	0.0593354936502	0.553070615619	better
+Random, one length scale	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	16	13	0.019885157391	-0.26433501207	0.0983237257415	unclear
+Random, one length scale	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	16	13	0.0445890352413	-0.0142044245347	0.196150053744	unclear
+Random, one length scale	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	16	13	0.175248593787	0.010955154443	0.601705164091	better
+Random, one length scale	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	15	12	-0.0800336199011	-0.288956729044	-0.0118052900904	worse
+Random, one length scale	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	15	12	0.00486655250339	-0.0893389665812	0.292152578882	unclear
+Random, one length scale	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	15	12	0.1051020785	-0.258466167717	2.41694572494	unclear
+Random, one length scale	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	20	15	0.0551152074417	0.0448776520453	0.19210629858	better
+Random, one length scale	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	20	15	0.0922188628196	0.023060995698	0.185137685224	better
+Random, one length scale	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	20	15	0.00614754098361	0	0.0111111111111	unclear
+Random, one length scale	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	17	14	0.198393885784	0.00170520959857	214.177072359	better
+Random, one length scale	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	17	14	0.180051494069	-0.0166734439791	214.057028766	unclear
+Random, one length scale	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	17	14	0.0121489207882	-0.076706382097	0.146341463415	unclear
+Random, one length scale	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	14	11	1.87379838952	-0.024509519511	1303.11467395	unclear
+Random, one length scale	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	14	11	1.73005503802	-0.0539735685252	1059.24940017	unclear
+Random, one length scale	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	14	11	-0.0470588235294	-0.12	0.0747663551402	unclear
+Random, one length scale	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	11	9	0	-0.00665854146567	0.00394490275026	unclear
+Random, one length scale	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	11	9	-0.00187450341094	-0.0243796609053	0.00708469408014	unclear
+Random, one length scale	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	11	9	0	-0.0177514792899	0.0175	unclear
+Random, one length scale	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	8	6	-0.00668101477646	-4.486054399	10.0878611288	unclear
+Random, one length scale	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	7	5	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	8	6	-0.129114025268	-0.204775495694	-0.0643577733742	worse
+Random, one length scale	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	log score	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	11	9	0.00199901094581	0	0.108916365241	unclear
+Random, one length scale	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	11	9	0	-0.0130770408336	0.0824591697458	unclear
+Random, one length scale	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	11	9	0	0	0.0414201183432	unclear
+Random, one length scale	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	8	6	0.0206586785481	-3.70301765517	12.0712403661	unclear
+Random, one length scale	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	7	5	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	8	6	0.00279228967754	-0.0907968765157	0.0870205577918	unclear
+Random, one length scale	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	4	3	NA	NA	NA	not evaluable
+Random, one length scale	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	4	3	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	5	5	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	3	3	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	4	4	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	5	5	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	3	3	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	4	4	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Random, one length scale	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	20	15	0.00222629875101	-6.34021803496e-05	0.0226796490409	unclear
+Random, mixed length scales, same mixture everywhere	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	20	15	0.000700543832317	-0.00139424374016	0.0104730929936	unclear
+Random, mixed length scales, same mixture everywhere	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	20	15	0.00806925353055	-0.00821820501063	0.105962096344	unclear
+Random, mixed length scales, same mixture everywhere	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	13	10	0.128761089261	0.00925037312579	0.322798939873	better
+Random, mixed length scales, same mixture everywhere	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	13	10	0.316661626617	0.13366189185	0.549566411262	better
+Random, mixed length scales, same mixture everywhere	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	13	10	1.78676421753	0.882491773135	3.29352307242	better
+Random, mixed length scales, same mixture everywhere	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	10	8	0.0455885047986	0.00118632933893	0.322499290202	better
+Random, mixed length scales, same mixture everywhere	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	10	8	0.307783378412	0.182034223603	0.793580066862	better
+Random, mixed length scales, same mixture everywhere	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	10	8	1.47223821808	0.661418402567	8.84086768657	better
+Random, mixed length scales, same mixture everywhere	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	19	14	0.0131686915364	-0.00804919621143	0.0441437557209	unclear
+Random, mixed length scales, same mixture everywhere	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	20	15	0.0019428378096	-0.000122028463555	0.0112927854858	unclear
+Random, mixed length scales, same mixture everywhere	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	20	15	0	0	0	unclear
+Random, mixed length scales, same mixture everywhere	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	11	8	0.781324697858	0.237114334244	3.66850125844	better
+Random, mixed length scales, same mixture everywhere	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	12	9	0.389997050313	0.0339065049591	1.05594619228	better
+Random, mixed length scales, same mixture everywhere	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	12	9	0.0209090909091	-0.0291503839298	0.0858845366223	unclear
+Random, mixed length scales, same mixture everywhere	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	1	1	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	1	1	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	1	1	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	16	12	0.0437592118313	0.0163373813599	0.161142080183	better
+Random, mixed length scales, same mixture everywhere	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	16	12	0.00462380761564	6.74244906691e-05	0.0528845048345	better
+Random, mixed length scales, same mixture everywhere	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	16	12	0.102716106497	0.0482503671553	0.311059740782	better
+Random, mixed length scales, same mixture everywhere	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	14	11	0.117606511955	-0.129657334331	0.191342842374	unclear
+Random, mixed length scales, same mixture everywhere	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	14	11	0.035208447969	-0.0250527424365	0.368034164343	unclear
+Random, mixed length scales, same mixture everywhere	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	14	11	0.514138528436	-0.00183106752544	2.37408713904	unclear
+Random, mixed length scales, same mixture everywhere	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	8	7	0.0351149361664	0.00453639154165	0.376272021901	better
+Random, mixed length scales, same mixture everywhere	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	8	7	0.00786406602083	0.000263732520059	0.379016669311	better
+Random, mixed length scales, same mixture everywhere	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	8	7	0.180433950042	0.0157749418928	2.84083033942	better
+Random, mixed length scales, same mixture everywhere	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	16	12	0.00257507861447	0.00113894917076	0.0189638153326	better
+Random, mixed length scales, same mixture everywhere	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	16	12	0.000268441955561	-0.00156849618779	0.00683882897206	unclear
+Random, mixed length scales, same mixture everywhere	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	16	12	0	-0.000312891113892	0.000762492750542	unclear
+Random, mixed length scales, same mixture everywhere	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	11	9	0.110072049018	-0.464492110726	1.23159387313	unclear
+Random, mixed length scales, same mixture everywhere	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	11	9	0.124737749837	0.0424520235328	0.675378751873	better
+Random, mixed length scales, same mixture everywhere	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	11	9	0.0121412803532	-0.105131414268	0.0676218920099	unclear
+Random, mixed length scales, same mixture everywhere	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	3	3	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	3	3	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	3	3	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	16	12	0.0500678735188	0.0108085611947	0.146117539255	better
+Random, mixed length scales, same mixture everywhere	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	16	12	0.00336547564119	2.86198316782e-05	0.0448178889157	better
+Random, mixed length scales, same mixture everywhere	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	log score	16	12	0.0537264783243	-0.00802550509207	0.355849122839	unclear
+Random, mixed length scales, same mixture everywhere	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	14	11	0.0770833804841	0.00398805394501	0.191143245694	better
+Random, mixed length scales, same mixture everywhere	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	14	11	0.0340851085569	-0.0243125728916	0.313517736393	unclear
+Random, mixed length scales, same mixture everywhere	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	14	11	0.539647209273	-0.0476928371098	2.6433832296	unclear
+Random, mixed length scales, same mixture everywhere	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	8	7	0.0181771148641	-0.0744316986438	0.406402410351	unclear
+Random, mixed length scales, same mixture everywhere	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	8	7	0.00821220670956	7.6065646937e-06	0.37408220312	better
+Random, mixed length scales, same mixture everywhere	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	8	7	0.138072870113	-0.00992705198497	2.8648301753	unclear
+Random, mixed length scales, same mixture everywhere	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	16	12	0.00971227761978	0.00546692891681	0.0720461569863	better
+Random, mixed length scales, same mixture everywhere	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	16	12	0.00777116106503	0.00494552750638	0.0394150493783	better
+Random, mixed length scales, same mixture everywhere	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	16	12	0	0	0.000877649500664	unclear
+Random, mixed length scales, same mixture everywhere	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	11	9	0.0882144511045	-0.539724655252	1.15088723892	unclear
+Random, mixed length scales, same mixture everywhere	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	11	9	0.111956356218	0.050122747815	0.669723663135	better
+Random, mixed length scales, same mixture everywhere	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	11	9	0.0562913907285	-0.0450563204005	0.111034645571	unclear
+Random, mixed length scales, same mixture everywhere	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	3	3	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	3	3	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	3	3	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	14	11	0.252108402587	0.0535001364202	0.557617689828	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	14	11	0.0325233905578	0.00117026864536	0.0935920702839	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	14	11	0.21100009843	0.0919730939243	0.381169218973	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	14	11	0.105496267276	-0.0132724039646	0.311745537385	unclear
+Random, mixed length scales, same mixture everywhere	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	14	11	0.121714639015	0.00519714860238	0.32439581292	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	14	11	0.55652272474	0.257021183596	2.11946625047	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	14	11	0.194794266609	0.0388708862226	0.459940772634	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	14	11	0.255722891212	0.0553972847032	0.454898588013	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	14	11	1.34304572625	0.423002541552	2.82898018649	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	14	11	0.013282865084	-0.00953687849146	0.0246434878815	unclear
+Random, mixed length scales, same mixture everywhere	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	14	11	0.0212118749573	-0.00532655216825	0.0643340978934	unclear
+Random, mixed length scales, same mixture everywhere	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	14	11	-0.0054347826087	-0.0105633802817	0.00754716981132	unclear
+Random, mixed length scales, same mixture everywhere	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	14	11	0.157016436047	0.0791199597675	0.814978717854	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	14	11	0.0780083742842	0.0314212501894	0.371260270869	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	14	11	-0.0585585585586	-0.113425925926	0	unclear
+Random, mixed length scales, same mixture everywhere	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	14	11	0.366913946534	0.0986536205559	1.84664312743	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	14	11	0.155995685094	0.0940233656686	1.11444754061	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	14	11	0.0114942528736	-0.0748560460653	0.0522875816993	unclear
+Random, mixed length scales, same mixture everywhere	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	14	11	0.265810725249	0.0254756399767	0.609741154007	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	14	11	0.04178152499	0.00771442159844	0.0868917746153	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	log score	14	11	0.254365703302	0.00242307038252	0.343711159168	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	14	11	0.07786905667	0.020693268391	0.312614521334	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	14	11	0.149266627901	0.0363404415689	0.415800639641	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	14	11	0.794700595423	0.211177035056	2.75158685791	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	14	11	0.1657861193	0.0585469783636	0.223415772972	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	14	11	0.13677784316	0.023698451241	0.380456586318	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	14	11	1.39675998459	0.336589685055	2.78660080241	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	14	11	0.046972566115	0.0259379971514	0.0981454341831	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	14	11	0.0407197771094	0.0146723416377	0.125126691074	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	14	11	0.0032400146505	-0.00139082058414	0.00582847626978	unclear
+Random, mixed length scales, same mixture everywhere	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	14	11	0.237607719371	0.0681136551696	1.06485046144	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	14	11	0.143126917444	0.0640881570222	0.547934473667	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	14	11	0.0155763239875	-0.0599364069952	0.133518776078	unclear
+Random, mixed length scales, same mixture everywhere	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	14	11	0.24854185704	0.0884620713104	1.76507873863	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	14	11	0.132996224458	0.0347708630517	0.932392096968	better
+Random, mixed length scales, same mixture everywhere	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	14	11	0.0344827586207	-0.0457516339869	0.12992803827	unclear
+Random, mixed length scales, same mixture everywhere	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	16	12	0.00750755129961	-1.5948377501e-05	0.0210061505901	unclear
+Random, mixed length scales, same mixture everywhere	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	16	12	0.00174763642509	-0.00101362555223	0.0141978855416	unclear
+Random, mixed length scales, same mixture everywhere	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	16	12	0.0694964942674	0.0280174667367	0.164644801067	better
+Random, mixed length scales, same mixture everywhere	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	15	11	-0.0863092215681	-0.172784943985	0.0357253414089	unclear
+Random, mixed length scales, same mixture everywhere	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	15	11	0.0193107788887	-0.11990669045	0.138859186627	unclear
+Random, mixed length scales, same mixture everywhere	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	15	11	0.0715392146069	-0.177850986046	0.845371166988	unclear
+Random, mixed length scales, same mixture everywhere	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	8	6	-0.0250614752137	-0.149789951677	0.642798704134	unclear
+Random, mixed length scales, same mixture everywhere	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	8	6	0.0300109968671	-0.145205741175	0.462889839879	unclear
+Random, mixed length scales, same mixture everywhere	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	8	6	0.166456191436	-0.331538351374	2.06518665142	unclear
+Random, mixed length scales, same mixture everywhere	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	16	12	-0.00461498731831	-0.0170621733595	1.0939576787e-05	unclear
+Random, mixed length scales, same mixture everywhere	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	16	12	-0.0024229729944	-0.0104395863712	0.00360477577949	unclear
+Random, mixed length scales, same mixture everywhere	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	16	12	0.00645161290323	0.00229421579533	0.0208158116064	better
+Random, mixed length scales, same mixture everywhere	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	15	10	15.1528041267	0.775647908354	831.528834283	better
+Random, mixed length scales, same mixture everywhere	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	15	10	7.54731379245	0.583373057146	728.318717031	better
+Random, mixed length scales, same mixture everywhere	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	15	10	-0.0980912254103	-0.168103310666	-0.0398999280686	worse
+Random, mixed length scales, same mixture everywhere	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	7	6	26.5319259912	0.197902192991	1730.99775611	better
+Random, mixed length scales, same mixture everywhere	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	4	3	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	7	6	-0.0680319333565	-0.135025062657	0.0133001498608	unclear
+Random, mixed length scales, same mixture everywhere	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	16	12	0.00984742745048	0.00188691938037	0.0317168746287	better
+Random, mixed length scales, same mixture everywhere	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	16	12	0.000636727070809	-0.000300103924161	0.0147634161249	unclear
+Random, mixed length scales, same mixture everywhere	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	log score	16	12	0.0671456064068	0.0159901961981	0.117688014176	better
+Random, mixed length scales, same mixture everywhere	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	15	11	0	-0.342983986279	0.11989572041	unclear
+Random, mixed length scales, same mixture everywhere	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	15	11	0.0196271156761	0	0.214677973128	unclear
+Random, mixed length scales, same mixture everywhere	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	15	11	0.094241084054	0	1.44591385674	unclear
+Random, mixed length scales, same mixture everywhere	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	8	6	0.0520938671227	-0.201192237939	0.70150810353	unclear
+Random, mixed length scales, same mixture everywhere	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	8	6	0.136901757908	-0.0125993005004	0.397425079055	unclear
+Random, mixed length scales, same mixture everywhere	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	8	6	0.526593095913	0.152419000665	1.56629424294	better
+Random, mixed length scales, same mixture everywhere	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	16	12	0.02022965663	0.0106111865009	0.0289228643136	better
+Random, mixed length scales, same mixture everywhere	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	16	12	0.034188030842	0.0168632838255	0.0672461385037	better
+Random, mixed length scales, same mixture everywhere	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	16	12	0.0181045496096	0.0109043323577	0.0266018559434	better
+Random, mixed length scales, same mixture everywhere	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	15	10	21.6959311045	0.861704984374	1114.17465308	better
+Random, mixed length scales, same mixture everywhere	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	15	10	12.4013126844	0.687687218588	643.225237095	better
+Random, mixed length scales, same mixture everywhere	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	15	10	0.102919009765	0.0102949143424	0.163310110649	better
+Random, mixed length scales, same mixture everywhere	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	7	6	26.8981904963	0.192615830769	1652.09073468	better
+Random, mixed length scales, same mixture everywhere	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	4	3	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	7	6	-0.019555002764	-0.105538847118	0.107507729534	unclear
+Random, mixed length scales, same mixture everywhere	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	2	2	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	1	1	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	1	1	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	2	2	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	1	1	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	1	1	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales, same mixture everywhere	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	120	45	0.0787581720614	0.0560733456924	0.161074706473	better
+Random, mixed length scales in patches	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	120	45	0.0376480148925	0.011042074161	0.0635867470046	better
+Random, mixed length scales in patches	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	120	45	0.240252814621	0.121057425113	0.300666606873	better
+Random, mixed length scales in patches	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	111	44	0.165381493554	0.0941800859109	0.232180485366	better
+Random, mixed length scales in patches	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	111	44	0.227712832688	0.109626911297	0.272743065654	better
+Random, mixed length scales in patches	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	111	44	1.28055350251	0.66326808219	2.2693997921	better
+Random, mixed length scales in patches	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	98	42	0.122544045287	0.0468908741451	0.225608253626	better
+Random, mixed length scales in patches	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	98	42	0.146513020186	0.0744536719524	0.230509241169	better
+Random, mixed length scales in patches	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	98	42	1.03699079886	0.452540036936	1.79826630368	better
+Random, mixed length scales in patches	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	115	45	0.0368384319281	0.026353592527	0.0840583115918	better
+Random, mixed length scales in patches	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	120	45	0.0142792142636	2.5777554622e-05	0.0268447968004	better
+Random, mixed length scales in patches	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	120	45	0.000613496932515	0	0.00391849529781	unclear
+Random, mixed length scales in patches	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	94	41	0.864855687138	0.22246821285	2.10039556555	better
+Random, mixed length scales in patches	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	99	42	0.478608554817	0.198326162555	1.88126382855	better
+Random, mixed length scales in patches	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	99	42	-0.0250235209106	-0.0533904266471	0.00108678414402	unclear
+Random, mixed length scales in patches	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	64	30	0.754745477739	0.180379944444	2.70356169251	better
+Random, mixed length scales in patches	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	66	31	0.568944448334	0.150162909321	1.94886770961	better
+Random, mixed length scales in patches	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	66	31	0.00181993557521	-0.0312907431552	0.0387307663155	unclear
+Random, mixed length scales in patches	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	94	36	0.109228146286	0.0563828875951	0.142787958135	better
+Random, mixed length scales in patches	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	94	36	0.0198104863363	0.00969865266145	0.0367233471129	better
+Random, mixed length scales in patches	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	94	36	0.267443637077	0.212618539478	0.444579627471	better
+Random, mixed length scales in patches	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	89	35	0.0951707513085	0.0557421017943	0.181022447753	better
+Random, mixed length scales in patches	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	89	35	0.112932225638	0.0560756520559	0.222090509886	better
+Random, mixed length scales in patches	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	89	35	0.995760222578	0.297097945758	2.5618679581	better
+Random, mixed length scales in patches	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	85	34	0.0688362730208	0.0403800070791	0.20354964194	better
+Random, mixed length scales in patches	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	85	34	0.135049523495	0.074088799116	0.185180374769	better
+Random, mixed length scales in patches	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	85	34	1.19951602525	0.791771700706	2.08706178417	better
+Random, mixed length scales in patches	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	92	36	0.0281769591779	0.010765589071	0.0850594007203	better
+Random, mixed length scales in patches	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	94	36	0.00199585534383	-0.0203912167639	0.0142228085552	unclear
+Random, mixed length scales in patches	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	94	36	0.000237807253861	-0.00194982888373	0.0031673380104	unclear
+Random, mixed length scales in patches	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	76	32	0.781064005727	0.553528832565	1.97891556372	better
+Random, mixed length scales in patches	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	78	32	0.565781372627	0.24402348278	1.09835520357	better
+Random, mixed length scales in patches	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	78	32	-0.0618142308646	-0.0789607623619	-0.0316787904186	worse
+Random, mixed length scales in patches	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	63	27	2.09024648893	0.652812046269	7.38994048432	better
+Random, mixed length scales in patches	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	63	27	1.05235562582	0.244380321494	7.28032834488	better
+Random, mixed length scales in patches	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	63	27	-0.00588921861382	-0.0319218241042	0.0551541051541	unclear
+Random, mixed length scales in patches	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	94	36	0.131295787337	0.0686251580475	0.31927967442	better
+Random, mixed length scales in patches	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	94	36	0.0187825259852	0.0103840196337	0.0526638044479	better
+Random, mixed length scales in patches	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	log score	94	36	0.330705934431	0.247160408103	0.489433628792	better
+Random, mixed length scales in patches	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	89	35	0.113838710947	0.0283545249988	0.167966393042	better
+Random, mixed length scales in patches	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	89	35	0.114863177474	0.066367196886	0.235271667016	better
+Random, mixed length scales in patches	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	89	35	1.27705493357	0.317823466518	2.4585378962	better
+Random, mixed length scales in patches	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	85	34	0.103468667906	0.0460904282457	0.180376553941	better
+Random, mixed length scales in patches	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	85	34	0.150827704184	0.080793434682	0.205248784107	better
+Random, mixed length scales in patches	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	85	34	1.2296829287	0.7892119344	1.99791739998	better
+Random, mixed length scales in patches	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	92	36	0.0560935516929	0.0230317960192	0.0799064432386	better
+Random, mixed length scales in patches	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	94	36	0.0135622634171	-0.0018457575139	0.030948372702	unclear
+Random, mixed length scales in patches	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	94	36	0.00151955898208	0	0.00590802633363	unclear
+Random, mixed length scales in patches	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	76	32	0.810415654187	0.454673933	1.80509069439	better
+Random, mixed length scales in patches	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	78	32	0.587225977594	0.210676163908	1.11613447637	better
+Random, mixed length scales in patches	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	78	32	-0.0282208588957	-0.0585156980873	-0.0081728489659	worse
+Random, mixed length scales in patches	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	63	27	2.067826378	0.639592873969	7.29538122267	better
+Random, mixed length scales in patches	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	63	27	0.999150642785	0.227347194774	7.1700379924	better
+Random, mixed length scales in patches	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	63	27	-0.0232951968666	-0.0446924164531	0.0115811852358	unclear
+Random, mixed length scales in patches	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	85	33	0.0817110808874	0.0441864634506	0.153232107038	better
+Random, mixed length scales in patches	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	85	33	0.0176329615143	0.0055964666679	0.0455739718016	better
+Random, mixed length scales in patches	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	85	33	0.155949335234	0.0911959236348	0.254084549193	better
+Random, mixed length scales in patches	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	85	33	0.113849906495	-0.013900226486	0.170648456182	unclear
+Random, mixed length scales in patches	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	85	33	0.0619533405868	0.0114707024738	0.123694859719	better
+Random, mixed length scales in patches	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	85	33	0.464547082502	0.0675546911173	0.670755581234	better
+Random, mixed length scales in patches	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	83	33	0.0487216702942	-0.031592214661	0.12598791077	unclear
+Random, mixed length scales in patches	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	83	33	0.0680243781114	0.00133777409412	0.129536559071	better
+Random, mixed length scales in patches	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	83	33	0.384869944483	0.176717943317	0.807021861801	better
+Random, mixed length scales in patches	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	86	33	0.0141126385973	0.00263038735389	0.0274284641996	better
+Random, mixed length scales in patches	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	86	33	0.0181575348934	0.00327678783758	0.0270689180177	better
+Random, mixed length scales in patches	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	86	33	-0.00617419042832	-0.011433597529	0.00259170653907	unclear
+Random, mixed length scales in patches	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	84	33	1.37179946561	0.513468654034	54.7823389497	better
+Random, mixed length scales in patches	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	84	33	1.0425433225	0.448012606523	36.0864749115	better
+Random, mixed length scales in patches	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	84	33	-0.0355600999773	-0.0665149401099	-0.0195378151261	worse
+Random, mixed length scales in patches	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	80	33	30.5046427394	0.86351807696	730.158385852	better
+Random, mixed length scales in patches	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	77	33	5.22778713576	0.383088877526	66.6904276235	better
+Random, mixed length scales in patches	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	80	33	0.0201308778162	-0.0150596178906	0.0499770098681	unclear
+Random, mixed length scales in patches	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	85	33	0.112654147051	0.0752898785872	0.314521480732	better
+Random, mixed length scales in patches	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	85	33	0.035218775437	0.0118135717977	0.0552734149391	better
+Random, mixed length scales in patches	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	log score	85	33	0.234709043584	0.152056043324	0.353015015851	better
+Random, mixed length scales in patches	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	85	33	0.089715150694	-0.0170947316029	0.131868504119	unclear
+Random, mixed length scales in patches	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	85	33	0.0917335066555	0.0595675493192	0.169686369878	better
+Random, mixed length scales in patches	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	85	33	0.574615436219	0.177435792988	0.94927131102	better
+Random, mixed length scales in patches	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	83	33	0.0450590149574	-0.0280861229728	0.146437240074	unclear
+Random, mixed length scales in patches	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	83	33	0.0495951133313	-0.00161396181582	0.136341562026	unclear
+Random, mixed length scales in patches	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	83	33	0.347416097762	0.0872731584064	0.677043940731	better
+Random, mixed length scales in patches	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	86	33	0.0587649293127	0.0380426603945	0.0925310142695	better
+Random, mixed length scales in patches	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	86	33	0.0409551986072	0.0169978630465	0.0665005415953	better
+Random, mixed length scales in patches	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	86	33	0.00662251655629	0.0015526774218	0.00794968008852	better
+Random, mixed length scales in patches	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	84	33	1.46989600025	0.580452326395	65.149847988	better
+Random, mixed length scales in patches	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	84	33	1.15995912419	0.497584098569	35.9226097166	better
+Random, mixed length scales in patches	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	84	33	-0.0014145325623	-0.0152761457109	0.0285061952574	unclear
+Random, mixed length scales in patches	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	80	33	29.8989389622	0.823496907187	706.611952196	better
+Random, mixed length scales in patches	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	77	33	4.69249823441	0.188239752091	65.766895564	better
+Random, mixed length scales in patches	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	80	33	-0.0200335372278	-0.06322681176	0.0257305194805	unclear
+Random, mixed length scales in patches	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	46	19	0.0176360533168	0.00399352305775	0.0484248949844	better
+Random, mixed length scales in patches	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	46	19	0.00335832058847	7.90225000666e-06	0.00780710698969	better
+Random, mixed length scales in patches	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	46	19	0.104040829326	0.0545630034225	0.147308570579	better
+Random, mixed length scales in patches	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	46	19	0.0120323255701	-0.158593358283	0.134866653092	unclear
+Random, mixed length scales in patches	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	46	19	0	-0.167239370252	0.0247206934185	unclear
+Random, mixed length scales in patches	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	46	19	0.00740160732338	-0.17185753972	0.391847386505	unclear
+Random, mixed length scales in patches	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	37	18	0.0471904909417	-0.0402338843613	0.220628446476	unclear
+Random, mixed length scales in patches	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	37	18	-0.000132842569192	-0.192131106086	0.0626652491239	unclear
+Random, mixed length scales in patches	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	37	18	0.0483664289109	-0.24661400802	0.995613939584	unclear
+Random, mixed length scales in patches	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	64	25	-0.00895492046777	-0.0158204768587	-3.22284790556e-05	worse
+Random, mixed length scales in patches	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	64	25	-0.000549298321367	-0.00693467797223	0.00448900748226	unclear
+Random, mixed length scales in patches	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	64	25	0	-0.000498575498576	0.00807268583006	unclear
+Random, mixed length scales in patches	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	79	29	-1.27691768428e-05	-0.315759365572	0.987178338147	unclear
+Random, mixed length scales in patches	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	76	29	-1.23325954278e-05	-1.36406506763	0.38301121726	unclear
+Random, mixed length scales in patches	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	79	29	-0.0404025880661	-0.093312409464	-0.0227589999469	worse
+Random, mixed length scales in patches	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	29	17	0.485018943752	0.000663970589376	541.644586216	better
+Random, mixed length scales in patches	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	18	11	0.628970610938	0.0369584023498	230.391530032	better
+Random, mixed length scales in patches	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	28	16	0	-0.0119047619048	0.0387351083967	unclear
+Random, mixed length scales in patches	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	46	19	0.0143341196309	0.00611590055424	0.0509359233608	better
+Random, mixed length scales in patches	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	46	19	0.00484382603242	0.00187148597297	0.0142390548875	better
+Random, mixed length scales in patches	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	log score	46	19	0.0448545884756	0.0166942623017	0.134639177762	better
+Random, mixed length scales in patches	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	46	19	0.0036631758787	-0.0930729549975	0.0453134574642	unclear
+Random, mixed length scales in patches	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	46	19	0	-0.0645008667246	0.170321041654	unclear
+Random, mixed length scales in patches	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	46	19	0.0465503542859	-0.102510311093	0.770798083422	unclear
+Random, mixed length scales in patches	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	37	18	-0.0276898800078	-0.100700045632	0.0415734951613	unclear
+Random, mixed length scales in patches	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	37	18	-0.0102577443005	-0.0872306556201	0.0862956713337	unclear
+Random, mixed length scales in patches	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	37	18	0.0269371742121	-0.294856801576	0.790139336386	unclear
+Random, mixed length scales in patches	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	64	25	0.0135974177143	0	0.0565482803989	unclear
+Random, mixed length scales in patches	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	64	25	0.0191553096402	-0.00182995708927	0.0742899513519	unclear
+Random, mixed length scales in patches	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	64	25	0.00509710717323	0.000454492141684	0.0137614678899	better
+Random, mixed length scales in patches	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	79	29	-2.18871235691e-07	-0.182871820384	1.59200890012	unclear
+Random, mixed length scales in patches	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	76	29	3.95579398837e-06	-1.02375372307	0.804037193744	unclear
+Random, mixed length scales in patches	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	79	29	-0.00535714285714	-0.0273762710719	0.0135686363079	unclear
+Random, mixed length scales in patches	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	29	17	0.514674076921	0.00381338932005	534.593806409	better
+Random, mixed length scales in patches	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	18	11	2.28738065085	0.0350957243446	207.953213141	better
+Random, mixed length scales in patches	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	28	16	0.00884126984127	-0.00871825396825	0.0230578512397	unclear
+Random, mixed length scales in patches	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	31	24	0	0	0	unclear
+Random, mixed length scales in patches	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	26	20	0	0	0	unclear
+Random, mixed length scales in patches	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	29	22	0	0	0	unclear
+Random, mixed length scales in patches	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	31	24	0	0	0	unclear
+Random, mixed length scales in patches	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	26	20	0	0	0	unclear
+Random, mixed length scales in patches	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	29	22	0	0	0	unclear
+Random, mixed length scales in patches	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Random, mixed length scales in patches	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	20	15	0.0305086780195	0.00283371510691	0.130058776209	better
+Three variants of the patchy landscape	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	20	15	0.0141439213609	0.0043410791473	0.0908192177651	better
+Three variants of the patchy landscape	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	20	15	0.268914166276	0.0635172340743	0.693865737704	better
+Three variants of the patchy landscape	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	17	14	-0.0630556572659	-0.238707362118	0.0753936832276	unclear
+Three variants of the patchy landscape	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	17	14	-0.115695415548	-0.390743100818	0.17544157513	unclear
+Three variants of the patchy landscape	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	17	14	-1.43931603584	-3.90855842318	1.41859460187	unclear
+Three variants of the patchy landscape	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	17	14	0.0336696604282	-0.193407343568	0.109754104365	unclear
+Three variants of the patchy landscape	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	17	14	0.042940024756	-0.271030601548	0.193767589719	unclear
+Three variants of the patchy landscape	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	17	14	0.198858678429	-1.52425646488	1.12138931584	unclear
+Three variants of the patchy landscape	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	20	15	0.076212834274	0.0174968990978	0.151892005162	better
+Three variants of the patchy landscape	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	20	15	0.00405572098835	-0.00513864640388	0.0713101988173	unclear
+Three variants of the patchy landscape	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	20	15	0	-0.000848176420695	0.000756807334544	unclear
+Three variants of the patchy landscape	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	11	8	-0.707057228982	-2.08694588178	0.994867073399	unclear
+Three variants of the patchy landscape	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	11	8	-0.121279481812	-1.06402716227	0.396914976214	unclear
+Three variants of the patchy landscape	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	11	8	0.000384984449038	-0.191157347204	0.0246478873239	unclear
+Three variants of the patchy landscape	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	6	4	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	6	4	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	6	4	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	17	8	0.381391341495	0.00512495631963	0.52800980423	better
+Three variants of the patchy landscape	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	17	8	0.026936974227	0.00420770906092	0.114568536323	better
+Three variants of the patchy landscape	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	17	8	0.179410415766	0.0214554981523	0.484937680419	better
+Three variants of the patchy landscape	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	17	8	0.0924051677718	-0.0993476476129	0.359380172583	unclear
+Three variants of the patchy landscape	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	17	8	0.195915635608	0.000144840841007	0.351815984393	better
+Three variants of the patchy landscape	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	17	8	1.20873383987	0.0248315321397	3.57469698923	better
+Three variants of the patchy landscape	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	17	8	0.0955851318331	-0.0971714441517	0.30443477743	unclear
+Three variants of the patchy landscape	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	17	8	0.156799739694	0.000255226518352	0.463974227996	better
+Three variants of the patchy landscape	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	17	8	0.933572081357	0.0332074000565	1.76069246621	better
+Three variants of the patchy landscape	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	17	8	0.0127257958655	-0.00463542650334	0.0473115447832	unclear
+Three variants of the patchy landscape	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	17	8	-0.0027683476149	-0.0651019687532	0.0108647602908	unclear
+Three variants of the patchy landscape	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	17	8	-0.00206087361488	-0.0151296829971	0.0019120458891	unclear
+Three variants of the patchy landscape	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	14	6	0.421782490767	0.181774424146	2.39859132013	better
+Three variants of the patchy landscape	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	14	6	0.451302848206	-0.02110572233	2.73009229728	unclear
+Three variants of the patchy landscape	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	14	6	-0.0430223218715	-0.0729954640278	0.0386279369887	unclear
+Three variants of the patchy landscape	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	12	6	0.267015678656	0.0543211335424	3.37938852397	better
+Three variants of the patchy landscape	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	12	6	0.213709913205	0.0515057904064	2.60286400233	better
+Three variants of the patchy landscape	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	12	6	0.0454621181877	-0.0140920061673	0.0710138655763	unclear
+Three variants of the patchy landscape	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	17	8	0.296766676785	0.00193477720459	0.546091434934	better
+Three variants of the patchy landscape	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	17	8	0.0256381938888	0.00252574716896	0.0950387466513	better
+Three variants of the patchy landscape	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	log score	17	8	0.231624268935	0.0202222879405	0.717672819793	better
+Three variants of the patchy landscape	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	17	8	0.0964318304621	-0.0544655208426	0.333892589262	unclear
+Three variants of the patchy landscape	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	17	8	0.181175384322	0.000164236702111	0.378281042947	better
+Three variants of the patchy landscape	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	17	8	1.18508800629	0.0254033374348	3.99934353138	better
+Three variants of the patchy landscape	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	17	8	0.105331879317	-0.0868574782019	0.210418724015	unclear
+Three variants of the patchy landscape	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	17	8	0.129276746188	0.000278827161777	0.448001867896	better
+Three variants of the patchy landscape	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	17	8	0.924071829873	0.0349928515245	1.82092138238	better
+Three variants of the patchy landscape	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	17	8	0.0559050028003	0.00557860063346	0.113202120106	better
+Three variants of the patchy landscape	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	17	8	0.0179374605111	-0.00122604472741	0.0843492996161	unclear
+Three variants of the patchy landscape	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	17	8	-0.0013162534921	-0.00672240578653	0.00425878725395	unclear
+Three variants of the patchy landscape	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	14	6	0.371030649678	0.15079491775	2.14507174796	better
+Three variants of the patchy landscape	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	14	6	0.457265526519	0.00971903050513	2.49805910784	better
+Three variants of the patchy landscape	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	14	6	-0.0386379257333	-0.0729133950281	0.0546091014905	unclear
+Three variants of the patchy landscape	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	12	6	0.273713448542	0.0239296055753	3.14773801229	better
+Three variants of the patchy landscape	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	12	6	0.212180097895	0.0510871217682	2.39890774796	better
+Three variants of the patchy landscape	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	12	6	0.0250594921648	-0.0185508608591	0.042764814201	unclear
+Three variants of the patchy landscape	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	16	8	0.110641700833	0.0657740378541	0.165338723604	better
+Three variants of the patchy landscape	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	16	8	0.0717820677323	0.0300231563652	0.104690895289	better
+Three variants of the patchy landscape	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	16	8	0.305859562124	0.205729357229	0.58898941926	better
+Three variants of the patchy landscape	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	16	8	0.121757835092	0.0510248285288	0.369598227356	better
+Three variants of the patchy landscape	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	16	8	0.0902909227427	0.0392259278908	0.260206762129	better
+Three variants of the patchy landscape	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	16	8	1.26992853394	0.0939856651223	1.74701536899	better
+Three variants of the patchy landscape	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	14	7	0.127546354631	-0.0884080079666	0.326002393464	unclear
+Three variants of the patchy landscape	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	14	7	0.175297633114	-0.0166745210895	0.330721241485	unclear
+Three variants of the patchy landscape	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	14	7	1.23575581624	0.139800724247	3.30218264844	better
+Three variants of the patchy landscape	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	16	8	0.00990480518628	-0.00908318943863	0.0242056089553	unclear
+Three variants of the patchy landscape	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	16	8	0.0104622072553	-0.0326357481104	0.0301290440065	unclear
+Three variants of the patchy landscape	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	16	8	-0.000680760305352	-0.0181818181818	0.00279917272857	unclear
+Three variants of the patchy landscape	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	16	8	0.436827076999	-0.0567414768807	1.0311632774	unclear
+Three variants of the patchy landscape	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	16	8	0.151266746388	-0.138005181045	0.954397696001	unclear
+Three variants of the patchy landscape	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	16	8	-0.0384921221737	-0.172435003691	0.03740210361	unclear
+Three variants of the patchy landscape	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	13	6	0.644639587864	0.213377178618	6.8611449104	better
+Three variants of the patchy landscape	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	13	6	0.460832944336	0.156369993977	2.26731688319	better
+Three variants of the patchy landscape	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	13	6	-0.0199487635936	-0.0612704229793	0.0679199387715	unclear
+Three variants of the patchy landscape	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	16	8	0.191270398189	0.0289021077839	0.410986104239	better
+Three variants of the patchy landscape	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	16	8	0.0574165050392	0.0432018010196	0.0701789317488	better
+Three variants of the patchy landscape	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	log score	16	8	0.405215225449	0.277267772817	0.789678230723	better
+Three variants of the patchy landscape	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	16	8	0.100033143377	0.0705290568252	0.279002042563	better
+Three variants of the patchy landscape	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	16	8	0.13773600666	-0.0275736476578	0.244299610376	unclear
+Three variants of the patchy landscape	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	16	8	1.33579213996	-0.0997540202593	2.35107897011	unclear
+Three variants of the patchy landscape	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	14	7	0.126567001938	0.0981117348052	0.243964791023	better
+Three variants of the patchy landscape	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	14	7	0.205284115427	0.16220497661	0.288139564621	better
+Three variants of the patchy landscape	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	14	7	1.7508151201	0.165476208446	3.24390677723	better
+Three variants of the patchy landscape	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	16	8	0.0577212505917	0.0226601298822	0.187810265605	better
+Three variants of the patchy landscape	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	16	8	0.113325344374	0.0101946119335	0.214219311944	better
+Three variants of the patchy landscape	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	16	8	0.00886095910897	-0.00138121546961	0.0259686926273	unclear
+Three variants of the patchy landscape	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	16	8	0.574212150585	-0.0481432585441	1.0091953728	unclear
+Three variants of the patchy landscape	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	16	8	0.322909731017	-0.117812349831	0.958407723065	unclear
+Three variants of the patchy landscape	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	16	8	-0.0324157884313	-0.104211239481	0.0845576839626	unclear
+Three variants of the patchy landscape	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	13	6	0.593244654705	0.119620734246	6.76363466289	better
+Three variants of the patchy landscape	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	13	6	0.429463640839	0.0539435861703	2.26316377179	better
+Three variants of the patchy landscape	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	13	6	0.0249958249796	-0.0935969118743	0.0665426474359	unclear
+Three variants of the patchy landscape	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	3	2	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	3	2	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	3	2	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	4	3	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	4	3	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	4	3	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	2	2	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	2	2	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	2	2	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	7	6	-0.00949485754724	-0.038310181926	0.00116019836002	unclear
+Three variants of the patchy landscape	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	7	6	0.00026305174327	-0.0300023374784	0.00436136873399	unclear
+Three variants of the patchy landscape	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	7	6	0	-0.0189487664653	0.0263367356494	unclear
+Three variants of the patchy landscape	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	12	7	-1.52404434423	-2.56466609225	-6.93297506671e-06	worse
+Three variants of the patchy landscape	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	11	7	-1.21865862587	-4.99671112076	-6.76507311426e-06	worse
+Three variants of the patchy landscape	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	12	7	-0.0281492383889	-0.160220994475	0.0881182981667	unclear
+Three variants of the patchy landscape	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	3	3	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	2	2	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	3	3	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	3	2	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	3	2	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	log score	3	2	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	4	3	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	4	3	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	4	3	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	2	2	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	2	2	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	2	2	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	7	6	0.00775808741241	0	0.0408189747509	unclear
+Three variants of the patchy landscape	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	7	6	0.00180489227836	-0.0188928476785	0.0479846322538	unclear
+Three variants of the patchy landscape	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	7	6	0.00165562913907	-0.00847457627119	0.0371941594317	unclear
+Three variants of the patchy landscape	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	12	7	-1.21014413095	-2.15456965155	-1.16911931929e-05	worse
+Three variants of the patchy landscape	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	11	7	-0.989154444804	-4.37754469711	-5.59730102578e-06	worse
+Three variants of the patchy landscape	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	12	7	0.0114989253341	-0.149863685932	0.148700967906	unclear
+Three variants of the patchy landscape	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	3	3	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	2	2	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	3	3	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	3	3	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	1	1	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	2	2	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	3	3	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	1	1	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	2	2	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Three variants of the patchy landscape	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Structured landscapes	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	100	75	0.00747530077725	0.00299913370844	0.0158928671832	better
+Structured landscapes	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	100	75	0.00252660175684	0.000859907551686	0.01962233638	better
+Structured landscapes	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	100	75	0.108564176428	0.0406381149145	0.22443666221	better
+Structured landscapes	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	88	69	0.0576641118344	0.0140700311591	0.124310039328	better
+Structured landscapes	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	88	69	0.0508315958176	0.00917459250218	0.105172412584	better
+Structured landscapes	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	88	69	0.29385971361	0.0660650581248	0.916724966701	better
+Structured landscapes	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	67	52	0.0593371218723	0.0229932326153	0.115007077739	better
+Structured landscapes	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	67	52	0.113048973621	0.020578833219	0.174151796475	better
+Structured landscapes	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	67	52	0.720263773639	0.350329754304	1.12078873976	better
+Structured landscapes	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	98	74	0.0243632938735	0.011205029272	0.0432821408712	better
+Structured landscapes	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	100	75	0.0141465184515	0.00422978270721	0.0301939206665	better
+Structured landscapes	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	100	75	0	0	0.00177304964539	unclear
+Structured landscapes	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	81	65	0.456012586468	0.148193045626	0.772235582604	better
+Structured landscapes	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	83	66	0.283410642905	0.131151850339	0.613339841218	better
+Structured landscapes	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	83	66	-0.0217976092402	-0.0540088922042	-0.00462962962963	worse
+Structured landscapes	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	34	25	0.682620609733	0.24769649527	1.34230713926	better
+Structured landscapes	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	34	25	0.542959534313	0.111638973336	1.06240257598	better
+Structured landscapes	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	34	25	0.011844677403	-0.0487804878049	0.0546528803545	unclear
+Structured landscapes	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	108	19	0.0530567629196	0.0394314280272	0.0775099326464	better
+Structured landscapes	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	108	19	0.0159808366666	0.00281090100004	0.0314527910029	better
+Structured landscapes	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	108	19	0.210325844224	0.124984643429	0.308343929646	better
+Structured landscapes	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	105	19	0.14687147562	0.122705170143	0.245242139716	better
+Structured landscapes	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	105	19	0.201910986592	0.133635691809	0.314284191748	better
+Structured landscapes	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	105	19	2.01599053053	0.6772692732	2.43281772184	better
+Structured landscapes	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	92	19	0.130829278156	0.0891829078252	0.219999287407	better
+Structured landscapes	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	92	19	0.195481170101	0.102815070441	0.294791106847	better
+Structured landscapes	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	92	19	1.80698591541	0.622867975062	2.15253853761	better
+Structured landscapes	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	108	19	0.0368414597088	0.0180010340324	0.0584293463088	better
+Structured landscapes	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	108	19	0.000138763725545	-0.00952337907117	0.0248730670149	unclear
+Structured landscapes	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	108	19	0.000347462797696	-0.00314576232831	0.00377867727743	unclear
+Structured landscapes	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	97	19	0.764298543942	0.175726992746	3.46777795042	better
+Structured landscapes	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	97	19	0.532805388262	0.163755220211	1.67298859953	better
+Structured landscapes	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	97	19	-0.0281048753598	-0.0527038631634	0.00968356679687	unclear
+Structured landscapes	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	60	17	0.811423147465	0.461649643655	614.295289179	better
+Structured landscapes	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	60	17	0.857298208818	0.259488687068	294.528828688	better
+Structured landscapes	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	60	17	0.000779717723459	-0.0676380527559	0.0274310373139	unclear
+Structured landscapes	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	108	19	0.066138342736	0.0441871249081	0.150302196929	better
+Structured landscapes	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	108	19	0.0193796547625	0.00743420080113	0.0365298283067	better
+Structured landscapes	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	log score	108	19	0.259699937111	0.161480581398	0.358685411356	better
+Structured landscapes	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	105	19	0.170435477412	0.119788304161	0.202850209305	better
+Structured landscapes	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	105	19	0.226165440509	0.123059404237	0.311892471511	better
+Structured landscapes	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	105	19	1.81908071109	0.791116617702	2.49705946203	better
+Structured landscapes	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	92	19	0.129038642709	0.0776376314553	0.23635999671	better
+Structured landscapes	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	92	19	0.203092522306	0.0974830306568	0.272557154689	better
+Structured landscapes	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	92	19	1.9009688479	0.638194934108	2.38442045274	better
+Structured landscapes	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	108	19	0.0260690834611	0.00803596222686	0.101530983479	better
+Structured landscapes	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	108	19	0.0183658845406	-0.0180799865543	0.0642058634295	unclear
+Structured landscapes	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	108	19	0.00211363633149	-0.00182816679211	0.00838226765382	unclear
+Structured landscapes	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	97	19	0.717161472645	0.196863757613	3.43215792769	better
+Structured landscapes	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	97	19	0.532271606276	0.183101218453	1.65676617417	better
+Structured landscapes	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	97	19	0.0130457367811	-0.0293472861412	0.0473796056581	unclear
+Structured landscapes	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	60	17	0.810319368652	0.442518721174	612.677303233	better
+Structured landscapes	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	60	17	0.990658563845	0.170593424227	294.374078369	better
+Structured landscapes	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	60	17	-0.0166199059556	-0.106570798156	0.0465244926034	unclear
+Structured landscapes	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	99	20	0.0743159789052	0.0554722379277	0.121689364167	better
+Structured landscapes	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	99	20	0.0248015368402	0.00371412580848	0.0364749646974	better
+Structured landscapes	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	99	20	0.27488197998	0.162932597278	0.310909400606	better
+Structured landscapes	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	97	20	0.104892054625	0.0247625012884	0.148893106908	better
+Structured landscapes	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	97	20	0.111700951443	0.046474648351	0.15203794759	better
+Structured landscapes	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	97	20	0.739084724907	0.247688888763	1.51451384617	better
+Structured landscapes	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	87	20	0.0513097032382	-0.0189669939407	0.157973437275	unclear
+Structured landscapes	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	87	20	0.122941509705	0.0360118181536	0.191289435492	better
+Structured landscapes	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	87	20	0.686545023701	0.379251895656	1.52189877771	better
+Structured landscapes	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	100	20	0.0213358010187	0.000918888392677	0.0366724461682	better
+Structured landscapes	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	100	20	0.0151730614928	0.000781443283242	0.0412989634041	better
+Structured landscapes	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	100	20	0.00159870108775	-0.0101642538986	0.00714661086671	unclear
+Structured landscapes	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	97	20	1.84260230768	0.269375788919	50.2122552327	better
+Structured landscapes	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	97	20	0.506846991777	0.0633156425531	61.0289711533	better
+Structured landscapes	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	97	20	-0.0505486914352	-0.086672536391	0.0107290919827	unclear
+Structured landscapes	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	81	20	6.94207484162	0.0737416610289	95.0085003951	better
+Structured landscapes	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	77	20	0.49364569379	-0.0153151388248	23.8601699631	unclear
+Structured landscapes	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	81	20	-0.0254937105324	-0.0853887329659	0.0510134621362	unclear
+Structured landscapes	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	99	20	0.09205342867	0.0509103849519	0.155595979402	better
+Structured landscapes	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	99	20	0.0231393607506	0.00471956836714	0.0528939050407	better
+Structured landscapes	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	log score	99	20	0.318243727447	0.238586653323	0.373545326066	better
+Structured landscapes	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	97	20	0.0926333135546	-0.0269050920676	0.14562302496	unclear
+Structured landscapes	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	97	20	0.0953592692776	0.0273344548586	0.180969560917	better
+Structured landscapes	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	97	20	0.734905166176	0.279846302389	1.44438260507	better
+Structured landscapes	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	87	20	0.0684651550389	0.00134424612775	0.139872859047	better
+Structured landscapes	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	87	20	0.117492521822	0.0124420840315	0.202718311743	better
+Structured landscapes	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	87	20	0.70552245155	0.333826819923	1.28044669432	better
+Structured landscapes	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	100	20	0.0671590441969	0.057468211894	0.100634877339	better
+Structured landscapes	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	100	20	0.0767888487804	0.051651188934	0.106716861356	better
+Structured landscapes	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	100	20	0.00785098405122	0.00392781836588	0.0114987446958	better
+Structured landscapes	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	97	20	1.91120511794	0.37896356207	54.1845839679	better
+Structured landscapes	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	97	20	0.573546790834	0.100774366965	65.985122333	better
+Structured landscapes	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	97	20	0.0309845242495	-0.0163778626679	0.0804550360353	unclear
+Structured landscapes	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	81	20	6.51921798909	0.158170225752	92.6842467436	better
+Structured landscapes	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	77	20	0.415469301274	-0.0275930098154	21.4016456609	unclear
+Structured landscapes	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	81	20	-0.0651132010612	-0.158111055873	0.0284876837819	unclear
+Structured landscapes	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	56	15	0.0317152916539	0.0156282415793	0.0476366424266	better
+Structured landscapes	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	56	15	0.00730326260833	6.79575682694e-05	0.021847550746	better
+Structured landscapes	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	56	15	0.351775793639	0.0869272093853	0.492812312409	better
+Structured landscapes	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	55	14	0.0402151994247	-0.0172300036541	0.0793716499282	unclear
+Structured landscapes	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	55	14	0.0636723016959	0	0.152796138097	unclear
+Structured landscapes	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	55	14	0.548009893201	-0.000299231226639	1.1935625024	unclear
+Structured landscapes	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	34	10	0.0617532937479	-0.254235960242	0.138176418511	unclear
+Structured landscapes	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	34	10	0.0526956877413	-0.0391524180962	0.213050785012	unclear
+Structured landscapes	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	34	10	0.297872035093	-0.48674717918	1.0573206657	unclear
+Structured landscapes	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	81	17	-0.00058918650957	-0.0068508146941	0.00292754216743	unclear
+Structured landscapes	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	79	17	-0.0012808172467	-0.00518319500863	0.001316485296	unclear
+Structured landscapes	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	81	17	0.00119104055663	-0.00231491381891	0.0047619047619	unclear
+Structured landscapes	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	57	15	1.89517713849	0.82502930349	15.0030244277	better
+Structured landscapes	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	54	15	1.32690939883	0.00884184793724	71.5021841977	better
+Structured landscapes	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	57	15	-0.101828866626	-0.152707846041	-0.0185608100743	worse
+Structured landscapes	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	26	10	4.64832396667	0.0789767418151	135.606748235	better
+Structured landscapes	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	15	8	0.017997539621	0.00945137985574	15.2987210125	better
+Structured landscapes	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	26	10	0.0488273084249	-0.00264439277219	0.160220994475	unclear
+Structured landscapes	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	56	15	0.0186919310206	0.00923753819165	0.141718808059	better
+Structured landscapes	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	56	15	0.00629946351632	0.000365730678476	0.0641142035015	better
+Structured landscapes	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	log score	56	15	0.328256132416	0.109462103435	0.843098654298	better
+Structured landscapes	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	55	14	0.114182739976	0.044443720799	0.215990932205	better
+Structured landscapes	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	55	14	0.137168355811	0.0265200002526	0.225254330664	better
+Structured landscapes	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	55	14	0.758173130722	0.0893387350126	1.54753985337	better
+Structured landscapes	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	34	10	0.0615790841361	0.0346966720217	0.23256349261	better
+Structured landscapes	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	34	10	0.111548071804	-0.00848511523697	0.219303556908	unclear
+Structured landscapes	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	34	10	0.39034559082	-0.0634232402947	1.44106438393	unclear
+Structured landscapes	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	81	17	0.016267997411	0.00219181120815	0.0330641709067	better
+Structured landscapes	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	79	17	0.0403658255844	0.0157271044185	0.068340166419	better
+Structured landscapes	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	81	17	0.00292592100013	-0.000326849532274	0.0123966942149	unclear
+Structured landscapes	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	57	15	2.09009124647	0.0343002485947	21.2132195367	better
+Structured landscapes	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	54	15	1.55331847762	0.95992000218	14.6804600749	better
+Structured landscapes	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	57	15	0.0664184306963	0.0294864657069	0.182625332187	better
+Structured landscapes	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	26	10	4.55914804576	-0.010602785294	134.295570744	unclear
+Structured landscapes	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	15	8	-0.00480965675912	-0.0464326510944	12.0023804096	unclear
+Structured landscapes	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	26	10	0.0194193582586	-0.120689655172	0.0513490482726	unclear
+Structured landscapes	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	2	2	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	2	2	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	2	2	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	2	2	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	2	2	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	2	2	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	30	14	0	0	0.000232120249008	unclear
+Structured landscapes	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	26	13	0	-0.000429974065524	0	unclear
+Structured landscapes	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	29	14	0	0	0	unclear
+Structured landscapes	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	1	1	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	1	1	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	1	1	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	2	2	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	2	2	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	log score	2	2	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	2	2	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	2	2	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	2	2	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	30	14	0	-0.000173840644617	5.55813483822e-05	unclear
+Structured landscapes	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	26	13	0	0	0.000129273659958	unclear
+Structured landscapes	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	29	14	0	0	0	unclear
+Structured landscapes	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	1	1	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	1	1	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	1	1	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Structured landscapes	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	80	30	0.106449376199	0.0580466589075	0.302049446379	better
+Landscapes with drivers	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	80	30	0.0274501291865	0.0200654074305	0.0495883419954	better
+Landscapes with drivers	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	80	30	0.349557805491	0.197256562557	0.487852628105	better
+Landscapes with drivers	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	75	30	0.108680703328	0.0625777904189	0.174274990372	better
+Landscapes with drivers	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	75	30	0.0417624088525	-0.0483620491693	0.0960039123415	unclear
+Landscapes with drivers	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	75	30	0.426578938928	-0.492133570616	0.670341302857	unclear
+Landscapes with drivers	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	71	30	0.119275327831	0.0187844748741	0.221495350589	better
+Landscapes with drivers	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	71	30	0.0986177569965	0.0604632737851	0.191757000754	better
+Landscapes with drivers	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	71	30	0.985368751344	0.154062200288	1.89743160022	better
+Landscapes with drivers	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	75	30	0.137646179124	0.0755372382105	0.152199904457	better
+Landscapes with drivers	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	80	30	0.0486508863346	0.0348931308424	0.0744936096313	better
+Landscapes with drivers	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	80	30	0.00679718764471	0.000459558823529	0.0122277992274	better
+Landscapes with drivers	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	58	27	0.715815665795	0.0991273340353	34.4268267873	better
+Landscapes with drivers	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	62	28	0.224988986431	0.0687806749207	28.7190377855	better
+Landscapes with drivers	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	62	28	-0.0141028398532	-0.0329411541899	0.0337692303446	unclear
+Landscapes with drivers	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	50	26	2.10875597116	0.197050893496	601.000497152	better
+Landscapes with drivers	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	50	26	1.67446032028	0.169533919655	306.109579701	better
+Landscapes with drivers	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	50	26	0.0253951381832	0.00693694958776	0.0423485505614	better
+Landscapes with drivers	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	66	8	0.149566414207	0.0558873408014	0.538553099811	better
+Landscapes with drivers	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	66	8	0.0229894620231	0.00426313429323	0.0786284482766	better
+Landscapes with drivers	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	66	8	0.217902658735	0.101904707752	0.446985521016	better
+Landscapes with drivers	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	66	8	0.102537681228	0.0599380466754	0.141903666477	better
+Landscapes with drivers	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	66	8	-0.00430836745585	-0.105094759632	0.0910701683021	unclear
+Landscapes with drivers	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	66	8	0.0427967699287	-0.697758844972	0.606864042017	unclear
+Landscapes with drivers	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	62	8	0.0747182439176	0.0190384602568	0.116930557203	better
+Landscapes with drivers	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	62	8	0.128315270466	-0.00339280224115	0.2339421342	unclear
+Landscapes with drivers	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	62	8	1.14875087998	-0.809710189552	2.00942285847	unclear
+Landscapes with drivers	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	65	8	0.0726705382012	0.0635725547567	0.0907277914116	better
+Landscapes with drivers	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	66	8	0.0116976927417	-0.0147608515406	0.0456818753867	unclear
+Landscapes with drivers	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	66	8	0.00201118512194	-0.00202505753411	0.0120184103352	unclear
+Landscapes with drivers	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	61	8	48.641786648	-0.608435594596	440.296445308	unclear
+Landscapes with drivers	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	62	8	41.2697184343	-0.126117996075	342.590091002	unclear
+Landscapes with drivers	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	62	8	-0.0828569081794	-0.0900776766604	-0.0624142476069	worse
+Landscapes with drivers	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	56	8	150.524016082	0.269950336704	836.268913713	better
+Landscapes with drivers	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	56	8	179.412307568	0.415729005848	595.474428661	better
+Landscapes with drivers	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	56	8	0.00932262059045	-0.0208387666898	0.0216503161359	unclear
+Landscapes with drivers	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	66	8	0.19083768263	0.092829242251	0.404503145558	better
+Landscapes with drivers	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	66	8	0.0220243191703	0.0141905296104	0.062007307245	better
+Landscapes with drivers	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	log score	66	8	0.23672238498	0.112414396298	0.450430469823	better
+Landscapes with drivers	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	66	8	0.122183237916	0.0701439920591	0.141137446149	better
+Landscapes with drivers	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	66	8	0.00846206781118	-0.0714071559337	0.100397305824	unclear
+Landscapes with drivers	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	66	8	-0.15898858267	-0.878560463969	0.720386395249	unclear
+Landscapes with drivers	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	62	8	0.0883058274607	0.0102838878503	0.162226376116	better
+Landscapes with drivers	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	62	8	0.149129085535	0.0873401006779	0.218282905332	better
+Landscapes with drivers	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	62	8	1.33153037104	-0.845192131207	1.80139726258	unclear
+Landscapes with drivers	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	65	8	0.0865712868277	0.0368240148164	0.110075920015	better
+Landscapes with drivers	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	66	8	0.0428419338625	-0.0200802696702	0.0750323930529	unclear
+Landscapes with drivers	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	66	8	0.00726527076213	-0.000344715207564	0.0178922189742	unclear
+Landscapes with drivers	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	61	8	49.816053041	-0.572505486405	433.340140227	unclear
+Landscapes with drivers	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	62	8	42.496962717	-0.11702651327	263.399049316	unclear
+Landscapes with drivers	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	62	8	-0.0760622396402	-0.0867611649517	-0.0565013426645	worse
+Landscapes with drivers	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	56	8	152.080814474	0.238192314779	806.040461601	better
+Landscapes with drivers	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	56	8	180.388527411	0.387074752861	587.588397687	better
+Landscapes with drivers	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	56	8	-0.0147286221651	-0.0193514085349	-0.00249562748269	worse
+Landscapes with drivers	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	54	7	0.0824381399312	0.0473761767336	0.132261971655	better
+Landscapes with drivers	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	54	7	0.0378952808046	0.00810688440225	0.0960400440362	better
+Landscapes with drivers	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	54	7	0.186314362402	0.151509166352	0.43770777689	better
+Landscapes with drivers	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	54	7	0.0981600568645	0.0133681909292	0.171286197153	better
+Landscapes with drivers	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	54	7	0.0210200789761	-0.049569674066	0.148116394175	unclear
+Landscapes with drivers	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	54	7	0.292235631342	-0.661778036337	1.6519762913	unclear
+Landscapes with drivers	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	47	7	0.107501303596	0.0351164191863	0.163547059336	better
+Landscapes with drivers	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	47	7	0.0175956820865	-0.0828667865198	0.246922086604	unclear
+Landscapes with drivers	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	47	7	0.345055511031	-0.867811370942	2.30934146779	unclear
+Landscapes with drivers	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	54	7	0.00172355948092	-0.0031410900896	0.0479239918092	unclear
+Landscapes with drivers	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	54	7	0.0265654384116	0.00714502583008	0.0538898877021	better
+Landscapes with drivers	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	54	7	0.00161201273313	-0.00160436336805	0.00611279852516	unclear
+Landscapes with drivers	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	52	7	292.072982916	217.620831867	470.347233152	better
+Landscapes with drivers	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	52	7	221.557679334	155.395407085	671.100168175	better
+Landscapes with drivers	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	52	7	0.02780757636	-0.029429768997	0.0355653245757	unclear
+Landscapes with drivers	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	43	7	477.366673586	398.802759973	1342.00779263	better
+Landscapes with drivers	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	35	7	213.668970406	16.5790389763	755.267313679	better
+Landscapes with drivers	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	43	7	0.0266873868593	-0.0351522672429	0.0322252532826	unclear
+Landscapes with drivers	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	54	7	0.080686085443	0.0343469350713	0.160717968269	better
+Landscapes with drivers	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	54	7	0.0586231058741	0.0189326086988	0.107256959906	better
+Landscapes with drivers	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	log score	54	7	0.217408285141	0.174020251525	0.562144562331	better
+Landscapes with drivers	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	54	7	0.00530015037644	-0.129478481736	0.0598949393726	unclear
+Landscapes with drivers	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	54	7	0.0909766087614	0.0261893413584	0.238521156766	better
+Landscapes with drivers	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	54	7	0.538250237866	0.137759660085	1.43163884977	better
+Landscapes with drivers	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	47	7	-0.0517904510424	-0.122280502986	0.0676264707138	unclear
+Landscapes with drivers	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	47	7	0.0852759693464	0.0533452711759	0.258055388144	better
+Landscapes with drivers	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	47	7	0.532275906664	-0.159948430063	2.36083499403	unclear
+Landscapes with drivers	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	54	7	0.0935408425532	0.000828122462098	0.157980981279	better
+Landscapes with drivers	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	54	7	0.131062036379	0.00704762187162	0.163225176985	better
+Landscapes with drivers	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	54	7	0.00427045671903	-0.00108358530561	0.0116400198245	unclear
+Landscapes with drivers	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	52	7	275.869881887	223.818502565	469.804222023	better
+Landscapes with drivers	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	52	7	221.614157878	160.023734495	667.441118855	better
+Landscapes with drivers	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	52	7	0.0427530891584	0.00116415689328	0.0782385055774	better
+Landscapes with drivers	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	43	7	470.908778483	393.874442748	1324.96838259	better
+Landscapes with drivers	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	35	7	214.446443769	15.00290442	728.054742531	better
+Landscapes with drivers	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	43	7	-0.012745551208	-0.0524824447938	0.0320154543445	unclear
+Landscapes with drivers	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	22	8	0.120201524777	0.027719388433	0.244243089581	better
+Landscapes with drivers	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	22	8	0.0108315984822	0.000139558281493	0.0984130426881	better
+Landscapes with drivers	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	22	8	0.363142222857	0.134861811338	0.450458187078	better
+Landscapes with drivers	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	22	8	-0.000681234709761	-0.230567267477	0.177347980926	unclear
+Landscapes with drivers	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	22	8	-0.00675272539036	-0.105209764781	0.251440860736	unclear
+Landscapes with drivers	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	22	8	0.502897279912	-0.451541567194	2.33153827726	unclear
+Landscapes with drivers	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	19	7	-0.205194715219	-0.291120004177	0.101733243137	unclear
+Landscapes with drivers	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	19	7	0.101735973488	-0.236730665455	0.187249843885	unclear
+Landscapes with drivers	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	19	7	0.556594206734	-0.790911089093	2.01845750389	unclear
+Landscapes with drivers	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	34	8	-0.0224796099484	-0.0334328297413	-0.00419624981648	worse
+Landscapes with drivers	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	33	8	-0.0074207554293	-0.0100554168405	0.000240127459222	unclear
+Landscapes with drivers	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	34	8	-0.01002678319	-0.0166820303716	-0.00369381994979	worse
+Landscapes with drivers	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	27	8	-0.321656987524	-0.90303647639	276.091554929	unclear
+Landscapes with drivers	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	27	8	4.69145524541	-0.702662978638	280.552719349	unclear
+Landscapes with drivers	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	27	8	-0.0145244929698	-0.0834547193003	0.0792912513843	unclear
+Landscapes with drivers	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	15	6	164.032643796	0.161775360334	2271.32629725	better
+Landscapes with drivers	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	14	6	0.954874758924	-3.04168427201	303.945290985	unclear
+Landscapes with drivers	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	15	6	0.00647253263532	-0.0428762368453	0.101280213228	unclear
+Landscapes with drivers	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	22	8	0.244727243253	0.0196892795568	0.437503833537	better
+Landscapes with drivers	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	22	8	0.0679166815392	-1.1131196257e-05	0.154694664209	unclear
+Landscapes with drivers	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	log score	22	8	0.561343887562	0.143256292562	0.877035006684	better
+Landscapes with drivers	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	22	8	0.00556893183507	-0.197017210752	0.0700330246007	unclear
+Landscapes with drivers	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	22	8	0.047069766602	-0.143270469042	0.241326323574	unclear
+Landscapes with drivers	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	22	8	1.30961341708	-0.348471678138	2.47915682661	unclear
+Landscapes with drivers	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	19	7	0.029425623088	-0.112360024102	0.107445351248	unclear
+Landscapes with drivers	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	19	7	0.0773983083325	-0.133459350441	0.177291235291	unclear
+Landscapes with drivers	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	19	7	0.947906150341	0.512991558888	1.06940218567	better
+Landscapes with drivers	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	34	8	0.00985466832953	-0.0454612870513	0.101515654613	unclear
+Landscapes with drivers	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	33	8	0.0638065951684	-0.00613763522483	0.198778648024	unclear
+Landscapes with drivers	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	34	8	-0.00226848847412	-0.00925925925926	0.00108353093886	unclear
+Landscapes with drivers	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	27	8	-0.486328964624	-0.989300439374	344.243434591	unclear
+Landscapes with drivers	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	27	8	6.51389363859	-0.563452704971	361.159616731	unclear
+Landscapes with drivers	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	27	8	0.0262089499693	-0.0315647997094	0.0563982650405	unclear
+Landscapes with drivers	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	15	6	127.736868297	0.177667261593	2104.25086553	better
+Landscapes with drivers	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	14	6	0.798562679993	-1.82183799615	237.065545624	unclear
+Landscapes with drivers	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	15	6	0.0670151335352	-0.0230305793917	0.13109021332	unclear
+Landscapes with drivers	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	19	7	0	0	0	unclear
+Landscapes with drivers	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	18	7	0	0	0	unclear
+Landscapes with drivers	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	18	7	0	0	0	unclear
+Landscapes with drivers	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	19	7	0	0	0	unclear
+Landscapes with drivers	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	18	7	0	0	0	unclear
+Landscapes with drivers	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	18	7	0	0	0	unclear
+Landscapes with drivers	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Landscapes with drivers	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	20	15	0.0115285364974	0.00350291228896	0.0534805958244	better
+Flat landscape	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	20	15	9.6398681946e-05	-0.000126689945345	0.000148715049572	unclear
+Flat landscape	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	20	15	0.140585836134	0.131880577276	0.149456618307	better
+Flat landscape	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	20	15	0.0301614699561	0.011030407277	0.0784890214959	better
+Flat landscape	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	20	15	0.0884131318925	0.00919680928067	0.173620541436	better
+Flat landscape	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	20	15	2.25143646724	0.325323949698	2.64295984815	better
+Flat landscape	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Flat landscape	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Flat landscape	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Flat landscape	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Flat landscape	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	5e-5	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Flat landscape	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	5e-5	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Flat landscape	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	5e-5	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	5	4	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	5	4	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	5	4	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	4	4	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	4	4	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	4	4	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	5	4	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	5	4	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	log score	5	4	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	4	4	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	4	4	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	4	4	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	1.1e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	5	4	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	5	4	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	5	4	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	5	4	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	5	4	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	5	4	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	1	1	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	1	1	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	1	1	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	1	1	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	5	4	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	5	4	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	log score	5	4	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	5	4	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	5	4	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	5	4	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	1	1	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	1	1	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	1	1	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	1	1	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	4.9e-4	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	3	2	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	3	2	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	3	2	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	3	2	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	2.2e-3	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	1	1	NA	NA	NA	not evaluable
+Flat landscape	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	5e-5	KARST	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	5e-5	alfak-dev	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	5e-5	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	direction of change	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	similarity	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	log score	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	1	1	NA	NA	NA	not evaluable
+Flat landscape	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	true rate	KARST	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	true rate	alfak-dev	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, observed karyotypes	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	fitness error, one step away	0	0	NA	NA	NA	not evaluable
+Flat landscape	1e-2	true rate	alfak-main	time points 1 to 4 against 1 and 4	right sign	0	0	NA	NA	NA	not evaluable

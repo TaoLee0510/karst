@@ -1,0 +1,126 @@
+member	arm	type	rate_set	why
+K	oracle	M-G controls	r1	r1 has no oracle arm
+K-pw	oracle	M-G controls	r1	r1 has no oracle arm
+K-ss	oracle	M-G controls	r1	r1 has no oracle arm
+A-dev	oracle	M-G controls	r1	r1 has no oracle arm
+A-main	oracle	M-G controls	r1	r1 has no oracle arm
+K	oracle	N-flat	r1	r1 has no oracle arm
+K-pw	oracle	N-flat	r1	r1 has no oracle arm
+K-ss	oracle	N-flat	r1	r1 has no oracle arm
+A-dev	oracle	N-flat	r1	r1 has no oracle arm
+A-main	oracle	N-flat	r1	r1 has no oracle arm
+K	oracle	M-G global	r1	r1 has no oracle arm
+K-pw	oracle	M-G global	r1	r1 has no oracle arm
+K-ss	oracle	M-G global	r1	r1 has no oracle arm
+A-dev	oracle	M-G global	r1	r1 has no oracle arm
+A-main	oracle	M-G global	r1	r1 has no oracle arm
+K	oracle	M-G patchy	r1	r1 has no oracle arm
+K-pw	oracle	M-G patchy	r1	r1 has no oracle arm
+K-ss	oracle	M-G patchy	r1	r1 has no oracle arm
+A-dev	oracle	M-G patchy	r1	r1 has no oracle arm
+A-main	oracle	M-G patchy	r1	r1 has no oracle arm
+K	oracle	M-G variants	r1	r1 has no oracle arm
+K-pw	oracle	M-G variants	r1	r1 has no oracle arm
+K-ss	oracle	M-G variants	r1	r1 has no oracle arm
+A-dev	oracle	M-G variants	r1	r1 has no oracle arm
+A-main	oracle	M-G variants	r1	r1 has no oracle arm
+K	oracle	M-F	r1	r1 has no oracle arm
+K-pw	oracle	M-F	r1	r1 has no oracle arm
+K-ss	oracle	M-F	r1	r1 has no oracle arm
+A-dev	oracle	M-F	r1	r1 has no oracle arm
+A-main	oracle	M-F	r1	r1 has no oracle arm
+K	oracle	M-D	r1	r1 has no oracle arm
+K-pw	oracle	M-D	r1	r1 has no oracle arm
+K-ss	oracle	M-D	r1	r1 has no oracle arm
+A-dev	oracle	M-D	r1	r1 has no oracle arm
+A-main	oracle	M-D	r1	r1 has no oracle arm
+K	default	N-flat	lit1	no row in trj_position.tsv (no unit evaluable for every member of the case)
+K-pw	default	N-flat	lit1	no row in trj_position.tsv (no unit evaluable for every member of the case)
+K-ss	default	N-flat	lit1	no row in trj_position.tsv (no unit evaluable for every member of the case)
+A-dev	default	N-flat	lit1	no row in trj_position.tsv (no unit evaluable for every member of the case)
+A-main	default	N-flat	lit1	no row in trj_position.tsv (no unit evaluable for every member of the case)
+K	oracle	N-flat	lit1	no row in trj_position.tsv (no unit evaluable for every member of the case)
+K-pw	oracle	N-flat	lit1	no row in trj_position.tsv (no unit evaluable for every member of the case)
+K-ss	oracle	N-flat	lit1	no row in trj_position.tsv (no unit evaluable for every member of the case)
+A-dev	oracle	N-flat	lit1	no row in trj_position.tsv (no unit evaluable for every member of the case)
+A-main	oracle	N-flat	lit1	no row in trj_position.tsv (no unit evaluable for every member of the case)
+K	default	N-flat	lit3	no row in trj_position.tsv (no unit evaluable for every member of the case)
+K-pw	default	N-flat	lit3	no row in trj_position.tsv (no unit evaluable for every member of the case)
+K-ss	default	N-flat	lit3	no row in trj_position.tsv (no unit evaluable for every member of the case)
+A-dev	default	N-flat	lit3	no row in trj_position.tsv (no unit evaluable for every member of the case)
+A-main	default	N-flat	lit3	no row in trj_position.tsv (no unit evaluable for every member of the case)
+K	oracle	N-flat	lit3	no row in trj_position.tsv (no unit evaluable for every member of the case)
+K-pw	oracle	N-flat	lit3	no row in trj_position.tsv (no unit evaluable for every member of the case)
+K-ss	oracle	N-flat	lit3	no row in trj_position.tsv (no unit evaluable for every member of the case)
+A-dev	oracle	N-flat	lit3	no row in trj_position.tsv (no unit evaluable for every member of the case)
+A-main	oracle	N-flat	lit3	no row in trj_position.tsv (no unit evaluable for every member of the case)
+K	default	M-G controls	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-pw	default	M-G controls	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-ss	default	M-G controls	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-dev	default	M-G controls	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-main	default	M-G controls	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K	oracle	M-G controls	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-pw	oracle	M-G controls	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-ss	oracle	M-G controls	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-dev	oracle	M-G controls	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-main	oracle	M-G controls	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K	default	N-flat	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-pw	default	N-flat	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-ss	default	N-flat	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-dev	default	N-flat	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-main	default	N-flat	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K	oracle	N-flat	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-pw	oracle	N-flat	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-ss	oracle	N-flat	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-dev	oracle	N-flat	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-main	oracle	N-flat	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K	default	M-G global	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-pw	default	M-G global	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-ss	default	M-G global	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-dev	default	M-G global	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-main	default	M-G global	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K	oracle	M-G global	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-pw	oracle	M-G global	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-ss	oracle	M-G global	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-dev	oracle	M-G global	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-main	oracle	M-G global	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K	default	M-G patchy	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-pw	default	M-G patchy	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-ss	default	M-G patchy	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-dev	default	M-G patchy	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-main	default	M-G patchy	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K	oracle	M-G patchy	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-pw	oracle	M-G patchy	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-ss	oracle	M-G patchy	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-dev	oracle	M-G patchy	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-main	oracle	M-G patchy	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K	default	M-G variants	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-pw	default	M-G variants	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-ss	default	M-G variants	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-dev	default	M-G variants	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-main	default	M-G variants	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K	oracle	M-G variants	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-pw	oracle	M-G variants	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-ss	oracle	M-G variants	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-dev	oracle	M-G variants	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-main	oracle	M-G variants	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K	default	M-F	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-pw	default	M-F	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-ss	default	M-F	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-dev	default	M-F	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-main	default	M-F	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K	oracle	M-F	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-pw	oracle	M-F	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-ss	oracle	M-F	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-dev	oracle	M-F	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-main	oracle	M-F	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K	default	M-D	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-pw	default	M-D	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-ss	default	M-D	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-dev	default	M-D	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-main	default	M-D	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K	oracle	M-D	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-pw	oracle	M-D	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+K-ss	oracle	M-D	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-dev	oracle	M-D	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
+A-main	oracle	M-D	lit4	no row in trj_position.tsv at lit4 (no unit evaluable for every member of the case)
