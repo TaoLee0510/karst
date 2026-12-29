@@ -1,7 +1,7 @@
 # PLAN_TRJ: trajectory and landscape check of the KARST default against alfak (line TRJ)
 
-Written by the planning session (claude-fable-5-2), 2026-12-18. Approved by Tao, 2026-12-18 ("只用开发半，
-其他三项按建议来"). STUDY = `dev/karst_next_20261205_1433/`; every path is relative to it. Simulated development
+Written by the planning session (claude-fable-5-2), 2026-12-18. Approved by Tao, 2026-12-18 ("Use only the development half,
+follow the recommendations for the other three items"). STUDY = `dev/karst_next_20261205_1433/`; every path is relative to it. Simulated development
 data only. This plan is not edited after approval: a change is a new file `PLAN_TRJ_AMENDMENT_<n>.md`.
 
 ## 1. The question and what is delivered

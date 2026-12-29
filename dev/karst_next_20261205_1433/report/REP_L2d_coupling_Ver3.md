@@ -658,7 +658,7 @@ Oracle arm, three literature rates, stored data sets: 135, 132, 113 and 116 at t
 
 ## 8. Forecasts
 
-Do the fitted maps matter for the future population? Each fit's map is moved forward by one engine (package E's, pinned) from the last training time point, 11, 26 and 70 days on, and scored against the true population. The definition note `design/D2d_COUPLING_FC_r4.md` (729bae6a, "the forecast note") fixed every rule before any forecast existed. Tao chose its option B (F1): all 1,980 data sets, five forms (`U0`, `U2`, `U3`, `U4a`, `U4b`), oracle arm, the forecast from the true landscape `T` as the reference, no neutral forecast. He kept B at the price stop ("按原方案", 2026-12-21 16:17). F2 (count what each forecast puts too little and too much on karyotypes without data) is answered in 8.4. No second map export (F3) was made.
+Do the fitted maps matter for the future population? Each fit's map is moved forward by one engine (package E's, pinned) from the last training time point, 11, 26 and 70 days on, and scored against the true population. The definition note `design/D2d_COUPLING_FC_r4.md` (729bae6a, "the forecast note") fixed every rule before any forecast existed. Tao chose its option B (F1): all 1,980 data sets, five forms (`U0`, `U2`, `U3`, `U4a`, `U4b`), oracle arm, the forecast from the true landscape `T` as the reference, no neutral forecast. He kept B at the price stop ("Follow the original plan", 2026-12-21 16:17). F2 (count what each forecast puts too little and too much on karyotypes without data) is answered in 8.4. No second map export (F3) was made.
 
 **The first lines of the forecast reading, as the scorer wrote them** (FCS `l2d_cpl_fc_first_lines.txt`):
 
@@ -935,7 +935,7 @@ Open: 16 of the 59 protocol files lie only on RED and were not hashed again by t
 
 ### 9.6 Forecasts: compute
 
-You kept option B at the price stop ("按原方案", 21 December 2026, 16:17) at an estimate of 800 to 1,120 CPU-hours.
+You kept option B at the price stop ("Follow the original plan", 21 December 2026, 16:17) at an estimate of 800 to 1,120 CPU-hours.
 
 | Item | CPU-h used | The forecast note, 8.2 (option B): expected; upper |
 |---|---|---|

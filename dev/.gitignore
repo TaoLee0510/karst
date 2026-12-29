@@ -52,3 +52,12 @@ __pycache__/
 # The report folder of KARST-next is tracked whole: reports, notes, figures and their tables (Tao, 2026-12-29)
 !/karst_next_20261205_1433/report/**
 .DS_Store
+
+# Sparse accuracy v1.3.1. Track the patch workspace and the results entry point.
+!/karst_sparse_accuracy_20261229_v1.3.1_code/README.md
+!/karst_sparse_accuracy_20261229_v1.3.1_code/config/*.tsv
+/karst_sparse_accuracy_20261229_v1.3.1_results/*
+!/karst_sparse_accuracy_20261229_v1.3.1_results/README.md
+
+# Original Chinese Markdown, including formerly untracked plans, stays local.
+/.zh-backup-20261229/

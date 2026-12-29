@@ -1,326 +1,326 @@
-# KARST 综合精度提升总方案：景观估计精度（数值 & 方向）与前向预测精度
+# KARST Comprehensive Accuracy Improvement General Scheme: Landscape Estimation Accuracy (Value & Direction) and Forward Prediction Accuracy
 
-- **编制日期**：2026-12-25（由 2026-12-24 预测提升草案整合扩展为双轴总方案）
-- **状态**：**草案，待 Tao 审批。尚未启动任何步骤、未提交作业、未修改生产包。**
-- **文件位置**：`dev/PLAN_FORECAST_IMPROVEMENT_20261224.md`
-- **放行范围**：批准本方案**默认仅放行阶段 0、阶段 1、阶段 2A（预测端消融试跑）以及阶段 3 中零重算/轻算力的前导诊断（M5 抽样验证与 M6.1 截断误差检查）**；阶段 2B（全量预测验证）、阶段 3 主体实现（M1–M7 隔离构建与数组）及阶段 4（确认集评估与包合入）均须在对应门控由 Tao 审批后逐项放行。
+- **Date of compilation**: 2026-12-25 (expanded from 2026-12-24 forecast to upgrade the draft to a dual-axis general plan)
+- **State**: **Draft, to be approved by Tao. No steps have been started, no homework has been submitted, and the production package has not been modified. **
+- **File location**: `dev/PLAN_FORECAST_IMPROVEMENT_20261224.md`
+- **Palase scope**: Approve this plan**By default, only release stage 0, stage 1, stage 2A (prediction end ablation trial run) and stage 3 zero recalculation/light compute resources pre-diagnosis (M5 sampling verification and M6.1 truncated error inspection) **; stage 2B (full prediction verification), stage 3 main realization (M1 - M7 isolation construction and array) and stage 4 (confirmation set evaluation and package integration) must be released item by item after the corresponding gate is approved by Tao.
 
 ---
 
-## 0. 设计思想、基线事实与固定红线
+## 0. Design ideas, baseline facts and fixed red lines
 
-### 0.1 为什么要把“景观精度”与“预测精度”放在同一方案内统筹
+### 0.1 Why do you want to put "landscape accuracy" and "prediction accuracy" in the same plan?
 
-KARST 的完整推断-预测链条包含两类相互耦合、但瓶颈与误差形态不同的目标：
+The complete inference of KARST - the prediction chain contains two types of mutually coupled targets, but with different bottlenecks and error forms:
 
-1. **轴 I — 景观自身估计精度（Landscape Fidelity，不依赖前向传播器）**：
-   - **数值精度（Numerical Accuracy）**：分距离相对适应度 `RMSE`（d0 / d1 / d2）、大步效应恢复斜率 `R-large`、小步噪声比 `R-small`、无偏性与 95% 后验区间校准覆盖率。
-   - **方向精度（Directional Accuracy）**：全局及分层 `Spearman` 秩相关（含域外已观测核型 `fit$dropped`）、单步邻边符号准确率、未观测对侧错低率、大步识别 `AUC / Precision / Recall`。
-2. **轴 II — 前向群体分布预测精度（Forecast Fidelity，11 / 26 / 70 天外推）**：
-   - 主指标：真实群体上的逐细胞对数评分 `log_score`（`LS`，`eps = 0.01`，对比默认 `K0`、中性 `N`、真值 `T` 与 alfak 最优构建 `A*`）；
-   - 非退化约束指标：`fig2d`（移动距离 Spearman $\rho$）、`W1`、逐 major 频率 MAE、major 总质量误差、`start_share` 与 `coverage`。
+1. **Axis I - Landscape self-estimation accuracy (Landscape Fidelity, does not depend on forward propagator)**:
+   - **Numerical Accuracy**: Distance relative fitness `RMSE` (d0 / d1 / d2), large step effect recovery slope `R-large`, small step noise ratio `R-small`, unbiased and 95% posterior interval calibration coverage.
+   - **Directional accuracy (Directional Accuracy)**: The global and stratified `Spearman` rank correlation (including the extraterritorial observed karyotype `fit$dropped`), the accuracy rate of single-step adjacent symbols, the low rate of unobserved right side errors, and the large-step recognition `AUC / Precision / Recall`.
+2. **Axis II - Forward population distribution prediction accuracy (Forecast Fidelity, 11/26/70 days extration)**:
+   - MAIN INDICATORS: CELL-BY-CELL LOGARITM SCORE `log_score` ON THE REAL GROUP (`LS`, `eps = 0.01`, COMPARISON DEFAULT `K0`, NEUTRAL `N`, Ground truth `T` AND alfak PROMAL CONSTRUCTION `A*`);
+   - Non-degradation constraint indicators: `fig2d` (moving distance Spearman $\rho$), `W1`, major frequency MAE, major total mass error, `start_share` and `coverage`.
 
-**必须统一统筹的根本原因**：
-- 只在预测层做激进收缩，可能拉高 `LS` 却摧毁 `R-large` 与 `fig2d`（退化成中性）；
-- 只在拟合层放宽残差先验（如 `O-L1b`），虽可拉高 `R-large`，却使背景 `RMSE` 暴涨 `+29% ~ +42%`，在指数前向传播中直接炸穿 `LS`；
-- 在同一套开发集分母上同时评测轴 I 与轴 II，既能避免“拆东墙补西墙”，又能一次拟合双轴计分，大幅节省算力与基础设施成本。
+**The root cause that must be coordinated in a unified way**:
+- Only do radical contraction in the prediction layer, which may increase `LS` but destroy `R-large` and `fig2d` (degenerate to neutral);
+- Only in the fitting layer to relax the residual prior (such as `O-L1b`), although `R-large` can be raised, it makes the background `RMSE` skyrocket `+29% ~ +42%`, directly blowing through `LS` in the forward propagation of the index;
+- The simultaneous evaluation of the axis I and the axis II on the same set of development set denominators can not only avoid "remolishing the east wall and making up the west wall", but also fit the double axis scoring at once, greatly saving compute resources and infrastructure costs.
 
-### 0.2 已证实的双轴基线事实（全部来自 `dev/` 既有报告与源码）
+### 0.2 confirmed two-axis baseline facts (all from `dev/` existing reports and source code)
 
-| 维度 | 基线事实与观测数值 | 依据 |
+| Dimension | Baseline facts and observation values | On the basis of |
 |---|---|---|
-| **预测层 `K − N` 与 `T − K`** | `karst_next` 默认臂（`beta = 5e-5`）12 组 `K − N` 全负（`−0.05 ~ −0.65 nat/cell`），但 Fig. 2d 全胜 `N` 且全胜 alfak；oracle 臂 `K − N` 为 `−0.28`（own `pool3`）至 `−0.42 ~ −0.66`（coupled `stage C`）；`T − K` 为 `1.25`（own）与 `0.61 ~ 1.44`（coupled） | [PLAN_Ver6.md](karst_next_20261205_1433/PLAN_Ver6.md)、[PLAN_L2d_GAP.md](karst_next_20261205_1433/PLAN_L2d_GAP.md) |
-| **预测支撑截断（Reach）** | `as_alfak(minobs = 10)` 仅导出 `R_d`，导致 `karst_next` 耦合景观丢失 **28%–57%** 起始细胞（仅保留 43%–72%，而 `N` 与 `T` 为 100%） | [PLAN_L2d_GAP.md](karst_next_20261205_1433/PLAN_L2d_GAP.md)、[kn_e2_forecast.R](karst_next_20261205_1433/R/kn_e2_forecast.R) |
-| **绝对分裂率尺度差（Scale）** | `as_alfak(n0 = 5e4, nb = 2e6)` 将 KARST 均率锚定在 `log(40)/dt_train`，而 `ref_neutral` 使用真实起点加权均率 `f0` | [alfak-compat.R](../R/alfak-compat.R)、[kn_e2_forecast.R](karst_next_20261205_1433/R/kn_e2_forecast.R) |
-| **景观数值误差结构** | 小步相对零预测误差比 **1.225**（无驱动 7–14 天达 `1.56`）；大步仅恢复 **0.33**（双端有数据 `0.42`）；`y0 = 0, y1 > 0` 新崛起 major 初态先验居中于 `log(y1 * N0 / N1)`（约 5–10 细胞 vs 真实中位 `0.04`），替换为真初态 `B7b` 可提升 major 恢复 **+0.322 / +0.137** | [PLAN_L2d_GAP.md](karst_next_20261205_1433/PLAN_L2d_GAP.md)、[PLAN_Ver4.md](beyond_prior_20261205_0433/PLAN_Ver4.md)、[sparse-joint.R](../R/sparse-joint.R) |
-| **景观方向与结构瓶颈** | 97.66% 域内状态零观测，未观测端 T4 恢复斜率 $\approx 0$；默认 `U0` 增减耦合（实测斜率 `−0.700`）使事件邻域对侧错低率 `14.7%` vs `2.9%`；`fit$dropped` 域外已观测核型全被压成单一常数 `observed_level`；高 `beta`/噪声下固定 `balance` 可把 1 步邻域排序压至 `0.17–0.48`（低于随机） | [PLAN_L2d.md](karst_next_20261205_1433/PLAN_L2d.md)、[PLAN_L2d_AMENDMENT_1_r2.md](karst_next_20261205_1433/PLAN_L2d_AMENDMENT_1_r2.md)、[validation/sparse_joint/README.md](../validation/sparse_joint/README.md) |
-| **Laplace 近似与前向截断** | 16.8% 已存模式存在近平坦方向（最小特征值 `1e-8–1e-6`），Laplace SD 相对 MCMC 低估约 25%，稀疏泊松后验下 MAP 偏离后验均值；前向方程对突变通量 $M$ 仅保留一阶微扰 | [multimode/PLAN.md](multimode_20261204_1520/PLAN.md)、[sparse_joint_model.h](../src/sparse_joint_model.h) |
-| **Salehi 真实数据基线** | 在已覆盖 100% 起点的 `E_AC` 上，原生两点 `K − N = −1.420 nat/cell`；逐 major MAE `0.0368` vs `0.0534`（K 胜），但 major 总质量误差 `0.161` vs `0.140`（K 负）；全局缩放 `S(s)` 6/6 折选 `s = 0`；多时间点 `anchored` 较首末两点 **+0.507 nat/cell** | [PLAN_TWO_TIMEPOINT_RELIABILITY](PLAN_TWO_TIMEPOINT_RELIABILITY_CLAUDE_20261122.md)、[PLAN_P1_FIXED_LANDSCAPE_PROPAGATION](PLAN_P1_FIXED_LANDSCAPE_PROPAGATION_CLAUDE_20261123.md) |
-| **现有存储工程约束** | `kn_run2_task.R` 默认 `state = NULL`，且 `kn_e2_fit.R` 仅保留 `map` 的 `k, mean, in_domain`，**未保存** `fit`、`sd` 与 `landscape_posterior_samples` | [kn_run2_task.R](karst_next_20261205_1433/R/kn_run2_task.R)、[kn_e2_fit.R](karst_next_20261205_1433/R/kn_e2_fit.R) |
+| **Prediction layer `K − N` and `T − K`** | `karst_next` default arm (`beta = 5e-5`) 12 group `K − N` total loss (`−0.05 ~ −0.65 nat/cell`), but Fig. 2d all wins `N` and all wins alfak; oracle arm `K − N` is `−0.28` (own `pool3`) to `−0.42 ~ −0.66` (coupled `stage C`); `T − K` is `1.25` (own) and `0.61 ~ 1.44` (coupled) | [PLAN_Ver6.md](karst_next_20261205_1433/PLAN_Ver6.md), [PLAN_L2d_GAP.md](karst_next_20261205_1433/PLAN_L2d_GAP.md) |
+| **Forecast support cut-off (Reach)** | `as_alfak(minobs = 10)` only export `R_d`, resulting in `karst_next` coupling landscape loss **28%–57%** starting cell (only keep 43% – 72%, while `N` and `T` are 100%) | [PLAN_L2d_GAP.md](karst_next_20261205_1433/PLAN_L2d_GAP.md), [kn_e2_forecast.R](karst_next_20261205_1433/R/kn_e2_forecast.R) |
+| **Absolute split rate scale difference (Scale)** | `as_alfak(n0 = 5e4, nb = 2e6)` anchors the KARST average to `log(40)/dt_train`, and `ref_neutral` uses the real starting point weighted average `f0` | [alfak-compat.R](../R/alfak-compat.R), [kn_e2_forecast.R](karst_next_20261205_1433/R/kn_e2_forecast.R) |
+| **Landscape numerical error structure** | Small-step's relative zero prediction error ratio **1.225** (no drive 7– 14 Tianda `1.56`); Dabu only recovers **0.33** (data at both ends `0.42`); `y0 = 0, y1 > 0` New rise major initial state prior is in the middle of `log(y1 * N0 / N1)` (about 5– 10 cell vs real median `0.04`), replaced with true initial state `B7b` can improve major recovery **+0.322 / +0.137** | [PLAN_L2d_GAP.md](karst_next_20261205_1433/PLAN_L2d_GAP.md), [PLAN_Ver4.md](beyond_prior_20261205_0433/PLAN_Ver4.md), [sparse-joint.R](../R/sparse-joint.R) |
+| **Landscape direction and structural bottlenecks** | 97.66% In-domain state zero observation, unobserved end T4 restores slope $\approx 0$; default `U0` increase and decrease coupling (actual measurement slope `−0.700`) makes the event neighborhood low lateral error rate `14.7%` vs `2.9%`; `fit$dropped` The observed karyotype outside the domain is all pressed into a single constant `observed_level`; fixed under high `beta`/noise `balance` can use the 1-step neighborhood sorting to `0.17–0.48` (lower than randomness) | [PLAN_L2d.md](karst_next_20261205_1433/PLAN_L2d.md), [PLAN_L2d_AMENDMENT_1_r2.md](karst_next_20261205_1433/PLAN_L2d_AMENDMENT_1_r2.md), [validation/sparse_joint/README.md](../validation/sparse_joint/README.md) |
+| **Laplace approximation and forward truncation** | 16.8% The stored mode has a near-flat direction (minimum characteristic value `1e-8–1e-6`), Laplace SD relative MCMC underestimates about 25%, and MAP deviates from the post-test mean under the sparse Poisson posterior; the forward equation to the mutation flux $M$ only retains the first-order disturbance | [multimode/PLAN.md](multimode_20261204_1520/PLAN.md), [sparse_joint_model.h](../src/sparse_joint_model.h) |
+| **Salehi Real Data Baseline** | On the `E_AC` of the starting point that has been covered 100%, the native two points `K − N = −1.420 nat/cell`; one by one major MAE `0.0368` vs `0.0534` (K wins), but major total mass error `0.161` vs `0.140` (K negative); global scaling `S(s)` 6/6 selection `s = 0`; multiple time points `anchored` than the first and last two points **+0.507 nat/cell** | [PLAN_TWO_TIMEPOINT_RELIABILITY](PLAN_TWO_TIMEPOINT_RELIABILITY_CLAUDE_20261122.md), [PLAN_P1_FIXED_LANDSCAPE_PROPAGATION](PLAN_P1_FIXED_LANDSCAPE_PROPAGATION_CLAUDE_20261123.md) |
+| **Existing storage engineering constraints** | `kn_run2_task.R` Default `state = NULL`, and `kn_e2_fit.R` only keep `map`'s `k, mean, in_domain`, **not saved** `fit`, `sd` and `landscape_posterior_samples` | [kn_run2_task.R](karst_next_20261205_1433/R/kn_run2_task.R), [kn_e2_fit.R](karst_next_20261205_1433/R/kn_e2_fit.R) |
 
-### 0.3 红线、隔离与治理纪律（全程强制生效）
+### 0.3 Red line, isolation and governance discipline (the whole process is mandatory and effective)
 
-- **生产包只读**：不改 `R/`、`src/`、`NAMESPACE`、`DESCRIPTION`；不 commit、不 push；所有新实现位于独立研究目录或隔离构建（`build/fi_*`）。
-- **严格数据隔离**：
-  - 所有模拟实验仅读 `karst_next` **开发集（development split）**；一切含 `split` 列的表必须通过 `R/kn_split_guard.R` 读取，并遵守 `kn_boot_guard.R` → 加载包/源码 → 二次 `kn_guard_install()` → `kn_split_guard_start()` 的启动次序；上线前必须经过独立代码与隔离审计。
-  - **严禁触碰**封存确认集（sealed confirmation split）、Kester 及任何未解封真实数据。
-  - 所有候选推断与预测插件必须声明 `needs_truth = FALSE`，严禁读取种群对象、`f0` 或未来目标计数。
-- **Add-Only 与可复现**：不覆写任何已有文件或结果；同步 RED 前先 `DRY=1` 校验；所有决定性数字在汇报前须经另一套独立脚本复算一致（误差 $\le 10^{-12}$）。
-- **算力与磁盘红线**：重型拟合与预测数组全部跑在 RED（`sbatch`，先计时批再扩量，提交前登记预算、结束后记 `sacct`）；Mac 仅存代码、设计笔记与 `< 20 MB` 汇总表，可用磁盘低于 `300 MiB` 立即停机。
-- **与既有支线协同**：阶段 1 直接承接 [PLAN_L2d_GAP.md](karst_next_20261205_1433/PLAN_L2d_GAP.md)；阶段 3 的 M2/M3 严格衔接 [PLAN_L2d_AMENDMENT_4_r4.md](karst_next_20261205_1433/PLAN_L2d_AMENDMENT_4_r4.md)、`M1` 与 [PLAN_OL1e.md](karst_next_20261205_1433/PLAN_OL1e.md)，不重复建设。
+- **Production package read only**: Do not change `R/`, `src/`, `NAMESPACE`, `DESCRIPTION`; do not commit, do not push; all new implementations are located in the independent research directory or isolated construction (`build/fi_*`).
+- **Strict data isolation**:
+  - All simulation experiments only read `karst_next` **development split**; all tables containing `split` columns must be read through `R/kn_split_guard.R`, and follow the startup order of `kn_boot_guard.R` → loading package/source code → secondary `kn_guard_install()`Z → `kn_split_guard_start()`; independent code and isolated audit must be carried through before going online.
+  - **It is strictly forbidden to touch** Sealed confirmation split, Kester and any unsealed real data.
+  - All candidate inference and prediction plug-ins must declare `needs_truth = FALSE`, and it is strictly forbidden to read population objects, `f0` or future target counts.
+- **Add-Only and reappearable**: Do not overwrite any existing documents or results; `DRY=1` verification before synchronizing RED; all decisive numbers must be recalculated by another set of independent scripts before reporting (error $\le 10^{-12}$).
+- **Red line of compute resources and disk**: Heavy fitting and prediction arrays are all running in RED (`sbatch`, first time batch and then expand, register the budget before submission, and record `sacct` after completion); Mac only has code, design notes and `< 20 MB` summary table, and the available disk is lower than `300 MiB` to stop immediately.
+- **Cooperation with existing branch lines**: Stage 1 directly undertakes [PLAN_L2d_GAP.md](karst_next_20261205_1433/PLAN_L2d_GAP.md); M2/M3 in stage 3 strictly connects [PLAN_L2d_AMENDMENT_4_r4.md](karst_next_20261205_1433/PLAN_L2d_AMENDMENT_4_r4.md), `M1` and [PLAN_OL1e.md](karst_next_20261205_1433/PLAN_OL1e.md), and does not repeat construction.
 
 ---
 
-## 1. 总体五阶段双轴架构图
+## 1. Overall five-stage two-axis architecture diagram
 
 ```
-[阶段 0: 存储盘点、双轴基准锁 & 现有包最佳实践规范 (Track 0)] ──> (G-UA-0)
+[Stage 0: Storage Inventory, Dual-axis Benchmark Lock & Existing Package Best Practice Specification (Track 0)] ──> (G-UA-0)
          │
          ▼
-[阶段 1: 双轴缺口精确拆解（零重拟）]
-  ├─ 轴 II (预测): 承接 PLAN_L2d_GAP (T-start / T-map / N-map / K-filled) + 轻量 N-g0
-  └─ 轴 I  (景观): 基于已存 nodes 预测表的 5 类误差源归因（dropped/U0/t0=0/R-small/高CIN）
+[Stage 1: Accurate disassembly of double-axis notch (zero re-reassembly)]
+  ├─ Axis II (Prediction): Undertake PLAN_L2d_GAP (T-start / T-map / N-map / K-filled) + Lightweight N-g0
+  └─ Axis I (landscape): 5 class error source attribution based on the stored nodes prediction table (dropped/U0/t0=0/R-small/ high CIN)
          │
-         ▼ (G-UA-1: Tao 审阅双轴缺口占比，确认阶段 2 与阶段 3 权重)
-[阶段 2A → 2B: 预测端 4 因子改造（不改拟合模型，360 套试点 → 3,300+ 全量）]
-  ├─ F1 全起点支撑 (K-filled vs M_ext)          ├─ F3 后验预测平均传播 (ABM-PPP vs DET-PPP)
-  ├─ F2 SNR 选择性收缩 (F2-JS / F2-Tier)        ├─ F4 绝对分裂率尺度 (g0 vs birth_rate)
-  └─ 同步双轴评估 + 默认臂 balance_level="free" 对照 + 可选 Salehi 41 起点机制复核
+         ▼ (G-UA-1: Tao review the ratio of double-axis notches, confirm the weight of stage 2 and stage 3)
+[Stage 2A → 2B: Prediction end 4 factor transformation (no fitting model, 360 sets of pilot → 3,300+ full volume)]
+  ├─ F1 Full Starting Support (K-filled vs M_ext) ├─ F3 Post-Prediction Average Propagation (ABM-PPP vs DET-PPP)
+  ├─ F2 SNR Selective Contraction (F2-JS / F2-Tier) ├─ F4 Absolute Split Rate Scale (g0 vs birth_rate)
+  └─ Synchronous dual-axis evaluation + default arm balance_level ="free" comparison + optional Salehi 41 starting point mechanism review
          │
-         ▼ (G-UA-2A / G-UA-2B: 冻结胜出预测层；检验是否过中性线 & No-Harm)
-[阶段 3: 景观模型层系统升级（主攻轴 I 数值/方向精度，同步接入阶段 2 预测层测轴 II）]
-  ├─ Tier 1（成熟与主线）
-  │   ├─ M1: P2 域外已观测核型趋势恢复 (C1 / T)               [域外方向 + 平滑 RMSE]
-  │   ├─ M2: L2d 解耦趋势 (U2/U3/U4) + 分染色体 beta (M1)     [对侧方向反转 + 长度偏差]
-  │   ├─ M3: O-L1e 对数凹双曲残差先验 (H-κ / H-a)             [大步数值 R-large]
-  │   └─ M4: t0=0 新崛起 major 起始丰度先验 (INIT-0)          [崛起 major 数值恢复]
-  ├─ Tier 2（深度机制专题，先过轻量前导诊断门控再决定是否扩量）
-  │   ├─ M5: Laplace-IS / PSIS 后验均值与区间校准             [消 MAP 偏置 + 修 SD 低估]
-  │   ├─ M6: 高 CIN × 长时距多步分裂前向核（超越一阶微扰 M）  [高 beta 长间隔数值偏差]
-  │   └─ M7: 低维外部生物学先验特征 & 低维全局负荷特征        [突破 T4 方向为 0 + ctx 背景]
-  └─ Step 3-Stack: 胜出模块组合的 Leave-One-Module-Out 双轴留一消融
+         ▼ (G-UA-2A / G-UA-2B: Freeze the winning prediction layer; check whether it has passed the neutral line & No-Harm)
+[Stage 3: Landscape model layer system upgrade (main attack axis I numerical value/directional accuracy, synchronous access stage 2 prediction layer measurement axis II)]
+  ├─ Tier 1 (Mature and Main Line)
+  │ ├─ M1: P2 Extraterritorial observed karyotype trend recovery (C1 / T) [Extrainal direction + smooth RMSE]
+  │ ├─ M2: L2d decoupling trend (U2/U3/U4) + chromosome beta (M1) [reverse direction reversal + length deviation]
+  │ ├─ M3: O-L1e logarithmic concave hyperbobical residue prior (H-κ / H-a) [large value R-large]
+  │ └─ M4: t0=0 New Rise major Initial Abundance Prior (INIT-0) [Rise major numerical recovery]
+  ├─ Tier 2 (In-depth mechanism special topic, go through the light precusor diagnosis gate before deciding whether to expand the volume)
+  │ ├─ M5: Laplace-IS / PSIS post-test mean and interval calibration [dissipate MAP bias + repair SD undervaluation]
+  │ ├─ M6: High CIN × Long-distance multi-step split forward nucleus (beyond first-order disturbance M) [high beta long interval numerical deviation]
+  │ └─ M7: Low-dimensional external biological prior characteristics & low-dimensional global load characteristics [Breakthrough T4 direction is 0 + ctx background]
+  └─ Step 3-Stack: Leave-One-Module-Out, which won the module combination, double axis left one melting
          │
-         ▼ (G-UA-3: 独立复算 + 最终审计，冻结唯一生产候选栈)
-[阶段 4: 封存确认集评估方案 & 生产包升级 PR 规格]  (另行审批后执行)
+         ▼ (G-UA-3: Independent recomputation + final audit, freeze the only production candidate stack)
+[Stage 4: Sealing Confirmation Set Evaluation Plan & Production Package Upgrade PR Specification] (Executed after separate approval)
 ```
 
 ---
 
-## 2. 双轴统一评分口径、统计判定与防退化护栏（事前冻结）
+## 2. Dual-axis unified scoring definition, statistical judgment and anti-degradation guardrail (pre-freeze)
 
-### 2.1 轴 I：景观估计精度指标（完全沿用 D1 `R/kn_measures.R` 及既有扩展定义）
+### 2.1 axis I: landscape estimation accuracy index (fully follow D1 `R/kn_measures.R` and existing extended definitions)
 
-所有拟合在 `nodes` 节点表（以及域外 `fit$dropped` 节点集）上统一评测，按基景观（`base_seed`）聚合后取中位数，做 10,000 次整基景观 bootstrap（复核 200,000 次），确定性种子键 `UA|boot|<stage>|<axis>|...`：
+All fit in `nodes` Node table (and extra-domain `fit$dropped` Node set) unified evaluation, according to the base landscape (`base_seed`) Take the median after aggregation and do 10,000 Sub-base landscape bootstrap (Review 200,000 times), Determinism seed key `UA|boot|<stage>|<axis>|...`:
 
-| 子轴 | 指标 | 含义与重点关注子层 |
+| Sub-axis | Target | Meaning and focus on the sub-layer |
 |---|---|---|
-| **数值精度** | `RMSE_d0`, `RMSE_d1`, `RMSE_d2` | 距主要克隆 0、1、2 步处中心化相对适应度 RMSE（报相对 `K0` 的比率，越小越好） |
-| **数值精度** | `R-large`（all / both-obs / T4-unobs / `y0=0` major） | 大步边恢复斜率 $\sum \Delta p \Delta r / \sum \Delta r^2$（当前 `0.33`，越接近 1 越好） |
-| **数值精度** | `R-small`（及无驱动对照 `RMSE_zero_ratio`） | 小步误差相对预测为 0 之比（当前 `1.225`，短期无驱动 `1.56`，目标压至 $\le 1.00$） |
-| **数值校准** | `Cov95` 与 `z_var` | 真实相对适应度落入名义 95% 区间比例与标准化误差方差（检验 Laplace 低估 ~25% 是否改善） |
-| **方向精度** | `Spearman_all` / `d0` / `d1` / `d2` / `dropped` | 全节点、分距离及域外已观测核型（`fit$dropped`）上的秩相关 |
-| **方向精度** | `Sign_acc_1step` 与 `Opp_wrong_low_rate` | 1 步邻边方向符号准确率，及单侧观测事件处未观测对侧错低率（当前 `14.7%`） |
-| **方向精度** | `AUC_large` / `Precision_large` / `Recall_large` | 识别真实大步驱动边的排序与检出能力 |
+| **Numerical accuracy** | `RMSE_d0`, `RMSE_d1`, `RMSE_d2` | Centralized relative fitness RMSE at the main clone 0, 1 and 2 steps (report the relative ratio of `K0`, the smaller the better) |
+| **Numerical accuracy** | `R-large` (all / both-obs / T4-unobs / `y0=0` major) | The slope of the step is restored $\sum \Delta p \Delta r / \sum \Delta r^2$ (currently `0.33`, the closer to 1, the better) |
+| **numerical accuracy** | `R-small` (and no driver control `RMSE_zero_ratio`) | The relative prediction of small step error is the ratio of 0 (current `1.225`, short-term no-drive `1.56`, target pressure to $\le 1.00$) |
+| **Numerical calibration** | `Cov95` and `z_var` | The real relative fitness falls into the nominal 95% interval ratio and standardized error variance (check whether Laplace underestimates ~25% improves) |
+| **directional accuracy** | `Spearman_all` / `d0` / `d1` / `d2` / `dropped` | Rank correlation on full node, sub-distance and extra-domain observed karyotype (`fit$dropped`) |
+| **directional accuracy** | `Sign_acc_1step` and `Opp_wrong_low_rate` | 1 step adjacent side direction sign accuracy, and unobserved low right side error rate at unilateral observation events (current `14.7%`) |
+| **directional accuracy** | `AUC_large` / `Precision_large` / `Recall_large` | Identify the sorting and detection ability of the real step-driven edge |
 
-### 2.2 轴 II：前向预测精度指标（完全沿用 `E1_FORECAST_MEASURES.md` 与 `PLAN_L2d_AMENDMENT_4_r4.md`）
+### 2.2 axis II: forward prediction accuracy index (fully using `E1_FORECAST_MEASURES.md` and `PLAN_L2d_AMENDMENT_4_r4.md`)
 
-- **主指标**：真实群体逐细胞对数评分 `LS`（`eps = 0.01`，共通支撑 `S_size`，时距 `11 / 26 / 70` 天）。
-- **并列约束指标**：`fig2d`（`pred0` vs `base` 的 Spearman $\rho$）、`wasserstein_pred`（`W1`）、`overlap_pred`、逐 major MAE、major 总质量误差、`start_share`、`coverage`、缺失回退 `P` 第二口径。
-- **判定词表**：对参考基线 $Y \in \{K_0, A^*\}$，以可获增益 $\Gamma = \mathrm{median}_{\text{base}}(\overline{\mathrm{LS}(T) - \mathrm{LS}(Y)})$ 的 10% 为实用边际 $m = 0.10 \hat{\Gamma}$，沿用 `better / worse / no difference / ahead, size open / behind, size open / not decided / not read`；对中性基线 `N` 报 95% 区间位置 `above / below / not shown to differ`。
+- **Main indicators**: Real group cell-by-cell logarithm score `LS` (`eps = 0.01`, common support `S_size`, time horizon `11 / 26 / 70` days).
+- **Justale constraint indicators**: `fig2d` (Spearman $\rho$ of `pred0` vs `base`), `wasserstein_pred` (`W1`), `overlap_pred`, one by one major MAE, major total mass error, `start_share`, `coverage`, missing return `P` second definition.
+- **Determination word table**: For the reference baseline $Y \in \{K_0, A^*\}$, take 10% of the gain $\Gamma = \mathrm{median}_{\text{base}}(\overline{\mathrm{LS}(T) - \mathrm{LS}(Y)})$ as the utility margin $m = 0.10 \hat{\Gamma}$, follow `better / worse / no difference / ahead, size open / behind, size open / not decided / not read`; report the 95% interval position `above / below / not shown to differ` for the neutral baseline `N`.
 
-### 2.3 双轴硬性防退化护栏（No-Harm & Non-Degeneracy Guardrails）
+### 2.3 Double-axis rigid anti-degradation guardrail (No-Harm & Non-Degeneracy Guardrails)
 
-任何方案要从试点晋级全量，或从阶段 3 进入最终候选栈，必须**同时通过两轴的全部护栏**：
+Any plan to advance the full amount from the pilot, or from the stage 3 to the final candidate stack, must **pass all the guardrails of the two axes at the same time**:
 
-1. **轴 I 无驱动/平坦对照无害（N-d）**：在 `bg-G`、`bg-MG` 上，1 步边相对零的误差比不超过 `K0` 的 `1.02` 倍，误报大步比例增幅 $\le 0.01$；`RMSE_d0/d1/d2` 比率均 $\le 1.02$（预测端收缩类方法预期应显著 $< 1.00$）。
-2. **轴 I 拟合健康（N-c）**：收敛失败率不高于 `K0`，`convergence == 1` 比例增幅 $\le 0.05$，中位单次拟合耗时不超过 `K0` 的 `2` 倍（M5 重加权单列推理耗时预算）。
-3. **轴 II 非退化性（禁止靠退化为中性刷 `LS`）**：在有驱动主集（`pool3`、`stage C`）上，`fig2d` 必须显著胜过中性 `N`（95% 区间全 $> 0$）且相对 `K0` 降幅 $\le 0.03$；逐 major MAE 不劣于 `K0` 超过 `5%`。
-4. **轴 II 覆盖与默认臂安全**：相对 `K0` 有效单元的预测缺失率 $\le 5\%$，全部输出通过 `fm_check_run()`（$\sum q = 1$、支持严格落于 `U` 内）；在不知道真实 `beta` 的 **default arm（`beta = 5e-5`）** 上，不得相对 `K0` 出现 `worse` 或 `behind`。
+1. **Axis I no drive/flat control harmless (N-d)**: On `bg-G`, `bg-MG`, the error ratio of 1 step relative zero does not exceed `1.02` times of `K0`, and the increase in the false step ratio $\le 0.01$; `RMSE_d0/d1/d2` ratio is equal $\le 1.02$ (the prediction end contraction method is expected to be significant $< 1.00$).
+2. **Axis I fit health (N-c)**: The convergence failure rate is not higher than `K0`, the increase of `convergence == 1` is $\le 0.05$, and the meden single fitting time is not more than `2` times of `K0` (M5 heavy weighted single-column reasoning time-consuming budget).
+3. **Axis II non-degeneration (it is forbidden to rely on degradation to neutral brush `LS`)**: On the driving master set (`pool3`, `stage C`), `fig2d` must significantly exceed the neutral `N` (95% interval full $> 0$) and reduce the relative `K0` $\le 0.03$; one by one major MAE is not inferior to `K0` than `5%`.
+4. **Axis II coverage and default arm safety**: Relative to `K0` the predicted missing rate of the effective unit $\le 5\%$, all outputs pass through `fm_check_run()` ($\sum q = 1$, support strictly fall within `U`); on **default arm (`beta = 5e-5`) ** of unknown real `beta`, `worse` or `behind` should not appear relative to `K0`.
 
 ---
 
-## 3. 各阶段详细执行计划
+## 3. Detailed implementation plan for each stage
 
-### 阶段 0：存储盘点、双轴试点冻结与现有包最佳实践基线（Track 0）
+### Stage 0: Storage inventory, dual-axis pilot freeze and existing package best practice baseline (Track 0)
 
-**预计耗时**：Mac 分钟级 + RED `< 2` CPU-hours。
+**Estimated time-consuming**: Mac minute level + RED `< 2` CPU-hours.
 
-| 步骤 | 执行内容 | 验收与产出 |
+| Step | Execution content | Acceptance and output |
 |---|---|---|
-| **0.1 环境与隔离预检** | 核验 `HEAD`、`scripts/kn_static_check.sh`、`R/kn_split_guard_check.R` 与 Mac 磁盘；新建独立工作目录 `dev/accuracy_improve_20261225/`（含 `design/`, `manifest/`, `R/`, `hpc/`, `tests/`），登记本方案 SHA-256。 | 静态检查全过；磁盘 $> 300\text{ MiB}$；零改动既有文件。 |
-| **0.2 RED 记录与节点真值盘点** | 写只读盘点脚本（经 `kn_split_guard` + 独立审计），核实 `pool3`（1,502）、`stage C`（2,700）、`bg-G`/`bg-MG`（606）上已存 `K0`、`N`、`T` 记录与 `__nodes.tsv` 完整度；统计 `start_share` 与 $\bar{f}_{K,0}$ vs `f0` 分布，以及 `y0 == 0` 新崛起 major 与 `fit$dropped` 覆盖比例。 | 产出 `manifest/inventory_summary.tsv`；缺失 $> 5\%$ 即停机。 |
-| **0.3 冻结 360 套双轴共享试点集** | 按确定性 SHA-256 键（`UA|pilot|<set>|<base_seed>`）整基景观抽样冻结 **360 套试点开发集**：`pool3` 120 套（12 基景观 × 10 套，均衡 `iso/chr/ctx` 与 `lit1/lit2/lit3`）+ `stage C` 180 套（10 基景观 × 5 耦合档 × 有/无事件）+ 无驱动 `bg-G`/`bg-MG` 60 套（10 基景观 × 6 套）；另标记其中高 CIN（`lit3`）与含 `y0 == 0` 崛起 major 的子层。 | 冻结 `manifest/pilot_360.tsv` 及其 SHA-256，全行经 split guard 确认 `development`。 |
-| **0.4 现有包功能最佳实践基准整理（Track 0）** | 形成面向用户的既有能力配置速查表，并在 360 套试点 default arm 中直接纳入 `balance_level = "free"` 与 `initial_state = "free"` 作为零代码改动对照，同步汇总多时间点（`anchored`/`state_space`）与合批（`fit_sparse_joint_cohort`）的既有验证边界与触发条件。 | 产出 `design/TRACK0_EXISTING_KNOBS.md`；明确哪些场景用户今天就能直接受益。 |
+| **0.1 Environment and isolation pre-inspection** | Verify `HEAD`, `scripts/kn_static_check.sh`, `R/kn_split_guard_check.R` and Mac disks; create a new independent working directory `dev/accuracy_improve_20261225/` (including `design/`, `manifest/`, `R/`, `hpc/`, `tests/`), register this scheme SHA-256. | All static checks are passed; disk $> 300\text{ MiB}$; zero modification of existing files. |
+| **0.2 RED record and node ground truth inventory** | Write a read-only inventory script (by `kn_split_guard` + independent audit), verify the completeness of `K0`, `N`, `T` records and `__nodes.tsv` stored on `pool3` (1,502), `stage C` (2,700), `bg-G`/`bg-MG` (606); statistics `start_share` and $\bar{f}_{K,0}$ vs `f0` distribution, and `y0 == 0` new rise major and `fit$dropped` coverage ratio. | Output `manifest/inventory_summary.tsv`; missing $> 5\%$ is down. |
+| **0.3 Freeze 360 Set dual-axis sharing pilot set ** | According to certainty SHA-256 Metal bolt (`UA|pilot|<set>|<base_seed>`) Whole-base landscape sampling and freezing **360 Set of pilot development set **: `pool3` 120 Case (12 base landscape × 10 Set, balance `iso/chr/ctx` and `lit1/lit2/lit3`) + `stage C` 180 Case (10 base landscape × 5 Coupling gear × Have / No incident) + without drivers `bg-G`/`bg-MG` 60 Case (10 base landscape × 6 Case); Another mark is high. CIN (`lit3`) And contain `y0 == 0` Suddenly appear major The sub-layer of. | Freeze `manifest/pilot_360.tsv` And its SHA-256, The whole line of scriptures split guard confirmed `development`. |
+| **0.4 Existing Package Function Best Practice Benchmark Sorting (Track 0)** | Form a user-oriented existing capability configuration quick check table, and directly include `balance_level = "free"` and `initial_state = "free"` in the 360 pilot default arm as a zero code change comparison, and synchronously summarize the existing verification boundaries and trigger conditions of multiple time points (`anchored` / `state_space`) and batch (`fit_sparse_joint_cohort`). | Output `design/TRACK0_EXISTING_KNOBS.md`; identify which scenarios users can directly benefit today. |
 
 ---
 
-### 阶段 1：双轴缺口精确拆解（零重拟合）
+### Stage 1: Accurate disassembly of double-axis notch (zero refitting)
 
-**目的**：在动手改任何拟合或预测代码前，用零重拟合的方式同时把**轴 II 预测缺口**和**轴 I 景观误差构成**精确拆清。
+**Aim**: Before modifying any fitting or prediction code, use zero-refitting to accurately disassemble the **axis II prediction notch** and **axis I landscape error composition** at the same time.
 
-#### 1.1 轴 II 预测缺口拆解（承接 [PLAN_L2d_GAP.md](karst_next_20261205_1433/PLAN_L2d_GAP.md) + 新增 `N-g0`）
+#### 1.1 Axis II Predict gap disassembly (undertake [PLAN_L2d_GAP.md](karst_next_20261205_1433/PLAN_L2d_GAP.md) + Add `N-g0`)
 
-运行与 `K0`、`N`、`T` 同引擎、同种子、同 `beta_forecast` 的新增成员：
-- `T-start`（真值全图，仅 `K0` 所含起点细胞）、`T-map`（真值裁剪到 `K0` 地图）、`N-map`（`f0` 裁剪到 `K0` 地图）、`K-filled`（`K0` 地图补入缺失起点并赋 $\bar{f}_{K,0}$）；
-- **新增轻量对照 `N-g0` / `N-map-g0`**（默认先在 360 套试点上跑，成本 ~120 CPU-h；见决策项 `D1`）：全图及 `K0` 地图上均用常数 $\bar{f}_{K,0}$ 代替真实 `f0`。
+New members running with `K0`, `N`, `T` with the same engine, the same seed, the same `beta_forecast`:
+- `T-start` (ground truth full map, only the starting cell contained in `K0`), `T-map` (ground truth cropped to `K0` map), `N-map` (`f0` cropped to `K0` map), `K-filled` (`K0` map fills in the missing starting point and assigns $\bar{f}_{K,0}$);
+- **New lightweight control `N-g0` / `N-map-g0`** (The default is to run on the 360 set pilot first, and the cost is ~120 CPU-h; see the decision item `D1`): the constant $\bar{f}_{K,0}$ replaces the real `f0` on the whole map and `K0` map.
 
-精确逐单元恒等式：
-$$T - K_0 = \underbrace{(T - T\text{-start})}_{\text{起点细胞丢失}} + \underbrace{(T\text{-start} - T\text{-map})}_{\text{途中路径截断}} + \underbrace{(T\text{-map} - K_0)}_{\text{地图内适应度误差}}$$
-$$N - K_0 = \underbrace{(N - N\text{-}g_0)}_{\text{绝对分裂率尺度差}} + \underbrace{(N\text{-}g_0 - N\text{-map-}g_0)}_{\text{中性下 Reach 代价}} + \underbrace{(N\text{-map-}g_0 - K_0)}_{\text{同图同均率下纯相对值误差}}$$
+Precise unit-by-unit identity formula:
+$$T - K_0 = \underbrace{(T - T\text{-start})}_{\text{starting cells lost}} + \underbrace{(T\text{-start} - T\text{-map})}_{\text{paths truncated during propagation}} + \underbrace{(T\text{-map} - K_0)}_{\text{within-map fitness error}}$$
+$$N - K_0 = \underbrace{(N - N\text{-}g_0)}_{\text{difference in absolute division-rate scale}} + \underbrace{(N\text{-}g_0 - N\text{-map-}g_0)}_{\text{Reach cost under neutrality}} + \underbrace{(N\text{-map-}g_0 - K_0)}_{\text{relative-value error at the same graph and mean rate}}$$
 
-#### 1.2 轴 I 景观误差源零模拟归因（直接读已存 fit 与 `__nodes.tsv`，`< 5` CPU-hours）
+#### 1.2 axis I landscape error source zero simulation attribution (direct reading saved fit and `__nodes.tsv`, `< 5` CPU-hours)
 
-从已存开发集拟合记录中直接拆出当前 `K0` 景观数值与方向失误的五大占比，为阶段 3 的 M1–M7 提供精确靶点：
-1. **域外压平损失**：`fit$dropped` 节点（距 major $> 1$ 步已观测）占全部已观测节点的比例，以及其当前方向精度（常数 = 0）和 RMSE 贡献；
-2. **`U0` 对侧压低损失**：单侧有观测事件的染色体上，未观测对侧的错低率、方向反转率及 RMSE 占比；
-3. **崛起初态损失**：`y0 == 0, y1 > 0` 的 major 占全部大步能量 $\sum \Delta r^2$ 的份额及其 `R-large` 缺口；
-4. **小步过拟合 vs 大步欠恢复**：按信息量分箱（远端观测细胞数 $c = 0, 1, 2\text{--}4, 5\text{--}19, \ge 20$）分别给出 `R-large`、`R-small` 与 `RMSE`；
-5. **高 CIN 长时距偏置信号**：按 `rate_level`（`r1, lit1, lit2, lit3`）× `dt`（`11, 26, 70` 天）交叉检查 1 步邻域平均残差偏差是否随 $\beta \cdot \Delta t$ 系统漂移。
+Directly remove the five ratios of the current `K0` landscape value and direction error from the stored development set fitting records, and provide accurate targets for the M1–M7 of the stage 3:
+1. **Extraterritorial flattening loss**: `fit$dropped` node (observed from major $> 1$ step) accounts for the proportion of all observed nodes, and its current directional accuracy (constant = 0) and RMSE contribution;
+2. **`U0` Opposite side pressure low loss**: On the chromosome with unilateral observed events, the error rate, direction reversal rate and RMSE ratio of the opposite side have not been observed;
+3. **The initial state of the rise and loss**: major of `y0 == 0, y1 > 0` accounts for the share of all Dabu energy $\sum \Delta r^2$ and its `R-large` gap;
+4. **Small step over-fitting vs large step back recovery**: `R-large`, `R-small` and `RMSE` are given according to the volume of information (the number of distant observation cells $c = 0, 1, 2\text{--}4, 5\text{--}19, \ge 20$);
+5. **High CIN long-distance bias signal**: Cross-check whether the average residual deviation of 1 step neighborhood drifts with the $\beta \cdot \Delta t$ system according to `rate_level` (`r1, lit1, lit2, lit3`) × `dt` (`11, 26, 70` day).
 
-- **阶段 1 算力**：约 `1,500` CPU-h（`PLAN_L2d_GAP` 主体）+ `~120` CPU-h（360 套 `N-g0`）+ `< 5` CPU-h（轴 I 归因）。
-- **门控 `G-UA-1`**：Tao 审阅双轴拆解报告，确认阶段 2 与阶段 3 各子项的投入优先级。
-
----
-
-### 阶段 2（2A 试跑 → 2B 全量）：预测端四因子改造与双轴消融
-
-**目的**：在不改动 `fit_sparse_joint()` 模型方程的前提下，攻克预测层的 Reach、小步噪声指数放大、点估计过自信与尺度失配四大问题，力争先让 `LS(K_new) > LS(N)` 翻正，同时检验 SNR 收缩和 `balance_level = "free"` 对轴 I 景观指标的直接改善。
-
-#### 2A.1 轻量重拟与紧凑预测包（解决现有 `kn_run2` 未存 `fit` / `sd` / `samples` 的限制）
-
-编写研究插件 `R/kn_fi_fit.R`：
-1. 以与原 `K0` 完全相同的种子、计数与 `beta` 重跑 `karst::fit_sparse_joint()`（360 套仅 ~3 CPU-h）；
-2. **强制回归校验**：原 `R_d` 上导出的 `map$mean` 须与 RED 已存 `K0` 同架构按位一致（跨架构 $\le 10^{-8}$），否则报错退出；
-3. 导出轻量 `fi_bundle.rds`（`< 1 MB`/套），包含扩展支撑 `M_ext` 上的点估计（`mean_g0`, `mean_model`）、节点属性（`in_rd`, `in_domain`, `is_major`, `is_parent`, `count_total`）、经 `sparse_joint_relative_draws()` + `alfak_symmetric_columns()` 生成的 **$M = 50$ 组对称配对联合后验抽样**，以及直接由联合抽样计算的相对起点加权均值 $\bar{f}_0$ 的精确后验标准差 `sd_rel_x0`。
-
-#### 2A.2 预测端四因子（全部事前冻结，禁止在 2A 网格调参）
-
-1. **F1 — 全起点支撑扩展**：
-   - `F1a (K-filled)`：$R_d \cup P_0$，新增起点赋 $\bar{f}_{K,0}$；
-   - `F1b (M_ext)`：$M_{\text{ext}} = (R_d \cup P_0 \cup N_1(P_0)) \cap U$（仅由用户可见计数生成，严格落入 `U`），全部使用 `predict(fit, M_ext)` + `correct_efflux`。
-2. **F2 — 按信噪比选择性收缩（同时同步评估轴 I `RMSE` / `R-small` / `R-large` / `Spearman`）**：
-   - 令 $\bar{f}_0 = \sum_{j \in P_0} x_{0,j} \hat{f}_j$，$\delta_i = \hat{f}_i - \bar{f}_0$，$s_i = \text{sd}_{\text{post}}(f_i - \bar{f}_0)$，$z_i = |\delta_i| / \max(s_i, 10^{-8})$；
-   - 收缩中心 $\tilde{f}_i = \bar{f}_0 + w_i \delta_i$，联用 F3 时同步缩放抽样偏差 $\tilde{f}_i^{(m)} = \tilde{f}_i + \sqrt{w_i}(f_i^{(m)} - \hat{f}_i)$（遵循经验贝叶斯后验方差 $w_i \sigma_i^2$）；
-   - **`F2-JS`**：$w_i = \max(0, 1 - c / z_i^2)$，主设 $c = 2$（敏感性 $c = 4$）；
-   - **`F2-Tier`**：域内已观测节点用 `F2-JS`（$c = 2$）；域内未观测邻域与域外节点用强收缩 $w_i = \max(0, 1 - 6 / z_i^2)$，且负向偏差加下界保护，防止 `shell` 与 `U0` 压死未观测克隆。
-3. **F3 — 后验预测平均传播（PPP）**：
-   - 对前 $M/2$ 对对称镜像联合后验景观分别前向传播，在概率尺度等权平均 $\bar{q}_h = \frac{1}{M_{\text{live}}} \sum_{m \in \text{live}} q_h^{(m)}$（口径同 `fm_replicate_mean`）：
-   - **`F3-ABM`**：原生 `alfakR::predict_evo(ABM)`，$M = 20$ 组抽样 × 1 粒种子/组（附 $M = 10$ 灵敏度）；
-   - **`F3-DET`**：复用并校验 [fp_det.cpp](p1_fixed_propagation_20261123_143418/scripts/fp_det.cpp) 稀疏一步条件期望推进器，分别跑 `F3-DET-1`（单点均值，剥离“去随机零概率”贡献）与 `F3-DET-20`（20 组抽样积分，另抽 60 套核验 $M = 50$ 收敛至 `LS` 差 $\le 0.005$）。
-4. **F4 — 绝对分裂率尺度校准**：对比 `mean_g0`（`n0 = 5e4, nb = 2e6`）与 `mean_model`（`n0 = NULL, nb = NULL`）。
-
-#### 2A.3 阶段 2A 消融臂、默认臂对照与可选 Salehi 复核
-
-- **Oracle 臂 12 条阶梯消融**（360 套）：`F1a`, `F1b`, `F1b+F2JS2`, `F1b+F2JS4`, `F1b+F2Tier`, `F1b+F3ABM20`, `F1b+F3DET1`, `F1b+F3DET20`, `F1b+F2JS2+F3ABM20`, `F1b+F2Tier+F3DET20`, `F1b+F2JS2+F3DET20`, `Best+F4model`。
-- **Default 臂（`beta = 5e-5`）双轴专题对照**（360 套）：除对 Top 3 预测端候选跑 default arm 外，额外跑一条 **`balance_level = "free"`（+ 最佳预测端）** 对照，直接验证它在 `beta` 错配下对**轴 I 1 步邻域方向精度**与**轴 II 默认臂 `LS`** 的双重保护效果！
-- **可选 Salehi 机制复核（决策项 `D4`）**：在 RED 既有的 41 个原生两点冻结起点（117 任务，统一扩展支撑 `E_AC`，绝不碰封存 Kester）上用 `fp_det.cpp` 对比 `K0`、`F2JS2`、`F3DET20`、`F2JS2+F3DET20` 与 `N`（耗时 `< 5` CPU-h）。
-- **2A 算力估算**：先跑 40 套计时批定单价，360 套总计约 **450–700 CPU-hours**。
-
-#### 2A.4 门控 `G-UA-2A` 与阶段 2B 全量验证
-
-- **晋级 2B 条件**：通过第 2.3 节全部双轴护栏；在 `pool3` 与 `stage C` 上相对 `K0` 均提升 $\ge +0.10\text{ nat/cell}$（或收复 $\ge 25\%$ 的 `T − K0` 缺口且 95% 区间 $> 0$）；`K_new − N` 缺口至少收窄 $\ge 50\%$；default arm 不退化。选出至多 **2 个冻结配置**（1 个 ABM 引擎 + 1 个 DET 引擎，或择一）。
-- **阶段 2B（门控放行后）**：在全部 3,300+ 主集 + 606 无驱动对照集（oracle & default 双臂）上跑冻结配置，**分开报告“排除 2A 试点后的独立开发集”与“全开发集”**，并与 `K0`、`N`、`T`、`A*` 全口径比较。算力预计：重拟 `fi_bundle` ~50 CPU-h + 预测 `300–600` CPU-h（DET）或 `1,500–2,500` CPU-h（ABM）。
-- **门控 `G-UA-2B`**：锁定最终预测层，判定是否已跨过中性线，并据此释放阶段 3 的模型层子项。
+- **Stage 1 compute resources**: About `1,500` CPU-h (`PLAN_L2d_GAP` main body) + `~120` CPU-h (360 set `N-g0`) + `< 5` CPU-h (axis I attribution).
+- **Gate `G-UA-1`**: Tao Review the double-axis disassembly report and confirm the input priority of the sub-items of the stage 2 and the stage 3.
 
 ---
 
-### 阶段 3：景观模型层系统升级（主攻轴 I 数值 & 方向精度，同步验证轴 II 联动收益）
+### Stage 2 (2A Test Run → 2B Full Volume): Prediction End Four-Factor Transformation and Biaxial Ablation
 
-> **统一评估原则**：阶段 3 的每个模块均同时在**轴 I（景观数值 & 方向）**与**轴 II（旧默认预测层 + 阶段 2 胜出预测层双口径）**上评测，先过单模块数学/数值自检与 360 套试点门控，再决定是否扩量及合入组合栈。
+**Aim**: Assuming not changing the `fit_sparse_joint()` model equation, overcome the four major problems of Reach, small step noise index amplification, point estimation confidence and scale mismatch of the prediction layer, and strive to make `LS(K_new) > LS(N)` correct first, and at the same time test the direct improvement of SNR contraction and `balance_level = "free"`Z on the axis I landscape index.
 
-#### 3.1 Tier 1：高把握度成熟与主线模型升级
+#### 2A.1 Lightweight and compact prediction package (solve the limitations of existing `kn_run2` unstored `fit` / `sd` / `samples`)
 
-| 模块 | 靶向痛点与核心提升轴 | 实现方案与既有支线衔接 | 模块晋级门槛（360 套试点） |
+Write the research plug-in `R/kn_fi_fit.R`:
+1. With exactly the same seed as the original `K0`, count and `beta` rerun `karst::fit_sparse_joint()` (360 set only ~3 CPU-h);
+2. **Forced return verification**: `map$mean` exported on the original `R_d` must be bit-by-bit with the same architecture as RED stored `K0` (cross-architecture $\le 10^{-8}$), otherwise the error will be reported and exit;
+3. DERIVE THE LIGHT `fi_bundle.rds` (`< 1 MB`/SET), INCLUDING THE POINT ESTIMATE (`mean_g0`, `mean_model`) ON THE EXTENDED SUPPORT `M_ext`, NODE ATTRIBUTES (`in_rd`, `in_domain`, `is_major`, `is_parent`, `count_total`), **$M = 50$ GROUP SYMMETRIC PAIRING JOINT AUTOR QUAUTICAL SAMPLING** GENERATED BY `sparse_joint_relative_draws()` + `alfak_symmetric_columns()`, AND THE PRECISE QUATE QUATE QUALVIATION `sd_rel_x0` OF THE RELATIVE STARTING POINT WEIGHTED AVERAGE $\bar{f}_0$ DIRECTLY CALCULATED BY JOINT SAMPLING.
+
+#### 2A.2 prediction end four factors (all pre-freeze, prohibited in 2A grid)
+
+1. **F1 — Full Starting Point Support Extension**:
+   - `F1a (K-filled)`: $R_d \cup P_0$, new starting point assignment $\bar{f}_{K,0}$;
+   - `F1b (M_ext)`: $M_{\text{ext}} = (R_d \cup P_0 \cup N_1(P_0)) \cap U$ (only generated by the user's visible count, strictly fall into `U`), all use `predict(fit, M_ext)` + `correct_efflux`.
+2. **F2 - Selective contraction according to the signal-to-noise ratio (simultaneously evaluate the axis I `RMSE` / `R-small` / `R-large` / `Spearman`)**:
+   - Ream $\bar{f}_0 = \sum_{j \in P_0} x_{0,j} \hat{f}_j$, $\delta_i = \hat{f}_i - \bar{f}_0$, $s_i = \text{sd}_{\text{post}}(f_i - \bar{f}_0)$, $z_i = |\delta_i| / \max(s_i, 10^{-8})$;
+   - Shrinkage center $\tilde{f}_i = \bar{f}_0 + w_i \delta_i$, synchronous scaling sampling deviation $\tilde{f}_i^{(m)} = \tilde{f}_i + \sqrt{w_i}(f_i^{(m)} - \hat{f}_i)$ when combined with F3 (following the empirical Bayesian posterior variance $w_i \sigma_i^2$);
+   - **`F2-JS`**: $w_i = \max(0, 1 - c / z_i^2)$, mainly $c = 2$ (sensitivity $c = 4$);
+   - **`F2-Tier`**: `F2-JS` ($c = 2$) is used for observed nodes in the domain; $w_i = \max(0, 1 - 6 / z_i^2)$ is used for unobserved neighborhoods and out-domain nodes in the domain, and the negative deviation is protected by the lower boundary to prevent `shell`Z and `U0` from suppressing unobserved clones.
+3. **F3 - Post-post Prediction Average Spread (PPP)**:
+   - The forward propagation of the front $M/2$ and the symmetrical mirror image combined with the post-post-expend landscape are respectively, and the probability scale is equal average $\bar{q}_h = \frac{1}{M_{\text{live}}} \sum_{m \in \text{live}} q_h^{(m)}$ (the definition is the same as `fm_replicate_mean`):
+   - **`F3-ABM`**: Native `alfakR::predict_evo(ABM)`, $M = 20$ group sampling × 1 seed/group (with $M = 10$ sensitivity);
+   - **`F3-DET`**: Reuse and check [fp_det.cpp](p1_fixed_propagation_20261123_143418/scripts/fp_det.cpp) sparse one-step condition expected thruster, respectively run `F3-DET-1` (single point mean, stripping "go to random zero probability" contribution) and `F3-DET-20` (20 group sampling integral, another draw 60 set verification $M = 50$ converge to `LS` difference $\le 0.005$).
+4. **F4 - Absolute split rate scale calibration**: Compare `mean_g0` (`n0 = 5e4, nb = 2e6`) and `mean_model` (`n0 = NULL, nb = NULL`).
+
+#### 2A.3 stage 2A melting arm, default arm comparison and optional Salehi review
+
+- **Oracle arm 12 ladder melting** (360 set): `F1a`, `F1b`, `F1b+F2JS2`, `F1b+F2JS4`, `F1b+F2Tier`, `F1b+F3ABM20`, `F1b+F3DET1`, `F1b+F3DET20`, `F1b+F2JS2+F3ABM20`, `F1b+F2Tier+F3DET20`, `F1b+F2JS2+F3DET20`, `Best+F4model`.
+- **Default arm (`beta = 5e-5`) double-axis special comparison** (360 Case): Except for the right Top 3 Prediction end candidate run default arm In addition, run an extra one **`balance_level = "free"` (+ The best prediction end) ** Compare, directly verify that it is in `beta` Mismatched ** Axis I 1 The accuracy of the direction of the neighborhood ** and ** Axis II Default arm `LS`** The double protection effect of!
+- **Optional Salehi mechanism review (decision item `D4`)**: Use `fp_det.cpp` to compare `K0`, `F2JS2`, `F3DET20`, `F2JS2+F3DET20` and `N` (time-consuming `< 5` CPU-h) on the existing 41 native two-point freezing starting points of RED (117 tasks, unified extension support `E_AC`, never touch the sealed Kester).
+- **2A compute resources estimation**: First run 40 set timing approved unit price, 360 set totals about **450–700 CPU-hours**.
+
+#### 2A.4 Gate `G-UA-2A` and Stage 2B Full Verification
+
+- **Conditions for promotion 2B**: All double-axis guardrails through the 2.3 section; raise $\ge +0.10\text{ nat/cell}$ relative to `K0` on `pool3` and `stage C` (or recover the `T − K0` notch of $\ge 25\%$ and 95% interval $> 0$); `K_new − N` notch narrows at least $\ge 50\%$; default arm does not deteriorate. Select up to **2 frozen configurations** (1 ABM engine + 1 DET engine, or choose one).
+- **Stage 2B (after gate release)**: Run the frozen configuration on all 3,300+ main sets + 606 driverless control sets (oracle & default arms), ** separately report the "independent development set after excluding 2A pilot" and "full development set"**, and compare with `K0`, `N`, `T`, `A*` full definition. Predicted compute resources: redraft `fi_bundle` ~50 CPU-h + forecast `300–600` CPU-h (DET) or `1,500–2,500` CPU-h (ABM).
+- **Gate `G-UA-2B`**: Lock the final prediction layer, determine whether it has crossed the neutral line, and release the model layer sub-item of the stage 3 accordingly.
+
+---
+
+### Stage 3: Landscape model layer system upgrade (main axis I value & directional accuracy, synchronous verification axis II linkage income)
+
+> **Unified evaluation principle**: Each module of the phase 3 is evaluated at the same time on **axis I (landscape value & direction)** and **axis II (old default prediction layer + stage 2 winning prediction layer double definition)**. First, go through the single-module mathematical/numerical self-test and 360 set pilot gate, and then decide whether to expand and merge into the combination stack.
+
+#### 3.1 Tier 1: High degree of maturity and main model upgrade
+
+| Module | Targeting pain points and core lifting axis | Realize the connection between the plan and the existing branch line | Module promotion threshold (360 pilot set) |
 |---|---|---|---|
-| **M1（P2 域外趋势恢复）** | `fit$dropped` 被压平为单一常数 `observed_level` → **主提轴 I 域外方向精度 + 平滑景观 RMSE**，同步改善 `M_ext` 外推 | 在隔离构建 `build/fi_p2/` 中为 `predict.sparse_joint()` 与 `sparse_joint_relative_draws()` 新增可选参数 `dropped_mode = c("level", "trend_centered", "trend")`（默认 `"level"` 保持按位恒等）；`trend_centered` 实现已通过 GRF 确认的 `C1`，并完整保留趋势系数到后验抽样的协方差传递。 | 开关关闭按位一致；`fit$dropped` 节点 Spearman 显著 $> 0$ 且 RMSE 下降；不伤无驱动对照；在低 `start_share` / 平滑景观上提升轴 II `LS` 或 `W1`。 |
-| **M2（L2d 解耦趋势 + 分染色体 `beta`）** | `U0` 增减负耦合（对侧错低率 14.7%）+ 均一 `beta` 忽略染色体长度 → **主提轴 I 邻域方向精度与无偏性** | 直接复用 [PLAN_L2d_AMENDMENT_4_r4.md](karst_next_20261205_1433/PLAN_L2d_AMENDMENT_4_r4.md)（`lib_l2d_form3` 的 `U2` / 胜出 `U*`）与 `stage M1`（`kn_l2d_rate.patch` 的 `W-len` / `W-lin`），接入阶段 2 新预测层消除旧 Reach 截断对 U-form 预测收益的掩盖。 | 遵循 L2d 既有门控；对侧错低率明显下降、无事件成本为 `none`；接入新预测层后轴 II 持平或优于 `U0`。 |
-| **M3（O-L1e 对数凹双曲残差先验）** | 共享高斯 `σ4` 拉扁大步至 `0.33` → **主提轴 I 大步数值恢复 `R-large`** | 严格遵循 [PLAN_OL1e.md](karst_next_20261205_1433/PLAN_OL1e.md) 的 `G-L1e-1` / `G-L1e-2` 门控（双曲先验 `H-κ` / `H-a`，严格对数凹、不破坏 Laplace）；过线后叠加阶段 2 预测层检验“拉起大步 + 控住小步噪声”的互补收益。 | 满足 O-L1e 相对准则（`R-large` 区间 $> 0$、`RMSE` 比 $\le 1.02$、通过 N-c/N-d 与多起点稳定性检查）；叠加新预测层不损害轴 II `LS`。 |
-| **M4（`INIT-0`: `t0=0` 新崛起 major 初态先验）** | `y0=0, y1>0` 的 major 初态先验居中在 5–10 细胞（真实 0.04），压低适应度达 `0.14–0.32` → **主提轴 I 崛起 major 数值精度** | 起草数学笔记 `design/D_INIT0.md` 并经独立评审；仅针对 `y0 == 0 & yk > 0` 的 major（绝不改 `y0 > 0` 或 non-major，避免 `K1a_wide` 稳态损失）设计两套隔离 TMB 候选：`INIT-C1`（检测限居中 $\mu_0 = \log(0.5)$，敏测 $\log(0.25)$，`sd = 3.0`）与 `INIT-C2`（封顶居中 $\min(\log(y_k N_0/N_k), \log(1))$，`sd = 3.0`）；同步测试与 M3 联用是否如 `B7b` 般削减大残差先验的 RMSE 副作用。 | 无 `y0 == 0` major 数据集按位恒等；`y0 == 0` 崛起 major 的 `R-large` 显著提升（$\ge +0.08$）；无驱动稳态对照 `RMSE` 增幅 $\le 1\%$ 且轴 II 不退化。 |
+| **M1 (P2 Extraterritorial Trend Recovery)** | `fit$dropped` is flattened into a single constant `observed_level` → **Main axis I extraterritorial directional accuracy + smooth landscape RMSE**, synchronous improvement `M_ext` extrapolation | In the isolated construction `build/fi_p2/`, add optional parameters `dropped_mode = c("level", "trend_centered", "trend")` for `predict.sparse_joint()` and `sparse_joint_relative_draws()` (the default `"level"` maintains bit-by-bit identity); `trend_centered` implements `C1` that has been confirmed by GRF, and completely retains the trend coefficient to the covariance transfer of the post-sampling. | The switch is consistent with the switch off; `fit$dropped` node Spearman significantly $> 0$ and RMSE decreases; no damage without drive control; raise the axis II `LS` or `W1` on low `start_share` / smooth landscape. |
+| **M2 (L2d decoupling trend + chromosome `beta`)** | `U0` Increase or decrease negative coupling (low rate of opposite side error 14.7%) + uniform `beta` Ignore chromosome length → ** Main axis I Neighboring directional accuracy and unbiased ** | Directly reuse [PLAN_L2d_AMENDMENT_4_r4.md](karst_next_20261205_1433/PLAN_L2d_AMENDMENT_4_r4.md) (`U2` of `lib_l2d_form3` / win `U*`) and `stage M1` (`kn_l2d_rate.patch` of `W-len` / `W-lin`), access stage 2 new prediction layer eliminates the old Reach truncation of the cover-up of U-form predicted returns. | Follow the existing gate of L2d; the low rate of opposite errors has decreased significantly, and the cost of no event is `none`; the back axis of the new prediction layer II is equal to or better than `U0`. |
+| **M3 (O-L1e logarithm concave hyperbobo residual prior)** | Share Gauss `σ4` flatten to `0.33` → **Main axis I step numerical recovery `R-large`** | Strictly follow the `G-L1e-1` / `G-L1e-2` gate of [PLAN_OL1e.md](karst_next_20261205_1433/PLAN_OL1e.md) (hyphobola priori `H-κ` / `H-a`, strictly logarithm concave, do not destroy Laplace); after crossing the line, the superposition stage 2 prediction layer tests the complementary benefits of "pulling up large steps + controlling small step noise". | Meet the O-L1e relative criteria (`R-large` interval $> 0$, `RMSE` ratio $\le 1.02$, through N-c/N-d and multi-starting stability check); superimposed new prediction layer does not damage the axis II `LS`. |
+| **M4 (`INIT-0`: `t0=0` New Rise major Initial Preliminary)** | `y0=0, y1>0`'s major initial prior is in the 5–10 cells (real 0.04), and the compression fitness reaches `0.14–0.32` → **Main axis I rise major numerical accuracy** | Draft mathematical notes `design/D_INIT0.md` and independently review; design two sets of isolated TMB candidates for major only for `y0 == 0 & yk > 0` (never change `y0 > 0` or non-major to avoid `K1a_wide` steady-state loss) candidates: `INIT-C1` (detection limit $\mu_0 = \log(0.5)$, sensitive $\log(0.25)$, `sd = 3.0`) and `INIT-C2` (capped in the middle $\min(\log(y_k N_0/N_k), \log(1))$, `sd = 3.0`); synchronous test and M3 to reduce the side effect of RMSE of large residual prior like `B7b`. | No `y0 == 0` major dataset is bit-by-bit identity; `y0 == 0` rises major's `R-large` is significantly improved ($\ge +0.08$); no drive steady-state control `RMSE` increases $\le 1\%$ and the axis II does not degenerate. |
 
-#### 3.2 Tier 2：深度机制专题（全部采用“极低算力前导诊断 → 门控 → 再决定是否实现”的两步法）
+#### 3.2 Tier 2: In-depth mechanism topic (all adopt the two-step method of "extremely low compute resources advance diagnosis → gate → then decide whether to achieve")
 
-##### M5：Laplace-IS / PSIS 后验均值与区间校准修正（不改模型，纯推理层升级）
-- **解决的问题**：(a) 稀疏计数（0/1/2 细胞）下对数泊松后验偏斜，MAP 系统性偏离 RMSE 最优估计量（后验均值 PM）；(b) Laplace SD 低估真实后验宽度约 25%，既影响校准也影响 F2 的 $z_i$ 和 F3 的后验抽样展宽；(c) 16.8% 模式存在近平坦方向。
-- **技术实现（零 TMB 修改）**：
-  1. 以当前拟合的高斯 Laplace 近似（及更稳健的自由度 $\nu = 5$ 多元 Student-$t$ 提议分布）在重建后的 TMB 目标上抽取 $K = 500$（敏感性 $1,000$）组联合潜变量样本；
-  2. 逐组评估精确对数联合后验密度 $-\text{obj\$fn}(\psi^{(k)})$ 与提议密度之差，经 **Pareto-Smoothed Importance Sampling (PSIS)** 计算归一化权重 $w_k$ 与诊断量 $\hat{k}$；
-  3. 仅当 $\hat{k} \le 0.7$（权重健康）时，输出重要性加权后验均值 $\hat{g}_{\text{PM}}$、加权后验标准差 $\hat{s}_{\text{PM}}$，并按权重重采样生成 $M = 50$ 组更真实的后验抽样输入阶段 2 的 F2/F3；若 $\hat{k} > 0.7$，自动回退至原 Laplace 结果并向用户标记 `skewed_or_flat_posterior` 诊断。
-- **前导诊断（批准即可跑，预计 `< 15` CPU-h）**：在 360 套试点上统计 $\hat{k}$ 合格率、单样本耗时、相对 MAP 的 **轴 I RMSE 改善、95% 区间覆盖率改善**（尤其 0/1/2 细胞邻域与平坦特征值样本）及**轴 II `LS` 变化**。
+##### M5: Laplace-IS / PSIS post-test mean and interval calibration correction (no model change, pure reasoning layer upgrade)
+- **Problems to be solved**: (a) sparse count (0/1/2 cells) logarithm Poisson post-exical bias, MAP systematically deviates from RMSE optimal estimate (post-test mean PM); (b) Laplace SD underestimates the real af-test width of about 25%, which affects both the calibration and the post-sampling width of F2's $z_i$ and F3; (c) 16.8% mode has a near-flat direction.
+- **Technical implementation (zero TMB modification)**:
+  1. Take the $K = 500$ (sensitive $1,000$) group joint latent variable sample on the reconstructed TMB target with the Gausssian Laplace approximation (and the more stable degree of freedom $\nu = 5$ multivariate Student- $t$ proposed distribution);
+  2. For each group evaluate the difference between the exact joint log posterior density $-\text{obj\$fn}(\psi^{(k)})$ and the proposal log density. Use **Pareto-Smoothed Importance Sampling (PSIS)** to compute normalized weights $w_k$ and the diagnostic $\hat{k}$.
+  3. Only when $\hat{k} \le 0.7$ (weighted health), the output importance weights the post-test mean value $\hat{g}_{\text{PM}}$, the weighted post-test standard deviation $\hat{s}_{\text{PM}}$, and the F2/F3 of the $M = 50$ group is generated according to the weighted sampling to generate a more real post-after-sampling input stage 2; if $\hat{k} > 0.7$, it automatically returns to the original Laplace result and marks `skewed_or_flat_posterior` diagnosis to the user.
+- **Pre-diagnosis (can be run after approval, expected `< 15` CPU-h)**: On the 360 pilot set, statistics of $\hat{k}$ qualification rate, single sample time consumption, **axis I RMSE improvement relative to MAP, 95% interval coverage improvement** (especially 0/1/2 cell neighborhood and flat eigenvalue samples) and **axis II `LS` change**.
 
-##### M6：高 CIN × 长时距动力学前向截断误差评估与多步分裂核（超越一阶微扰 $M$）
-- **解决的问题**：[src/sparse_joint_model.h](file:///Users/taolee/Documents/GitHub/karst/src/sparse_joint_model.h#L9-L11) 的解析方程对突变通量 $M$ 仅保留一阶跳变；在高 `beta`（`lit3 = 2.2e-3`, `lit4 = 1e-2`）× 长时距（`26 / 70` 天）下，二步级联流入与回流不可忽略，导致 1 步邻域拟合偏差。
-- **Step M6.1 前导诊断（批准即可跑，Mac/RED `< 5` CPU-h，零 TMB 改动）**：
-  - 在 `lit1–lit4` × `dt = 11, 26, 70` 天网格上，用真实景观参数对比：当前一阶公式 vs 稀疏域上精确多子步分裂递推（$K_{\text{sub}} \in \{2, 4, 8, 16\}$ 步，每步应用精确一步解析核）的预期计数相对误差，以及由此引发的 1 步邻域适应度反推偏差。
-- **Step M6.2 隔离实现（仅当 M6.1 证实高 CIN 长时距存在显著偏差时放行）**：
-  - 在隔离 TMB 模板 `build/fi_substep/` 中引入自适应子步数 $K_{\text{sub}} = \max(1, \lceil \beta \cdot \bar{C} \cdot \Delta t / \tau_0 \rceil)$（保持低 `beta` 时 $K_{\text{sub}} = 1$ 与原包按位一致；高 `beta` 时拆成 2–4 子步，保持 $O(|E|)$ 稀疏与 AD 友好），并在 `lit3`/`lit4` 子集验证双轴收益。
+##### M6: High CIN × Long-distance dynamic forward truncation error evaluation and multi-step split nucleus (beyond first-order disturbance $M$)
+- **Problems to be solved**: [src/sparse_joint_model.h](file:///Users/taolee/Documents/GitHub/karst/src/sparse_joint_model.h#L9-L11) The analysis equation of the mutation plon $M$ Only keep the first-order jump; at high `beta` (`lit3 = 2.2e-3`, `lit4 = 1e-2`) × Long-horizon (`26 / 70` Tian), the two-step tasde inflow and return flow cannot be ignored, resulting in 1 Step neighborhood fitting deviation.
+- **Step M6.1 Pre-diagnosis (can be run after approval, Mac/RED `< 5` CPU-h, zero TMB change)**:
+  - On the `lit1–lit4` × `dt = 11, 26, 70` sky grid, compare with real landscape parameters: the expected count relative error of the current first-order formula vs accurate multi-sub-step split recursion ($K_{\text{sub}} \in \{2, 4, 8, 16\}$ step, each step applies accurate one-step analysis nucleus) on the sparse domain, and the resulting 1 step neighborhood adaptation reverse bias.
+- **Step M6.2 Isolation Implementation (only release when M6.1 confirms that there is a significant deviation in the long distance of high CIN)**:
+  - Introduce the adaptive sub-step number $K_{\text{sub}} = \max(1, \lceil \beta \cdot \bar{C} \cdot \Delta t / \tau_0 \rceil)$ in the isolation TMB template `build/fi_substep/` (when keeping low `beta` $K_{\text{sub}} = 1$ is consistent with the original package by bit; when `beta` is high, it is disassembled into 2–4 sub-steps and keep $O(|E|)$ sparse and AD friendly), and verify the biaxial yield in the `lit3` / `lit4` subset.
 
-##### M7：低维外部生物学先验特征（M7a）与多时间点/合批低维全局交互（M7b）
-- **M7a — 经验贝叶斯外部先验协变量框架（唯一能突破未观测端 T4 方向精度 = 0 的数学途径）**：
-  - 在 `design` 中允许传入可选低维外部特征矩阵 $Z_{\text{ext}}$（如 1–3 列染色体基因剂量/癌基因-抑癌基因得分或泛癌先验频率），配独立可估计尺度 $\sigma_{\text{ext}}$（与 `log_scale` 同类弱先验）。
-  - **严格自适应无害实验（合成先导）**：在 360 套试点上人为构造三档外部特征——(i) 强相关（真实染色体趋势 + 噪声，$r \approx 0.7$）、(ii) 弱相关（$r \approx 0.3$）、(iii) **纯随机/反向错误特征**（$r = 0$ 与 $r = -0.5$）。准入门槛：强/弱相关时显著把 T4 未观测端方向精度与整体 Spearman 拉离 0；纯随机/反向时 $\hat{\sigma}_{\text{ext}}$ 自动收缩归零，RMSE 与 `LS` 恶化 $\le 1\%$！
-- **M7b — 低维全局非整倍性特征（谨慎激活预留 `coef_group == 3`）**：
-  - **明确禁止**在两时间点放开全部 231 对染色体两两交互；仅在多时间点（$\ge 3$ 点）或合批队列中，探索加入 1–2 个低维全局特征（总非整倍性偏离 $\sum_c |x_c - c_0|$ 或倍性交互），检验对 `ctx`（背景依赖）景观方向与数值精度的收益。
+##### M7: Low-dimensional external biological prior characteristics (M7a) and multi-time point/combatch low-dimensional global interaction (M7b)
+- **M7a - Experience Bayesian external prior covariable framework (the only mathematical way that can break through the unobserved T4 directional accuracy = 0)**:
+  - In `design`, it is allowed to input optional low-dimensional external characteristic matrix $Z_{\text{ext}}$ (such as 1–3 column chromosome gene dose/oncogene-cancer gene score or pan-cancer prior frequency), with an independent estimable scale $\sigma_{\text{ext}}$ (weak prior similar to `log_scale`Z).
+  - **Strict adaptive harmless experiment (synthesis pilot)**: In the 360 pilot set, three external characteristics were artificially constructed - (i) strong correlation (real chromosome trend + noise, $r \approx 0.7$), (ii) weak correlation ($r \approx 0.3$), (iii) ** pure random/reverse error characteristics** ($r = 0$ and $r = -0.5$). Access threshold: When there is a strong/weak correlation, the accuracy of the direction of the T4 unobserved end and the overall Spearman is significantly pulled away from 0; when it is purely random/reverse, $\hat{\sigma}_{\text{ext}}$ automatically shrinks to zero, and RMSE and `LS` worsen $\le 1\%$!
+- **M7b - Low-dimensional global non-multiple characteristics (cautious activation reserved `coef_group == 3`)**:
+  - **Do not enable** all 231 pairwise chromosome interactions on two-time-point data. Only for multiple time points ($\ge 3$) or a pooled cohort, test 1–2 low-dimensional global features (total aneuploid deviation $\sum_c |x_c - c_0|$ or ploidy interactions) and measure effects on direction and numerical accuracy in `ctx` (context-dependent) landscapes.
 
-#### 3.3 Step 3-Stack：优胜模块组合与留一消融（Leave-One-Module-Out）
+#### 3.3 Step 3-Stack: Excellent module combination and retention and melting (Leave-One-Module-Out)
 
-将阶段 2 胜出预测层与阶段 3 通过各自门控的全部模块组装为候选栈 `KARST-Next`（如 `P2 + L2d(U*) + O-L1e(H*) + INIT-0 + [M5/M6] + F1b+F2+F3`），在全开发集（3,300+ 主集 + 606 无驱动，oracle & default 双臂）上做**逐模块留一消融**：
-- 任意模块拿掉后若在**轴 I 和轴 II 均无实质下降**，则从最终栈中剔除以保持模型简洁；
-- 输出完整双轴对比总表：`K0` vs `KARST-Next` vs `A*`（alfak）vs `N` vs `T`。
-
----
-
-### 阶段 4：独立复算、全链路审计与确认收口（仅在 `G-UA-3` 审批后启动）
-
-1. **双轴独立复算**：独立脚本从原始 `.rds` 重算阶段 2B 与阶段 3-Stack 的全部决定数字，容差 $\le 10^{-12}$。
-2. **终审与隔离审计**：审查全部 `split` 守卫日志、代码哈希、缺失率、预注册规则一致性。
-3. **起草两份交付件交 Tao 单独审批**：
-   - **封存确认集一次性评估方案**：锁定唯一 `KARST-Next` 栈，在未曾打开过的 `karst_next` confirmation split（及独立审批后的 Kester 真实队列）上做正式确证。
-   - **生产包升级 PR 规格**：设计 100% 向后兼容的接口（默认调用保持旧行为按位一致，新能力以显式参数提供，包括 `predict(..., dropped_mode = ...)`、`as_alfak(..., support = ...)`、`fit_sparse_joint(..., init_unseen = ..., residual_prior = ..., external_prior = ...)` 及支持 SNR 收缩与后验预测平均传播的新前向预测接口）。
+Assemble the candidate stack `KARST-Next` (such as `P2 + L2d(U*) + O-L1e(H*) + INIT-0 + [M5/M6] + F1b+F2+F3`) in all modules of phase 2 winning the prediction layer and stage 3 through their respective gate, and do ** module-by-module melting** on the full development set (3,300+ main set + 606 no driver, oracle & default arms):
+- After removing any module, if there is no substantial decline in **axis I and axis II**, it will be removed from the final stack to keep the model concise;
+- Output a complete two-axis comparison table: `K0` vs `KARST-Next` vs `A*` (alfak) vs `N` vs `T`.
 
 ---
 
-## 4. 明确排除的路线（已证伪/已关闭，严禁重复投入）
+### Stage 4: Independent recomputation, full-link audit and confirmation of receipt (only activated after `G-UA-3` approval)
 
-| 已关闭路线 | 历史依据 | 排除原因 |
+1. **Biaxial independent recomputation**: The independent script recalculates all the numbers of the stage 2B and the stage 3-Stack from the original `.rds`, and the tolerance $\le 10^{-12}$.
+2. **Final audit and isolation audit**: Review the consistency of all `split` guard logs, code hash, missing rate, and pre-registration rules.
+3. **Draft two deliverables and submit them to Tao for separate approval**:
+   - **One-time evaluation plan for sealing confirmation set**: Lock the unique `KARST-Next` stack and make a formal confirmation on the `karst_next` confirmation split (and the Kester real queue after independent approval) that has not been opened.
+   - **Production package upgrade PR specifications**: Design 100% backward compatible interface (the default call keeps the old behavior consistent on a bit, and the new capability is provided with explicit parameters, including `predict(..., dropped_mode = ...)`, `as_alfak(..., support = ...)`, `fit_sparse_joint(..., init_unseen = ..., residual_prior = ..., external_prior = ...)` and the new forward prediction interface that supports SNR contraction and posterior prediction average propagation).
+
+---
+
+## 4. Clearly excluded routes (falsified/closed, repeated input is strictly prohibited)
+
+| Closed route | Historical basis | Rule out the cause |
 |---|---|---|
-| 从两时间点计数反估 `beta` | `beta_choice/`, `dev/realdata/beta/`, `noise/PLAN_v7.md` | 与漂移/噪声不可辨识，正确 `beta` 数据上最高恶化 3× RMSE |
-| 两时间点加漂移 / NB1 过离散参数 | `dev/PLAN.md` (R1), `O_nb1_est`, `state_space` on neutral | 与选择完全混杂，把中性漂移读成选择 |
-| 全局标量收缩 `S(s)` 或预测后线性混合 `W` | `PLAN_TWO_TIMEPOINT_RELIABILITY` | Salehi 6/6 折选 `s = 0`；`W − N ≈ +0.001` 未过线 |
-| 反向推算起点下界（Package S） | `karst_next` G-A | 任何非平凡生长上限均被 99.6%–100% 数据违背 |
-| 非对数凹重尾先验（Student-t / 混合 / Horseshoe） | `PLAN_OL1d.md`, `REP_OL1d_N1_tables` | 破坏单峰性与 Laplace（B 族出现 25 个竞争众数） |
-| 激进驱动筛查（`K0c`）与两步拟合域（`E2`） | `beyond_prior/PLAN_Ver4.md` | `K0c` 短期误报 26.7%；`E2` 69% 撞上限 `5000` 并爆内存 |
-| 全量 231 对两两染色体交互（两时间点下） | 信息论自由度约束（~9.3 有效态 vs 231 参数） | 必严重过拟合；仅允许 M7b 低维特征用于多时间点/合批 |
-| Shell-2 / 均值回归（R3/R9）、局部尺度（L3）、`ρ=1` 父子中心化（L4）、`nlminb` 重启 | `dev/PLAN.md`, `karst_next` G-B, `nlminb_fix` | 均已证实无效或未过门控 |
+| Counting and inverting from two time points `beta` | `beta_choice/`, `dev/realdata/beta/`, `noise/PLAN_v7.md` | Irrecognizable from drift/noise, correct `beta` data with the highest deterioration 3× RMSE |
+| Two time points plus drift / NB1 over-discrete parameters | `dev/PLAN.md` (R1), `O_nb1_est`, `state_space` on neutral | It is completely mixed with choice, and neutral drift is read as choice. |
+| Global sqarar contraction `S(s)` or post-predicted linear mixing `W` | `PLAN_TWO_TIMEPOINT_RELIABILITY` | Salehi 6/6 Selection `s = 0`; `W − N ≈ +0.001` not crossed the line |
+| Reverse calculation of the starting point lower bound (Package S) | `karst_next` G-A | Any non-ordinary growth limit is violated by 99.6%–100% data. |
+| Non-logarithmic concave heavy tail prior (Student-t / mixed / Horseshoe) | `PLAN_OL1d.md`, `REP_OL1d_N1_tables` | Destroy the single peak and Laplace (B family has a 25 competing number) |
+| Radical driving screening (`K0c`) and two-step fit domain (`E2`) | `beyond_prior/PLAN_Ver4.md` | `K0c` short-term false report 26.7%; `E2` 69% hit the upper limit `5000` and burst memory |
+| Full 231 interacts with two chromosomes (under two time points) | Information theory degree of freedom constraint (~9.3 normal state vs 231 parameter) | Must be seriously overfitted; only M7b low-dimensional features are allowed to be used for multi-time points/combatch |
+| Shell-2 / mean regression (R3/R9), local scale (L3), `ρ=1` parent-child centralization (L4), `nlminb` restart | `dev/PLAN.md`, `karst_next` G-B, `nlminb_fix` | All have been confirmed to be invalid or have not passed the gate. |
 
 ---
 
-## 5. 算力预算分层总表与硬停机规则
+## 5. Stratification of compute resources budget and hard downtime rules
 
-### 5.1 算力估算（全部在 RED 通过 `sbatch` 执行，每步先跑计时批校正单价）
+### 5.1 compute resources estimation (all executed in RED through `sbatch`, each step is timed and corrected by unit price)
 
-| 阶段 | 主要内容 | 预计 CPU-hours | 放行条件 |
+| stage | Main contents | Expected CPU-hours | Release conditions |
 |---|---|---:|---|
-| **阶段 0** | 盘点与试点列表冻结 | `< 2` | 审批本方案即放行 |
-| **阶段 1** | `PLAN_L2d_GAP` 主体 + 360 套 `N-g0` + 轴 I 零模拟归因 | `~1,620` | 审批本方案即放行 |
-| **阶段 2A** | 360 套重拟 + 12 臂预测端消融 + default arm + 可选 Salehi 复核 | `450 – 700` | 审批本方案即放行（40 套计时批先行） |
-| **Tier 2 前导诊断** | M5（360 套 PSIS 验证）+ M6.1（一阶截断误差诊断） | `< 20` | 审批本方案即放行 |
-| **阶段 2B** | 胜出预测端全量验证（3,300+ 主集 + 606 无驱动，双臂） | `350 – 650` (DET) / `1,550 – 2,550` (ABM) | 过门控 `G-UA-2A` + Tao 放行 |
-| **阶段 3 试点** | M1(P2), M2(L2d), M3(O-L1e), M4(INIT-0), 过线 M5–M7（各 360 套） | `150 – 400` / 模块 | 过门控 `G-UA-2B` + Tao 逐模块放行 |
-| **阶段 3-Stack** | 全量组合与留一消融 | 视入栈模块与引擎，届时重估 | 各单模块过门控 + Tao 放行 |
+| **Stage 0** | Inventory and pilot list freeze | `< 2` | This plan will be released after approval. |
+| **Stage 1** | `PLAN_L2d_GAP` main body + 360 set `N-g0` + axis I zero analog attribution | `~1,620` | This plan will be released after approval. |
+| **Stage 2A** | 360 set redraft + 12 arm prediction end ablation + default arm + optional Salehi review | `450 – 700` | The approval of this plan will be released (40 set timing batch first) |
+| **Tier 2 Pre-diagnosis** | M5 (360 set PSIS verification) + M6.1 (first-order truncation error diagnosis) | `< 20` | This plan will be released after approval. |
+| **Stage 2B** | Full verification of the winning prediction end (3,300+ main set + 606 no driver, two arms) | `350 – 650` (DET) / `1,550 – 2,550` (ABM) | Pass the gate `G-UA-2A` + Tao release |
+| **Stage 3 Pilot** | M1 (P2), M2 (L2d), M3 (O-L1e), M4 (INIT-0), M5–M7 (each 360 set) | `150 – 400` / Module | Pass gate `G-UA-2B` + Tao module-by-module release |
+| **Stage 3-Stack** | Full combination and one-in-one melting | Re-evaluate the stacked module and engine at that time. | Each single module passes through the gate + Tao release |
 
-### 5.2 硬停机规则（Standing Stops，触及任一条即停机汇报）
+### 5.2 Hard shutdown rules (Standing Stops, if any one is touched, it will be reported to stop)
 
-1. 任何隔离守卫或 `kn_split_guard` 拒绝读取，或触碰封存确认集 / Kester；
-2. 回归校验失败（阶段 1 复现已存 `T`/`N`/`K0` 失败，或阶段 2A 重拟 `K0` 偏离已存值超容差，或任意新选项关闭时未按位恒等）；
-3. 任意数组有效失败率 $> 5\%$，或参考线（`T`, `N`, `N-g0`）出现单条异常失败；
-4. 实测 `sacct`（25% 进度外推或结束）超过登记预算的 **1.5 倍**；
-5. Mac 本地可用磁盘低于 **300 MiB**；
-6. 任何需要修改本方案冻结常数、判据或分母的情形；
-7. 到达任一计划门控（`G-UA-0`, `G-UA-1`, `G-UA-2A`, `G-UA-2B`, `G-UA-3`）。
+1. Any quarantine guard or `kn_split_guard` refuses to read, or touches the sealed confirmation set / Kester;
+2. Return verification failure (stage 1 restores existing `T` / `N` / `K0` fails, or stage 2A re-redrafts `K0` deviates from the stored value overtolerance, or does not equal by bit when any new option is closed);
+3. The effective failure rate of any array $> 5\%$, or a single abnormal failure on the reference line (`T`, `N`, `N-g0`);
+4. The actual measurement `sacct` (25% progress extrapolation or end) exceeds **1.5 times** of the registered budget;
+5. Mac local available disk is lower than **300 MiB**;
+6. Any situation that needs to modify the freezing constant, evidence or denominator of this scheme;
+7. Arrive at any planned gate (`G-UA-0`, `G-UA-1`, `G-UA-2A`, `G-UA-2B`, `G-UA-3`).
 
 ---
 
-## 6. 预计新建文件清单（Add-Only，零改动既有文件）
+## 6. Expected new file list (Add-Only, zero modification of existing files)
 
-- `dev/PLAN_FORECAST_IMPROVEMENT_20261224.md`（本统一方案）
+- `dev/PLAN_FORECAST_IMPROVEMENT_20261224.md` (this unified plan)
 - `dev/accuracy_improve_20261225/design/`：`TRACK0_EXISTING_KNOBS.md`、`D_FI_METHODS.md`、`D_INIT0.md`、`D_M5_PSIS.md`、`D_M6_SUBSTEP.md`、`D_M7_EXTPRIOR.md`
-- `dev/karst_next_20261205_1433/R/l2d_gap_*.R` 及配套 `hpc/l2d_gap_*.sh`（阶段 1，承接 `PLAN_L2d_GAP`）
+- `dev/karst_next_20261205_1433/R/l2d_gap_*.R` and supporting `hpc/l2d_gap_*.sh` (stage 1, undertake `PLAN_L2d_GAP`)
 - `dev/accuracy_improve_20261225/R/`：`kn_fi_fit.R`、`kn_fi_shrink.R`、`kn_fi_propagate.R`、`kn_fi_psis.R`、`kn_fi_substep_diag.R`、`kn_ua_score.R`、`kn_ua_recompute.R`
 - `dev/accuracy_improve_20261225/tests/`：`test_kn_fi.R`、`test_kn_ua_score.R`
-- `dev/accuracy_improve_20261225/build/`：`fi_p2/`、`fi_init0/`、`fi_substep/`、`fi_extprior/`（隔离研究构建，按门控按需创建）
-- `dev/accuracy_improve_20261225/hpc/`：SLURM 作业脚本、计时批与只读同步脚本
+- `dev/accuracy_improve_20261225/build/`: `fi_p2/`, `fi_init0/`, `fi_substep/`, `fi_extprior/` (isolation research construction, created on demand according to gate)
+- `dev/accuracy_improve_20261225/hpc/`: SLURM job script, timed batch and read-only synchronization script
 
 ---
 
-## 7. 待 Tao 审批的决策项（直接批准则全部按推荐默认项启动）
+## 7. Decision items to be approved by Tao (direct approval will all be started according to the recommended default items)
 
-| 编号 | 决策问题 | 推荐默认项 | 备选项 |
+| Number | Decision-making issues | Recommended default items | Alternative options |
 |---|---|---|---|
-| **D1** | 阶段 1（`PLAN_L2d_GAP`）中 `N-g0` / `N-map-g0` 的运行范围？ | **仅在 360 套共享试点上跑**（仅增 ~120 CPU-h；若 Scale 占比 $> 10\%$ 再扩全量） | 全量 3,300 套均跑（+~1,000 CPU-h）；或不跑 |
-| **D2** | 阶段 2A 共享试点规模？ | **360 套**（`pool3` 120 + `stage C` 180 + 无驱动 60，约 450–700 CPU-h） | 极速版 180 套（减半算力，但基景观区间偏宽） |
-| **D3** | 阶段 2A 是否同时测试确定性期望传播器 `F3-DET`（适配 `fp_det.cpp`）？ | **是**（极低算力，可同时剥离“去随机零概率”与“后验积分”贡献） | 仅测原生 ABM 引擎的 `F3-ABM` |
-| **D4** | 是否在 Salehi 原生两点冻结景观（41 起点 / 117 任务，纯历史诊断，不碰 Kester）上用 `F2 + F3-DET` 做一次机制复核？ | **是**（`< 5` CPU-h，提前验证真实数据机制一致性） | 暂不做，全留模拟开发集 |
-| **D5** | 与 `L2d` 确认计划（`b1`）的先后顺序？ | **先跑完阶段 1 + 2A**（避免在可能被替换的旧预测层上消耗确认算力） | 与 `b1` 并行或在其后执行 |
-| **D6** | 是否在本次放行中同步执行低成本的 **Tier 2 前导诊断**（M5 PSIS 360 套检验 + M6.1 一阶截断误差检查，合计 `< 20` CPU-h）？ | **是**（零重拟合/零 TMB 修改，尽早摸清 MAP 偏置与高 CIN 截断是否值得正式立项） | 延后至 `G-UA-2B` 之后再做 |
-| **D7** | **M4（`t0 = 0` 新崛起 major 初态先验）**何时起草 `D_INIT0.md` 数学设计？ | **与阶段 2A 并行起草数学笔记**（零 HPC 算力，过 `G-UA-2B` 后即可无缝进入隔离构建） | 等 `G-UA-2B` 后再启动设计 |
-| **D8** | **M7a（外部生物学先验特征框架）**是否纳入阶段 3 候选？ | **先做合成自适应无害验证**（仅当证实“错误特征自动归零、正确特征拉升 T4 方向”后才考虑合入包接口） | 本轮聚焦纯计数模型，M7a 留作下一独立版本 |
+| **D1** | What is the operating scope of `N-g0` / `N-map-g0` in the stage 1 (`PLAN_L2d_GAP`)? | **Only run on the 360 set sharing pilot** (Only increase ~120 CPU-h; if Scale accounts for the proportion of $> 10\%$, expand the total amount) | Full 3,300 set runs (+~1,000 CPU-h); or not run |
+| **D2** | Stage 2A Shared Pilot Scale? | **360 set** (`pool3` 120 + `stage C` 180 + no driver 60, about 450–700 CPU-h) | Speed version 180 set (reducing the compute resources by half, but the base landscape range is wide) |
+| **D3** | Does the stage 2A test the deterministic expectation propagator `F3-DET` (adapable to `fp_det.cpp`) at the same time? | **Yes** (Extremely low compute resources, which can strip off the contribution of "de-random zero probability" and "post-intem integral" at the same time) | Only test the `F3-ABM` of the native ABM engine |
+| **D4** | Do you use `F2 + F3-DET` to review the mechanism on Salehi native two-point frozen landscape (41 starting point / 117 task, pure historical diagnosis, do not touch Kester)? | **Yes** (`< 5` CPU-h, verify the consistency of the real data mechanism in advance) | Don't do it for the time being, leave all the simulation development set. |
+| **D5** | The order of confirmation plan with `L2d` (`b1`)? | **Finish the running stage first 1 + 2A** (Avoid consuming confirmation compute resources on the old prediction layer that may be replaced) | Execute in parallel with `b1` or later |
+| **D6** | Will the low-cost **Tier 2 precursor diagnosis** (M5 PSIS 360 set inspection + M6.1 first-order truncation error inspection, total `< 20` CPU-h) will be carried out simultaneously in this release? | **Yes** (Zero heavy fitting/zero TMB modification, as soon as possible to figure out whether MAP bias and high CIN truncation are worth officially setting up the project) | Postpone until `G-UA-2B` and then do it later |
+| **D7** | **M4 (`t0 = 0` New Rise major Initial Prior)** When to draft `D_INIT0.md` mathematical design? | **Drafting math notes in parallel with the stage 2A** (Zero HPC compute resources, after `G-UA-2B`, you can seamlessly enter the isolation construction) | Wait for `G-UA-2B` to start the design. |
+| **D8** | **M7a (External Biological Prior Characteristic Framework)** Is it included in the stage 3 candidate? | **Do the synthetic adaptive harmless verification first.** (Only consider the package interface after confirming that "the wrong feature automatically returns to zero, and the correct feature pulls up the T4 direction") | This round focuses on the pure counting model, and M7a is left as the next independent version. |

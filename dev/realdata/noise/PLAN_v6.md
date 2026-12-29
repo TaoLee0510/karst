@@ -1,139 +1,139 @@
-# 拟合前预处理 v6：用邻居云的水平校正错配率
+# Pre-fitting pretreatment v6: Use the horizontal correction of the missegregation rate of neighboring clouds
 
-**写定：** 2026-11-20，在任何 v6 计算之前。
+**Write down:** 2026-11-20, before any v6 calculation.
 
-**用户确认：** 2026-11-20 约 20:30，"确认，全部按你的建议推进"。
-- 两个候选统计量 A、B，在开发一半上选；
-- 外部检验只用论文的 125 个错配率模拟，不加 NK 等；
-- Salehi 预测标准用 (i)：拟合用 β_used、预测用 5e-5；(ii) 只报告；
-- 判定数 0.80、10%、50%、5%、0.95、1.02、60%、0 / −0.1；
-- 步骤 1–3 自动，通过就接着做 4、5，不通过就停下报告。
+**User confirmation:** 2026-11-20 about 20:30, "Confirm, all according to your suggestions".
+- Two candidate statistics A and B are selected in the middle of the development;
+- The external inspection only simulates the missegregation rate of 125 of the thesis, without adding NK, etc.;
+- Salehi forecast standard (i): fit β_used, forecast 5e-5; (ii) report only;
+- JUDGMENT NUMBER 0.80, 10%, 50%, 5%, 0.95, 1.02, 60%, 0 / −0.1;
+- Step 1–3 automatically. If you pass, continue to do 4, 5. If you don't pass, stop and report.
 
-**来由：** v5（`report_v5.md`）的下限几乎不触发。事后看到，邻居云的水平随真实错配率单调上升。
-- 稳态下，邻居云比值 ≈ 错配率 × 途径数 ÷ 邻居每次分裂的适应度劣势。
-- 劣势未知，只能在模拟上标定。
-- 规则沿用 v5：只上调，封顶 10 倍。
+**Reason:** The lower limit of v5 (`report_v5.md`) is almost not triggered. In the afters, it was seen that the level of the neighbor cloud rose monotonically with the true missegregation rate.
+- In the steady state, the neighbor cloud ratio ≈ missegregation rate × number of paths ÷ the fitness disadvantage of each split of the neighbor.
+- The disadvantage is unknown and can only be cabribrated on simulation.
+- The rules follow v5: only up, cap 10 times.
 
-**不做：**
-- 不改 KARST 包，不 commit。
-- 不新生成模拟，不用封存的留出 landscape（种子 98000）。
+**Don't do:**
+- Don't change the KARST package, don't commit.
+- Do not generate new simulations, and do not need to seal the landscape (seed 98000).
 
-## 数据
+## Data
 
-**v3 模拟：**
-- v4 筛查记录里不注入的版本，1632 个数据集。
-- 分开发、确认两半，沿用 `v4_half()`：开发一半标定，确认一半检验。
+**v3 Simulation:**
+- v4 The version that is not injected into the screening record, 1632 dataset.
+- Divided into two halves of development and confirmation, using `v4_half()`: half of development and calibration, half of confirmation and inspection.
 
-| 真实倍数 | 所在的集 |
+| Real multiples | The set where it is located |
 |---|---|
 | ×1 | e1、e2、e3 |
 | ×3、×10、×30 | C2 |
 | ×4、×16 | e4 |
 
-**论文模拟：** `PAPER_DATA/raw/ABM_varyMisseg`，125 个，只用于检验。
-- 错配率 5e-5、1e-4、2e-4、4e-4、8e-4（×1、×2、×4、×8、×16），各 25 个；GRF 波长 0.8。
-- 两个时间点：论文基准的窗口，取第 120 天之前最后 2、4、8 个取样时间点的首尾（`abm_window_times()`）。
-- 细胞数：
-  - 每个时间点原有 1000 个细胞；
-  - 另做 300 个细胞的版本：每个时间点从 1000 个中无放回抽 300 个，种子由数据集名决定。
-- 共 750 个数据集。
+**Thesis simulation:** `PAPER_DATA/raw/ABM_varyMisseg`, 125, only for inspection.
+- Missegregation rate 5e-5, 1e-4, 2e-4, 4e-4, 8e-4 (×1, ×2, ×4, ×8, ×16), each 25; GRF wavelength 0.8.
+- Two time points: the window of the thesis benchmark, take the beginning and end of the last 2, 4, 8 sampling time points (`abm_window_times()`) before the 120 day.
+- Number of cells:
+  - Each time point originally has 1000 cells;
+  - Another version of 300 cells: 300 is extracted from 1000 at each time point, and the seed is determined by the name of the dataset.
+- A total of 750 datasets.
 
-**真实数据：**
-- Salehi：155 条有后续传代的轨迹，取第一个和最后一个传代。
-- NUMBAT：41 个，只报告汇总。
+**Real data:**
+- Salehi: 155 has a subsequent transmission trajectory, take the first and the last transmission.
+- NUMBAT: 41, only report summary.
 
-## 统计量（两个候选）
+## Statistics (two candidates)
 
-**记号：**
-- a、b：两个时间点的计数；
-- 途径数 G_k = Σ_i c_i · (1 + 1[c_i ≥ 2])，与 v5 相同；
-- "相邻"指 L1 距离为 1。
+**Notating:**
+- a, b: the count of two time points;
+- Route number G_k = Σ_i c_i · (1 + 1 [c_i ≥ 2]), the same as v5;
+- "Adjacent" means that the distance of L1 is 1.
 
-**A（用户原意）：**
-- 高频核型：至少一个时间点 ≥ 10 个细胞。
-- 邻居云：与某个高频核型相邻、自身两个时间点都 < 10 个细胞的核型，去掉包络判为显著上升的（`env_analyse()`，|z| > 3 且 z > 0）。
-- 计算：
-  - 邻居云的细胞数 C 与高频核型的细胞数 H，都是两个时间点之和；
-  - Ḡ_A：高频核型的 G，按 a + b 加权平均；
+**A (user's original meaning):**
+- High-frequency karyotype: at least one time point ≥ 10 cells.
+- Neighbor cloud: adjacent to a high-frequency karyotype, the karyotype of cells that are < 10 at both time points, and the removal of the envelope is judged to be significantly increased (`env_analyse()`,|z| > 3 and z > 0).
+- Calculation:
+  - The number of cells in the neighboring cloud C and the number of cells in the high-frequency karyotype H are the sum of the two time points;
+  - Ḡ _A: G of high-frequency karyotype, weighted average according to a + b;
   - **S_A = (C + 0.5) / H / Ḡ_A**。
-- 没有高频核型时，S_A 不可算，不上调。
+- When there is no high-frequency karyotype, S_A cannot be counted and is not adjusted.
 
-**B（不设门槛）：**
-- 同一时间点内：
-  - 相同核型的有序细胞对 I_t = Σ_k y_k(y_k − 1)；
-  - 相邻核型的有序细胞对 N_t = Σ_k y_k · Σ_{j 与 k 相邻} y_j。
-- Ḡ_B：所有核型的 G，按 a + b 加权平均。
+**B (no threshold):**
+- At the same time:
+  - Ordered cell pairs with the same karyotype I_t = Σ_k y_k (y_k − 1);
+  - Ordered cells with adjacent karyotypes are N_t = Σ_k y_k · Σ_ { j and k adjacent} y_j.
+- Ḡ _B: G of all karyotypes, weighted average by a + b.
 - **S_B = (N₀ + N₁ + 0.5) / (I₀ + I₁ + 0.5) / Ḡ_B**。
 
-## 步骤 1：算统计量（HPC，不拟合）
+## Step 1: Calculate the statistics (HPC, not fitting)
 
-- 每个 v3 目录一个任务，论文模拟分 5 个任务，Salehi、NUMBAT 各一个。
-- 输出：`results/realdata/noise/v6/stats/<tag>.rds`。
+- Each v3 catalog has one task, and the thesis simulation is divided into 5 tasks, one for Salehi and one for NUMBAT.
+- Output: `results/realdata/noise/v6/stats/<tag>.rds`.
 
-## 步骤 2：开发一半，选统计量并标定（本地）
+## Step 2: Develop half, select the statistics and calibrate (local)
 
-**区分度门槛：**
-- 用 S 区分真实 ×1 与 ≥ ×4 的数据集，AUC ≥ 0.80。
-- A 不可算的数据集按最小值处理。
-- A、B 都通过时取 AUC 高的（保留三位小数后比较），相同时取 A。都不通过就停下。
+**Distinction threshold:**
+- Use S to distinguish the real dataset of ×1 and ≥ ×4, AUC ≥ 0.80.
+- A Uncountable datasets are processed according to the minimum value.
+- When A and B both pass, take the higher AUC (keep three decimal places for comparison), and take A when they are the same. Stop if you don't pass.
 
-**标定：**
-- 模型：log₂ S = c + d · log₂(真实倍数) + ε，普通最小二乘，用开发一半里 S 可算的全部数据集。σ 为残差标准差。
-- 要求 d > 0，且 95% 区间不含 0。不满足就停下。
-- 反推，取保守的 25% 预测分位：x = (log₂ S − c − 0.674σ) / d。
-- **β_used = 5e-5 × 2^min(max(x, 0), log₂ 10)**。S_A 不可算时 β_used = 5e-5。
-- 只报告：e 集、C2 分开拟合的斜率。
+**Calibration:**
+- Model: log₂ S = c + d · log₂(real multiple) + ε, ordinary least squares, all datasets that can be calculated by S in the development half. Σ is the residual standard deviation.
+- Requires d > 0, and the 95% interval does not include 0. Stop if you are not satisfied.
+- Push back, take the conservative 25% prediction quant: x = (log₂ S − c − 0.674σ) / d.
+- **β_used = 5e-5 × 2^min(max(x, 0), log₂ 10)**. S_A Uncountable time β_used = 5e-5.
+- Only report: the slope of e set and C2 separate fitting.
 
-## 步骤 3：检验（本地，不拟合）
+## Step 3: Inspection (local, not fitting)
 
-确认一半（v3）和论文模拟各自都要通过：
+Confirm that half (v3) and the thesis simulation must be passed respectively:
 
-| 标准 | 要求 |
+| Standard | Demand |
 |---|---|
-| 误升 | 真实 ×1 的数据集中，β_used ≥ 2 倍默认值的 ≤ 10% |
-| 有用 | 真实 ≥ ×4 的数据集中，β_used ≥ 2 倍默认值的 ≥ 50% |
-| 不过头 | 全部数据集中，β_used > 2 × 真实错配率的 ≤ 5% |
+| Wrongly promoted | In the real dataset of ×1, β_used ≥ 2 times the default value ≤ 10% |
+| Useful | In the dataset of real ≥ ×4, β_used ≥ 2 times the default value ≥ 50% |
+| But the head | In all datasets, β_used > 2 × true missegregation rate ≤ 5% |
 
-- 论文模拟中真实 ×2 的数据集只进"不过头"。
-- 不通过就停下写报告。
-- 只报告：按集、细胞数、间隔的上调比例；Salehi、NUMBAT 的 β_used 分布。
+- The dataset of the real ×2 in the thesis simulation is only "too much".
+- If you don't pass, stop writing the report.
+- Only report: the proportion of up-adjustment by set, number of cells and interval; β_used distribution of Salehi and NUMBAT.
 
-## 步骤 4：拟合（HPC）
+## Step 4: fit (HPC)
 
-**范围：** 确认一半和论文模拟中 β_used > 5e-5 的数据集。没有上调的与 T0 相同，不拟合。
+**Scope:** Confirm half and the dataset of β_used > 5e-5 in the thesis simulation. The non-up-up is the same as T0, which does not fit.
 
-**拟合：**
-- T0：β = 5e-5；T6：β = β_used。库 karst_v4，不给 `noise_phi`。
-- v3 的设置与 v4 的 `fit_task.R` 相同；v4 已有的 T0 拟合直接使用。
-- 论文模拟：
-  - 拟合设置与论文基准相同：`fit_sparse_joint(x, dt, beta)`，其余默认；
-  - 真值：论文的 GRF 适应度（`grf_fitness()`）乘以错配留存因子（`sm_self_factor()`）；
-  - 评分节点同 v4：`stt_scoring_nodes()`。
+**SIT:**
+- T0: β = 5e-5; T6: β = β_used. Library karst_v4, do not give `noise_phi`.
+- The setting of v3 is the same as that of `fit_task.R` of v4; v4's existing T0 fitting is directly used.
+- Thesis simulation:
+  - The fitting settings are the same as the thesis benchmark: `fit_sparse_joint(x, dt, beta)`, and the rest are default;
+  - Ground truth: the GRF fitness of the thesis (`grf_fitness()`) multiplied by the mismatched retention factor (`sm_self_factor()`);
+  - The scoring node is the same as v4: `stt_scoring_nodes()`.
 
-**误差比：** 距离 0、1、2 上 RMSE_T6 / RMSE_T0 的平均。
+**Error ratio:** The average distance from 0, 1, 2 to RMSE_T6 / RMSE_T0.
 
-**标准（两套分别算）：**
-- 真实错配率 > ×1 且被上调的：误差比中位数 ≤ 0.95，整群 bootstrap（2000 次）的 95% 上限 < 1。v3 按 landscape 成群，论文模拟按模拟成群。
-- 真实 ×1 且被上调的：误差比中位数 ≤ 1.02。不足 10 个时只报告。
+**Standard (two sets are calculated separately):**
+- True missegregation rate > ×1 and adjusted: error ratio median ≤ 0.95, 95% upper limit of whole group bootstrap (2000 times) < 1. v3 is grouped according to landscape, and the thesis simulation is grouped according to simulation.
+- Real ×1 and adjusted up: the median error ratio ≤ 1.02. Only report when less than 10.
 
-## 步骤 5：Salehi（HPC）
+## Step 5: Salehi (HPC)
 
-**平行谱系：**
-- 轨迹对：同一细胞系、两端处理相同、样本不重叠，与 v4 相同。
-- 至少一条 β_used ≥ 2 倍的轨迹对中，两条相差在 2 倍以内的 ≥ 60%。
-- 符合条件的轨迹对不足 10 对时只报告。
+**Parallel lineage:**
+- Trajectory pair: the same cell line, the two ends are the same, and the samples do not overlap, which is the same as v4.
+- Among at least one trajectory pair of β_used ≥ 2 times, two ≥ 60% with a difference within 2 times.
+- The eligible trajectory pair is less than 10 only report the right time.
 
-**后续传代预测：**
-- 范围：β_used > 5e-5 的轨迹，T0、T6 拟合，设置与 v4 的 `salehi_fit.R` 相同。
-- 后续传代 ≤ 60 天，`ll_fc_s_e2`，三种做法共同的支撑集。
-- 标准，用 (i) T6 拟合、预测错配率 5e-5，对比 T0：确认组（SA906、SA532、SA535、SA1035）每细胞增益 ≥ 0，且按轨迹整群 bootstrap 的 95% 下限 > −0.1。
-- 确认组被上调的轨迹不足 10 条时只报告。
-- (ii) T6 拟合、预测错配率 β_used：只报告。开发组只报告。
+**Follow-up generation prediction:**
+- Scope: β_used > The trajectory of 5e-5, T0, T6 fit, the setting is the same as the `salehi_fit.R` of v4.
+- Subsequent transmission ≤ 60 days, `ll_fc_s_e2`, the common support set of the three practices.
+- Standard, use (i) T6 to fit and predict the missegregation rate 5e-5, compare T0: confirm the group (SA906, SA532, SA535, SA1035) per cell gain ≥ 0, and the lower limit of 95% of the group bootstrap according to the trajectory > −0.1.
+- It is only reported when the trajectory of the confirmed group that has been adjusted is less than 10.
+- (Ii) T6 fit, predict missegregation rate β_used: report only. The development team only reports.
 
-NUMBAT 只报告 β_used 的汇总。
+NUMBAT only reports the summary of β_used.
 
-## 产出
+## Output
 
-- 代码：`dev/realdata/noise/R/cloud_level.R`、`dev/realdata/noise/v6/`。
-- 结果：HPC `results/realdata/noise/v6/`，本地副本在 `dev/results/realdata/noise/v6/`。
-- 报告：`dev/realdata/noise/report_v6.md`。
+- Code: `dev/realdata/noise/R/cloud_level.R`, `dev/realdata/noise/v6/`.
+- Result: HPC `results/realdata/noise/v6/`, the local copy is in `dev/results/realdata/noise/v6/`.
+- Report: `dev/realdata/noise/report_v6.md`.

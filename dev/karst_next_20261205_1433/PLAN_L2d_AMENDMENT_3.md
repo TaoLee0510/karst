@@ -95,8 +95,8 @@ From Tao in chat, as the main session gave them to the author in two additions t
 
 | When | Decision |
 |---|---|
-| 2026-12-19 22:07 EST | "看起来我需要一个新景观，一个解耦的景观": a new landscape is wanted in which gain and loss are uncoupled, so that a form like `U3` is tested where uncoupling can matter |
-| 2026-12-19 22:11 EST | "同意，做成可调相关性的曲线": the landscape's coupling is a **set parameter with several levels**, and the result is read as a **curve**. This is fixed. The exact levels, the number of landscapes per level and the use of driver events are proposed here with defaults (section 12) |
+| 2026-12-19 22:07 EST | "It looks like I need a new landscape with decoupled effects": a new landscape is wanted in which gain and loss are uncoupled, so that a form like `U3` is tested where uncoupling can matter |
+| 2026-12-19 22:11 EST | "Agreed. Make the correlation adjustable along a curve": the landscape's coupling is a **set parameter with several levels**, and the result is read as a **curve**. This is fixed. The exact levels, the number of landscapes per level and the use of driver events are proposed here with defaults (section 12) |
 
 This amendment releases: for `U3`, a design note, a plug-in with its checks and a pilot on stage 3's
 pilot rows (stage 6); for the landscapes, a definition note, their code in a study copy, their

@@ -1,6 +1,6 @@
 # Multi-start check of KARST's posterior mode
 
-Approved by Tao on 2026-12-04 (15:19 plan, "确认"). Patch study: the code in
+Approved by Tao on 2026-12-04 (15:19 plan, "Confirmed"). Patch study: the code in
 this folder calls karst's internal functions and changes nothing in the
 package (`R/`, `src/`), `benchmark/`, `validation/` or any existing file.
 

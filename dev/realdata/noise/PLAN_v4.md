@@ -1,178 +1,178 @@
-# 拟合前预处理 v4：灵敏优先的噪声筛查，及有噪声时的两种处理
+# Pre-fitting pretreatment v4: sensitive priority noise screening, and two treatments when there is noise
 
-用户 2026-11-20 确认："确认，全部按你的建议推进"。具体确认了四点：
-- **方案 2 的噪音项：** 加在计数的方差上（负二项），不加到错配率上。
-- **成片的异常（像选择）：** 仍走正常流程。
-- **判定用的四个数：** 1.02、0.02、0.95、−0.1。
-- **模拟数据：** 用 v3 的模拟，分成开发、确认两半，不再新生成。
+User 2026-11-20 confirms: "Confirm, all according to your suggestions". Four specific points have been confirmed:
+- **The noise item of the scheme 2:** Add to the variance of the count (negative binomial), not to the missegregation rate.
+- **The abnormality of the film (like selection):** Still follow the normal process.
+- **Four numbers for judgment: ** 1.02, 0.02, 0.95, −0.1.
+- **Simulation data:** Using the simulation of v3, it is divided into two halves: development and confirmation, and no longer generates new.
 
-用户对目的的说明：
-- 这一步评估输入数据是否有强噪声干扰。检出力优先，假阳性可以接受。
-- 被判为有噪声时，帮 KARST 找合适的处理，而不是硬卡默认错配率。
+User's explanation of the purpose:
+- This step evaluates whether the input data has strong noise interference. The test force is given priority, and false positives are acceptable.
+- When it is judged that there is noise, help KARST find a suitable treatment, not the default missegregation rate of the hard card.
 
-本文件写于 2026-11-20 16:05 EST，在任何 v4 计算之前。之后不改；需要更正的写进文末"更正"一节。
+This document was written in 2026-11-20 16:05 EST, before any v4 calculation. Don't change it after that; if you need to correct it, write it in the "Correction" section at the end of the text.
 
-## 步骤 1：筛查
+## Step 1: Screening
 
-**输入：** 每个数据集的首末两个时间点，ρ 取每天 1 次分裂。NUMBAT 沿用 N1 的 0.141，只报告。
+**Input:** At the first and last two time points of each dataset, ρ takes 1 splits every day. NUMBAT Follows N1's 0.141, only report.
 
-**方法：**
-- 包络、z、Moran's I 用 `R/envelope.R`，代码不改。
-- 新增 `R/envelope_v4.R`，对网格上每个 β 单独算异常（13 个值，5e-5 到 1e-2，即 `env_betas`）：
-  - 预期频率 q(β) 和方差项与 `env_analyse()` 相同；
-  - 没见过的核型同样加 3/n0；
-  - 升、降、z、|z| > 3、超额的定义都与包络相同，只是用这一个 β 的 q，不取跨 β 的最大、最小。
-- 在某个 β 下"有异常"，指异常核型 ≥ 3 且超额 ≥ 0.05（同包络）。
+**Method:**
+- ENCLUSE, z, Moran ' s I use `R/envelope.R`, the code is not changed.
+- New `R/envelope_v4.R`, calculate the abnormality separately for each β on the grid (13 values, 5e-5 to 1e-2, that is, `env_betas`):
+  - The expected frequency q (β) and variance terms are the same as `env_analyse()`;
+  - The karyotype that has never been seen is also added 3/n0;
+  - Rise, fall, z,|z| > 3, the definition of excess is the same as the envelope, but the q of this β is used, and the maximum and minimum across β are not taken.
+- "There is an abnormality" under a certain β, which refers to the abnormal karyotype ≥ 3 and the excess ≥ 0.05 (the same envelope).
 
-**四类（按顺序判）：**
+**Four categories (judged in order):**
 
-| 类别 | 条件 | 去向 |
+| Classification | Condition | Whereabouts |
 |---|---|---|
-| 像选择 | 包络判定为 selection（有异常且 Moran p < 0.05） | 正常流程（T0） |
-| 噪声 | 包络判定为 sampling 或 undetermined，即包络上限也解释不了，且不成片或检验做不了 | T1、T2 |
-| 需要更高 β | 包络判定为 no_anomaly，但在 β = 5e-5 下有异常 | 只报告 T1 |
-| 正常 | 其余 | T0 |
+| Like choice | The envelope is judged to be selection (abnormal and Moran p < 0.05) | Normal process (T0) |
+| Noise | The envelope is judged to be sampling or undetermined, that is, the upper limit of the envelope cannot be explained, and it cannot be tested. | T1, T2 |
+| Need higher β | The envelope is judged to be no_anomaly, but there is an abnormality under β = 5e-5 | Only report T1 |
+| Normal | The rest | T0 |
 
-**β̂（用于 T1）：**
-- 噪声类：异常核型数最少的 β，相同时取较小者。
-- 需要更高 β 类：没有异常的最小 β；都有异常时，同样取异常核型数最少的。
+**β ̂ (for T1):**
+- Noise class: β with the least number of abnormal karyotypes, take the smaller one at the same time.
+- Higher β class is required: the smallest β without anomalies; when there are anomalies, the smallest number of abnormal karyotypes is also taken.
 
-**φ̂（用于 T2）：**
-- φ̂ = max(1, 可检验核型的包络 z² 的均值)。
-- z 和"可检验"取 `env_analyse()` 的输出，包络内的 z 为 0。
+**φ ̂ (for T2):**
+- φ ̂ = max(1, the mean value of the envelope z ² of the testable karyotype).
+- z and "testable" take the output of `env_analyse()`, and the z in the envelope is 0.
 
-## 步骤 2：三种拟合
+## Step 2: Three types of fitting
 
-| 名称 | 设置 | 用在哪些数据集 |
+| Name | Set up | Which datasets are used? |
 |---|---|---|
-| T0 | β = 5e-5（现状） | 噪声类、需要更高 β 类 |
-| T1（方案 1） | β = β̂ | 噪声类；需要更高 β 类只报告 |
-| T2（方案 2） | β = 5e-5，第二个时间点的计数为负二项，方差 μ·φ̂ | 噪声类 |
+| T0 | β = 5e-5 (current situation) | Noise class, need higher β class |
+| T1 (SCHEME 1) | β = β̂ | Noise class; need higher β class only report |
+| T2 (SCHEME 2) | β = 5e-5, the count of the second time point is negative binary, variance μ · φ ̂ | Noise class |
 
-**其他设置：**
-- 都是两个时间点（首末），其他参数同各集原来的拟合：
-  - e 组：birth_rate 1，拷贝数 1–8；
-  - C2：拷贝数 1 到模拟的最大值；
-  - Salehi：论文基准的设置。
-- 加注入的数据集，拟合用注入后的计数，与筛查完全相同（筛查时保存）。
+**Other settings:**
+- There are two time points (first and last), and other parameters are the original fit of each episode:
+  - e group: birth_rate 1, copy number 1–8;
+  - C2: Copy the number 1 to the maximum value of the simulation;
+  - Salehi: The setting of the thesis benchmark.
+- Add the injected dataset and fit the injected count, which is exactly the same as the screening (saved during screening).
 
-**库：** `karst_v4`，以 1.1.3（6ae2a24）为底，加两个补丁：
-- `patches/R1_nb1_drift.patch`：已核对，可以直接用在 6ae2a24 上；
-- `patches/V4_noise_phi.patch`：`fit_sparse_joint(noise_phi = φ)`，所有状态 nb_phi = φ − 1；φ = 1 或不给时为 Poisson。
+**Library:** `karst_v4`, based on 1.1.3 (6ae2a24), add two patches:
+- `patches/R1_nb1_drift.patch`: It has been checked and can be used directly on 6ae2a24;
+- `patches/V4_noise_phi.patch`: `fit_sparse_joint(noise_phi = φ)`, all states nb_phi = φ − 1; φ = 1 or Poisson when not given.
 
-**核对（不一致就停下）：**
-- 不给 `noise_phi` 时，`karst_v4` 与 `karst_6ae2a24` 逐位相同；
-- `noise_phi = 1` 时也逐位相同；
-- 各在 e 组和 C2 上至少 2 个数据集上核对。
+**Check (stop if there is inconsistency):**
+- When `noise_phi` is not given, `karst_v4` is the same as `karst_6ae2a24`;
+- `noise_phi = 1` is also the same bit by bit;
+- Check at least 2 datasets on e group and C2.
 
-## 步骤 3：模拟评估（v3 的模拟）
+## Step 3: Simulation Evaluation (Simulation of v3)
 
-**数据：**
-- e1–e4 和 C2，每个时间点 300 和 1000 个细胞。
-- 注入三种：不注入、φ = 20 的独立过度离散、σ = 1.0 的按区域取样。
-  - 种子同 v3（`seed_of(dataset_id, variant)`）；
-  - e2、e4 原来没有注入，这次补上。
+**Data:**
+- e1–e4 and C2, each time point 300 and 1000 cells.
+- Three types of injection: no injection, independent over-discrete of φ = 20, and regional sampling of σ = 1.0.
+  - Seeds and v3 (`seed_of(dataset_id, variant)`);
+  - e2 and e4 were not injected, but they will be made up this time.
 
-**分半（在任何拟合之前定好）：**
-- **e 组：**
-  - 开发：nz_L01、L02、L05、L07、L08、L10；
-  - 确认：nz_L03、L04、L06、L09、L11、L12；
-  - 每半里每个波长类别 1 或 2 个，e4 的 ×4（奇数）和 ×16（偶数）各 3 个。
+**Divided in half (fixed before any fitting):**
+- **e Group:**
+  - Development: nz_L01, L02, L05, L07, L08, L10;
+  - Confirmation: nz_L03, L04, L06, L09, L11, L12;
+  - Each wavelength category 1 or 2 per half mile, ×4 (odd) and ×16 (even) of e4 are 3 each.
 - **C2：**
-  - 开发：nz_c2_L01–L03、L07–L09；
-  - 确认：nz_c2_L04–L06、L10–L12；
-  - 每半波长 0.8 和 1.2 各 3 个。
-- **开发一半只用来跑通、修错，不调任何参数。** 判定只看确认一半，只评一次。
+  - Development: nz_c2_L01–L03, L07–L09;
+  - Confirmation: nz_c2_L04–L06, L10–L12;
+  - Each half-wavelength 0.8 and 1.2 each 3.
+- **Half of the development is only used to run through and correct errors, without tuning any parameters.** The judgment only depends on half of the confirmation, and only one evaluation.
 
-**指标：**
-- 真值和打分节点同自动运行阶段：
-  - e 组用 `sm_true_net_rate`、v3 生成的节点；
-  - C2 用 `c2_true_rate`、`stt_scoring_nodes`（种子为数据集种子）；
-  - 打分用 `stt_score_predictions`。
-- **误差比：**
-  - 每个数据集、每个距离 d0、d1、d2 算 RMSE_T / RMSE_T0，三者平均。
-  - 这等于"相对全部预测为 0 的 RMSE 比"之比，因为同一数据集的分母相同。
-- **假选择（e3）：** d0–d2 节点中，|预测相对适应度| > 1.96 × 预测 sd 的比例，每个数据集一个值。
+**Indicators:**
+- The ground truth and scoring node are the same as the automatic running stage:
+  - The nodes generated by e group with `sm_true_net_rate` and v3;
+  - C2 uses `c2_true_rate`, `stt_scoring_nodes` (seeds are dataset seeds);
+  - Use `stt_score_predictions` for scoring.
+- **Error ratio:**
+  - Each dataset and each distance d0, d1, d2 is RMSE_T / RMSE_T0, and the three are equal.
+  - This is equal to the ratio of "the ratio of RMSE relative to all predicted 0", because the denominator of the same dataset is the same.
+- **False selection (e3):** d0 – d2 in the node,|Predict the relative fitness| > 1.96 × predict the ratio of sd, one value for each dataset.
 
-## 步骤 4：Salehi（和 NUMBAT 的筛查）
+## Step 4: Salehi (and NUMBAT screening)
 
-**数据：**
-- 155 条有后续传代的 Salehi 轨迹（`beta/decomp/tasks/fit_ext.tsv`），两个时间点（ends）。
-- NUMBAT 41 个数据集只做筛查，只报告。
+**Data:**
+- 155 has a follow-up Salehi trajectory (`beta/decomp/tasks/fit_ext.tsv`), two time points (ends).
+- NUMBAT 41 datasets are only for screening and reporting.
 
-**拟合和预测：**
-- 噪声类轨迹用 `karst_v4` 拟合 T0、T1、T2，按论文基准写成 alfak 格式（minobs 10），再用 `forecast_score.R`（不改）打分：
-  - 预测错配率 5e-5（×1），nb 1e7；
-  - 共同支撑为三者的并集；
-  - 只看 ≤ 60 天的后续传代，取 `ll_fc_s_e2`。
-- 分组：开发组 SA609、SA039，确认组 SA906、SA532、SA535、SA1035。
-- 按轨迹聚类 bootstrap，2000 次。
+**Stating and predicting:**
+- The noise trajectory is `karst_v4` to fit T0, T1, T2, write it in alfak format (minobs 10) according to the thesis benchmark, and then use `forecast_score.R` (no change) to score:
+  - Predicted missegregation rate 5e-5 (×1), nb 1e7;
+  - Joint support for the communion of the three;
+  - Only look at the follow-up transmission of ≤ 60 days, and take `ll_fc_s_e2`.
+- Group: Development Group SA609, SA039, Confirmation Group SA906, SA532, SA535, SA1035.
+- Cluster bootstrap by trajectory, 2000 times.
 
-## 事先定的判定（确认一半；每种处理分开判）
+## Pre-determined judgment (confirm half; each processing is judged separately)
 
-| 标准 | 对象 | 要求 |
+| Standard | Object | Demand |
 |---|---|---|
-| 安全 1 | 不注入、被标为噪声的 e1、e2、e4、C2 | 误差比 T/T0 的中位数 ≤ 1.02 |
-| 安全 2 | 不注入、被标为噪声的 e3 | 假选择比例的均值，T 比 T0 高出不超过 0.02 |
-| 有用 | 有注入（φ = 20 或 σ = 1.0）、被标为噪声的，全部五个集 | 误差比中位数 ≤ 0.95，且按 landscape 聚类 bootstrap（2000 次）的 95% 区间上限 < 1 |
-| 真实数据 | Salehi 确认组被标为噪声的轨迹，每个后续传代 | log score 增益（T − T0）均值 ≥ 0，且 95% 区间下限 > −0.1 |
+| Security 1 | e1, e2, e4, C2 that are not injected and marked as noise | The median of error ratio T/T0 ≤ 1.02 |
+| Security 2 | e3 that is not injected and marked as noise | The average value of the false selection ratio, T is higher than T0, not more than 0.02 |
+| Useful | There are injections (φ = 20 or σ = 1.0), marked as noise, all five sets | The medan error ratio is ≤ 0.95, and the upper limit of the 95% interval of bootstrap (2000 times) according to landscape cluster < 1 |
+| Real data | Salehi The confirmation group is marked as the trajectory of noise, and each follow-up transmission | Log score gain (T − T0) average value ≥ 0, and the lower limit of 95% interval > −0.1 |
 
-**选择：**
-- 四条都通过才算通过。
-- 两种都通过时，取"有用"中位数更小的；只有一种通过时，用它。
-- 都不通过时，筛查只作为数据质量报告，KARST 保持默认。
-- 开发组（Salehi）只核对方向。
+**Choice:**
+- Only if all four articles are passed can it be passed.
+- When both pass, take the smaller median of "useful"; when only one passes, use it.
+- When all of them are passed, the screening is only used as a data quality report, and KARST remains the default.
+- The development team (Salehi) only checks the direction.
 
-**只报告：**
-- 各类的比例：按集、注入、细胞数、瓶颈；
-- φ̂ 与注入的 φ 对照；
-- 需要更高 β 类的 T1：C2 中真实 β 高于默认的设置；
-- 开发一半的全部结果；
-- NUMBAT 的分类；
-- 平行谱系是否一致。
+**Report only:**
+- The proportion of each type: by set, injection, number of cells, bottleneck;
+- φ ̂ Compared with the injected φ;
+- T1 that requires a higher β class: the real β in C2 is higher than the default setting;
+- Develop half of the results;
+- Classification of NUMBAT;
+- Whether the parallel genealogy is consistent.
 
-## 规模与顺序
+## Scale and order
 
-1. 筛查：本地或 HPC，几分钟。
-2. 补丁、构建、核对。
-3. 先在开发一半的 1 个 landscape 上试跑计时。
-4. 开发一半全部，修错。
-5. 确认一半一次跑完。
-6. Salehi 与确认一半同时跑。
+1. Screening: local or HPC, a few minutes.
+2. Patch, build, check.
+3. First, test the timing on the half-developed 1 landscape.
+4. Develop half of the whole, and fix the mistake.
+5. Confirm that half of it is finished at once.
+6. Salehi runs at the same time as half of the confirmation.
 
-估计：被标为噪声的约 2700 个数据集 × 3 种拟合，加上需要更高 β 类，约 8–9 千次拟合；每个任务一次拟合。
+Estimated: about 2700 datasets marked as noise × 3 types of fit, plus a higher β class, about 8–9 thousand fits; one fit for each task.
 
-## 规则
+## rules
 
-- 代码在 `dev/realdata/noise/v4/` 和 `dev/realdata/noise/R/envelope_v4.R`，结果在 `results/realdata/noise/v4/`，不 commit，包不改。
-- HPC：xxlarge，申请 ≤ 12 小时；加时监控用 small、3 天；额外参数用冒号分隔。
-- 不用封存的 landscape（种子 98000）。
-- 写好 `report_v4.md` 后停下，等用户。
+- The code is in `dev/realdata/noise/v4/` and `dev/realdata/noise/R/envelope_v4.R`, and the result is in `results/realdata/noise/v4/`, no commit, no package change.
+- HPC: xxlarge, application ≤ 12 hours; overtime monitoring for small, 3 days; additional parameters are separated by colons.
+- Landscape (seed 98000) that does not need to be sealed.
+- After writing `report_v4.md`, stop and wait for the user.
 
-## 停止规则
+## Stop rules
 
-- 补丁核对不一致；
-- 脚本失败且原因不明；
-- 某个数组 > 5% 的任务失败，且不是资源问题；
-- 规则没有覆盖的情况。
+- The patch check is inconsistent;
+- The script failed and the reason is unknown;
+- The task of an array > 5% failed, and it is not a resource problem;
+- The rules do not cover the situation.
 
-## 更正
-- **2026-11-20 16:24 EST：加一个稳健的 φ̂ 作为额外候选 T2r（用户确认"加一个稳健的 φ̂ 作为额外候选"）。**
-  - **时间：** 在任何 T2 / T2r 拟合之前。当时只跑了逐位一致的核对。
-  - **原因：** 筛查后发现原定义的 φ̂（包络外 z² 的均值）被少数偏离极大的核型主导：
-    - 注入 φ = 20 时中位数约 100、最大约 68 万；
-    - 不注入时中位数 26–56；
-    - Salehi 噪声类中位数 47、最大 3735。
-    - 这样的 φ̂ 会让第二个时间点几乎不起作用。
-  - **T2r 的设置：** β = 5e-5，`noise_phi` = φ̂_r；其余与 T2 相同。
-  - **φ̂_r 的定义：**
-    - 在 β̂ 下（噪声类：异常核型数最少的 β），对每个可检验的核型算完整的带符号 z：
+## Correct
+- **2026-11-20 16:24 EST: Add a stable φ ̂ as an additional candidate T2r (user confirms "add a stable φ ̂ as an additional candidate").**
+  - **Time:** Before any T2 / T2r fitting. At that time, there was only a consistent check one by one.
+  - **Reason:** After screening, it was found that the original definition of φ ̂ (the mean value of z ² outside the envelope) was dominated by a few karyotypes that deviated greatly:
+    - When injecting φ = 20, the median is about 100, and the maximum is about 68;
+    - The median 26–56 when not injected;
+    - Salehi noise class median 47, maximum 3735.
+    - Such φ ̂ will make the second time point almost ineffective.
+  - **Settings of T2r:** β = 5e-5, `noise_phi` = φ ̂ _r; the rest is the same as T2.
+  - **Definition of φ ̂ _r:**
+    - Under β ̂ (noise class: β with the least number of abnormal karyotypes), calculate the complete symbol z for each testable karyotype:
       - z = (y1 − n1 q̃) / sqrt(n1 q̃ (1 − q̃) + n1² v)；
-      - q̃ = q(β̂)，第一个时间点没出现过的核型加 3/n0；方差项同 `env_by_beta()`；
-      - 不在包络内置 0。
-    - "可检验"：y1 ≥ 5，或第一个时间点出现过且 n1 q ≥ 5。
-    - φ̂_r = max(1, median(z²) / 0.4549)，其中 0.4549 是自由度 1 的卡方分布的中位数。
-    - 可检验的核型少于 5 个时，φ̂_r = 1（此时 T2r 与 T0 相同）。
-  - **判定：** T2r 用同样的四条标准。三种候选（T1、T2、T2r）中，四条都通过的取"有用"中位数最小的。
-  - **风险：** 候选从两个变成三个，偶然通过的机会略有增加。报告中注明。
-  - **规模：** 模拟增加约 2739 次拟合，Salehi 增加 67 次。
+      - Q̃ = q(β ̂), the karyotype that did not appear at the first point in time plus 3/n0; the variance term is the same as `env_by_beta()`;
+      - 0 is not built into the envelope.
+    - "Testable": y1 ≥ 5, or the first time point has appeared and n1 q ≥ 5.
+    - φ ̂ _r = max(1, median(z ²) / 0.4549), where 0.4549 is the median of the square distribution of the degree of freedom 1.
+    - When there are less than 5 testable karyotypes, φ̂ _r = 1 (at this time T2r is the same as T0).
+  - **Judge:** T2r uses the same four standards. Among the three candidates (T1, T2, T2r), all four passed have the smallest "useful" medion.
+  - **Risk:** The number of candidates changed from two to three, and the chances of passing by chance increased slightly. It is indicated in the report.
+  - **Scale:** The simulation increases the fit of about 2739, and Salehi increases 67 times.

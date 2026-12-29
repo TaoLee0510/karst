@@ -137,7 +137,7 @@ slope, non_major/5-19); at σ0 = 0.05 its k = 0 ratio is 1.0188 against 1.02 (`t
 default, rmse_k0). Only the primary of a family counts; taking it would be a deviation from the frozen rule (gate note
 section 3).
 
-**Tao's route: (2), the default stays** (ledger 520: "路线选2，维持默认"; no stage 2 form goes on).
+**Tao's route: (2), the default stays** (ledger 520: "Choose route 2 and keep the default"; no stage 2 form goes on).
 
 ## 4. Stage F: forecasts of the stage 1 fits
 

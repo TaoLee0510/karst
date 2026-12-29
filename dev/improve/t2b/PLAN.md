@@ -1,82 +1,82 @@
-# 第 2 项再试：按 e3 噪声水平定门槛的稳健判定，在 v8 上检验
+# Retry the 2 item: test on v8 according to the robustness judgment of the e3 noise level threshold
 
-**写定：** 2026-11-21，在算任何门槛之前。
+**Write down:** 2026-11-21, before calculating any threshold.
 
-**用户确认：** 2026-11-21 约 00:55，"确认，全部按你的建议推进"。确认的内容：
-1. 门槛取 e3 噪声的 95% 分位数；
-2. 两个候选 P′、Z′ 在 v7 上选；
-3. 标准 A、B、C；
-4. 自动执行：v7 上定门槛、选候选 → 通过就生成 v8 并检验 → 写报告停下；v7 上都不通过就直接停下报告。
+**User confirmation:** 2026-11-21 about 00:55, "Confirm, all according to your suggestions". The content of confirmation:
+1. The threshold takes the 95% quale of e3 noise;
+2. Two candidates P ′ and Z ′ are selected on v7;
+3. Standard A, B, C;
+4. Automatic execution: v7 set the threshold and select the candidate → if passed, generate v8 and test → stop writing the report; stop the report directly if you don't pass on v7.
 
-**来由：** 第 1 次（`../report.md`）用固定门槛 0.02/天，开发一半没有通过。e3 里 72% 的节点超过这个门槛，说明它远小于估计噪声；10% 的错判上限也不现实。
+**Reason:** The 1 time (`../report.md`) used the fixed threshold 0.02/ days, and half of the development did not pass. The node of 72% in e3 exceeds this threshold, indicating that it is much smaller than the estimated noise; the upper limit of 10% is also unrealistic.
 
-**规则：**
-- 不改包，不 commit，库 karst_6ae2a24（1.1.3）。
-- 每个任务一次拟合，xxlarge，每个数组配加时监控。
-- 结果放在 HPC `results/improve/t2b/` 和 `results/improve/v8/`。
+**Rules:**
+- Do not change the package, do not commit, library karst_6ae2a24 (1.1.3).
+- Each task is fit once, xxlarge, and each array is equipped with extra-time monitoring.
+- The results are placed in HPC `results/improve/t2b/` and `results/improve/v8/`.
 
-## 数据分工
+## Data division of labor
 
-- **v7（开发）：** 已有的 36000 次拟合（`results/improve/fits/sim/`），两半都用，只用来定门槛和选候选。
-- **v8（检验）：** 新模拟，只判定一次。
-  - 10 个 landscape（λ 0.2、0.4、0.8、1.2、1.6 各 2 个），种子 141001–141010；
-  - 错配率 ×1、×4、×16，与 e1、e2、e3、C2 全部交叉，5 种细胞数组合；
-  - e 集 4800、C2 1200 个数据集；
-  - 三档 β，共 18000 次拟合，设置同第 1 次；
-  - 脚本在 `../v8/`，已在第 1 次方案中备好。
-  - 隔离检查同 v7，并把 v7 算作既往数据；本轮应有 90 个 truth 文件。
+- **v7 (development):** The existing 36000 sub-fitting (`results/improve/fits/sim/`) is used for both halves, which is only used to determine the threshold and select candidates.
+- **v8 (Inspection):** New simulation, only judge once.
+  - 10 landscape (λ 0.2, 0.4, 0.8, 1.2, 1.6 each 2), seeds 141001–141010;
+  - Missegregation rate ×1, ×4, ×16, all crossed with e1, e2, e3, C2, 5 species cell number combination;
+  - e set 4800, C2 1200 dataset;
+  - Three-speed β, a total of 18000 times fit, set the same as 1 times;
+  - The script is in `../v8/`, which has been prepared in the 1 subprogram.
+  - The isolation check is the same as v7, and v7 is counted as past data; there should be 90 truth files in this round.
 
-## 门槛（从 v7 的 e3、×1 拟合算出）
+## Threshold (calculated from e3 and ×1 fitting of v7)
 
-**数据：** v7 中 e3、真实倍数 ×1 的数据集（两半都用）在 ×1 拟合里的节点：距离 0–2，且 `available` 为真。
+**Data:** The dataset of e3 and the real multiple ×1 in v7 (both half are used) is the node in the ×1 fitting: the distance from 0–2, and `available` is true.
 
-**分层：**
-- 距离：0、1、2；
-- 细胞数档：取两个时间点中较少的一端，按对数尺度归到最近的一档。
+**Layered:**
+- Distance: 0, 1, 2;
+- Cell number file: take the smaller end of the two time points and return it to the nearest file according to the logarithmic scale.
   - 50（< 70.7）、100（70.7–141）、200（141–316）、500（≥ 316）。
-  - v7、v8 的 5 种组合分别落在：50/50 → 50，200/200 → 200，500/700 → 500，100/3000 与 3000/100 → 100。
-- 间隔档：≤ 60 天为短，> 60 天为长。
+  - The 5 combinations of v7 and v8 are respectively: 50/50 → 50, 200/200 → 200, 500/700 → 500, 100/3000 and 3000/100 → 100.
+- Interval: ≤ 60 days are short, > 60 days are long.
 
-**两个候选：**
-- **P′：** δ_s = 第 s 层 \|估计值\| 的 95% 分位数，s 为 距离 × 细胞数档 × 间隔档，共 24 层。判定条件 \|估计值\| ≥ δ_s。某层在 e3 中没有节点时，用同一距离、同一细胞数档的另一间隔档。
-- **Z′：** c_d = 距离 d 上 \|估计值\| ÷ sd 的 95% 分位数，只用 sd 有限且大于 0 的节点。判定条件 \|估计值\| ÷ sd ≥ c_d。
+**Two candidates:**
+- **P′: ** δ_s = s layer \|Estimated value\| The 95% quinox, s is distance × cell number file × interval file, with a total of 24 layers. Judging conditions \|Estimated value\| ≥ δ_s. When there is no node in a layer in e3, use another interval with the same distance and the same cell number.
+- **Z′: ** c_d = distance d on \|Estimated value\| The 95% pertial of ÷ sd is only used for sd finite nodes greater than 0. Judging conditions \|Estimated value\| ÷ sd ≥ c_d.
 
-## 判定规则
+## Judgment rules
 
-- **基准：** 只看 ×1 拟合，超过门槛的节点按估计值的符号判定。
-- **稳健：** ×1、×4、×16 三档拟合都超过门槛，并且符号相同。三档里有任一次拟合失败，该数据集没有稳健判定。
-- **对错：** 方向与真值相同，且 \|真值\| ≥ 0.005/天，算对；否则算错。e3 的判定都算错。
-- **指标：** 按"来源 × 真实倍数"的格，把节点合计。
-  - 错判比例 = 错判数 ÷ 判定数（判定数为 0 时记为 0）；
-  - 检出力 = 在 \|真值\| ≥ 0.02/天的节点中判对的比例；
-  - e3 判定比例 = 判定数 ÷ 节点数。
+- **Benchmark:** Just look at the ×1 fitting, and the nodes that exceed the threshold are judged according to the symbol of the estimated value.
+- **Steady:** ×1, ×4 and ×16 all three-speed fittings exceed the threshold, and the symbols are the same. There is a fitting failure in any of the three gears, and the dataset has no robust judgment.
+- **Right or wrong:** The direction is the same as the ground truth, and \|Ground truth\| ≥ 0.005/ days, the calculation is correct; otherwise the calculation is wrong. The judgment of e3 is wrong.
+- **Indicators:** Add up the nodes according to the grid of "source × real multiple".
+  - Misclassification ratio = misclassification ÷ judgment number (when the judgment number is 0, it is written as 0);
+  - Check power = in \|Ground truth\| ≥ 0.02/ The ratio of the right in the nodes of the day;
+  - e3 judgment ratio = number of judgments ÷ number of nodes.
 
-## 标准
+## Standard
 
-| 标准 | 要求 |
+| Standard | Demand |
 |---|---|
-| A | e、C2 各自：真实 ×4、×16 时，稳健判定的错判比例 ≤ 同一来源 ×1 时基准判定的错判比例 + 0.05 |
-| B | e、C2 各自：真实 ×1 时，稳健判定的检出力 ≥ 0.8 × 基准的检出力 |
-| C | e3 中稳健判定的比例 ≤ 5%（三档真实倍数合计） |
+| A | e, C2 respectively: when real ×4, ×16, the misclassification rate of steady judgment ≤ the misclassification ratio of the benchmark judgment of the same source ×1 + 0.05 |
+| B | e and C2 respectively: when real ×1, the detection power of stable judgment ≥ 0.8 × the detection power of the benchmark |
+| C | The ratio of stable judgment in e3 ≤ 5% (total real multiples of three gears) |
 
-**v7 上选候选：**
-- P′、Z′ 各自套用 A、B、C。
-- 都通过时，取 ×1 检出力高的（两类合计）；相同时取 P′。
-- 都不通过，停下报告，不做 v8。
+**v7 Selected candidates:**
+- P ′, Z ′ use A, B, C respectively.
+- When both pass, take ×1 with high detection power (the two categories combined); when it is the same, take P ′.
+- Don't pass, stop and report, don't do v8.
 
-**v8 上判定：**
-- 门槛和选中的候选都冻结，不在 v8 上重算。
-- e、C2 都要通过 A、B，e 还要通过 C。
+**Judged on v8:**
+- The threshold and selected candidates are frozen and will not be recalcued on v8.
+- e and C2 must pass A, B, and e also need to pass through C.
 
-## 只报告
+## Only report
 
-- 第 1 次的形式 P（0.02/天）在 v7、v8 上的对照；
-- 按设计、细胞数、波长的格；
-- 区间：landscape 整群 bootstrap，2000 次；
-- Salehi 平行谱系（`results/improve/fits/salehi/`，观测核型，按距离 0 的门槛）：方向一致率和判定数。
+- The 1 form P (0.02/ day) is the control on v7 and v8;
+- Grid according to design, number of cells and wavelength;
+- Interval: landscape whole group bootstrap, 2000 times;
+- Salehi parallel spectrum (`results/improve/fits/salehi/`, observation karyotype, according to the threshold of distance 0): direction consistency rate and judgment number.
 
-## 产出
+## Output
 
-- 代码：`dev/improve/t2b/`。
-- 进度：`dev/improve/t2b/README.md`。
-- 报告：`dev/improve/t2b/report.md`。
+- Code: `dev/improve/t2b/`.
+- Progress: `dev/improve/t2b/README.md`.
+- Report: `dev/improve/t2b/report.md`.

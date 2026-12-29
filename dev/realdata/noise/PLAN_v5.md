@@ -1,136 +1,136 @@
-# 拟合前预处理 v5：只看高频核型，用其邻居的增长给错配率定下限
+# Pre-fitting pretreatment v5: Only look at the high-frequency karyotype, and use the growth of its neighbors to set a lower limit for the missegregation rate.
 
-**写定：** 2026-11-20，在任何 v5 计算之前。
+**Write down:** 2026-11-20, before any v5 calculation.
 
-**用户确认：** 2026-11-20 约 19:55。原话："高频门槛取 10 个细胞，可以。只做下限校正：只上调，封顶 10 倍，不给点估计。同意。步骤 1、2 自动跑完；步骤 2 通过就接着做 3、4，不通过就停下报告。可以。确认"
+**User confirmation:** 2026-11-20 about 19:55. Original words: "High-frequency threshold to take 10 cells, it's okay. Only do the lower limit correction: only adjust up, cap 10 times, do not give some estimates. Agree. Step 1, 2 automatically finish; step 2 pass, continue to do 3, 4, if you don't pass, stop and report. OK. Confirm"
 
-**前提（用户）：**
-- 采样和漂变都是较小的扰动。
-- 错配率上限 1e-2 也解释不了的变化，看作高可信的真实变化（选择），不再当噪声。
-- 两个时间点之间突然的大变化对应选择；占多数的稳定高频核型说明适应度稳定。
-- 用高频核型的一步邻居的观测量校正错配率。借用 alfak minobs 的门槛，作用不同。
+**Prerequisite (user):**
+- Sampling and drifting are both small disturbances.
+- The upper limit of the missegregation rate 1e-2 also cannot explain the changes. It is regarded as a highly credible real change (choice) and is no longer regarded as noise.
+- The sudden large change between two time points corresponds to the selection; the majority of stable high-frequency karyotypes indicate that the fitness is stable.
+- Use the observation of the one-step neighbor of the high-frequency karyotype to correct the missegregation rate. Borrowing the threshold of alfak minobs has different functions.
 
-**不做：**
-- 不改 KARST 包，不 commit。
-- 不新生成模拟，不动另一个会话的任务。
-- 不用封存的留出 landscape（种子 98000）。
+**Don't do:**
+- Don't change the KARST package, don't commit.
+- Do not generate simulations and do not move the task of another session.
+- Leave the landscape (seed 98000) that does not need to be sealed.
 
-## 数据
+## Data
 
-- **模拟：** v3 的模拟，取 v4 筛查记录里不注入的版本（`variant = none`），共 1632 个数据集。
+- **Simulation:** The simulation of v3 takes the version (`variant = none`) that is not injected in the v4 screening record, with a total of 1632 datasets.
 
-  | 集 | 真实错配率 | 数据集数 |
+  | Collect | True missegregation rate | Number of datasets |
   |---|---|---|
   | e1、e2、e3 | 5e-5（×1） | 288、192、288 |
-  | e4 | 2e-4（×4）、8e-4（×16） | 各 144 |
-  | C2 | 1.5e-4（×3）、5e-4（×10）、1.5e-3（×30），各分瓶颈 300、3000 | 各 96 |
+  | e4 | 2e-4 (×4), 8e-4 (×16) | Each 144 |
+  | C2 | 1.5e-4 (×3), 5e-4 (×10), 1.5e-3 (×30), each with bottlenecks 300, 3000 | Each 96 |
 
-  - 每个时间点 300 或 1000 个细胞。
-  - 只用第一个和最后一个时间点。
-- **注入噪声的版本**（dm20、reg10）：只报告，不进标准。
-- **分半：** 沿用 v4 的 `v4_half()`，开发一半选版本，确认一半判定。
-- **真实数据：**
-  - Salehi：155 条轨迹，第一个和最后一个传代，ρ = 1 次分裂/天。
-  - NUMBAT：41 个，ρ = 0.141，只报告汇总。
+  - Each time point 300 or 1000 cells.
+  - Only use the first and last time points.
+- **The version injected with noise** (dm20, reg10): Only report, do not enter the standard.
+- **Divided into half:** Follow the `v4_half()` of v4, develop half of the selected version, and confirm half of the judgment.
+- **Real data:**
+  - Salehi: 155 track, the first and last generation, ρ = 1 sub-split/day.
+  - NUMBAT: 41, ρ = 0.141, only report summary.
 
-## 定义
+## Definition
 
-**高频核型：** 至少一个时间点 ≥ 10 个细胞。
+**High-frequency karyotype:** At least one time point ≥ 10 cells.
 
-**显著变化：**
-- 沿用包络检验 `env_analyse()`。错配率在 [5e-5, 1e-2] 内取任何值都解释不了，且 |z| > 3。
-- 方向取 z 的符号。
+**Significant changes:**
+- Follow the envelope test `env_analyse()`. The missegregation rate cannot be explained by taking any value in [5e-5, 1e-2], and |z| > 3.
+- Take the symbol of z in the direction.
 
-**参照核型：** 用来定下限的高频核型。
-- 不在下降的高频核型才算。
-- "下降"用两比例检验，不考虑错配：z = (p₁ − p₀) / √(p̄(1 − p̄)(1/n₀ + 1/n₁))，z < −1.96 为下降。
-- 不用包络的下降检验。时间长时，上限错配率预期几乎所有细胞都会离开，那个检验没有检出力。
+**Refer to the karyotype:** The high-frequency karyotype used to set the lower limit.
+- The high-frequency karyotype that is not falling is counted.
+- "Decline" is tested in two proportions, regardless of the mismatch: z = (p₁ − p₀) / √(p ̄ (1 − p̄)(1/n₀ + 1/n₁)), z < −1.96 is descent.
+- There is no need for envelope descent test. After a long time, the upper missegregation rate is expected to leave almost all cells, and the test does not detect the power.
 
-**邻居云：**
-- 与某个参照核型 L1 距离为 1 的核型，且自身在两个时间点都 < 10 个细胞。
-- 与任何非参照的高频核型（下降的那些）距离为 1 的核型不算，以免它们的流入混进来。
-- 两个版本，在开发一半上选：
-  - **a：** 去掉被判为显著上升的邻居（可能是被选择、比母核型更适应的）；
-  - **b：** 在 a 的基础上，再去掉总细胞数（两个时间点之和）最大的 2 个邻居。
+**Neighbor Cloud:**
+- A karyotype with a reference karyotype L1 distance of 1, and it is < 10 cells at both points in time.
+- Karyotypes with a distance of 1 from any non-referenced high-frequency karyotypes (those that fall) are not counted, so as to avoid their inflow and mixing.
+- Two versions, choose in the middle of the development:
+  - **a: ** Remove the neighbors who are judged to be significantly elevated (which may be selected and more suitable than the parent type);
+  - **b: ** On the basis of a, remove the 2 neighbors with the largest total number of cells (the sum of the two time points).
 
-**流入途径数：**
-- 参照核型 P 每次分裂产生一步邻居的期望细胞数约为 β·G_P。
-- G_P = Σ_i c_i · (1 + 1[c_i ≥ 2])：增一条总可行；减一条要求 c_i ≥ 2。
-- 不按拷贝数上限扣减，所以 G_P 偏大，下限偏保守。
-- Ḡ 是参照核型的 G_P 的加权平均，权重为 x₀/n₀ + x₁/n₁。
+**Number of inflow routes:**
+- Referring to the karyotype P, the expected number of cells to produce a one-step neighbor in each division is about β · G_P.
+- G_P = Σ_i c_i · (1 + 1 [c_i ≥ 2]): It is always feasible to add one; subtract one requires c_i ≥ 2.
+- It is not deducted according to the upper limit of the number of copies, so G_P is large and the lower limit is conservative.
+- Ḡ is the weighted average of G_P with reference to the karyotype, and the weight is x₀/n₀ + x₁/n₁.
 
-**下限：**
-- r_t = 邻居云细胞数 ÷ 参照核型细胞数，在时间点 t。
-- 点值：β_pt = (r₁ − r₀) / (ρ · Ḡ · Δt)。
-- 推导：邻居平均不比参照核型更适应时，dr/dt ≤ ρβḠ。ρ 是分裂速率的上限，取值同 v3、v4 的筛查（模拟和 Salehi 为 1，NUMBAT 为 0.141）。
-- 置信下界 L：p_t ~ Beta(邻居云 + 0.5, 参照 + 0.5)，r_t = p_t/(1 − p_t)，抽 4000 次，取 (r₁ − r₀)/(ρḠΔt) 的 5% 分位。种子由数据集名决定。
-- 没有参照核型，或邻居云在两个时间点都是 0：L = NA，不触发。
+**Lower limit:**
+- r_t = Number of neighboring cloud cells ÷ Refer to the number of karyotype cells, at the time point t.
+- Point value: β_pt = (r₁ − r₀) / (ρ · Ḡ · Δt).
+- Derivation: When the neighbor is not more adapted than the reference karyotype on average, dr/dt ≤ ρβ Ḡ. ρ is the upper limit of the splitting rate, and the value is the same as the screening of v3 and v4 (simulation and Salehi are 1, NUMBAT are 0.141).
+- Trust the lower bound L: p_t ~ Beta(neighbor cloud + 0.5, reference + 0.5), r_t = p_t/(1 − p_t), draw 4000 times, take the 5% quantiment of (r₁ − r₀)/(ρ Ḡ Δt). The seed is determined by the name of the dataset.
+- There is no reference karyotype, or the neighboring cloud is 0 at both points in time: L = NA, not triggered.
 
-**触发与使用的错配率：**
-- 触发：L > 5e-5。
-- 使用的错配率 β_used = min(5e-4, max(5e-5, L))：只上调，封顶 10 倍。
+**Missegregation rate of triggering and using:**
+- Trigger: L > 5e-5.
+- The missegregation rate used β_used = min(5e-4, max(5e-5, L)): only upward adjustment, capped at 10 times.
 
-## 步骤 1：检验前提（只报告，HPC 上计数）
+## Step 1: Inspection prerequisites (report only, HPC is counted)
 
-1. **中性 e3：** 高频核型中被判为显著变化的比例，按瓶颈（200、2000、20000）和细胞数分开。
-   - ≤ 5% 算"噪声是小扰动"成立。
-   - 同时报告每个数据集至少有一个的比例。
-2. **有选择的模拟（e1、e2、e4、C2）：** 被判为显著变化的高频核型中，方向与真实适应度一致的比例。
-   - 一致：上升且真实净增长率高于样本平均（两个时间点的细胞合计加权）；或下降且低于样本平均。
-   - 真值：e 集用 `sm_true_net_rate()`，C2 用 `c2_true_rate()`。
-   - 期望 ≥ 90%。
-3. **Salehi 平行谱系：**
-   - 轨迹对：同一细胞系、两端处理相同、样本不重叠，与 v4 相同。
-   - 两条轨迹都判为显著变化的同一高频核型，方向一致的比例。≥ 75% 支持，接近 50% 不支持。
-   - 同时报告：一条判为显著、另一条也是高频但不显著的比例。
-4. **只报告：** 模拟中参照核型的真实分裂速率高于 ρ = 1 的比例。高于 ρ 时下限会偏高。
+1. **Neutral e3:** The proportion of high-frequency karyotypes judged to be significant changes is separated by bottlenecks (200, 2000, 20000) and the number of cells.
+   - ≤ 5% calculates that "noise is a small disturbance" is established.
+   - At the same time, report at least one ratio for each dataset.
+2. **Selective simulation (e1, e2, e4, C2): ** The ratio of the direction consistent with the true fitness in the high-frequency karyotype that is judged to be a significant change.
+   - Consistent: rising and real net growth rate higher than the sample average (weighted by the total number of cells at two time points); or falling and lower than the sample average.
+   - Ground truth: e use `sm_true_net_rate()`, C2 use `c2_true_rate()`.
+   - Expectation ≥ 90%.
+3. **Salehi Parallel Spectrum:**
+   - Trajectory pair: the same cell line, the two ends are the same, and the samples do not overlap, which is the same as v4.
+   - Both trajectories are judged to be the same high-frequency karyotype with significant changes, and the proportion of the same direction. ≥ 75% is supported, close to 50% is not supported.
+   - At the same time, it is reported that one is judged to be significant, and the other is also high-frequency but not significant.
+4. **Report only:** In the simulation, the true splitting rate of the reference karyotype is higher than the ratio of ρ = 1. When it is higher than ρ, the lower limit will be high.
 
-## 步骤 2：错配率下限（HPC 上计数，本地评估）
+## Step 2: Lower limit of missegregation rate (counted on HPC, local evaluation)
 
-**标准（不注入的模拟）：**
+**Standard (no injection simulation):**
 
-| 标准 | 要求 |
+| Standard | Demand |
 |---|---|
-| 有效 | L 超过真实错配率的数据集 ≤ 5%（全部），且每个集内 ≤ 10% |
-| 有用 | 真实错配率 ≥ 4 倍默认值（e4 两档、C2 5e-4 和 1.5e-3）的数据集里，触发的 ≥ 20% |
+| Effective | L Datasets that exceed the true missegregation rate ≤ 5% (all), and in each set ≤ 10% |
+| Useful | In the dataset of true missegregation rate ≥ 4 times the default value (e4 two gears, C2 5e-4 and 1.5e-3), triggered ≥ 20% |
 
-- 每个集：e1、e2、e3、e4×4、e4×16，以及 C2 的 6 个设置，共 11 个。
-- **开发一半：** a、b 都评估。两个都通过时，取"有用"比例高的；相同时取 b。都不通过，步骤 2 失败，停下报告。
-- **确认一半：** 选中的版本必须通过同样的标准，才进入步骤 3、4。
-- **只报告：**
-  - 注入噪声的版本；
-  - 按间隔、瓶颈、细胞数的触发率；
-  - Salehi、NUMBAT 的触发数和 L 的分布（NUMBAT 只给汇总）。
+- Each set: e1, e2, e3, e4×4, e4×16, and 6 settings of C2, a total of 11.
+- **Half of the development:** a and b are both evaluated. When both pass, take the high "useful" ratio; take b when the same. None of them passed, step 2 failed, stop and report.
+- **Confirm half:** The selected version must pass the same standard before entering the steps 3, 4.
+- **Report only:**
+  - The version that injects noise;
+  - Trigger rate according to interval, bottleneck and cell number;
+  - The number of triggers of Salehi, NUMBAT and the distribution of L (NUMBAT only summarizes).
 
-## 步骤 3：拟合（HPC，确认一半中触发的、不注入的数据集）
+## Step 3: Fit (HPC, confirm the triggered and non-injected dataset in half)
 
-**拟合：**
+**SIT:**
 - T0：β = 5e-5。
 - T3：β = β_used。
-- 库 karst_v4，不给 `noise_phi`，与 1.1.3 逐位相同。设置与 v4 的 `fit_task.R` 相同。
-- v4 已有的 T0 拟合直接使用，缺的补跑。
+- Library karst_v4, not given to `noise_phi`, which is the same as 1.1.3. The setting is the same as the `fit_task.R` of v4.
+- v4 The existing T0 fit is used directly, and the missing one is made up.
 
-**误差比：** 距离 0、1、2 上 RMSE_T3 / RMSE_T0 的平均。
+**Error ratio:** The average distance from 0, 1, 2 to RMSE_T3 / RMSE_T0.
 
-**标准：**
-- (i) 触发且真实错配率高于默认值的数据集：误差比中位数 ≤ 0.95，且按 landscape 整群 bootstrap（2000 次）的 95% 上限 < 1。
-- (ii) 触发且真实错配率等于默认值的数据集：误差比中位数 ≤ 1.02。不足 10 个时只报告，以步骤 2 的有效标准代替。
-- 开发一半中触发的数据集也拟合，只报告。
+**Standard:**
+- (i) Triggered dataset with a higher true missegregation rate than the default value: the median error ratio ≤ 0.95, and the upper limit of 95% of bootstrap (2000 times) according to landscape whole group < 1.
+- (Ii) Dataset triggered and the true missegregation rate equal to the default value: the median error ratio ≤ 1.02. If it is less than 10, it will only be reported and replaced by the effective standard of step 2.
+- The dataset triggered in the middle of the development is also fit, and only report.
 
-## 步骤 4：Salehi（HPC，触发的轨迹）
+## Step 4: Salehi (HPC, triggered trajectory)
 
-**拟合与预测：**
-- T0 和 T3 拟合，设置与 v4 的 `salehi_fit.R` 相同。
-- 后续传代预测（≤ 60 天）。预测用的错配率两者都固定为 5e-5，只比较拟合用的 β，避开已知的预测离散效应（`beta/decomp`）。
-- T3J：T3 拟合，按 β_used 预测，只报告。
+**Sitting and prediction:**
+- T0 and T3 fit, and the setting is the same as the `salehi_fit.R` of v4.
+- Subsequent transmission forecast (≤ 60 days). The missegregation rate for prediction is both fixed as 5e-5, and only the β for comparison, avoiding the known prediction discrete effect (`beta/decomp`).
+- T3J: T3 fit, according to β_used forecast, only report.
 
-**标准：**
-- 确认组（SA906、SA532、SA535、SA1035）：每细胞 log score 增益 ≥ 0，且按轨迹整群 bootstrap 的 95% 下限 > −0.1。
-- 确认组触发的轨迹不足 10 条时，只报告，不判定。
-- 开发组只报告。
+**Standard:**
+- Confirmation group (SA906, SA532, SA535, SA1035): log score gain per cell ≥ 0, and the lower limit of 95% of bootstrap according to the trajectory > −0.1.
+- When the trajectory triggered by the confirmation group is less than the 10 bar, it is only reported and not judged.
+- The development team only reports.
 
-## 产出
+## Output
 
-- 代码：`dev/realdata/noise/R/anchor.R`、`dev/realdata/noise/v5/`。
-- 结果：HPC `results/realdata/noise/v5/`，本地副本在 `dev/results/realdata/noise/v5/`。
-- 报告：`dev/realdata/noise/report_v5.md`。
+- Code: `dev/realdata/noise/R/anchor.R`, `dev/realdata/noise/v5/`.
+- Result: HPC `results/realdata/noise/v5/`, the local copy is in `dev/results/realdata/noise/v5/`.
+- Report: `dev/realdata/noise/report_v5.md`.

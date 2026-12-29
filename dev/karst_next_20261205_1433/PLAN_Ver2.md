@@ -4,8 +4,8 @@ Study folder: `dev/karst_next_20261205_1433/` (untracked, as all of `dev/`).
 Draft 1 was written 2026-12-05 and confirmed by Tao the same day; it is kept unchanged as `PLAN.md`
 (sha256 `9944fd9c…`, 820 lines, with its log).
 
-**Status of version 2: written 2026-12-07 on Tao's instruction ("按照你的建议，整合。先把整合的后的方案完整写出来 …
-先不运行任何作业"). It waits for Tao's go. No step of package S has started, and nothing was run to
+**Status of version 2: written 2026-12-07 on Tao's instruction ("Integrate your recommendations. Write out the full combined plan first …
+do not run any jobs yet"). It waits for Tao's go. No step of package S has started, and nothing was run to
 write this version.**
 
 What version 2 does:
@@ -25,7 +25,7 @@ How to read it:
 
 | When (2026-12-05) | Instruction | Where it is in this plan |
 |---|---|---|
-| about 14:20 | Six goals (section 1), after reading the sessions "Karst 多峰 dev", "Karst dosage dev" and "KARST 下一轮验证计划" | sections 1, 5–10 |
+| about 14:20 | Six goals (section 1), after reading the sessions "Karst multimodal dev", "Karst dosage dev" and "KARST next verification plan" | sections 1, 5–10 |
 | after 14:33 | "Write PLAN.md first. Assign a model and a reasoning effort to every step. No CPU-hour limit or similar on the HPC. Then wait for my confirmation." | section 11 (who does what), section 12 (HPC), status line above |
 
 The decisions D1–D10 of section 14 are confirmed as recommended (Tao, 2026-12-05, after 14:51: the
@@ -36,11 +36,11 @@ plan confirmed, D2 explicitly as recommended).
 | When | Instruction | Where it is in this plan |
 |---|---|---|
 | 2026-12-06 14:3x | Literature-rate pilot (option b), rates lit1–lit4 | sections 7.3, 12; `design/DESIGN.md` 4 |
-| 2026-12-06 20:12 | "选1，按你的建议": all four literature rates, one per base landscape; 5e-5 as a control on 23 conditions; start days 30 and 60; 3,560 populations. An exception to pilot outcome C, adopted after seeing the tables | sections 7.3, 12, 18 |
+| 2026-12-06 20:12 | "Choose 1 as recommended": all four literature rates, one per base landscape; 5e-5 as a control on 23 conditions; start days 30 and 60; 3,560 populations. An exception to pilot outcome C, adopted after seeing the tables | sections 7.3, 12, 18 |
 | 2026-12-06 22:01 | The original ABM-alfak lit4 tasks keep running, for the identity comparison only | section 18 |
 | 2026-12-07 ~13:05 | The HPC holds new jobs; wait until the maintenance ends (2026-12-11 18:00) | sections 12, 18, 19 |
-| 2026-12-07 ~16:25 | The back-projection idea for karyotypes unseen at the first time point; "制定一个方案" | sections 1 (goal 7), 17 |
-| 2026-12-07 ~16:50 | "按照你的建议，整合": the idea becomes part of this study. Read as accepting the four recommendations put to Tao: integrate; flag rule by detection probability with the 50% ratio shown beside; biased sampling as clone-level capture weights at three strengths plus one clone missed; four configurations at confirmation. Write the full plan first; run no job | sections 4, 9.3, 9.4, 11, 17–19 |
+| 2026-12-07 ~16:25 | The back-projection idea for karyotypes unseen at the first time point; "Prepare a plan" | sections 1 (goal 7), 17 |
+| 2026-12-07 ~16:50 | "Integrate your recommendations": the idea becomes part of this study. Read as accepting the four recommendations put to Tao: integrate; flag rule by detection probability with the 50% ratio shown beside; biased sampling as clone-level capture weights at three strengths plus one clone missed; four configurations at confirmation. Write the full plan first; run no job | sections 4, 9.3, 9.4, 11, 17–19 |
 
 ## 1. Tao's request, restated
 
@@ -52,7 +52,7 @@ plan confirmed, D2 explicitly as recommended).
    three, four or more wavelengths, and with peaks of different heights. The single-wavelength
    landscapes stay as controls.
 3. **Extension.** Carry goal 2 over to the GRF-derived and the non-GRF landscape families designed in
-   the session "KARST 下一轮验证计划".
+   the session "KARST next verification plan".
 4. **Real data.** Start again, so that KARST from its design onward only guesses what real data look
    like. Development may see only a highly summarised sheet: the usual interval between two time
    points, the cells per time point by technology, and an assumed karyotype distribution. Only Salehi
@@ -941,7 +941,7 @@ ended, the initial state is package S, and level L2 is open (P2).
 | 2026-12-07 | Wait for the maintenance to end before any submission. |
 | 2026-12-07 | **Package S is part of this study.** Flag rule: the probability that the first sample would have shown the karyotype, with the ratio to the later frequency (Tao's 50%) shown beside. Biased sampling in simulation: capture weights per clone at three strengths, plus one clone missed. Up to four configurations at confirmation. |
 
-If Tao's "按照你的建议" was meant for the integration only, the flag rule returns to him before S1,
+If Tao's "As you recommend" was meant for the integration only, the flag rule returns to him before S1,
 the bias model before S6, and the number of configurations before DE9.
 
 ### 14.2 (v2) Waiting for Tao
@@ -981,7 +981,7 @@ the bias model before S6, and the number of configurations before DE9.
 - 2026-12-05. Tao: write PLAN.md first, with a model and a reasoning effort for every step; no
   CPU-hour limit or similar on the HPC; then wait for confirmation. This file written as draft 1.
   D9 and D10 added. Nothing has run.
-- 2026-12-05 14:55. Tao: "确认方案，D2按照你的建议". Plan confirmed; D2 as recommended; D1, D3–D10 as
+- 2026-12-05 14:55. Tao: "Plan confirmed. Follow your recommendation for D2". Plan confirmed; D2 as recommended; D1, D3–D10 as
   recommended. Main session now Opus 5.5 (high). Stage 1 starts: A1, A2, A3 (script only; it runs
   after A5 audits it), A4, B1, C1 as subagents, with the models and efforts of section 11.
 - 2026-12-05 (after 16:10). Tao: Q1 uses V_B as proposed in DEFINITION.md 13.1. Q1 now reads: in the main
@@ -990,23 +990,23 @@ the bias model before S6, and the number of configurations before DE9.
   landscapes. The plan's share is still reported. Rulings 2–6 of DEFINITION.md 13 taken by the main
   session (log/MAIN.md).
 - 2026-12-05 ~18:15. Tao, on SA501 and SA604 (the steward had counted rows per passage in Funnell 2022
-  Supplementary Table 2, sample-id columns only): "SA501、SA604只看了时间点的细胞数？那么选C。因为这可以算作是不同
-  实验设计的工程指标探索。没有看到具体的核型分布就不算Karst看过。" Option C: both stay unseen and become V1;
+  Supplementary Table 2, sample-id columns only): "Did you only look at cell counts by time point for SA501 and SA604? Then choose C. That qualifies as exploring
+  engineering metrics for experimental designs. Without seeing the actual karyotype distributions, Karst has not seen the data." Option C: both stay unseen and become V1;
   reading cells per time point without any karyotype distribution does not make a data set seen.
   Written into isolation/RULES_Ver2.md section 5.1 (RULES.md kept as version 1); SCHEMA 2.4.
 - 2026-12-05. Main-session rulings during stage 1 are logged in log/MAIN.md; violations and exposures in
   log/VIOLATIONS.md.
-- 2026-12-05 23:4x. Fable 5.2 usage limit reached (resets 2026-12-09 01:00). Tao: "在 Fable 恢复之前，原定给 Fable 5.2
-  的步骤改用 Opus 5.5，强度不变". Until then every step assigned to Fable 5.2 in section 11 runs on Opus 5.5 at the
+- 2026-12-05 23:4x. Fable 5.2 usage limit reached (resets 2026-12-09 01:00). Tao: "Until Fable is available again, use Opus 5.5 for the steps
+  originally assigned to Fable 5.2, keeping the same effort". Until then every step assigned to Fable 5.2 in section 11 runs on Opus 5.5 at the
   same effort; author and auditor stay different models (where the author is Opus, the audit goes to Sonnet 5.5
   high). Each substituted run is noted in its log.
 
 - 2026-12-06 14:3x. Tao confirmed: the 42 running ABM-alfak lit4 populations stay, but everything that depends on them
   becomes a side line (`sideline_alfak_lit4/`) with its own analysis; the main line does not wait; the two are combined
   at the end only if needed. ABM-alfak gets no upper copy-number limit. Rules: `design/RATE_PILOT_AMENDMENT_1.md`.
-- 2026-12-06 16:3x. Tao: "用加速版修改，然后在hpc上运行。如果速度和lit3类似，那么之前abm-alfak lit4的分支就不用了，合并进主分析".
+- 2026-12-06 16:3x. Tao: "Apply the accelerated version and run it on HPC. If its speed is comparable to lit3, merge abm-alfak lit4 into the main analysis and retire its separate branch".
   Condition and order in `design/RATE_PILOT_AMENDMENT_2.md`; if it holds, the side line ends and the frozen rule applies in full.
-- 2026-12-06 20:12. Rate pilot outcome C (RATE_PILOT.md 4.4; 9 of 10 columns spanned). Tao: "选1，按你的建议". Option 1 as put to Tao:
+- 2026-12-06 20:12. Rate pilot outcome C (RATE_PILOT.md 4.4; 9 of 10 columns spanned). Tao: "Choose 1 as recommended". Option 1 as put to Tao:
   production uses all four literature rates (lit1-lit4), one per base landscape, results also shown by rate; 5e-5 stays as a
   control on the 23 extra-rate conditions and replaces x4 and x16; start days 30 and 60; 3,560 populations instead of 4,400.
   Recorded as an exception: the frozen rule gave C; adoption is Tao's decision, made after seeing the span tables. The β the
@@ -1023,8 +1023,8 @@ the bias model before S6, and the number of configurations before DE9.
 - 2026-12-07 13:01. A 1-hour launch test asked for by Tao was refused at submission. Tao: wait until the maintenance
   ends.
 - 2026-12-07 13:06. Original lit4 results: 8 of 8 finished tasks identical to their fast copies; 34 still running.
-- 2026-12-07 ~16:25. Tao's back-projection idea; a plan given in chat. ~16:50: "按照你的建议，整合。先把整合的后的方案完整写出来，
-  包含目前已经完成了什么，下一步做什么，那些在本地完成，那些要hpc。每一步用什么模型，什么推理强度等等细节都要写清楚。先不运行任何作业".
+- 2026-12-07 ~16:25. Tao's back-projection idea; a plan given in chat. ~16:50: "Integrate your recommendations. Write out the full combined plan first,
+  including completed work, next steps, and which tasks run locally or on HPC. Specify the model and reasoning effort for each step. Do not run any jobs yet".
   This file written. Nothing run.
 
 ## 17. (v2) Package S: starting abundance (goal 7)
