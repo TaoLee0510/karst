@@ -1,0 +1,21 @@
+# kn_ua_m2_gather_dry.R -- line UA, module M2, by the main session: the readers of the scoring on the real records of a label, up to the point where the scoring would start. No table is made, no value is
+# printed, nothing is written; the file log/ua_m2_scoring_started.txt is not touched.
+#   Rscript R/kn_ua_m2_gather_dry.R LABEL VERSION        VERSION: 3, 4, ... of the module's files
+A <- commandArgs(trailingOnly = TRUE); V <- paste0("_Ver", A[2L], ".R")
+Sys.setenv(KN_STUDY = normalizePath(getwd()))
+source(file.path(Sys.getenv("KN_STUDY"), "R", "kn_boot_guard.R"))
+suppressPackageStartupMessages(library(digest))
+if (requireNamespace("matrixStats", quietly = TRUE)) invisible(suppressPackageStartupMessages(loadNamespace("matrixStats")))
+source(file.path(KN_STUDY, "R", paste0("kn_ua_m2_lib", V)))
+kum_load(KN_STUDY)
+for (f in c("kn_ua_m2_run", "kn_ua_m2_score", "kn_ua_m2_check")) sys.source(file.path(KN_STUDY, "R", paste0(f, V)), globalenv())
+kub22_guard_on(KN_STUDY); kn_split_guard_start()
+root <- kua2b_root(KN_STUDY, file.path(KN_STUDY, "results_hpc", "ua", A[1L]))
+run <- kum_start(KN_STUDY, root); L <- kum_allowed(root); cat("mode", run, L$mode, "\n")
+G <- kua2b_gather(KN_STUDY, root, "u1", NULL); cat("unit records", length(G$recs), "data sets", nrow(G$units), "\n")
+cells <- kua2b_cells(G$recs, KN_STUDY, NULL); cat("cells read\n")
+M <- kum_map_gather(KN_STUDY, root, "u1"); cat("map data sets", nrow(M$meta), "health", nrow(M$health), "counts", nrow(M$counts), "scores", nrow(M$dscores), "\n")
+W <- kub22_frame(G$recs, cells); info <- kua2b_info(G$units); cat("frame of the forecast:", class(W)[1L], length(W), "; data set table", nrow(info), "\n")
+x <- tryCatch(kum_checks_read(KN_STUDY, root, kum_code_check(KN_STUDY)), error = function(e) e)
+if (inherits(x, "error")) cat("checks:", conditionMessage(x), "\n") else print(x[, c("check", "state", "rows")], row.names = FALSE)
+cat("already started:", file.exists(file.path(KN_STUDY, KUM$started)), "\nDRY RUN DONE\n")
