@@ -1,0 +1,2 @@
+figure	expected	in_source	drawn	absent_in_source	median_NA_below_6_base	reason
+fig1s_change_cor	700	616	536	84	80	absent: member has no evaluable unit in the cell; NA: fewer than 6 base landscapes

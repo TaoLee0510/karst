@@ -1,0 +1,2 @@
+figure	expected	in_source	drawn	marked_not_evaluable	missing	reason
+fig2o_cosine_pred	168	168	98	70	0	not evaluable: fewer than 6 base landscapes with a unit value (N 8.4); for N-flat the landscape measures do not exist

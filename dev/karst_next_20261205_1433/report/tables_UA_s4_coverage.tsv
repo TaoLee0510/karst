@@ -1,0 +1,44 @@
+label	table	kind_of_rows	rows	carries	compared_by	rows_compared	rows_different	largest_difference	tolerance	only_in_one_program	reason	covered
+ua_s2b_20261227	ua_alfak	all rows	48	none	second program Ver5 (second/compare.tsv; jobs 25988120-26)	48	0	4.9e-15	1e-12	0		yes
+ua_s2b_20261227	ua_beside_bins	all rows	24	none	second program Ver5 (second/compare.tsv; jobs 25988120-26)	24	0	4.2e-15	1e-12	0		yes
+ua_s2b_20261227	ua_beside_design	all rows	72	none	second program Ver5 (second/compare.tsv; jobs 25988120-26)	72	0	4.7e-15	1e-12	0		yes
+ua_s2b_20261227	ua_by_landscape	all rows	220	none	second program Ver5 (second/compare.tsv; jobs 25988120-26)	220	0	2.9e-15	1e-12	0		yes
+ua_s2b_20261227	ua_by_rate	rows with a word (no rule)	39	word	second program Ver5 (second/compare.tsv; jobs 25988120-26)	39	0	4.4e-15	1e-12	0		yes
+ua_s2b_20261227	ua_close_pairs	all rows	108	none	second program Ver5 (second/compare.tsv; jobs 25988120-26)	108	0	0	1e-12	0		yes
+ua_s2b_20261227	ua_controls_by_half	all rows	16	none	second program Ver5 (second/compare.tsv; jobs 25988120-26)	16	0	4.4e-16	1e-12	0		yes
+ua_s2b_20261227	ua_counts	fit status counts (bookkeeping)	36	none	second program Ver5 (second/compare.tsv; jobs 25988120-26)	36	0	0	1e-12	0		yes
+ua_s2b_20261227	ua_d_i	estimates; status = computed or not	32	none	second program Ver5 (second/compare.tsv; jobs 25988120-26)	32	0	5e-16	1e-12	0		yes
+ua_s2b_20261227	ua_decision	words, guardrail states, naming, verdict	19	verdict	second program Ver5 (second/compare.tsv; jobs 25988120-26)	19	0	0	1e-12	0		yes
+ua_s2b_20261227	ua_diff	rows with a word	76	word	second program Ver5 (second/compare.tsv; jobs 25988120-26)	76	0	4.9e-15	1e-12	4	second program only: neutral minus default KARST at default rate, not asked by the rules; differences and one-program rows are counted per table	yes
+ua_s2b_20261227	ua_diff_by_day	rows with a word (no rule)	228	word	second program Ver5 (second/compare.tsv; jobs 25988120-26)	228	0	4.9e-15	1e-12	12	second program only: neutral minus default KARST at default rate, not asked by the rules; differences and one-program rows are counted per table	yes
+ua_s2b_20261227	ua_failures	rows with flag above_5pct	9	state	second program Ver5 (second/compare.tsv; jobs 25988120-26)	9	0	0	1e-12	0		yes
+ua_s2b_20261227	ua_fig2d	estimates; status = computed or not	36	none	second program Ver5 (second/compare.tsv; jobs 25988120-26)	36	0	2.7e-15	1e-12	0		yes
+ua_s2b_20261227	ua_fig2d_by_day	all rows	108	none	second program Ver5 (second/compare.tsv; jobs 25988120-26)	108	0	5e-16	1e-12	0		yes
+ua_s2b_20261227	ua_guard52	signal rule rows	4	state	second program Ver5 (second/compare.tsv; jobs 25988120-26)	4	0	4.7e-16	1e-12	0	note text is not filled by the second program	yes
+ua_s2b_20261227	ua_guardrails	guardrail rows	24	state	second program Ver5 (second/compare.tsv; jobs 25988120-26)	24	0	4.4e-16	1e-12	0		yes
+ua_s2b_20261227	ua_kh	all rows	624	none	second program Ver5 (second/compare.tsv; jobs 25988120-26)	624	0	2.7e-13	1e-12	0		yes
+ua_s2b_20261227	ua_ls	all rows	36	none	second program Ver5 (second/compare.tsv; jobs 25988120-26)	36	0	4.6e-14	1e-12	0		yes
+ua_s2b_20261227	ua_no_distance	rows with flag above_5pct	108	state	second program Ver5 (second/compare.tsv; jobs 25988120-26)	108	0	0	1e-12	0		yes
+ua_s2b_20261227	ua_per_major	all rows	52	none	second program Ver5 (second/compare.tsv; jobs 25988120-26)	52	0	5.3e-15	1e-12	0		yes
+ua_s2b_20261227	ua_sel	estimates; status = computed or not	112	none	second program Ver5 (second/compare.tsv; jobs 25988120-26)	112	0	2.7e-15	1e-12	0		yes
+ua_s2b_20261227	ua_sel_by_day	all rows	168	none	second program Ver5 (second/compare.tsv; jobs 25988120-26)	168	0	5e-16	1e-12	0		yes
+ua_s2b_20261227	ua_sel_rate	estimates; status = computed or not	27	none	second program Ver5 (second/compare.tsv; jobs 25988120-26)	27	0	3.6e-15	1e-12	0		yes
+ua_s2b_20261227	ua_start_share	all rows	36	none	second program Ver5 (second/compare.tsv; jobs 25988120-26)	36	0	5e-16	1e-12	0		yes
+ua_s2b_20261227	ua_w1	all rows	36	none	second program Ver5 (second/compare.tsv; jobs 25988120-26)	36	0	4.9e-15	1e-12	0		yes
+ua_s2b_20261227	ua_w1_diff	all rows	52	none	second program Ver5 (second/compare.tsv; jobs 25988120-26)	52	0	4.4e-15	1e-12	0		yes
+ua_s3m2_20261229	m2_changes	all rows	18	none	second program Ver4 (second/compare.tsv; job 26017946)	18	0	0	1e-9	0		yes
+ua_s3m2_20261229	m2_fc	log_score, rule	4	word	second program Ver4 (second/compare.tsv; job 26017946)	4	0	4.7e-15	1e-12	0	4 log_score rows without a rule: state only in the scorer; differences and one-program rows are counted per table	yes
+ua_s3m2_20261229	m2_fc	log_score, beside	4	word	second program Ver4 (second/compare.tsv; job 26017946)	4	0	4.7e-15	1e-12	0	4 log_score rows without a rule: state only in the scorer; differences and one-program rows are counted per table	yes
+ua_s3m2_20261229	m2_fc	records, rule	8	state	second program Ver4 (second/compare.tsv; job 26017946)	8	0	4.7e-15	1e-12	0	4 log_score rows without a rule: state only in the scorer; differences and one-program rows are counted per table	yes
+ua_s3m2_20261229	m2_fc_by	rows with a word (no rule)	186	word	second program Ver4 (second/compare.tsv; job 26017946)	186	0	4.9e-15	1e-12	40	second program only: all-over-all rows without a rule; 24 rows: status ok in word column only in the scorer (no word); differences and one-program rows are counted per table	yes
+ua_s3m2_20261229	m2_fc_by	rows without a word	16	none	second program Ver4 (second/compare.tsv; job 26017946)	16	0	4.9e-15	1e-12	40	second program only: all-over-all rows without a rule; 24 rows: status ok in word column only in the scorer (no word); differences and one-program rows are counted per table	yes
+ua_s3m2_20261229	m2_guardrails	rule rows	32	state	second program Ver4 (second/compare.tsv; job 26017946)	32	0	4.9e-15	1e-9	0	differences and one-program rows are counted per table	yes
+ua_s3m2_20261229	m2_guardrails	rows beside (state, no rule)	32	state	second program Ver4 (second/compare.tsv; job 26017946)	32	0	4.9e-15	1e-9	0	differences and one-program rows are counted per table	yes
+ua_s3m2_20261229	m2_map	rows with state (rule)	13	state	second program Ver4 (second/compare.tsv; job 26017946)	13	0	4.2e-16	1e-9	0		yes
+ua_s3m2_20261229	m2_map_by	all rows	130	none	second program Ver4 (second/compare.tsv; job 26017946)	130	0	5e-16	1e-9	0		yes
+ua_s3m2_20261229	m2_verdict	verdict	1	verdict	second program Ver4 (second/compare.tsv; job 26017946)	1	0	0	1e-12	0		yes
+ua_s3m2_20261229	m2_verdict	broken and falls rows	6	state	second/m2_verdict.tsv lists them; compare.tsv counts 1 row only; matched here	6	0	0	text	0	not counted in compare.tsv; the states behind them are compared in m2_map	yes
+ua_s3m2_20261229	m2_verdict	restatement rows: forecast, known limit, map, next, reading, why	8	word	none	0				8	text rows of the scorer only; words and states they repeat are compared in m2_fc and m2_map; the rest is fixed text	partly
+ua_s3m2_20261229	m2_checks	run checks C1-C6	6	state	none	0				6	states of run checks (C4 explained by main), not a reading of results; no second program	no
+ua_s2b_20261227	ua_sheet.txt	decision, guardrail and failure lines	52	verdict	no own comparison; lines equal the compared ua_decision, ua_guardrails, ua_failures	52	0		text	0	text copy of compared tables	yes
+ua_s3m2_20261229	by_base_job26017970.txt	the four bases behind the one fall (report first page)		none	none	0					made after the scoring from the second program counts; no rule; itself not recomputed	no

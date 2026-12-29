@@ -1,0 +1,108 @@
+group column values: chr ctx iso 
+ grp rate_id   variant   n n_error conv1 share_error
+ chr    lit1       B7b 198       0    35      0.0000
+ chr    lit2       B7b 162       0    14      0.0000
+ chr    lit3       B7b 180      51    16      0.2833
+ chr      r1       B7b 180       0    20      0.0000
+ ctx    lit1       B7b 198       0    32      0.0000
+ ctx    lit2       B7b 162       2    21      0.0123
+ ctx    lit3       B7b 180      60    15      0.3333
+ ctx      r1       B7b 180       0    22      0.0000
+ iso    lit1       B7b 198       0    35      0.0000
+ iso    lit2       B7b 162       0    24      0.0000
+ iso    lit3       B7b 180       5    20      0.0278
+ iso      r1       B7b 360       0    39      0.0000
+ chr    lit1   default 198       0    62      0.0000
+ chr    lit2   default 162       0    32      0.0000
+ chr    lit3   default 180      51    15      0.2833
+ chr      r1   default 180       0    47      0.0000
+ ctx    lit1   default 198       0    73      0.0000
+ ctx    lit2   default 162       2    38      0.0123
+ ctx    lit3   default 180      60    10      0.3333
+ ctx      r1   default 180       0    75      0.0000
+ iso    lit1   default 198       0    73      0.0000
+ iso    lit2   default 162       0    39      0.0000
+ iso    lit3   default 180       5    27      0.0278
+ iso      r1   default 360       0   113      0.0000
+ chr    lit1     O-L1b 198       0    56      0.0000
+ chr    lit2     O-L1b 162       0    40      0.0000
+ chr    lit3     O-L1b 180      51    22      0.2833
+ chr      r1     O-L1b 180       0    55      0.0000
+ ctx    lit1     O-L1b 198       0    52      0.0000
+ ctx    lit2     O-L1b 162       2    32      0.0123
+ ctx    lit3     O-L1b 180      60    15      0.3333
+ ctx      r1     O-L1b 180       0    35      0.0000
+ iso    lit1     O-L1b 198       0    51      0.0000
+ iso    lit2     O-L1b 162       0    30      0.0000
+ iso    lit3     O-L1b 180       5    16      0.0278
+ iso      r1     O-L1b 360       0    83      0.0000
+ chr    lit1 O-L1b+B7b 198       7    44      0.0354
+ chr    lit2 O-L1b+B7b 162      11    35      0.0679
+ chr    lit3 O-L1b+B7b 180      51    26      0.2833
+ chr      r1 O-L1b+B7b 180       5    19      0.0278
+ ctx    lit1 O-L1b+B7b 198       8    34      0.0404
+ ctx    lit2 O-L1b+B7b 162      11    37      0.0679
+ ctx    lit3 O-L1b+B7b 180      60    27      0.3333
+ ctx      r1 O-L1b+B7b 180       7    33      0.0389
+ iso    lit1 O-L1b+B7b 198       0    18      0.0000
+ iso    lit2 O-L1b+B7b 162       0    17      0.0000
+ iso    lit3 O-L1b+B7b 180       5    14      0.0278
+ iso      r1 O-L1b+B7b 360       0    17      0.0000
+
+lit1-3 pooled, by group x variant
+ grp   variant   n n_error  share
+ chr       B7b 540      51 0.0944
+ ctx       B7b 540      62 0.1148
+ iso       B7b 540       5 0.0093
+ chr   default 540      51 0.0944
+ ctx   default 540      62 0.1148
+ iso   default 540       5 0.0093
+ chr     O-L1b 540      51 0.0944
+ ctx     O-L1b 540      62 0.1148
+ iso     O-L1b 540       5 0.0093
+ chr O-L1b+B7b 540      69 0.1278
+ ctx O-L1b+B7b 540      79 0.1463
+ iso O-L1b+B7b 540       5 0.0093
+
+fit_message of recorded errors (first 60 chars), by variant x rate
+                                                              
+                                                               B7b lit2 B7b lit3 default lit2 default lit3 O-L1b lit2 O-L1b lit3 O-L1b+B7b lit1 O-L1b+B7b lit2 O-L1b+B7b lit3 O-L1b+B7b r1
+  A tim#point has no c#ll insid# th# mod#l domain# Tim#point t        2      116            2          116          2        116              0              2            116            0
+  No candidat# history (  #,  #,  #, #, #) could b# us#d: th#         0        0            0            0          0          0             12             13              0           10
+  No candidat# history (  #,  #,  #, #, #) has a finit# margin        0        0            0            0          0          0              3              7              0            2
+
+status values:
+       
+         B7b default O-L1b O-L1b+B7b
+  error  118     118   118       165
+  ok    2222    2222  2222      2175
+
+lit3 errors: data sets with an error in default, O-L1b, B7b, O-L1b+B7b
+       OL1b
+default FALSE TRUE
+  FALSE   424    0
+  TRUE      0  116
+       OL1bB7b
+B7b     FALSE TRUE
+  FALSE   424    0
+  TRUE      0  116
+
+all rates: O-L1b+B7b error where B7b ok; acting?
+, , acts = FALSE
+
+      B7b_ok
+rate   FALSE TRUE
+  lit1     0    0
+  lit2     0    0
+  lit3    14    0
+  r1       0    0
+
+, , acts = TRUE
+
+      B7b_ok
+rate   FALSE TRUE
+  lit1     0   15
+  lit2     2   20
+  lit3   102    0
+  r1       0   12
+

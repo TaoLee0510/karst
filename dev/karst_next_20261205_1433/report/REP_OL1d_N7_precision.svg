@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="966" viewBox="0 0 1210 966" font-family="Helvetica Neue, Arial, sans-serif"><title>N7 paired diagnostics on sparse artificial fixtures</title><rect width="1210" height="966" fill="#ffffff"/>
+<text x="42" y="38" text-anchor="start" fill="#007a60" font-size="15" font-weight="600">O-L1d-N7    /    B1 SYNTHETIC CASES    /    4 × 4,096 PARTICLES</text>
+<text x="42" y="81" text-anchor="start" fill="#243b4b" font-size="33" font-weight="650">How much do posterior estimates vary across runs?</text>
+<text x="42" y="113" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">Each row compares four independent streams. A smaller range indicates better reproducibility. The true sparse posterior is unknown.</text>
+<text x="42" y="167" text-anchor="start" fill="#243b4b" font-size="22" font-weight="600">1    Founder diversity and log evidence</text>
+<text x="42" y="196" text-anchor="start" fill="#243b4b" font-size="15" font-weight="400">The two columns use the same runs. Arm 4 reuses arm 3 particles. The dashed line marks the 0.005 limit.</text>
+<circle cx="908" cy="158" r="5.5" fill="#186997" stroke="white" stroke-width=".8"><title>12 states</title></circle>
+<text x="920" y="164" text-anchor="start" fill="#186997" font-size="15" font-weight="600">12 states</text>
+<circle cx="1031" cy="158" r="5.5" fill="#bc5524" stroke="white" stroke-width=".8"><title>32 states</title></circle>
+<text x="1043" y="164" text-anchor="start" fill="#bc5524" font-size="15" font-weight="600">32 states</text>
+<text x="318" y="236" text-anchor="start" fill="#243b4b" font-size="16" font-weight="600">Lowest founder ESS</text>
+<path d="M318.0,254 L318.0,556" fill="none" stroke="#dfebee" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="318.0" y="577" text-anchor="middle" fill="#243b4b" font-size="13" font-weight="400">10</text>
+<path d="M389.71,254 L389.71,556" fill="none" stroke="#dfebee" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="389.71" y="577" text-anchor="middle" fill="#243b4b" font-size="13" font-weight="400">30</text>
+<path d="M468.3,254 L468.3,556" fill="none" stroke="#dfebee" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="468.3" y="577" text-anchor="middle" fill="#243b4b" font-size="13" font-weight="400">100</text>
+<path d="M540.01,254 L540.01,556" fill="none" stroke="#dfebee" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="540.01" y="577" text-anchor="middle" fill="#243b4b" font-size="13" font-weight="400">300</text>
+<path d="M618.6,254 L618.6,556" fill="none" stroke="#dfebee" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="618.6" y="577" text-anchor="middle" fill="#243b4b" font-size="13" font-weight="400">1000</text>
+<text x="43" y="278" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">0    Early moves</text>
+<path d="M318,267 L622.89,267" fill="none" stroke="#186997" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="622.89" cy="267" r="5.5" fill="#186997" stroke="white" stroke-width=".8"><title>12_B1   arm 0   Lowest founder ESS   1067.93</title></circle>
+<path d="M318,279 L604.02,279" fill="none" stroke="#bc5524" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="604.02" cy="279" r="5.5" fill="#bc5524" stroke="white" stroke-width=".8"><title>32_B1   arm 0   Lowest founder ESS   799.847</title></circle>
+<text x="43" y="316" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">1    Count strata</text>
+<path d="M318,305 L570.27,305" fill="none" stroke="#186997" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="570.27" cy="305" r="5.5" fill="#186997" stroke="white" stroke-width=".8"><title>12_B1   arm 1   Lowest founder ESS   476.913</title></circle>
+<path d="M318,317 L539.55,317" fill="none" stroke="#bc5524" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="539.55" cy="317" r="5.5" fill="#bc5524" stroke="white" stroke-width=".8"><title>32_B1   arm 1   Lowest founder ESS   297.877</title></circle>
+<text x="43" y="354" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">2    Temperature + sweeps</text>
+<path d="M318,343 L450.37,343" fill="none" stroke="#186997" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="450.37" cy="343" r="5.5" fill="#186997" stroke="white" stroke-width=".8"><title>12_B1   arm 2   Lowest founder ESS   75.9835</title></circle>
+<path d="M318,355 L597.25,355" fill="none" stroke="#bc5524" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="597.25" cy="355" r="5.5" fill="#bc5524" stroke="white" stroke-width=".8"><title>32_B1   arm 2   Lowest founder ESS   721.046</title></circle>
+<text x="43" y="392" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">3    Four islands</text>
+<path d="M318,381 L567.66,381" fill="none" stroke="#186997" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="567.66" cy="381" r="5.5" fill="#186997" stroke="white" stroke-width=".8"><title>12_B1   arm 3   Lowest founder ESS   458.253</title></circle>
+<path d="M318,393 L610.44,393" fill="none" stroke="#bc5524" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="610.44" cy="393" r="5.5" fill="#bc5524" stroke="white" stroke-width=".8"><title>32_B1   arm 3   Lowest founder ESS   882.566</title></circle>
+<text x="43" y="430" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">4    Same draws + labels</text>
+<path d="M318,419 L567.66,419" fill="none" stroke="#186997" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="567.66" cy="419" r="5.5" fill="#186997" stroke="white" stroke-width=".8"><title>12_B1   arm 4   Lowest founder ESS   458.253</title></circle>
+<path d="M318,431 L610.44,431" fill="none" stroke="#bc5524" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="610.44" cy="431" r="5.5" fill="#bc5524" stroke="white" stroke-width=".8"><title>32_B1   arm 4   Lowest founder ESS   882.566</title></circle>
+<text x="43" y="468" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">5    Local integration</text>
+<path d="M318,457 L479.98,457" fill="none" stroke="#186997" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="479.98" cy="457" r="5.5" fill="#186997" stroke="white" stroke-width=".8"><title>12_B1   arm 5   Lowest founder ESS   119.6</title></circle>
+<path d="M318,469 L650.87,469" fill="none" stroke="#bc5524" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="650.87" cy="469" r="5.5" fill="#bc5524" stroke="white" stroke-width=".8"><title>32_B1   arm 5   Lowest founder ESS   1639.69</title></circle>
+<text x="43" y="506" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">6    N6 transport</text>
+<path d="M318,495 L534.51,495" fill="none" stroke="#186997" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="534.51" cy="495" r="5.5" fill="#186997" stroke="white" stroke-width=".8"><title>12_B1   arm 6   Lowest founder ESS   275.767</title></circle>
+<path d="M318,507 L453.19,507" fill="none" stroke="#bc5524" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="453.19" cy="507" r="5.5" fill="#bc5524" stroke="white" stroke-width=".8"><title>32_B1   arm 6   Lowest founder ESS   79.3346</title></circle>
+<text x="43" y="544" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">7    Independent AIS</text>
+<path d="M318,533 L563.64,533" fill="none" stroke="#186997" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="563.64" cy="533" r="5.5" fill="#186997" stroke="white" stroke-width=".8"><title>12_B1   arm 7   Lowest founder ESS   430.886</title></circle>
+<path d="M318,545 L609.16,545" fill="none" stroke="#bc5524" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="609.16" cy="545" r="5.5" fill="#bc5524" stroke="white" stroke-width=".8"><title>32_B1   arm 7   Lowest founder ESS   865.394</title></circle>
+<text x="758" y="236" text-anchor="start" fill="#243b4b" font-size="16" font-weight="600">Log evidence range</text>
+<path d="M799.51,254 L799.51,556" fill="none" stroke="#314652" stroke-width="1.25" stroke-dasharray="4 4"/>
+<text x="799.51" y="577" text-anchor="middle" fill="#243b4b" font-size="13" font-weight="400">0.005</text>
+<path d="M855.83,254 L855.83,556" fill="none" stroke="#dfebee" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="855.83" y="577" text-anchor="middle" fill="#243b4b" font-size="13" font-weight="400">0.01</text>
+<path d="M912.16,254 L912.16,556" fill="none" stroke="#dfebee" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="912.16" y="577" text-anchor="middle" fill="#243b4b" font-size="13" font-weight="400">0.02</text>
+<path d="M986.62,254 L986.62,556" fill="none" stroke="#dfebee" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="986.62" y="577" text-anchor="middle" fill="#243b4b" font-size="13" font-weight="400">0.05</text>
+<path d="M1042.94,254 L1042.94,556" fill="none" stroke="#dfebee" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="1042.94" y="577" text-anchor="middle" fill="#243b4b" font-size="13" font-weight="400">0.1</text>
+<path d="M1099.27,254 L1099.27,556" fill="none" stroke="#dfebee" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="1099.27" y="577" text-anchor="middle" fill="#243b4b" font-size="13" font-weight="400">0.2</text>
+<path d="M758,267 L986.39,267" fill="none" stroke="#186997" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="986.39" cy="267" r="5.5" fill="#186997" stroke="white" stroke-width=".8"><title>12_B1   arm 0   Log evidence range   0.0498603</title></circle>
+<path d="M758,279 L896.64,279" fill="none" stroke="#bc5524" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="896.64" cy="279" r="5.5" fill="#bc5524" stroke="white" stroke-width=".8"><title>32_B1   arm 0   Log evidence range   0.0165235</title></circle>
+<path d="M758,305 L1009.74,305" fill="none" stroke="#186997" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="1009.74" cy="305" r="5.5" fill="#186997" stroke="white" stroke-width=".8"><title>12_B1   arm 1   Log evidence range   0.0664614</title></circle>
+<path d="M758,317 L1058.21,317" fill="none" stroke="#bc5524" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="1058.21" cy="317" r="5.5" fill="#bc5524" stroke="white" stroke-width=".8"><title>32_B1   arm 1   Log evidence range   0.120665</title></circle>
+<path d="M758,343 L1086.68,343" fill="none" stroke="#186997" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="1086.68" cy="343" r="5.5" fill="#186997" stroke="white" stroke-width=".8"><title>12_B1   arm 2   Log evidence range   0.171299</title></circle>
+<path d="M758,355 L1015.13,355" fill="none" stroke="#bc5524" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="1015.13" cy="355" r="5.5" fill="#bc5524" stroke="white" stroke-width=".8"><title>32_B1   arm 2   Log evidence range   0.0710188</title></circle>
+<path d="M758,381 L995.16,381" fill="none" stroke="#186997" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="995.16" cy="381" r="5.5" fill="#186997" stroke="white" stroke-width=".8"><title>12_B1   arm 3   Log evidence range   0.055545</title></circle>
+<path d="M758,393 L954.87,393" fill="none" stroke="#bc5524" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="954.87" cy="393" r="5.5" fill="#bc5524" stroke="white" stroke-width=".8"><title>32_B1   arm 3   Log evidence range   0.0338288</title></circle>
+<path d="M758,419 L995.16,419" fill="none" stroke="#186997" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="995.16" cy="419" r="5.5" fill="#186997" stroke="white" stroke-width=".8"><title>12_B1   arm 4   Log evidence range   0.055545</title></circle>
+<path d="M758,431 L954.87,431" fill="none" stroke="#bc5524" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="954.87" cy="431" r="5.5" fill="#bc5524" stroke="white" stroke-width=".8"><title>32_B1   arm 4   Log evidence range   0.0338288</title></circle>
+<path d="M758,457 L1054.0,457" fill="none" stroke="#186997" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="1054.0" cy="457" r="5.5" fill="#186997" stroke="white" stroke-width=".8"><title>12_B1   arm 5   Log evidence range   0.114573</title></circle>
+<path d="M758,469 L963.49,469" fill="none" stroke="#bc5524" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="963.49" cy="469" r="5.5" fill="#bc5524" stroke="white" stroke-width=".8"><title>32_B1   arm 5   Log evidence range   0.0376147</title></circle>
+<path d="M758,495 L1041.06,495" fill="none" stroke="#186997" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="1041.06" cy="495" r="5.5" fill="#186997" stroke="white" stroke-width=".8"><title>12_B1   arm 6   Log evidence range   0.0977064</title></circle>
+<path d="M758,507 L1059.4,507" fill="none" stroke="#bc5524" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="1059.4" cy="507" r="5.5" fill="#bc5524" stroke="white" stroke-width=".8"><title>32_B1   arm 6   Log evidence range   0.122445</title></circle>
+<path d="M758,533 L953.3,533" fill="none" stroke="#186997" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="953.3" cy="533" r="5.5" fill="#186997" stroke="white" stroke-width=".8"><title>12_B1   arm 7   Log evidence range   0.0331822</title></circle>
+<path d="M758,545 L1007.11,545" fill="none" stroke="#bc5524" stroke-width="1.45" stroke-dasharray="none"/>
+<circle cx="1007.11" cy="545" r="5.5" fill="#bc5524" stroke="white" stroke-width=".8"><title>32_B1   arm 7   Log evidence range   0.0643419</title></circle>
+<path d="M42,604 L1162,604" fill="none" stroke="#e2e9ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="42" y="642" text-anchor="start" fill="#243b4b" font-size="22" font-weight="600">2    Local probability estimates on the same arm 5 particles</text>
+<text x="42" y="669" text-anchor="start" fill="#243b4b" font-size="15" font-weight="400">Maximum minus minimum across four streams. The target is at most 0.01. Green values meet that threshold.</text>
+<text x="44" y="710" text-anchor="start" fill="#243b4b" font-size="15" font-weight="650">States</text>
+<text x="155" y="710" text-anchor="start" fill="#243b4b" font-size="15" font-weight="650">Probability</text>
+<text x="560" y="710" text-anchor="end" fill="#243b4b" font-size="15" font-weight="650">Sampled labels</text>
+<text x="780" y="710" text-anchor="end" fill="#243b4b" font-size="15" font-weight="650">Conditional labels</text>
+<text x="962" y="710" text-anchor="end" fill="#243b4b" font-size="15" font-weight="650">One residual</text>
+<text x="1155" y="710" text-anchor="end" fill="#243b4b" font-size="15" font-weight="650">Two residuals</text>
+<text x="44" y="742" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">12</text>
+<text x="155" y="742" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">First site broad</text>
+<text x="560" y="742" text-anchor="end" fill="#007a60" font-size="16" font-weight="600">0.00548</text>
+<text x="780" y="742" text-anchor="end" fill="#007a60" font-size="16" font-weight="600">0.00308</text>
+<text x="962" y="742" text-anchor="end" fill="#007a60" font-size="16" font-weight="600">0.00275</text>
+<text x="1155" y="742" text-anchor="end" fill="#007a60" font-size="16" font-weight="600">0.00176</text>
+<text x="44" y="771" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">12</text>
+<text x="155" y="771" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">Both sites broad</text>
+<text x="560" y="771" text-anchor="end" fill="#007a60" font-size="16" font-weight="600">0.00046</text>
+<text x="780" y="771" text-anchor="end" fill="#007a60" font-size="16" font-weight="600">0.00021</text>
+<text x="962" y="771" text-anchor="end" fill="#263d4d" font-size="16" font-weight="400">—</text>
+<text x="1155" y="771" text-anchor="end" fill="#007a60" font-size="16" font-weight="600">0.00004</text>
+<text x="44" y="800" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">12</text>
+<text x="155" y="800" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">All sites narrow</text>
+<text x="560" y="800" text-anchor="end" fill="#263d4d" font-size="16" font-weight="400">0.04210</text>
+<text x="780" y="800" text-anchor="end" fill="#263d4d" font-size="16" font-weight="400">0.03635</text>
+<text x="962" y="800" text-anchor="end" fill="#263d4d" font-size="16" font-weight="400">0.03551</text>
+<text x="1155" y="800" text-anchor="end" fill="#263d4d" font-size="16" font-weight="400">0.03310</text>
+<path d="M43,809 L1158,809" fill="none" stroke="#e2e9ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="44" y="829" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">32</text>
+<text x="155" y="829" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">First site broad</text>
+<text x="560" y="829" text-anchor="end" fill="#007a60" font-size="16" font-weight="600">0.00482</text>
+<text x="780" y="829" text-anchor="end" fill="#007a60" font-size="16" font-weight="600">0.00323</text>
+<text x="962" y="829" text-anchor="end" fill="#007a60" font-size="16" font-weight="600">0.00162</text>
+<text x="1155" y="829" text-anchor="end" fill="#007a60" font-size="16" font-weight="600">0.00146</text>
+<text x="44" y="858" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">32</text>
+<text x="155" y="858" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">Both sites broad</text>
+<text x="560" y="858" text-anchor="end" fill="#007a60" font-size="16" font-weight="600">0.00032</text>
+<text x="780" y="858" text-anchor="end" fill="#007a60" font-size="16" font-weight="600">0.00021</text>
+<text x="962" y="858" text-anchor="end" fill="#263d4d" font-size="16" font-weight="400">—</text>
+<text x="1155" y="858" text-anchor="end" fill="#007a60" font-size="16" font-weight="600">0.00003</text>
+<text x="44" y="887" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">32</text>
+<text x="155" y="887" text-anchor="start" fill="#243b4b" font-size="16" font-weight="400">All sites narrow</text>
+<text x="560" y="887" text-anchor="end" fill="#007a60" font-size="16" font-weight="600">0.00913</text>
+<text x="780" y="887" text-anchor="end" fill="#007a60" font-size="16" font-weight="600">0.00504</text>
+<text x="962" y="887" text-anchor="end" fill="#007a60" font-size="16" font-weight="600">0.00449</text>
+<text x="1155" y="887" text-anchor="end" fill="#007a60" font-size="16" font-weight="600">0.00303</text>
+<text x="42" y="943" text-anchor="start" fill="#243b4b" font-size="14" font-weight="400">Upper axes are logarithmic. The lower table removes a different source of randomness in each column. A dash marks an inapplicable calculation.</text>
+</svg>

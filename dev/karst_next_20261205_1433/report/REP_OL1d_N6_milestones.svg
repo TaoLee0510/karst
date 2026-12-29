@@ -1,0 +1,331 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="960" viewBox="0 0 1200 960" font-family="Helvetica Neue, Arial, sans-serif"><title>O-L1d-N6 sparse B1 checkpoint precision</title><rect width="1200" height="960" fill="#fff"/>
+<text x="44" y="42" font-size="14" font-weight="650" fill="#38646a" text-anchor="start">O-L1d-N6    /    LOCAL SYNTHETIC CONTROLS</text>
+<text x="44" y="85" font-size="32" font-weight="650" fill="#112d3f" text-anchor="start">How precision changes during weighting</text>
+<text x="44" y="115" font-size="17" font-weight="400" fill="#273b50" text-anchor="start">Four streams of 4,096 particles each. Each point shows the range across streams at the indicated temperature.</text>
+<path d="M45,153 L72,153" stroke="#687583" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<text x="79" y="158" font-size="15" font-weight="600" fill="#687583" text-anchor="start">1  A only</text>
+<path d="M182,153 L209,153" stroke="#1972b8" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<text x="216" y="158" font-size="15" font-weight="600" fill="#1972b8" text-anchor="start">2  Early moves</text>
+<path d="M362,153 L389,153" stroke="#92531d" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<text x="396" y="158" font-size="15" font-weight="600" fill="#92531d" text-anchor="start">3  Count strata</text>
+<path d="M547,153 L574,153" stroke="#00937b" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<text x="581" y="158" font-size="15" font-weight="600" fill="#00937b" text-anchor="start">4  Count × scale</text>
+<path d="M735,153 L762,153" stroke="#8b49b6" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<text x="769" y="158" font-size="15" font-weight="600" fill="#8b49b6" text-anchor="start">5  Corrected transport</text>
+<path d="M974,153 L1001,153" stroke="#d04b55" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<text x="1008" y="158" font-size="15" font-weight="600" fill="#d04b55" text-anchor="start">6  Fixed AIS</text>
+<text x="330" y="208" font-size="21" font-weight="650" fill="#112d3f" text-anchor="middle">12 states</text>
+<text x="108" y="242" font-size="16" font-weight="600" fill="#223e56" text-anchor="start">Log evidence</text>
+<path d="M108,475.0 L556,475.0" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="98" y="480.0" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.002</text>
+<path d="M108,435.97 L556,435.97" stroke="#283a50" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/>
+<text x="98" y="440.97" font-size="13" font-weight="600" fill="#435469" text-anchor="end">0.005</text>
+<path d="M108,406.44 L556,406.44" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="98" y="411.44" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.01</text>
+<path d="M108,376.92 L556,376.92" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="98" y="381.92" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.02</text>
+<path d="M108,337.89 L556,337.89" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="98" y="342.89" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.05</text>
+<path d="M108,308.36 L556,308.36" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="98" y="313.36" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.1</text>
+<path d="M108,278.84 L556,278.84" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="98" y="283.84" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.2</text>
+<text x="108" y="498" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.10</text>
+<text x="172" y="498" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.25</text>
+<text x="236" y="498" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.50</text>
+<text x="300" y="498" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.75</text>
+<text x="364" y="498" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.90</text>
+<text x="428" y="498" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.95</text>
+<text x="492" y="498" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.99</text>
+<text x="556" y="498" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">1.00</text>
+<polyline points="108,360.33 172,365.99 236,363.42 300,340.42 364,327.65 428,322.66 492,318.65 556,317.66" stroke="#687583" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="108" cy="360.33" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.1   range=0.029523</title></circle>
+<circle cx="172" cy="365.99" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.25   range=0.0258524</title></circle>
+<circle cx="236" cy="363.42" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.5   range=0.0274545</title></circle>
+<circle cx="300" cy="340.42" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.75   range=0.0471103</title></circle>
+<circle cx="364" cy="327.65" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.9   range=0.0635828</title></circle>
+<circle cx="428" cy="322.66" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.95   range=0.0714854</title></circle>
+<circle cx="492" cy="318.65" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.99   range=0.0785367</title></circle>
+<circle cx="556" cy="317.66" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=1.0   range=0.0803934</title></circle>
+<polyline points="108,403.7 172,386.14 236,392.32 300,377.97 364,323.85 428,305.18 492,290.42 556,286.78" stroke="#1972b8" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="108" cy="403.7" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.1   range=0.0106657</title></circle>
+<circle cx="172" cy="386.14" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.25   range=0.0161071</title></circle>
+<circle cx="236" cy="392.32" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.5   range=0.013932</title></circle>
+<circle cx="300" cy="377.97" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.75   range=0.0195126</title></circle>
+<circle cx="364" cy="323.85" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.9   range=0.0695252</title></circle>
+<circle cx="428" cy="305.18" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.95   range=0.107769</title></circle>
+<circle cx="492" cy="290.42" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.99   range=0.152378</title></circle>
+<circle cx="556" cy="286.78" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=1.0   range=0.165971</title></circle>
+<polyline points="108,389.15 172,380.28 236,365.62 300,369.2 364,349.31 428,348.07 492,345.31 556,344.46" stroke="#92531d" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="108" cy="389.15" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.1   range=0.0150097</title></circle>
+<circle cx="172" cy="380.28" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.25   range=0.0184812</title></circle>
+<circle cx="236" cy="365.62" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.5   range=0.0260758</title></circle>
+<circle cx="300" cy="369.2" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.75   range=0.0239707</title></circle>
+<circle cx="364" cy="349.31" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.9   range=0.0382385</title></circle>
+<circle cx="428" cy="348.07" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.95   range=0.0393675</title></circle>
+<circle cx="492" cy="345.31" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.99   range=0.042001</title></circle>
+<circle cx="556" cy="344.46" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=1.0   range=0.0428531</title></circle>
+<polyline points="108,387.79 172,369.32 236,340.66 300,338.93 364,331.49 428,329.11 492,327.41 556,327.09" stroke="#00937b" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="108" cy="387.79" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.1   range=0.0154935</title></circle>
+<circle cx="172" cy="369.32" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.25   range=0.0239082</title></circle>
+<circle cx="236" cy="340.66" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.5   range=0.0468491</title></circle>
+<circle cx="300" cy="338.93" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.75   range=0.0487888</title></circle>
+<circle cx="364" cy="331.49" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.9   range=0.0581042</title></circle>
+<circle cx="428" cy="329.11" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.95   range=0.0614395</title></circle>
+<circle cx="492" cy="327.41" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.99   range=0.0639436</title></circle>
+<circle cx="556" cy="327.09" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=1.0   range=0.0644248</title></circle>
+<polyline points="108,377.77 172,381.05 236,372.99 300,367.49 364,356.3 428,354.81 492,375.67 556,370.77" stroke="#8b49b6" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="108" cy="377.77" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.1   range=0.0196043</title></circle>
+<circle cx="172" cy="381.05" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.25   range=0.0181522</title></circle>
+<circle cx="236" cy="372.99" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.5   range=0.0219328</title></circle>
+<circle cx="300" cy="367.49" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.75   range=0.0249563</title></circle>
+<circle cx="364" cy="356.3" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.9   range=0.0324546</title></circle>
+<circle cx="428" cy="354.81" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.95   range=0.033607</title></circle>
+<circle cx="492" cy="375.67" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.99   range=0.0205952</title></circle>
+<circle cx="556" cy="370.77" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=1.0   range=0.0231043</title></circle>
+<polyline points="108,383.14 172,366.11 236,368.46 300,326.75 364,305.45 428,296.72 492,289.62 556,287.66" stroke="#d04b55" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="108" cy="383.14" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.1   range=0.0172806</title></circle>
+<circle cx="172" cy="366.11" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.25   range=0.0257764</title></circle>
+<circle cx="236" cy="368.46" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.5   range=0.024391</title></circle>
+<circle cx="300" cy="326.75" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.75   range=0.0649468</title></circle>
+<circle cx="364" cy="305.45" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.9   range=0.107089</title></circle>
+<circle cx="428" cy="296.72" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.95   range=0.131443</title></circle>
+<circle cx="492" cy="289.62" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.99   range=0.155255</title></circle>
+<circle cx="556" cy="287.66" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=1.0   range=0.162573</title></circle>
+<text x="108" y="562" font-size="16" font-weight="600" fill="#223e56" text-anchor="start">Largest count-group probability range</text>
+<path d="M108,795.0 L556,795.0" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="98" y="800.0" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.002</text>
+<path d="M108,755.97 L556,755.97" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="98" y="760.97" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.005</text>
+<path d="M108,726.44 L556,726.44" stroke="#283a50" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/>
+<text x="98" y="731.44" font-size="13" font-weight="600" fill="#435469" text-anchor="end">0.01</text>
+<path d="M108,696.92 L556,696.92" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="98" y="701.92" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.02</text>
+<path d="M108,657.89 L556,657.89" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="98" y="662.89" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.05</text>
+<path d="M108,628.36 L556,628.36" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="98" y="633.36" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.1</text>
+<path d="M108,598.84 L556,598.84" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="98" y="603.84" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.2</text>
+<text x="108" y="818" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.10</text>
+<text x="172" y="818" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.25</text>
+<text x="236" y="818" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.50</text>
+<text x="300" y="818" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.75</text>
+<text x="364" y="818" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.90</text>
+<text x="428" y="818" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.95</text>
+<text x="492" y="818" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.99</text>
+<text x="556" y="818" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">1.00</text>
+<polyline points="108,698.53 172,686.52 236,674.18 300,664.59 364,671.87 428,681.5 492,672.14 556,673.53" stroke="#687583" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="108" cy="698.53" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.1   range=0.0192572</title></circle>
+<circle cx="172" cy="686.52" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.25   range=0.0255273</title></circle>
+<circle cx="236" cy="674.18" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.5   range=0.0341071</title></circle>
+<circle cx="300" cy="664.59" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.75   range=0.0427246</title></circle>
+<circle cx="364" cy="671.87" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.9   range=0.0360072</title></circle>
+<circle cx="428" cy="681.5" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.95   range=0.0287216</title></circle>
+<circle cx="492" cy="672.14" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.99   range=0.0357806</title></circle>
+<circle cx="556" cy="673.53" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=1.0   range=0.0346336</title></circle>
+<polyline points="108,704.3 172,690.07 236,685.07 300,680.29 364,652.01 428,653.69 492,643.33 556,647.59" stroke="#1972b8" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="108" cy="704.3" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.1   range=0.0168175</title></circle>
+<circle cx="172" cy="690.07" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.25   range=0.0234862</title></circle>
+<circle cx="236" cy="685.07" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.5   range=0.0264132</title></circle>
+<circle cx="300" cy="680.29" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.75   range=0.029552</title></circle>
+<circle cx="364" cy="652.01" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.9   range=0.0574052</title></circle>
+<circle cx="428" cy="653.69" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.95   range=0.0551854</title></circle>
+<circle cx="492" cy="643.33" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.99   range=0.0703671</title></circle>
+<circle cx="556" cy="647.59" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=1.0   range=0.0636788</title></circle>
+<polyline points="108,705.59 172,703.99 236,701.63 300,710.32 364,708.28 428,708.2 492,703.59 556,702.0" stroke="#92531d" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="108" cy="705.59" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.1   range=0.0163165</title></circle>
+<circle cx="172" cy="703.99" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.25   range=0.0169423</title></circle>
+<circle cx="236" cy="701.63" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.5   range=0.0179039</title></circle>
+<circle cx="300" cy="710.32" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.75   range=0.0146024</title></circle>
+<circle cx="364" cy="708.28" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.9   range=0.0153167</title></circle>
+<circle cx="428" cy="708.2" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.95   range=0.015347</title></circle>
+<circle cx="492" cy="703.59" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.99   range=0.0171</title></circle>
+<circle cx="556" cy="702.0" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=1.0   range=0.0177506</title></circle>
+<polyline points="108,703.98 172,713.15 236,699.31 300,683.54 364,676.02 428,672.31 492,667.96 556,666.82" stroke="#00937b" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="108" cy="703.98" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.1   range=0.0169461</title></circle>
+<circle cx="172" cy="713.15" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.25   range=0.0136634</title></circle>
+<circle cx="236" cy="699.31" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.5   range=0.0189099</title></circle>
+<circle cx="300" cy="683.54" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.75   range=0.0273785</title></circle>
+<circle cx="364" cy="676.02" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.9   range=0.0326649</title></circle>
+<circle cx="428" cy="672.31" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.95   range=0.0356435</title></circle>
+<circle cx="492" cy="667.96" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.99   range=0.0394701</title></circle>
+<circle cx="556" cy="666.82" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=1.0   range=0.0405458</title></circle>
+<polyline points="108,709.88 172,725.07 236,673.78 300,710.98 364,718.31 428,695.62 492,715.35 556,715.51" stroke="#8b49b6" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="108" cy="709.88" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.1   range=0.0147524</title></circle>
+<circle cx="172" cy="725.07" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.25   range=0.0103267</title></circle>
+<circle cx="236" cy="673.78" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.5   range=0.0344277</title></circle>
+<circle cx="300" cy="710.98" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.75   range=0.0143768</title></circle>
+<circle cx="364" cy="718.31" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.9   range=0.0121045</title></circle>
+<circle cx="428" cy="695.62" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.95   range=0.0206187</title></circle>
+<circle cx="492" cy="715.35" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.99   range=0.0129765</title></circle>
+<circle cx="556" cy="715.51" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=1.0   range=0.0129278</title></circle>
+<polyline points="108,695.2 172,698.34 236,681.31 300,659.71 364,654.9 428,650.37 492,639.24 556,632.76" stroke="#d04b55" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="108" cy="695.2" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.1   range=0.0208214</title></circle>
+<circle cx="172" cy="698.34" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.25   range=0.0193426</title></circle>
+<circle cx="236" cy="681.31" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.5   range=0.0288522</title></circle>
+<circle cx="300" cy="659.71" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.75   range=0.0479051</title></circle>
+<circle cx="364" cy="654.9" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.9   range=0.05363</title></circle>
+<circle cx="428" cy="650.37" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.95   range=0.0596581</title></circle>
+<circle cx="492" cy="639.24" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.99   range=0.0774584</title></circle>
+<circle cx="556" cy="632.76" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=1.0   range=0.0901857</title></circle>
+<text x="893" y="208" font-size="21" font-weight="650" fill="#112d3f" text-anchor="middle">32 states</text>
+<text x="671" y="242" font-size="16" font-weight="600" fill="#223e56" text-anchor="start">Log evidence</text>
+<path d="M671,475.0 L1119,475.0" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="661" y="480.0" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.002</text>
+<path d="M671,435.97 L1119,435.97" stroke="#283a50" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/>
+<text x="661" y="440.97" font-size="13" font-weight="600" fill="#435469" text-anchor="end">0.005</text>
+<path d="M671,406.44 L1119,406.44" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="661" y="411.44" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.01</text>
+<path d="M671,376.92 L1119,376.92" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="661" y="381.92" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.02</text>
+<path d="M671,337.89 L1119,337.89" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="661" y="342.89" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.05</text>
+<path d="M671,308.36 L1119,308.36" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="661" y="313.36" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.1</text>
+<path d="M671,278.84 L1119,278.84" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="661" y="283.84" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.2</text>
+<text x="671" y="498" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.10</text>
+<text x="735" y="498" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.25</text>
+<text x="799" y="498" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.50</text>
+<text x="863" y="498" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.75</text>
+<text x="927" y="498" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.90</text>
+<text x="991" y="498" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.95</text>
+<text x="1055" y="498" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.99</text>
+<text x="1119" y="498" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">1.00</text>
+<polyline points="671,400.49 735,404.87 799,386.17 863,355.42 927,337.42 991,331.0 1055,326.16 1119,324.79" stroke="#687583" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="671" cy="400.49" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.1   range=0.0115012</title></circle>
+<circle cx="735" cy="404.87" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.25   range=0.0103762</title></circle>
+<circle cx="799" cy="386.17" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.5   range=0.0160947</title></circle>
+<circle cx="863" cy="355.42" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.75   range=0.0331301</title></circle>
+<circle cx="927" cy="337.42" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.9   range=0.0505523</title></circle>
+<circle cx="991" cy="331.0" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.95   range=0.0587815</title></circle>
+<circle cx="1055" cy="326.16" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.99   range=0.0658497</title></circle>
+<circle cx="1119" cy="324.79" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=1.0   range=0.0679963</title></circle>
+<polyline points="671,373.13 735,369.67 799,405.43 863,384.32 927,343.41 991,331.94 1055,325.07 1119,323.12" stroke="#1972b8" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="671" cy="373.13" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.1   range=0.0218623</title></circle>
+<circle cx="735" cy="369.67" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.25   range=0.0237084</title></circle>
+<circle cx="799" cy="405.43" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.5   range=0.0102406</title></circle>
+<circle cx="863" cy="384.32" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.75   range=0.0168105</title></circle>
+<circle cx="927" cy="343.41" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.9   range=0.0439167</title></circle>
+<circle cx="991" cy="331.94" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.95   range=0.057492</title></circle>
+<circle cx="1055" cy="325.07" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.99   range=0.0675594</title></circle>
+<circle cx="1119" cy="323.12" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=1.0   range=0.0707273</title></circle>
+<polyline points="671,380.46 735,365.51 799,355.38 863,343.25 927,336.56 991,333.49 1055,331.0 1119,330.07" stroke="#92531d" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="671" cy="380.46" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.1   range=0.0184046</title></circle>
+<circle cx="735" cy="365.51" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.25   range=0.0261414</title></circle>
+<circle cx="799" cy="355.38" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.5   range=0.0331587</title></circle>
+<circle cx="863" cy="343.25" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.75   range=0.0440844</title></circle>
+<circle cx="927" cy="336.56" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.9   range=0.0515786</title></circle>
+<circle cx="991" cy="333.49" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.95   range=0.0554417</title></circle>
+<circle cx="1055" cy="331.0" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.99   range=0.0587811</title></circle>
+<circle cx="1119" cy="330.07" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=1.0   range=0.06007</title></circle>
+<polyline points="671,383.45 735,366.32 799,367.94 863,320.02 927,291.76 991,282.51 1055,274.71 1119,272.88" stroke="#00937b" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="671" cy="383.45" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.1   range=0.0171584</title></circle>
+<circle cx="735" cy="366.32" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.25   range=0.0256532</title></circle>
+<circle cx="799" cy="367.94" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.5   range=0.0246936</title></circle>
+<circle cx="863" cy="320.02" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.75   range=0.0760528</title></circle>
+<circle cx="927" cy="291.76" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.9   range=0.147678</title></circle>
+<circle cx="991" cy="282.51" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.95   range=0.183498</title></circle>
+<circle cx="1055" cy="274.71" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.99   range=0.220332</title></circle>
+<circle cx="1119" cy="272.88" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=1.0   range=0.230017</title></circle>
+<polyline points="671,389.38 735,415.79 799,389.47 863,354.09 927,339.03 991,338.55 1055,336.02 1119,336.3" stroke="#8b49b6" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="671" cy="389.38" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.1   range=0.0149263</title></circle>
+<circle cx="735" cy="415.79" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.25   range=0.00803001</title></circle>
+<circle cx="799" cy="389.47" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.5   range=0.014897</title></circle>
+<circle cx="863" cy="354.09" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.75   range=0.0341808</title></circle>
+<circle cx="927" cy="339.03" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.9   range=0.0486759</title></circle>
+<circle cx="991" cy="338.55" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.95   range=0.049224</title></circle>
+<circle cx="1055" cy="336.02" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.99   range=0.0522367</title></circle>
+<circle cx="1119" cy="336.3" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=1.0   range=0.0519015</title></circle>
+<polyline points="671,434.54 735,375.35 799,392.43 863,406.62 927,350.28 991,342.01 1055,332.7 1119,330.38" stroke="#d04b55" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="671" cy="434.54" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.1   range=0.00517022</title></circle>
+<circle cx="735" cy="375.35" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.25   range=0.0207501</title></circle>
+<circle cx="799" cy="392.43" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.5   range=0.0138948</title></circle>
+<circle cx="863" cy="406.62" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.75   range=0.00995923</title></circle>
+<circle cx="927" cy="350.28" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.9   range=0.03738</title></circle>
+<circle cx="991" cy="342.01" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.95   range=0.0453921</title></circle>
+<circle cx="1055" cy="332.7" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.99   range=0.0564715</title></circle>
+<circle cx="1119" cy="330.38" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=1.0   range=0.059642</title></circle>
+<text x="671" y="562" font-size="16" font-weight="600" fill="#223e56" text-anchor="start">Largest count-group probability range</text>
+<path d="M671,795.0 L1119,795.0" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="661" y="800.0" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.002</text>
+<path d="M671,755.97 L1119,755.97" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="661" y="760.97" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.005</text>
+<path d="M671,726.44 L1119,726.44" stroke="#283a50" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/>
+<text x="661" y="731.44" font-size="13" font-weight="600" fill="#435469" text-anchor="end">0.01</text>
+<path d="M671,696.92 L1119,696.92" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="661" y="701.92" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.02</text>
+<path d="M671,657.89 L1119,657.89" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="661" y="662.89" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.05</text>
+<path d="M671,628.36 L1119,628.36" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="661" y="633.36" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.1</text>
+<path d="M671,598.84 L1119,598.84" stroke="#e1e7ef" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="661" y="603.84" font-size="13" font-weight="400" fill="#435469" text-anchor="end">0.2</text>
+<text x="671" y="818" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.10</text>
+<text x="735" y="818" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.25</text>
+<text x="799" y="818" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.50</text>
+<text x="863" y="818" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.75</text>
+<text x="927" y="818" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.90</text>
+<text x="991" y="818" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.95</text>
+<text x="1055" y="818" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">0.99</text>
+<text x="1119" y="818" font-size="13" font-weight="400" fill="#42556b" text-anchor="middle">1.00</text>
+<polyline points="671,682.98 735,672.39 799,691.84 863,690.16 927,686.53 991,672.41 1055,662.25 1119,660.53" stroke="#687583" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="671" cy="682.98" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.1   range=0.0277415</title></circle>
+<circle cx="735" cy="672.39" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.25   range=0.035573</title></circle>
+<circle cx="799" cy="691.84" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.5   range=0.0225309</title></circle>
+<circle cx="863" cy="690.16" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.75   range=0.0234375</title></circle>
+<circle cx="927" cy="686.53" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.9   range=0.0255245</title></circle>
+<circle cx="991" cy="672.41" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.95   range=0.0355568</title></circle>
+<circle cx="1055" cy="662.25" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=0.99   range=0.0451377</title></circle>
+<circle cx="1119" cy="660.53" r="3.8" fill="#687583" stroke="#fff" stroke-width=".9"><title>N6-1   t=1.0   range=0.0469936</title></circle>
+<polyline points="671,677.47 735,692.97 799,678.66 863,667.4 927,667.35 991,674.03 1055,685.75 1119,698.73" stroke="#1972b8" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="671" cy="677.47" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.1   range=0.0315732</title></circle>
+<circle cx="735" cy="692.97" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.25   range=0.0219407</title></circle>
+<circle cx="799" cy="678.66" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.5   range=0.0307004</title></circle>
+<circle cx="863" cy="667.4" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.75   range=0.0399958</title></circle>
+<circle cx="927" cy="667.35" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.9   range=0.0400391</title></circle>
+<circle cx="991" cy="674.03" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.95   range=0.0342287</title></circle>
+<circle cx="1055" cy="685.75" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=0.99   range=0.0259965</title></circle>
+<circle cx="1119" cy="698.73" r="3.8" fill="#1972b8" stroke="#fff" stroke-width=".9"><title>N6-2   t=1.0   range=0.0191656</title></circle>
+<polyline points="671,717.49 735,717.11 799,712.76 863,703.29 927,689.6 991,686.0 1055,683.41 1119,682.88" stroke="#92531d" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="671" cy="717.49" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.1   range=0.0123404</title></circle>
+<circle cx="735" cy="717.11" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.25   range=0.0124496</title></circle>
+<circle cx="799" cy="712.76" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.5   range=0.013789</title></circle>
+<circle cx="863" cy="703.29" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.75   range=0.0172198</title></circle>
+<circle cx="927" cy="689.6" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.9   range=0.0237485</title></circle>
+<circle cx="991" cy="686.0" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.95   range=0.0258418</title></circle>
+<circle cx="1055" cy="683.41" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=0.99   range=0.0274652</title></circle>
+<circle cx="1119" cy="682.88" r="3.8" fill="#92531d" stroke="#fff" stroke-width=".9"><title>N6-3   t=1.0   range=0.0278059</title></circle>
+<polyline points="671,753.92 735,741.02 799,709.94 863,659.59 927,630.72 991,621.18 1055,613.48 1119,611.62" stroke="#00937b" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="671" cy="753.92" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.1   range=0.00524607</title></circle>
+<circle cx="735" cy="741.02" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.25   range=0.00710249</title></circle>
+<circle cx="799" cy="709.94" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.5   range=0.0147331</title></circle>
+<circle cx="863" cy="659.59" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.75   range=0.0480385</title></circle>
+<circle cx="927" cy="630.72" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.9   range=0.0946075</title></circle>
+<circle cx="991" cy="621.18" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.95   range=0.118362</title></circle>
+<circle cx="1055" cy="613.48" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=0.99   range=0.141817</title></circle>
+<circle cx="1119" cy="611.62" r="3.8" fill="#00937b" stroke="#fff" stroke-width=".9"><title>N6-4   t=1.0   range=0.148158</title></circle>
+<polyline points="671,696.93 735,704.44 799,699.25 863,675.2 927,666.84 991,683.25 1055,683.37 1119,665.27" stroke="#8b49b6" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="671" cy="696.93" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.1   range=0.0199932</title></circle>
+<circle cx="735" cy="704.44" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.25   range=0.0167629</title></circle>
+<circle cx="799" cy="699.25" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.5   range=0.0189342</title></circle>
+<circle cx="863" cy="675.2" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.75   range=0.033299</title></circle>
+<circle cx="927" cy="666.84" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.9   range=0.0405273</title></circle>
+<circle cx="991" cy="683.25" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.95   range=0.0275665</title></circle>
+<circle cx="1055" cy="683.37" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=0.99   range=0.0274901</title></circle>
+<circle cx="1119" cy="665.27" r="3.8" fill="#8b49b6" stroke="#fff" stroke-width=".9"><title>N6-5   t=1.0   range=0.0420488</title></circle>
+<polyline points="671,679.39 735,679.44 799,690.4 863,668.12 927,649.79 991,646.98 1055,645.07 1119,643.29" stroke="#d04b55" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<circle cx="671" cy="679.39" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.1   range=0.0301814</title></circle>
+<circle cx="735" cy="679.44" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.25   range=0.0301466</title></circle>
+<circle cx="799" cy="690.4" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.5   range=0.023305</title></circle>
+<circle cx="863" cy="668.12" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.75   range=0.0393236</title></circle>
+<circle cx="927" cy="649.79" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.9   range=0.0604639</title></circle>
+<circle cx="991" cy="646.98" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.95   range=0.0645897</title></circle>
+<circle cx="1055" cy="645.07" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=0.99   range=0.0675526</title></circle>
+<circle cx="1119" cy="643.29" r="3.8" fill="#d04b55" stroke="#fff" stroke-width=".9"><title>N6-6   t=1.0   range=0.0704353</title></circle>
+<path d="M45,855 L1155,855" stroke="#dee5ed" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="45" y="886" font-size="16" font-weight="600" fill="#1f3d54" text-anchor="start">Dashed lines show acceptance limits of 0.005 for log evidence and 0.01 for count-group probabilities.</text>
+<text x="45" y="913" font-size="15" font-weight="400" fill="#273b50" text-anchor="start">The vertical scale is logarithmic. Temperatures are equally spaced for readability. The count groups are K = 0, 1, 2, and ≥3.</text>
+<text x="45" y="937" font-size="15" font-weight="400" fill="#273b50" text-anchor="start">N5 uses a different intermediate distribution. Only the N6 methods sharing the same sparse bridge are shown.</text>
+</svg>

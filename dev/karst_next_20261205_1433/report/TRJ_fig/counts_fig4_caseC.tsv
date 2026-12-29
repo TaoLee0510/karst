@@ -1,0 +1,2 @@
+figure	expected	in_source	drawn_in_axis	beyond_axis	no_position	absent_in_source	reason
+fig4_caseC	210	126	112	2	12	84	absent cells are listed in counts_fig4_caseC_absent.tsv with the reason; r1 oracle: 21, lit4: 42, other: 21; no position: G_T interval not above 0 or fewer than 6 base landscapes

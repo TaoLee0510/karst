@@ -1,0 +1,169 @@
+source	key	summary_column	landscape	missegregation_rate	input	against	word	n_better	n_worse	lab1	lab2	lab3
+trj_combined.tsv	oracle|M-G controls|lit1|A|dev	summary_1	Random, one length scale	1.1e-4	time points 1 and 2	alfak-dev	worse	            0	            1	worse	unclear	unclear
+trj_combined.tsv	oracle|M-G controls|lit1|A|main	summary_1	Random, one length scale	1.1e-4	time points 1 and 2	alfak-main	better	            1	            0	unclear	better	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|A|dev	summary_1	Random, one length scale	4.9e-4	time points 1 and 2	alfak-dev	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-G controls|lit2|A|main	summary_1	Random, one length scale	4.9e-4	time points 1 and 2	alfak-main	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-G controls|lit3|A|dev	summary_1	Random, one length scale	2.2e-3	time points 1 and 2	alfak-dev	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-G controls|lit3|A|main	summary_1	Random, one length scale	2.2e-3	time points 1 and 2	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|A|dev	summary_1	Random, one length scale	1e-2	time points 1 and 2	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|A|main	summary_1	Random, one length scale	1e-2	time points 1 and 2	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|A|dev	summary_1	Flat landscape	1.1e-4	time points 1 and 2	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|A|main	summary_1	Flat landscape	1.1e-4	time points 1 and 2	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|A|dev	summary_1	Flat landscape	4.9e-4	time points 1 and 2	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|A|main	summary_1	Flat landscape	4.9e-4	time points 1 and 2	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|A|dev	summary_1	Flat landscape	2.2e-3	time points 1 and 2	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|A|main	summary_1	Flat landscape	2.2e-3	time points 1 and 2	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|A|dev	summary_1	Flat landscape	1e-2	time points 1 and 2	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|A|main	summary_1	Flat landscape	1e-2	time points 1 and 2	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|A|dev	summary_1	Random, mixed length scales, same mixture everywhere	1.1e-4	time points 1 and 2	alfak-dev	worse	            0	            1	worse	unclear	unclear
+trj_combined.tsv	oracle|M-G global|lit1|A|main	summary_1	Random, mixed length scales, same mixture everywhere	1.1e-4	time points 1 and 2	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G global|lit2|A|dev	summary_1	Random, mixed length scales, same mixture everywhere	4.9e-4	time points 1 and 2	alfak-dev	worse	            0	            1	worse	unclear	unclear
+trj_combined.tsv	oracle|M-G global|lit2|A|main	summary_1	Random, mixed length scales, same mixture everywhere	4.9e-4	time points 1 and 2	alfak-main	worse	            0	            1	worse	unclear	unclear
+trj_combined.tsv	oracle|M-G global|lit3|A|dev	summary_1	Random, mixed length scales, same mixture everywhere	2.2e-3	time points 1 and 2	alfak-dev	worse	            0	            1	worse	unclear	unclear
+trj_combined.tsv	oracle|M-G global|lit3|A|main	summary_1	Random, mixed length scales, same mixture everywhere	2.2e-3	time points 1 and 2	alfak-main	worse	            0	            1	worse	unclear	unclear
+trj_combined.tsv	oracle|M-G global|lit4|A|dev	summary_1	Random, mixed length scales, same mixture everywhere	1e-2	time points 1 and 2	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|A|main	summary_1	Random, mixed length scales, same mixture everywhere	1e-2	time points 1 and 2	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|A|dev	summary_1	Random, mixed length scales in patches	1.1e-4	time points 1 and 2	alfak-dev	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-G patchy|lit1|A|main	summary_1	Random, mixed length scales in patches	1.1e-4	time points 1 and 2	alfak-main	mixed	            1	            1	worse	better	unclear
+trj_combined.tsv	oracle|M-G patchy|lit2|A|dev	summary_1	Random, mixed length scales in patches	4.9e-4	time points 1 and 2	alfak-dev	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-G patchy|lit2|A|main	summary_1	Random, mixed length scales in patches	4.9e-4	time points 1 and 2	alfak-main	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-G patchy|lit3|A|dev	summary_1	Random, mixed length scales in patches	2.2e-3	time points 1 and 2	alfak-dev	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-G patchy|lit3|A|main	summary_1	Random, mixed length scales in patches	2.2e-3	time points 1 and 2	alfak-main	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-G patchy|lit4|A|dev	summary_1	Random, mixed length scales in patches	1e-2	time points 1 and 2	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|A|main	summary_1	Random, mixed length scales in patches	1e-2	time points 1 and 2	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|A|dev	summary_1	Three variants of the patchy landscape	1.1e-4	time points 1 and 2	alfak-dev	worse	            0	            1	worse	unclear	unclear
+trj_combined.tsv	oracle|M-G variants|lit1|A|main	summary_1	Three variants of the patchy landscape	1.1e-4	time points 1 and 2	alfak-main	worse	            0	            1	worse	unclear	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|A|dev	summary_1	Three variants of the patchy landscape	4.9e-4	time points 1 and 2	alfak-dev	unclear	            0	            0	unclear	unclear	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|A|main	summary_1	Three variants of the patchy landscape	4.9e-4	time points 1 and 2	alfak-main	worse	            0	            1	worse	unclear	unclear
+trj_combined.tsv	oracle|M-G variants|lit3|A|dev	summary_1	Three variants of the patchy landscape	2.2e-3	time points 1 and 2	alfak-dev	better	            1	            0	unclear	unclear	better
+trj_combined.tsv	oracle|M-G variants|lit3|A|main	summary_1	Three variants of the patchy landscape	2.2e-3	time points 1 and 2	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|A|dev	summary_1	Three variants of the patchy landscape	1e-2	time points 1 and 2	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|A|main	summary_1	Three variants of the patchy landscape	1e-2	time points 1 and 2	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|A|dev	summary_1	Structured landscapes	1.1e-4	time points 1 and 2	alfak-dev	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-F|lit1|A|main	summary_1	Structured landscapes	1.1e-4	time points 1 and 2	alfak-main	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-F|lit2|A|dev	summary_1	Structured landscapes	4.9e-4	time points 1 and 2	alfak-dev	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-F|lit2|A|main	summary_1	Structured landscapes	4.9e-4	time points 1 and 2	alfak-main	mixed	            1	            1	worse	better	unclear
+trj_combined.tsv	oracle|M-F|lit3|A|dev	summary_1	Structured landscapes	2.2e-3	time points 1 and 2	alfak-dev	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-F|lit3|A|main	summary_1	Structured landscapes	2.2e-3	time points 1 and 2	alfak-main	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-F|lit4|A|dev	summary_1	Structured landscapes	1e-2	time points 1 and 2	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-F|lit4|A|main	summary_1	Structured landscapes	1e-2	time points 1 and 2	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|A|dev	summary_1	Landscapes with drivers	1.1e-4	time points 1 and 2	alfak-dev	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-D|lit1|A|main	summary_1	Landscapes with drivers	1.1e-4	time points 1 and 2	alfak-main	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-D|lit2|A|dev	summary_1	Landscapes with drivers	4.9e-4	time points 1 and 2	alfak-dev	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-D|lit2|A|main	summary_1	Landscapes with drivers	4.9e-4	time points 1 and 2	alfak-main	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-D|lit3|A|dev	summary_1	Landscapes with drivers	2.2e-3	time points 1 and 2	alfak-dev	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-D|lit3|A|main	summary_1	Landscapes with drivers	2.2e-3	time points 1 and 2	alfak-main	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-D|lit4|A|dev	summary_1	Landscapes with drivers	1e-2	time points 1 and 2	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|A|main	summary_1	Landscapes with drivers	1e-2	time points 1 and 2	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|B|dev	summary_1	Random, one length scale	1.1e-4	time points 1 to 4	alfak-dev	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-G controls|lit1|B|main	summary_1	Random, one length scale	1.1e-4	time points 1 to 4	alfak-main	unclear	            0	            0	unclear	unclear	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|B|dev	summary_1	Random, one length scale	4.9e-4	time points 1 to 4	alfak-dev	better	            1	            0	unclear	better	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|B|main	summary_1	Random, one length scale	4.9e-4	time points 1 to 4	alfak-main	mixed	            1	            1	worse	better	unclear
+trj_combined.tsv	oracle|M-G controls|lit3|B|dev	summary_1	Random, one length scale	2.2e-3	time points 1 to 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit3|B|main	summary_1	Random, one length scale	2.2e-3	time points 1 to 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|B|dev	summary_1	Random, one length scale	1e-2	time points 1 to 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|B|main	summary_1	Random, one length scale	1e-2	time points 1 to 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|B|dev	summary_1	Flat landscape	1.1e-4	time points 1 to 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|B|main	summary_1	Flat landscape	1.1e-4	time points 1 to 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|B|dev	summary_1	Flat landscape	4.9e-4	time points 1 to 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|B|main	summary_1	Flat landscape	4.9e-4	time points 1 to 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|B|dev	summary_1	Flat landscape	2.2e-3	time points 1 to 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|B|main	summary_1	Flat landscape	2.2e-3	time points 1 to 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|B|dev	summary_1	Flat landscape	1e-2	time points 1 to 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|B|main	summary_1	Flat landscape	1e-2	time points 1 to 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|B|dev	summary_1	Random, mixed length scales, same mixture everywhere	1.1e-4	time points 1 to 4	alfak-dev	unclear	            0	            0	unclear	unclear	unclear
+trj_combined.tsv	oracle|M-G global|lit1|B|main	summary_1	Random, mixed length scales, same mixture everywhere	1.1e-4	time points 1 to 4	alfak-main	unclear	            0	            0	unclear	unclear	unclear
+trj_combined.tsv	oracle|M-G global|lit2|B|dev	summary_1	Random, mixed length scales, same mixture everywhere	4.9e-4	time points 1 to 4	alfak-dev	worse	            0	            1	worse	unclear	unclear
+trj_combined.tsv	oracle|M-G global|lit2|B|main	summary_1	Random, mixed length scales, same mixture everywhere	4.9e-4	time points 1 to 4	alfak-main	mixed	            1	            1	worse	better	unclear
+trj_combined.tsv	oracle|M-G global|lit3|B|dev	summary_1	Random, mixed length scales, same mixture everywhere	2.2e-3	time points 1 to 4	alfak-dev	worse	            0	            2	worse	unclear	worse
+trj_combined.tsv	oracle|M-G global|lit3|B|main	summary_1	Random, mixed length scales, same mixture everywhere	2.2e-3	time points 1 to 4	alfak-main	worse	            0	            2	worse	unclear	worse
+trj_combined.tsv	oracle|M-G global|lit4|B|dev	summary_1	Random, mixed length scales, same mixture everywhere	1e-2	time points 1 to 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|B|main	summary_1	Random, mixed length scales, same mixture everywhere	1e-2	time points 1 to 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|B|dev	summary_1	Random, mixed length scales in patches	1.1e-4	time points 1 to 4	alfak-dev	mixed	            1	            1	worse	better	unclear
+trj_combined.tsv	oracle|M-G patchy|lit1|B|main	summary_1	Random, mixed length scales in patches	1.1e-4	time points 1 to 4	alfak-main	worse	            0	            1	worse	unclear	unclear
+trj_combined.tsv	oracle|M-G patchy|lit2|B|dev	summary_1	Random, mixed length scales in patches	4.9e-4	time points 1 to 4	alfak-dev	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-G patchy|lit2|B|main	summary_1	Random, mixed length scales in patches	4.9e-4	time points 1 to 4	alfak-main	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-G patchy|lit3|B|dev	summary_1	Random, mixed length scales in patches	2.2e-3	time points 1 to 4	alfak-dev	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-G patchy|lit3|B|main	summary_1	Random, mixed length scales in patches	2.2e-3	time points 1 to 4	alfak-main	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-G patchy|lit4|B|dev	summary_1	Random, mixed length scales in patches	1e-2	time points 1 to 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|B|main	summary_1	Random, mixed length scales in patches	1e-2	time points 1 to 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|B|dev	summary_1	Three variants of the patchy landscape	1.1e-4	time points 1 to 4	alfak-dev	worse	            0	            1	worse	unclear	unclear
+trj_combined.tsv	oracle|M-G variants|lit1|B|main	summary_1	Three variants of the patchy landscape	1.1e-4	time points 1 to 4	alfak-main	unclear	            0	            0	unclear	unclear	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|B|dev	summary_1	Three variants of the patchy landscape	4.9e-4	time points 1 to 4	alfak-dev	unclear	            0	            0	unclear	unclear	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|B|main	summary_1	Three variants of the patchy landscape	4.9e-4	time points 1 to 4	alfak-main	unclear	            0	            0	unclear	unclear	unclear
+trj_combined.tsv	oracle|M-G variants|lit3|B|dev	summary_1	Three variants of the patchy landscape	2.2e-3	time points 1 to 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit3|B|main	summary_1	Three variants of the patchy landscape	2.2e-3	time points 1 to 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|B|dev	summary_1	Three variants of the patchy landscape	1e-2	time points 1 to 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|B|main	summary_1	Three variants of the patchy landscape	1e-2	time points 1 to 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|B|dev	summary_1	Structured landscapes	1.1e-4	time points 1 to 4	alfak-dev	mixed	            1	            1	worse	better	unclear
+trj_combined.tsv	oracle|M-F|lit1|B|main	summary_1	Structured landscapes	1.1e-4	time points 1 to 4	alfak-main	mixed	            1	            1	worse	better	unclear
+trj_combined.tsv	oracle|M-F|lit2|B|dev	summary_1	Structured landscapes	4.9e-4	time points 1 to 4	alfak-dev	mixed	            1	            1	worse	better	unclear
+trj_combined.tsv	oracle|M-F|lit2|B|main	summary_1	Structured landscapes	4.9e-4	time points 1 to 4	alfak-main	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-F|lit3|B|dev	summary_1	Structured landscapes	2.2e-3	time points 1 to 4	alfak-dev	worse	            0	            1	worse	unclear	unclear
+trj_combined.tsv	oracle|M-F|lit3|B|main	summary_1	Structured landscapes	2.2e-3	time points 1 to 4	alfak-main	mixed	            1	            1	worse	better	unclear
+trj_combined.tsv	oracle|M-F|lit4|B|dev	summary_1	Structured landscapes	1e-2	time points 1 to 4	alfak-dev	better	            1	            0	unclear	unclear	better
+trj_combined.tsv	oracle|M-F|lit4|B|main	summary_1	Structured landscapes	1e-2	time points 1 to 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|B|dev	summary_1	Landscapes with drivers	1.1e-4	time points 1 to 4	alfak-dev	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-D|lit1|B|main	summary_1	Landscapes with drivers	1.1e-4	time points 1 to 4	alfak-main	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-D|lit2|B|dev	summary_1	Landscapes with drivers	4.9e-4	time points 1 to 4	alfak-dev	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-D|lit2|B|main	summary_1	Landscapes with drivers	4.9e-4	time points 1 to 4	alfak-main	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-D|lit3|B|dev	summary_1	Landscapes with drivers	2.2e-3	time points 1 to 4	alfak-dev	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-D|lit3|B|main	summary_1	Landscapes with drivers	2.2e-3	time points 1 to 4	alfak-main	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-D|lit4|B|dev	summary_1	Landscapes with drivers	1e-2	time points 1 to 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|B|main	summary_1	Landscapes with drivers	1e-2	time points 1 to 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|C|dev	summary_1	Random, one length scale	1.1e-4	time points 1 and 4	alfak-dev	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-G controls|lit1|C|main	summary_1	Random, one length scale	1.1e-4	time points 1 and 4	alfak-main	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-G controls|lit2|C|dev	summary_1	Random, one length scale	4.9e-4	time points 1 and 4	alfak-dev	mixed	            1	            1	worse	better	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|C|main	summary_1	Random, one length scale	4.9e-4	time points 1 and 4	alfak-main	unclear	            0	            0	unclear	unclear	unclear
+trj_combined.tsv	oracle|M-G controls|lit3|C|dev	summary_1	Random, one length scale	2.2e-3	time points 1 and 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit3|C|main	summary_1	Random, one length scale	2.2e-3	time points 1 and 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|C|dev	summary_1	Random, one length scale	1e-2	time points 1 and 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|C|main	summary_1	Random, one length scale	1e-2	time points 1 and 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|C|dev	summary_1	Flat landscape	1.1e-4	time points 1 and 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|C|main	summary_1	Flat landscape	1.1e-4	time points 1 and 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|C|dev	summary_1	Flat landscape	4.9e-4	time points 1 and 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|C|main	summary_1	Flat landscape	4.9e-4	time points 1 and 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|C|dev	summary_1	Flat landscape	2.2e-3	time points 1 and 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|C|main	summary_1	Flat landscape	2.2e-3	time points 1 and 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|C|dev	summary_1	Flat landscape	1e-2	time points 1 and 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|C|main	summary_1	Flat landscape	1e-2	time points 1 and 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|C|dev	summary_1	Random, mixed length scales, same mixture everywhere	1.1e-4	time points 1 and 4	alfak-dev	better	            1	            0	unclear	better	unclear
+trj_combined.tsv	oracle|M-G global|lit1|C|main	summary_1	Random, mixed length scales, same mixture everywhere	1.1e-4	time points 1 and 4	alfak-main	worse	            0	            1	unclear	unclear	worse
+trj_combined.tsv	oracle|M-G global|lit2|C|dev	summary_1	Random, mixed length scales, same mixture everywhere	4.9e-4	time points 1 and 4	alfak-dev	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-G global|lit2|C|main	summary_1	Random, mixed length scales, same mixture everywhere	4.9e-4	time points 1 and 4	alfak-main	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-G global|lit3|C|dev	summary_1	Random, mixed length scales, same mixture everywhere	2.2e-3	time points 1 and 4	alfak-dev	unclear	            0	            0	unclear	unclear	unclear
+trj_combined.tsv	oracle|M-G global|lit3|C|main	summary_1	Random, mixed length scales, same mixture everywhere	2.2e-3	time points 1 and 4	alfak-main	better	            1	            0	unclear	better	unclear
+trj_combined.tsv	oracle|M-G global|lit4|C|dev	summary_1	Random, mixed length scales, same mixture everywhere	1e-2	time points 1 and 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|C|main	summary_1	Random, mixed length scales, same mixture everywhere	1e-2	time points 1 and 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|C|dev	summary_1	Random, mixed length scales in patches	1.1e-4	time points 1 and 4	alfak-dev	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-G patchy|lit1|C|main	summary_1	Random, mixed length scales in patches	1.1e-4	time points 1 and 4	alfak-main	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-G patchy|lit2|C|dev	summary_1	Random, mixed length scales in patches	4.9e-4	time points 1 and 4	alfak-dev	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-G patchy|lit2|C|main	summary_1	Random, mixed length scales in patches	4.9e-4	time points 1 and 4	alfak-main	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-G patchy|lit3|C|dev	summary_1	Random, mixed length scales in patches	2.2e-3	time points 1 and 4	alfak-dev	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-G patchy|lit3|C|main	summary_1	Random, mixed length scales in patches	2.2e-3	time points 1 and 4	alfak-main	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-G patchy|lit4|C|dev	summary_1	Random, mixed length scales in patches	1e-2	time points 1 and 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|C|main	summary_1	Random, mixed length scales in patches	1e-2	time points 1 and 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|C|dev	summary_1	Three variants of the patchy landscape	1.1e-4	time points 1 and 4	alfak-dev	mixed	            1	            1	worse	better	unclear
+trj_combined.tsv	oracle|M-G variants|lit1|C|main	summary_1	Three variants of the patchy landscape	1.1e-4	time points 1 and 4	alfak-main	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-G variants|lit2|C|dev	summary_1	Three variants of the patchy landscape	4.9e-4	time points 1 and 4	alfak-dev	worse	            0	            1	worse	unclear	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|C|main	summary_1	Three variants of the patchy landscape	4.9e-4	time points 1 and 4	alfak-main	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-G variants|lit3|C|dev	summary_1	Three variants of the patchy landscape	2.2e-3	time points 1 and 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit3|C|main	summary_1	Three variants of the patchy landscape	2.2e-3	time points 1 and 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|C|dev	summary_1	Three variants of the patchy landscape	1e-2	time points 1 and 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|C|main	summary_1	Three variants of the patchy landscape	1e-2	time points 1 and 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|C|dev	summary_1	Structured landscapes	1.1e-4	time points 1 and 4	alfak-dev	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-F|lit1|C|main	summary_1	Structured landscapes	1.1e-4	time points 1 and 4	alfak-main	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-F|lit2|C|dev	summary_1	Structured landscapes	4.9e-4	time points 1 and 4	alfak-dev	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-F|lit2|C|main	summary_1	Structured landscapes	4.9e-4	time points 1 and 4	alfak-main	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-F|lit3|C|dev	summary_1	Structured landscapes	2.2e-3	time points 1 and 4	alfak-dev	better	            1	            0	unclear	better	unclear
+trj_combined.tsv	oracle|M-F|lit3|C|main	summary_1	Structured landscapes	2.2e-3	time points 1 and 4	alfak-main	mixed	            1	            1	worse	better	unclear
+trj_combined.tsv	oracle|M-F|lit4|C|dev	summary_1	Structured landscapes	1e-2	time points 1 and 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-F|lit4|C|main	summary_1	Structured landscapes	1e-2	time points 1 and 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|C|dev	summary_1	Landscapes with drivers	1.1e-4	time points 1 and 4	alfak-dev	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-D|lit1|C|main	summary_1	Landscapes with drivers	1.1e-4	time points 1 and 4	alfak-main	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-D|lit2|C|dev	summary_1	Landscapes with drivers	4.9e-4	time points 1 and 4	alfak-dev	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-D|lit2|C|main	summary_1	Landscapes with drivers	4.9e-4	time points 1 and 4	alfak-main	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-D|lit3|C|dev	summary_1	Landscapes with drivers	2.2e-3	time points 1 and 4	alfak-dev	mixed	            2	            1	worse	better	better
+trj_combined.tsv	oracle|M-D|lit3|C|main	summary_1	Landscapes with drivers	2.2e-3	time points 1 and 4	alfak-main	better	            2	            0	unclear	better	better
+trj_combined.tsv	oracle|M-D|lit4|C|dev	summary_1	Landscapes with drivers	1e-2	time points 1 and 4	alfak-dev	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|C|main	summary_1	Landscapes with drivers	1e-2	time points 1 and 4	alfak-main	not evaluable	            0	            0	not evaluable	not evaluable	not evaluable

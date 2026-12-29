@@ -1,0 +1,741 @@
+source	key	member	case	arm	type	rate_set	points	measure	n_units	n_base	median	low	high
+trj_levels_tp.tsv	1|A-dev|C|default|M-D|lit1|tp5|all|NA|cosine_pred	A-dev	C	default	M-D	lit1	tp5	cosine_pred	              66	               8	  0.666782597122	  0.390879641316	   0.77917684655
+trj_levels_tp.tsv	1|A-dev|C|default|M-D|lit1|tp6|all|NA|cosine_pred	A-dev	C	default	M-D	lit1	tp6	cosine_pred	              66	               8	  0.428867079129	  0.259698169906	  0.607257821395
+trj_levels_tp.tsv	1|A-dev|C|default|M-D|lit1|tp7|all|NA|cosine_pred	A-dev	C	default	M-D	lit1	tp7	cosine_pred	              66	               8	  0.334496132724	  0.215991359554	  0.569925378113
+trj_levels_tp.tsv	1|A-dev|C|default|M-D|lit1|tp8|all|NA|cosine_pred	A-dev	C	default	M-D	lit1	tp8	cosine_pred	              66	               8	  0.251180615026	  0.158655856921	  0.448633270921
+trj_levels_tp.tsv	1|A-dev|C|default|M-D|lit2|tp5|all|NA|cosine_pred	A-dev	C	default	M-D	lit2	tp5	cosine_pred	              54	               7	  0.478896407644	  0.268567481857	  0.538803978231
+trj_levels_tp.tsv	1|A-dev|C|default|M-D|lit2|tp6|all|NA|cosine_pred	A-dev	C	default	M-D	lit2	tp6	cosine_pred	              54	               7	  0.289369488393	  0.202638327754	   0.33991551501
+trj_levels_tp.tsv	1|A-dev|C|default|M-D|lit2|tp7|all|NA|cosine_pred	A-dev	C	default	M-D	lit2	tp7	cosine_pred	              54	               7	  0.194068714898	  0.124010522604	  0.276916249587
+trj_levels_tp.tsv	1|A-dev|C|default|M-D|lit2|tp8|all|NA|cosine_pred	A-dev	C	default	M-D	lit2	tp8	cosine_pred	              54	               7	  0.156491813326	 0.0204364538371	  0.166021313076
+trj_levels_tp.tsv	1|A-dev|C|default|M-D|lit3|tp5|all|NA|cosine_pred	A-dev	C	default	M-D	lit3	tp5	cosine_pred	              22	               8	  0.488551077974	  0.159505587687	   0.58572885094
+trj_levels_tp.tsv	1|A-dev|C|default|M-D|lit3|tp6|all|NA|cosine_pred	A-dev	C	default	M-D	lit3	tp6	cosine_pred	              22	               8	  0.457746527069	9.02171101355e-05	  0.480573056353
+trj_levels_tp.tsv	1|A-dev|C|default|M-D|lit3|tp7|all|NA|cosine_pred	A-dev	C	default	M-D	lit3	tp7	cosine_pred	              22	               8	  0.228733697664	3.91391830529e-05	  0.418614208306
+trj_levels_tp.tsv	1|A-dev|C|default|M-D|lit3|tp8|all|NA|cosine_pred	A-dev	C	default	M-D	lit3	tp8	cosine_pred	              22	               8	 0.0279173245915	1.76905331294e-06	  0.314337735123
+trj_levels_tp.tsv	1|A-dev|C|default|M-D|r1|tp5|all|NA|cosine_pred	A-dev	C	default	M-D	r1	tp5	cosine_pred	              75	              30	  0.712777128337	  0.608474939101	  0.800490635159
+trj_levels_tp.tsv	1|A-dev|C|default|M-D|r1|tp6|all|NA|cosine_pred	A-dev	C	default	M-D	r1	tp6	cosine_pred	              75	              30	  0.493749480177	  0.441664410257	  0.536413978497
+trj_levels_tp.tsv	1|A-dev|C|default|M-D|r1|tp7|all|NA|cosine_pred	A-dev	C	default	M-D	r1	tp7	cosine_pred	              75	              30	  0.414572851651	  0.261943482452	   0.48868123997
+trj_levels_tp.tsv	1|A-dev|C|default|M-D|r1|tp8|all|NA|cosine_pred	A-dev	C	default	M-D	r1	tp8	cosine_pred	              75	              30	  0.329943569543	 0.0559592573518	  0.472292739848
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|lit1|tp5|all|NA|cosine_pred	A-dev	C	default	M-F	lit1	tp5	cosine_pred	             106	              19	  0.662107214532	  0.573775729875	  0.804901344301
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|lit1|tp6|all|NA|cosine_pred	A-dev	C	default	M-F	lit1	tp6	cosine_pred	             106	              19	   0.38385540496	  0.319063291129	  0.463135774534
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|lit1|tp7|all|NA|cosine_pred	A-dev	C	default	M-F	lit1	tp7	cosine_pred	             106	              19	  0.278035552714	  0.235145262322	  0.351625726187
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|lit1|tp8|all|NA|cosine_pred	A-dev	C	default	M-F	lit1	tp8	cosine_pred	             106	              19	  0.224968540129	  0.152264728671	  0.235427263999
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|lit2|tp5|all|NA|cosine_pred	A-dev	C	default	M-F	lit2	tp5	cosine_pred	              97	              20	  0.601746961914	  0.424822484625	  0.671537671245
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|lit2|tp6|all|NA|cosine_pred	A-dev	C	default	M-F	lit2	tp6	cosine_pred	              95	              20	  0.387304454322	  0.269387166072	  0.479161303408
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|lit2|tp7|all|NA|cosine_pred	A-dev	C	default	M-F	lit2	tp7	cosine_pred	              92	              20	  0.281319404054	  0.154063493835	  0.398890689892
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|lit2|tp8|all|NA|cosine_pred	A-dev	C	default	M-F	lit2	tp8	cosine_pred	              92	              20	  0.214789533945	  0.132299649399	  0.349368415771
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|lit3|tp5|all|NA|cosine_pred	A-dev	C	default	M-F	lit3	tp5	cosine_pred	              56	              15	  0.422907065062	  0.178585720325	  0.695559498529
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|lit3|tp6|all|NA|cosine_pred	A-dev	C	default	M-F	lit3	tp6	cosine_pred	              56	              15	  0.255434083702	  0.104257636315	  0.514352499396
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|lit3|tp7|all|NA|cosine_pred	A-dev	C	default	M-F	lit3	tp7	cosine_pred	              56	              15	  0.178232416612	 0.0109019659779	  0.368167426677
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|lit3|tp8|all|NA|cosine_pred	A-dev	C	default	M-F	lit3	tp8	cosine_pred	              56	              15	  0.198606336464	 0.0551896269246	  0.324144882694
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|lit4|tp5|all|NA|cosine_pred	A-dev	C	default	M-F	lit4	tp5	cosine_pred	               2	               2	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|lit4|tp6|all|NA|cosine_pred	A-dev	C	default	M-F	lit4	tp6	cosine_pred	               2	               2	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|lit4|tp7|all|NA|cosine_pred	A-dev	C	default	M-F	lit4	tp7	cosine_pred	               2	               2	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|lit4|tp8|all|NA|cosine_pred	A-dev	C	default	M-F	lit4	tp8	cosine_pred	               2	               2	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|r1|tp5|all|NA|cosine_pred	A-dev	C	default	M-F	r1	tp5	cosine_pred	              90	              70	  0.884699383131	  0.786696737218	  0.944722541611
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|r1|tp6|all|NA|cosine_pred	A-dev	C	default	M-F	r1	tp6	cosine_pred	              90	              70	  0.439530178755	  0.277897632469	  0.789427468658
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|r1|tp7|all|NA|cosine_pred	A-dev	C	default	M-F	r1	tp7	cosine_pred	              90	              70	  0.190140629446	  0.069776927656	   0.59149644455
+trj_levels_tp.tsv	1|A-dev|C|default|M-F|r1|tp8|all|NA|cosine_pred	A-dev	C	default	M-F	r1	tp8	cosine_pred	              90	              70	  0.028759192319	 0.0146355386714	  0.272724723763
+trj_levels_tp.tsv	1|A-dev|C|default|M-G controls|lit1|tp5|all|NA|cosine_pred	A-dev	C	default	M-G controls	lit1	tp5	cosine_pred	              20	              16	   0.63281624464	  0.497904177149	  0.853690057464
+trj_levels_tp.tsv	1|A-dev|C|default|M-G controls|lit1|tp6|all|NA|cosine_pred	A-dev	C	default	M-G controls	lit1	tp6	cosine_pred	              20	              16	  0.248082944754	 0.0676210476944	  0.438978950193
+trj_levels_tp.tsv	1|A-dev|C|default|M-G controls|lit1|tp7|all|NA|cosine_pred	A-dev	C	default	M-G controls	lit1	tp7	cosine_pred	              20	              16	 0.0523464576001	0.00433696439168	  0.248415893316
+trj_levels_tp.tsv	1|A-dev|C|default|M-G controls|lit1|tp8|all|NA|cosine_pred	A-dev	C	default	M-G controls	lit1	tp8	cosine_pred	              20	              16	 0.0112680625555	0.000241021316206	  0.152443172271
+trj_levels_tp.tsv	1|A-dev|C|default|M-G controls|lit2|tp5|all|NA|cosine_pred	A-dev	C	default	M-G controls	lit2	tp5	cosine_pred	              16	              13	  0.631709619699	  0.414634160756	  0.785237112617
+trj_levels_tp.tsv	1|A-dev|C|default|M-G controls|lit2|tp6|all|NA|cosine_pred	A-dev	C	default	M-G controls	lit2	tp6	cosine_pred	              16	              13	  0.330625727943	  0.102492344924	  0.531744473059
+trj_levels_tp.tsv	1|A-dev|C|default|M-G controls|lit2|tp7|all|NA|cosine_pred	A-dev	C	default	M-G controls	lit2	tp7	cosine_pred	              16	              13	  0.147608852735	 0.0147085753039	  0.486557759137
+trj_levels_tp.tsv	1|A-dev|C|default|M-G controls|lit2|tp8|all|NA|cosine_pred	A-dev	C	default	M-G controls	lit2	tp8	cosine_pred	              16	              13	 0.0228369438801	1.35343655604e-05	  0.186105370207
+trj_levels_tp.tsv	1|A-dev|C|default|M-G controls|lit3|tp5|all|NA|cosine_pred	A-dev	C	default	M-G controls	lit3	tp5	cosine_pred	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|M-G controls|lit3|tp6|all|NA|cosine_pred	A-dev	C	default	M-G controls	lit3	tp6	cosine_pred	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|M-G controls|lit3|tp7|all|NA|cosine_pred	A-dev	C	default	M-G controls	lit3	tp7	cosine_pred	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|M-G controls|lit3|tp8|all|NA|cosine_pred	A-dev	C	default	M-G controls	lit3	tp8	cosine_pred	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|M-G controls|r1|tp5|all|NA|cosine_pred	A-dev	C	default	M-G controls	r1	tp5	cosine_pred	              17	              12	  0.577337890204	   0.25435976719	  0.697649910955
+trj_levels_tp.tsv	1|A-dev|C|default|M-G controls|r1|tp6|all|NA|cosine_pred	A-dev	C	default	M-G controls	r1	tp6	cosine_pred	              17	              12	   0.20909985205	 0.0213355883658	  0.410533352267
+trj_levels_tp.tsv	1|A-dev|C|default|M-G controls|r1|tp7|all|NA|cosine_pred	A-dev	C	default	M-G controls	r1	tp7	cosine_pred	              17	              12	  0.128368608263	0.00451334930713	  0.287951000304
+trj_levels_tp.tsv	1|A-dev|C|default|M-G controls|r1|tp8|all|NA|cosine_pred	A-dev	C	default	M-G controls	r1	tp8	cosine_pred	              17	              12	  0.030539478271	0.000747066124246	 0.0904566488429
+trj_levels_tp.tsv	1|A-dev|C|default|M-G global|lit1|tp5|all|NA|cosine_pred	A-dev	C	default	M-G global	lit1	tp5	cosine_pred	              14	              11	  0.960469517516	  0.903961057551	  0.990049359843
+trj_levels_tp.tsv	1|A-dev|C|default|M-G global|lit1|tp6|all|NA|cosine_pred	A-dev	C	default	M-G global	lit1	tp6	cosine_pred	              14	              11	  0.836383945163	  0.499376873515	  0.966589554928
+trj_levels_tp.tsv	1|A-dev|C|default|M-G global|lit1|tp7|all|NA|cosine_pred	A-dev	C	default	M-G global	lit1	tp7	cosine_pred	              14	              11	  0.497849332072	   0.21513815188	  0.902077461412
+trj_levels_tp.tsv	1|A-dev|C|default|M-G global|lit1|tp8|all|NA|cosine_pred	A-dev	C	default	M-G global	lit1	tp8	cosine_pred	              14	              11	  0.455536064896	  0.038216512963	  0.649880982732
+trj_levels_tp.tsv	1|A-dev|C|default|M-G global|lit2|tp5|all|NA|cosine_pred	A-dev	C	default	M-G global	lit2	tp5	cosine_pred	              14	              11	  0.751085547704	   0.49257714498	  0.984015715059
+trj_levels_tp.tsv	1|A-dev|C|default|M-G global|lit2|tp6|all|NA|cosine_pred	A-dev	C	default	M-G global	lit2	tp6	cosine_pred	              14	              11	  0.250972050766	  0.107939204545	  0.885331607687
+trj_levels_tp.tsv	1|A-dev|C|default|M-G global|lit2|tp7|all|NA|cosine_pred	A-dev	C	default	M-G global	lit2	tp7	cosine_pred	              14	              11	 0.0154501129161	0.00912829443035	  0.290153760157
+trj_levels_tp.tsv	1|A-dev|C|default|M-G global|lit2|tp8|all|NA|cosine_pred	A-dev	C	default	M-G global	lit2	tp8	cosine_pred	              14	              11	0.00332325447256	0.000255261978165	 0.0452408384516
+trj_levels_tp.tsv	1|A-dev|C|default|M-G global|lit3|tp5|all|NA|cosine_pred	A-dev	C	default	M-G global	lit3	tp5	cosine_pred	              15	              11	  0.310210380694	 0.0299981687419	  0.701484181385
+trj_levels_tp.tsv	1|A-dev|C|default|M-G global|lit3|tp6|all|NA|cosine_pred	A-dev	C	default	M-G global	lit3	tp6	cosine_pred	              15	              11	 0.0251304408804	1.08742748511e-09	  0.571593100584
+trj_levels_tp.tsv	1|A-dev|C|default|M-G global|lit3|tp7|all|NA|cosine_pred	A-dev	C	default	M-G global	lit3	tp7	cosine_pred	              15	              11	 0.0014398468305	               0	  0.318238479884
+trj_levels_tp.tsv	1|A-dev|C|default|M-G global|lit3|tp8|all|NA|cosine_pred	A-dev	C	default	M-G global	lit3	tp8	cosine_pred	              15	              11	  0.011519064372	               0	  0.130404167251
+trj_levels_tp.tsv	1|A-dev|C|default|M-G global|r1|tp5|all|NA|cosine_pred	A-dev	C	default	M-G global	r1	tp5	cosine_pred	              14	              10	  0.838413857302	  0.494329625226	  0.967166303413
+trj_levels_tp.tsv	1|A-dev|C|default|M-G global|r1|tp6|all|NA|cosine_pred	A-dev	C	default	M-G global	r1	tp6	cosine_pred	              14	              10	  0.503271166107	  0.124649333776	  0.847092105742
+trj_levels_tp.tsv	1|A-dev|C|default|M-G global|r1|tp7|all|NA|cosine_pred	A-dev	C	default	M-G global	r1	tp7	cosine_pred	              14	              10	  0.245639473413	 0.0286634954216	  0.912204137541
+trj_levels_tp.tsv	1|A-dev|C|default|M-G global|r1|tp8|all|NA|cosine_pred	A-dev	C	default	M-G global	r1	tp8	cosine_pred	              14	              10	  0.131473190911	0.00535429662045	  0.921555432113
+trj_levels_tp.tsv	1|A-dev|C|default|M-G patchy|lit1|tp5|all|NA|cosine_pred	A-dev	C	default	M-G patchy	lit1	tp5	cosine_pred	              89	              35	  0.516153378706	  0.463180595243	  0.604516816566
+trj_levels_tp.tsv	1|A-dev|C|default|M-G patchy|lit1|tp6|all|NA|cosine_pred	A-dev	C	default	M-G patchy	lit1	tp6	cosine_pred	              89	              35	  0.163167999537	 0.0655834045307	  0.455760701967
+trj_levels_tp.tsv	1|A-dev|C|default|M-G patchy|lit1|tp7|all|NA|cosine_pred	A-dev	C	default	M-G patchy	lit1	tp7	cosine_pred	              89	              35	 0.0296634385502	0.00230496146947	  0.266885074568
+trj_levels_tp.tsv	1|A-dev|C|default|M-G patchy|lit1|tp8|all|NA|cosine_pred	A-dev	C	default	M-G patchy	lit1	tp8	cosine_pred	              89	              35	0.00158281255376	3.24411997493e-05	 0.0871506070577
+trj_levels_tp.tsv	1|A-dev|C|default|M-G patchy|lit2|tp5|all|NA|cosine_pred	A-dev	C	default	M-G patchy	lit2	tp5	cosine_pred	              85	              33	  0.620828998933	   0.49187797771	  0.743430192305
+trj_levels_tp.tsv	1|A-dev|C|default|M-G patchy|lit2|tp6|all|NA|cosine_pred	A-dev	C	default	M-G patchy	lit2	tp6	cosine_pred	              85	              33	  0.210206575998	 0.0655204682958	  0.337869003312
+trj_levels_tp.tsv	1|A-dev|C|default|M-G patchy|lit2|tp7|all|NA|cosine_pred	A-dev	C	default	M-G patchy	lit2	tp7	cosine_pred	              85	              33	 0.0217232212086	 0.0021261263343	  0.140053816007
+trj_levels_tp.tsv	1|A-dev|C|default|M-G patchy|lit2|tp8|all|NA|cosine_pred	A-dev	C	default	M-G patchy	lit2	tp8	cosine_pred	              85	              33	0.00347880227935	0.000110662748505	 0.0396035683636
+trj_levels_tp.tsv	1|A-dev|C|default|M-G patchy|lit3|tp5|all|NA|cosine_pred	A-dev	C	default	M-G patchy	lit3	tp5	cosine_pred	              46	              19	  0.615560544364	   0.43758964241	   0.72217096121
+trj_levels_tp.tsv	1|A-dev|C|default|M-G patchy|lit3|tp6|all|NA|cosine_pred	A-dev	C	default	M-G patchy	lit3	tp6	cosine_pred	              46	              19	  0.352634743769	  0.181650085432	  0.430421486404
+trj_levels_tp.tsv	1|A-dev|C|default|M-G patchy|lit3|tp7|all|NA|cosine_pred	A-dev	C	default	M-G patchy	lit3	tp7	cosine_pred	              46	              19	  0.123214785566	 0.0133132675974	  0.337363340507
+trj_levels_tp.tsv	1|A-dev|C|default|M-G patchy|lit3|tp8|all|NA|cosine_pred	A-dev	C	default	M-G patchy	lit3	tp8	cosine_pred	              46	              19	 0.0456517302704	0.000317034696163	  0.132536263717
+trj_levels_tp.tsv	1|A-dev|C|default|M-G patchy|r1|tp5|all|NA|cosine_pred	A-dev	C	default	M-G patchy	r1	tp5	cosine_pred	             111	              44	  0.647413868234	  0.530477525404	  0.783408353446
+trj_levels_tp.tsv	1|A-dev|C|default|M-G patchy|r1|tp6|all|NA|cosine_pred	A-dev	C	default	M-G patchy	r1	tp6	cosine_pred	             111	              44	  0.347052582535	  0.266611542848	  0.575446757636
+trj_levels_tp.tsv	1|A-dev|C|default|M-G patchy|r1|tp7|all|NA|cosine_pred	A-dev	C	default	M-G patchy	r1	tp7	cosine_pred	             111	              44	  0.218543141185	   0.11634512616	  0.332614731022
+trj_levels_tp.tsv	1|A-dev|C|default|M-G patchy|r1|tp8|all|NA|cosine_pred	A-dev	C	default	M-G patchy	r1	tp8	cosine_pred	             111	              44	   0.11261982693	 0.0186191596428	  0.176371516027
+trj_levels_tp.tsv	1|A-dev|C|default|M-G variants|lit1|tp5|all|NA|cosine_pred	A-dev	C	default	M-G variants	lit1	tp5	cosine_pred	              17	               8	  0.588293996657	0.00429293754511	   0.84939033647
+trj_levels_tp.tsv	1|A-dev|C|default|M-G variants|lit1|tp6|all|NA|cosine_pred	A-dev	C	default	M-G variants	lit1	tp6	cosine_pred	              17	               8	  0.138710182715	8.07420790316e-05	  0.738122353063
+trj_levels_tp.tsv	1|A-dev|C|default|M-G variants|lit1|tp7|all|NA|cosine_pred	A-dev	C	default	M-G variants	lit1	tp7	cosine_pred	              17	               8	 0.0253874318211	               0	  0.555870089756
+trj_levels_tp.tsv	1|A-dev|C|default|M-G variants|lit1|tp8|all|NA|cosine_pred	A-dev	C	default	M-G variants	lit1	tp8	cosine_pred	              17	               8	0.00485205428388	               0	  0.428137386844
+trj_levels_tp.tsv	1|A-dev|C|default|M-G variants|lit2|tp5|all|NA|cosine_pred	A-dev	C	default	M-G variants	lit2	tp5	cosine_pred	              16	               8	  0.540357505024	  0.391127225746	  0.843499190294
+trj_levels_tp.tsv	1|A-dev|C|default|M-G variants|lit2|tp6|all|NA|cosine_pred	A-dev	C	default	M-G variants	lit2	tp6	cosine_pred	              16	               8	  0.258544140294	  0.173590742705	  0.475579951371
+trj_levels_tp.tsv	1|A-dev|C|default|M-G variants|lit2|tp7|all|NA|cosine_pred	A-dev	C	default	M-G variants	lit2	tp7	cosine_pred	              16	               8	  0.091449330267	 0.0269201839016	  0.278491396301
+trj_levels_tp.tsv	1|A-dev|C|default|M-G variants|lit2|tp8|all|NA|cosine_pred	A-dev	C	default	M-G variants	lit2	tp8	cosine_pred	              16	               8	0.00435908724808	0.000475925398789	 0.0833133240638
+trj_levels_tp.tsv	1|A-dev|C|default|M-G variants|lit3|tp5|all|NA|cosine_pred	A-dev	C	default	M-G variants	lit3	tp5	cosine_pred	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|M-G variants|lit3|tp6|all|NA|cosine_pred	A-dev	C	default	M-G variants	lit3	tp6	cosine_pred	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|M-G variants|lit3|tp7|all|NA|cosine_pred	A-dev	C	default	M-G variants	lit3	tp7	cosine_pred	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|M-G variants|lit3|tp8|all|NA|cosine_pred	A-dev	C	default	M-G variants	lit3	tp8	cosine_pred	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|M-G variants|r1|tp5|all|NA|cosine_pred	A-dev	C	default	M-G variants	r1	tp5	cosine_pred	              18	              14	  0.849640434614	  0.654671869338	  0.968410805178
+trj_levels_tp.tsv	1|A-dev|C|default|M-G variants|r1|tp6|all|NA|cosine_pred	A-dev	C	default	M-G variants	r1	tp6	cosine_pred	              18	              14	  0.718072795535	  0.157386708548	  0.950749979594
+trj_levels_tp.tsv	1|A-dev|C|default|M-G variants|r1|tp7|all|NA|cosine_pred	A-dev	C	default	M-G variants	r1	tp7	cosine_pred	              18	              14	  0.412648236214	0.00708930659517	  0.690908535742
+trj_levels_tp.tsv	1|A-dev|C|default|M-G variants|r1|tp8|all|NA|cosine_pred	A-dev	C	default	M-G variants	r1	tp8	cosine_pred	              18	              14	 0.0445244471901	8.64992324141e-05	  0.417773005156
+trj_levels_tp.tsv	1|A-dev|C|default|N-flat|lit1|tp5|all|NA|cosine_pred	A-dev	C	default	N-flat	lit1	tp5	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|N-flat|lit1|tp6|all|NA|cosine_pred	A-dev	C	default	N-flat	lit1	tp6	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|N-flat|lit1|tp7|all|NA|cosine_pred	A-dev	C	default	N-flat	lit1	tp7	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|N-flat|lit1|tp8|all|NA|cosine_pred	A-dev	C	default	N-flat	lit1	tp8	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|N-flat|lit2|tp5|all|NA|cosine_pred	A-dev	C	default	N-flat	lit2	tp5	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|N-flat|lit2|tp6|all|NA|cosine_pred	A-dev	C	default	N-flat	lit2	tp6	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|N-flat|lit2|tp7|all|NA|cosine_pred	A-dev	C	default	N-flat	lit2	tp7	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|N-flat|lit2|tp8|all|NA|cosine_pred	A-dev	C	default	N-flat	lit2	tp8	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|C|default|N-flat|r1|tp5|all|NA|cosine_pred	A-dev	C	default	N-flat	r1	tp5	cosine_pred	              20	              15	  0.923254534816	  0.820180880857	   0.95221559304
+trj_levels_tp.tsv	1|A-dev|C|default|N-flat|r1|tp6|all|NA|cosine_pred	A-dev	C	default	N-flat	r1	tp6	cosine_pred	              20	              15	0.00680626956599	0.000357885216877	  0.131192766967
+trj_levels_tp.tsv	1|A-dev|C|default|N-flat|r1|tp7|all|NA|cosine_pred	A-dev	C	default	N-flat	r1	tp7	cosine_pred	              20	              15	1.03817702541e-05	3.39635810493e-06	0.00114802099618
+trj_levels_tp.tsv	1|A-dev|C|default|N-flat|r1|tp8|all|NA|cosine_pred	A-dev	C	default	N-flat	r1	tp8	cosine_pred	              20	              15	5.61666756451e-06	3.9250005225e-06	7.01010890195e-06
+trj_levels_tp.tsv	1|A-main|C|default|M-D|lit1|tp5|all|NA|cosine_pred	A-main	C	default	M-D	lit1	tp5	cosine_pred	              62	               8	  0.488006581885	  0.403980826478	  0.648157068914
+trj_levels_tp.tsv	1|A-main|C|default|M-D|lit1|tp6|all|NA|cosine_pred	A-main	C	default	M-D	lit1	tp6	cosine_pred	              62	               8	  0.310230756441	  0.152567987754	  0.656059936342
+trj_levels_tp.tsv	1|A-main|C|default|M-D|lit1|tp7|all|NA|cosine_pred	A-main	C	default	M-D	lit1	tp7	cosine_pred	              62	               8	   0.18463697639	 0.0901487185762	  0.456511245108
+trj_levels_tp.tsv	1|A-main|C|default|M-D|lit1|tp8|all|NA|cosine_pred	A-main	C	default	M-D	lit1	tp8	cosine_pred	              62	               8	  0.133735976814	  0.031550208816	  0.315314150135
+trj_levels_tp.tsv	1|A-main|C|default|M-D|lit2|tp5|all|NA|cosine_pred	A-main	C	default	M-D	lit2	tp5	cosine_pred	              47	               7	  0.447435499178	  0.267020218001	  0.501305145779
+trj_levels_tp.tsv	1|A-main|C|default|M-D|lit2|tp6|all|NA|cosine_pred	A-main	C	default	M-D	lit2	tp6	cosine_pred	              47	               7	    0.2892996059	  0.224624402619	  0.437527402522
+trj_levels_tp.tsv	1|A-main|C|default|M-D|lit2|tp7|all|NA|cosine_pred	A-main	C	default	M-D	lit2	tp7	cosine_pred	              47	               7	  0.193960988243	 0.0707966464762	  0.281682964575
+trj_levels_tp.tsv	1|A-main|C|default|M-D|lit2|tp8|all|NA|cosine_pred	A-main	C	default	M-D	lit2	tp8	cosine_pred	              47	               7	   0.16583589576	 0.0076217647959	  0.189923483856
+trj_levels_tp.tsv	1|A-main|C|default|M-D|lit3|tp5|all|NA|cosine_pred	A-main	C	default	M-D	lit3	tp5	cosine_pred	              19	               7	  0.493648245273	  0.176247399508	  0.832482855684
+trj_levels_tp.tsv	1|A-main|C|default|M-D|lit3|tp6|all|NA|cosine_pred	A-main	C	default	M-D	lit3	tp6	cosine_pred	              19	               7	  0.424399682649	  0.045059141038	  0.550767884107
+trj_levels_tp.tsv	1|A-main|C|default|M-D|lit3|tp7|all|NA|cosine_pred	A-main	C	default	M-D	lit3	tp7	cosine_pred	              19	               7	  0.252092408017	0.00154754324456	   0.41364542402
+trj_levels_tp.tsv	1|A-main|C|default|M-D|lit3|tp8|all|NA|cosine_pred	A-main	C	default	M-D	lit3	tp8	cosine_pred	              19	               7	1.42194316053e-05	               0	  0.395297896739
+trj_levels_tp.tsv	1|A-main|C|default|M-D|r1|tp5|all|NA|cosine_pred	A-main	C	default	M-D	r1	tp5	cosine_pred	              71	              30	  0.579168914706	  0.382171260642	  0.747729024479
+trj_levels_tp.tsv	1|A-main|C|default|M-D|r1|tp6|all|NA|cosine_pred	A-main	C	default	M-D	r1	tp6	cosine_pred	              71	              30	   0.40973894661	  0.114989273406	  0.499992598586
+trj_levels_tp.tsv	1|A-main|C|default|M-D|r1|tp7|all|NA|cosine_pred	A-main	C	default	M-D	r1	tp7	cosine_pred	              71	              30	  0.169155993406	 0.0469894904584	  0.284711055773
+trj_levels_tp.tsv	1|A-main|C|default|M-D|r1|tp8|all|NA|cosine_pred	A-main	C	default	M-D	r1	tp8	cosine_pred	              71	              30	 0.0485999229734	0.00575368515676	  0.252428088702
+trj_levels_tp.tsv	1|A-main|C|default|M-F|lit1|tp5|all|NA|cosine_pred	A-main	C	default	M-F	lit1	tp5	cosine_pred	              92	              19	  0.683185645084	  0.585573295165	  0.801177926491
+trj_levels_tp.tsv	1|A-main|C|default|M-F|lit1|tp6|all|NA|cosine_pred	A-main	C	default	M-F	lit1	tp6	cosine_pred	              92	              19	  0.402110574597	  0.308872506106	  0.558966466362
+trj_levels_tp.tsv	1|A-main|C|default|M-F|lit1|tp7|all|NA|cosine_pred	A-main	C	default	M-F	lit1	tp7	cosine_pred	              92	              19	  0.308634766626	   0.22991661915	  0.406936127121
+trj_levels_tp.tsv	1|A-main|C|default|M-F|lit1|tp8|all|NA|cosine_pred	A-main	C	default	M-F	lit1	tp8	cosine_pred	              92	              19	  0.182567578918	  0.155621933008	  0.294864644178
+trj_levels_tp.tsv	1|A-main|C|default|M-F|lit2|tp5|all|NA|cosine_pred	A-main	C	default	M-F	lit2	tp5	cosine_pred	              87	              20	  0.648537988144	  0.470291068355	   0.78284029839
+trj_levels_tp.tsv	1|A-main|C|default|M-F|lit2|tp6|all|NA|cosine_pred	A-main	C	default	M-F	lit2	tp6	cosine_pred	              85	              20	  0.529109969293	  0.303628789981	  0.626073398443
+trj_levels_tp.tsv	1|A-main|C|default|M-F|lit2|tp7|all|NA|cosine_pred	A-main	C	default	M-F	lit2	tp7	cosine_pred	              82	              20	  0.383366561969	  0.260345596275	   0.53983279455
+trj_levels_tp.tsv	1|A-main|C|default|M-F|lit2|tp8|all|NA|cosine_pred	A-main	C	default	M-F	lit2	tp8	cosine_pred	              82	              20	  0.304795446511	  0.236375133941	  0.429302952265
+trj_levels_tp.tsv	1|A-main|C|default|M-F|lit3|tp5|all|NA|cosine_pred	A-main	C	default	M-F	lit3	tp5	cosine_pred	              34	              10	  0.632637298943	  0.426768809132	  0.895606063709
+trj_levels_tp.tsv	1|A-main|C|default|M-F|lit3|tp6|all|NA|cosine_pred	A-main	C	default	M-F	lit3	tp6	cosine_pred	              34	              10	  0.402413993918	  0.233901394475	  0.729167760505
+trj_levels_tp.tsv	1|A-main|C|default|M-F|lit3|tp7|all|NA|cosine_pred	A-main	C	default	M-F	lit3	tp7	cosine_pred	              34	              10	  0.354461893786	  0.173743643752	  0.664740910881
+trj_levels_tp.tsv	1|A-main|C|default|M-F|lit3|tp8|all|NA|cosine_pred	A-main	C	default	M-F	lit3	tp8	cosine_pred	              34	              10	  0.340377731819	  0.143691102758	  0.578784082438
+trj_levels_tp.tsv	1|A-main|C|default|M-F|r1|tp5|all|NA|cosine_pred	A-main	C	default	M-F	r1	tp5	cosine_pred	              67	              52	  0.780445828439	  0.645912822865	  0.902575037909
+trj_levels_tp.tsv	1|A-main|C|default|M-F|r1|tp6|all|NA|cosine_pred	A-main	C	default	M-F	r1	tp6	cosine_pred	              67	              52	  0.436220898339	  0.238684868722	  0.590684984761
+trj_levels_tp.tsv	1|A-main|C|default|M-F|r1|tp7|all|NA|cosine_pred	A-main	C	default	M-F	r1	tp7	cosine_pred	              67	              52	  0.241993184563	 0.0818972172784	  0.507271163323
+trj_levels_tp.tsv	1|A-main|C|default|M-F|r1|tp8|all|NA|cosine_pred	A-main	C	default	M-F	r1	tp8	cosine_pred	              67	              52	  0.118696231725	 0.0114480391465	  0.316314317726
+trj_levels_tp.tsv	1|A-main|C|default|M-G controls|lit1|tp5|all|NA|cosine_pred	A-main	C	default	M-G controls	lit1	tp5	cosine_pred	              19	              15	  0.673476976369	  0.324834284804	  0.861258920151
+trj_levels_tp.tsv	1|A-main|C|default|M-G controls|lit1|tp6|all|NA|cosine_pred	A-main	C	default	M-G controls	lit1	tp6	cosine_pred	              19	              15	  0.106068910583	 0.0406702154811	  0.471135370562
+trj_levels_tp.tsv	1|A-main|C|default|M-G controls|lit1|tp7|all|NA|cosine_pred	A-main	C	default	M-G controls	lit1	tp7	cosine_pred	              19	              15	 0.0119438274649	   0.00130312638	  0.206178601439
+trj_levels_tp.tsv	1|A-main|C|default|M-G controls|lit1|tp8|all|NA|cosine_pred	A-main	C	default	M-G controls	lit1	tp8	cosine_pred	              19	              15	0.00845159387028	6.23213327459e-05	  0.216504846753
+trj_levels_tp.tsv	1|A-main|C|default|M-G controls|lit2|tp5|all|NA|cosine_pred	A-main	C	default	M-G controls	lit2	tp5	cosine_pred	              15	              12	  0.616124649973	  0.409116934238	  0.896209369201
+trj_levels_tp.tsv	1|A-main|C|default|M-G controls|lit2|tp6|all|NA|cosine_pred	A-main	C	default	M-G controls	lit2	tp6	cosine_pred	              15	              12	  0.347888070855	 0.0949832782693	   0.60195847191
+trj_levels_tp.tsv	1|A-main|C|default|M-G controls|lit2|tp7|all|NA|cosine_pred	A-main	C	default	M-G controls	lit2	tp7	cosine_pred	              15	              12	  0.176360689849	0.00791492822996	  0.437273586824
+trj_levels_tp.tsv	1|A-main|C|default|M-G controls|lit2|tp8|all|NA|cosine_pred	A-main	C	default	M-G controls	lit2	tp8	cosine_pred	              15	              12	 0.0653489948063	6.75423682155e-06	  0.252163809078
+trj_levels_tp.tsv	1|A-main|C|default|M-G controls|lit3|tp5|all|NA|cosine_pred	A-main	C	default	M-G controls	lit3	tp5	cosine_pred	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|C|default|M-G controls|lit3|tp6|all|NA|cosine_pred	A-main	C	default	M-G controls	lit3	tp6	cosine_pred	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|C|default|M-G controls|lit3|tp7|all|NA|cosine_pred	A-main	C	default	M-G controls	lit3	tp7	cosine_pred	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|C|default|M-G controls|lit3|tp8|all|NA|cosine_pred	A-main	C	default	M-G controls	lit3	tp8	cosine_pred	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|C|default|M-G controls|r1|tp5|all|NA|cosine_pred	A-main	C	default	M-G controls	r1	tp5	cosine_pred	              16	              12	  0.724979807101	  0.363023491648	  0.818520221793
+trj_levels_tp.tsv	1|A-main|C|default|M-G controls|r1|tp6|all|NA|cosine_pred	A-main	C	default	M-G controls	r1	tp6	cosine_pred	              16	              12	    0.2314411292	 0.0867236804318	  0.397127580319
+trj_levels_tp.tsv	1|A-main|C|default|M-G controls|r1|tp7|all|NA|cosine_pred	A-main	C	default	M-G controls	r1	tp7	cosine_pred	              16	              12	   0.16263921085	0.00318802246048	  0.304710137196
+trj_levels_tp.tsv	1|A-main|C|default|M-G controls|r1|tp8|all|NA|cosine_pred	A-main	C	default	M-G controls	r1	tp8	cosine_pred	              16	              12	 0.0238774811081	0.000145105215588	   0.16981549233
+trj_levels_tp.tsv	1|A-main|C|default|M-G global|lit1|tp5|all|NA|cosine_pred	A-main	C	default	M-G global	lit1	tp5	cosine_pred	               8	               7	  0.973350946813	  0.934591282469	  0.999474359118
+trj_levels_tp.tsv	1|A-main|C|default|M-G global|lit1|tp6|all|NA|cosine_pred	A-main	C	default	M-G global	lit1	tp6	cosine_pred	               8	               7	  0.980288297532	  0.455257831149	  0.998732663933
+trj_levels_tp.tsv	1|A-main|C|default|M-G global|lit1|tp7|all|NA|cosine_pred	A-main	C	default	M-G global	lit1	tp7	cosine_pred	               8	               7	  0.941845228124	  0.479309034108	  0.998361069112
+trj_levels_tp.tsv	1|A-main|C|default|M-G global|lit1|tp8|all|NA|cosine_pred	A-main	C	default	M-G global	lit1	tp8	cosine_pred	               8	               7	  0.792022017759	  0.495808945392	  0.994096178136
+trj_levels_tp.tsv	1|A-main|C|default|M-G global|lit2|tp5|all|NA|cosine_pred	A-main	C	default	M-G global	lit2	tp5	cosine_pred	              14	              11	   0.53936013797	  0.109491046705	  0.840621877995
+trj_levels_tp.tsv	1|A-main|C|default|M-G global|lit2|tp6|all|NA|cosine_pred	A-main	C	default	M-G global	lit2	tp6	cosine_pred	              14	              11	  0.233932284325	 0.0343587243102	  0.448271853505
+trj_levels_tp.tsv	1|A-main|C|default|M-G global|lit2|tp7|all|NA|cosine_pred	A-main	C	default	M-G global	lit2	tp7	cosine_pred	              14	              11	 0.0317942904878	 0.0173544468445	  0.203158279968
+trj_levels_tp.tsv	1|A-main|C|default|M-G global|lit2|tp8|all|NA|cosine_pred	A-main	C	default	M-G global	lit2	tp8	cosine_pred	              14	              11	 0.0130939792774	0.00200958073903	  0.032476711085
+trj_levels_tp.tsv	1|A-main|C|default|M-G global|lit3|tp5|all|NA|cosine_pred	A-main	C	default	M-G global	lit3	tp5	cosine_pred	               8	               6	  0.363883885057	 0.0433087768386	  0.932854008768
+trj_levels_tp.tsv	1|A-main|C|default|M-G global|lit3|tp6|all|NA|cosine_pred	A-main	C	default	M-G global	lit3	tp6	cosine_pred	               8	               6	  0.234511015871	0.00168070340273	  0.738282947826
+trj_levels_tp.tsv	1|A-main|C|default|M-G global|lit3|tp7|all|NA|cosine_pred	A-main	C	default	M-G global	lit3	tp7	cosine_pred	               8	               6	 0.0365713615178	6.1214859304e-07	  0.650946906803
+trj_levels_tp.tsv	1|A-main|C|default|M-G global|lit3|tp8|all|NA|cosine_pred	A-main	C	default	M-G global	lit3	tp8	cosine_pred	               8	               6	0.00244837589775	               0	  0.601704789466
+trj_levels_tp.tsv	1|A-main|C|default|M-G global|r1|tp5|all|NA|cosine_pred	A-main	C	default	M-G global	r1	tp5	cosine_pred	              10	               8	  0.726851341392	  0.303744388695	  0.937997526907
+trj_levels_tp.tsv	1|A-main|C|default|M-G global|r1|tp6|all|NA|cosine_pred	A-main	C	default	M-G global	r1	tp6	cosine_pred	              10	               8	  0.442276197718	 0.0798900780953	  0.793367611825
+trj_levels_tp.tsv	1|A-main|C|default|M-G global|r1|tp7|all|NA|cosine_pred	A-main	C	default	M-G global	r1	tp7	cosine_pred	              10	               8	  0.452658853699	 0.0514151158282	  0.805761944838
+trj_levels_tp.tsv	1|A-main|C|default|M-G global|r1|tp8|all|NA|cosine_pred	A-main	C	default	M-G global	r1	tp8	cosine_pred	              10	               8	  0.227418869423	 0.0294430337439	  0.611422582036
+trj_levels_tp.tsv	1|A-main|C|default|M-G patchy|lit1|tp5|all|NA|cosine_pred	A-main	C	default	M-G patchy	lit1	tp5	cosine_pred	              85	              34	  0.498195552425	  0.447159702206	  0.581204487252
+trj_levels_tp.tsv	1|A-main|C|default|M-G patchy|lit1|tp6|all|NA|cosine_pred	A-main	C	default	M-G patchy	lit1	tp6	cosine_pred	              85	              34	  0.234659008996	  0.125182153514	  0.417823346901
+trj_levels_tp.tsv	1|A-main|C|default|M-G patchy|lit1|tp7|all|NA|cosine_pred	A-main	C	default	M-G patchy	lit1	tp7	cosine_pred	              85	              34	  0.117847081666	 0.0368004346709	  0.248054704357
+trj_levels_tp.tsv	1|A-main|C|default|M-G patchy|lit1|tp8|all|NA|cosine_pred	A-main	C	default	M-G patchy	lit1	tp8	cosine_pred	              85	              34	 0.0338500376045	0.00601835769355	  0.149751735431
+trj_levels_tp.tsv	1|A-main|C|default|M-G patchy|lit2|tp5|all|NA|cosine_pred	A-main	C	default	M-G patchy	lit2	tp5	cosine_pred	              83	              33	  0.459539248208	  0.269089122944	  0.582400614014
+trj_levels_tp.tsv	1|A-main|C|default|M-G patchy|lit2|tp6|all|NA|cosine_pred	A-main	C	default	M-G patchy	lit2	tp6	cosine_pred	              83	              33	  0.159257369273	 0.0278422110815	   0.24718423859
+trj_levels_tp.tsv	1|A-main|C|default|M-G patchy|lit2|tp7|all|NA|cosine_pred	A-main	C	default	M-G patchy	lit2	tp7	cosine_pred	              83	              33	 0.0120028021969	0.00162126241147	  0.175636795868
+trj_levels_tp.tsv	1|A-main|C|default|M-G patchy|lit2|tp8|all|NA|cosine_pred	A-main	C	default	M-G patchy	lit2	tp8	cosine_pred	              83	              33	0.00484879448862	0.000133442191014	 0.0630148157752
+trj_levels_tp.tsv	1|A-main|C|default|M-G patchy|lit3|tp5|all|NA|cosine_pred	A-main	C	default	M-G patchy	lit3	tp5	cosine_pred	              37	              18	  0.621487866629	  0.417057573232	   0.83079558261
+trj_levels_tp.tsv	1|A-main|C|default|M-G patchy|lit3|tp6|all|NA|cosine_pred	A-main	C	default	M-G patchy	lit3	tp6	cosine_pred	              37	              18	  0.385778684678	 0.0685242286296	  0.507892829249
+trj_levels_tp.tsv	1|A-main|C|default|M-G patchy|lit3|tp7|all|NA|cosine_pred	A-main	C	default	M-G patchy	lit3	tp7	cosine_pred	              37	              18	  0.195709262953	0.00713906527006	  0.399425123865
+trj_levels_tp.tsv	1|A-main|C|default|M-G patchy|lit3|tp8|all|NA|cosine_pred	A-main	C	default	M-G patchy	lit3	tp8	cosine_pred	              37	              18	 0.0415437811159	3.24150094528e-06	  0.214061598453
+trj_levels_tp.tsv	1|A-main|C|default|M-G patchy|r1|tp5|all|NA|cosine_pred	A-main	C	default	M-G patchy	r1	tp5	cosine_pred	              99	              42	  0.655121037619	  0.493142300377	  0.777949930762
+trj_levels_tp.tsv	1|A-main|C|default|M-G patchy|r1|tp6|all|NA|cosine_pred	A-main	C	default	M-G patchy	r1	tp6	cosine_pred	              99	              42	  0.469026434797	  0.229212000527	  0.528424055752
+trj_levels_tp.tsv	1|A-main|C|default|M-G patchy|r1|tp7|all|NA|cosine_pred	A-main	C	default	M-G patchy	r1	tp7	cosine_pred	              99	              42	  0.259204332257	 0.0986148411391	  0.412662688172
+trj_levels_tp.tsv	1|A-main|C|default|M-G patchy|r1|tp8|all|NA|cosine_pred	A-main	C	default	M-G patchy	r1	tp8	cosine_pred	              99	              42	 0.0838828266481	 0.0227496562507	  0.232778958711
+trj_levels_tp.tsv	1|A-main|C|default|M-G variants|lit1|tp5|all|NA|cosine_pred	A-main	C	default	M-G variants	lit1	tp5	cosine_pred	              17	               8	  0.749727924502	0.00163844178903	  0.909714549909
+trj_levels_tp.tsv	1|A-main|C|default|M-G variants|lit1|tp6|all|NA|cosine_pred	A-main	C	default	M-G variants	lit1	tp6	cosine_pred	              17	               8	  0.206287183393	5.47058776142e-05	  0.756514859768
+trj_levels_tp.tsv	1|A-main|C|default|M-G variants|lit1|tp7|all|NA|cosine_pred	A-main	C	default	M-G variants	lit1	tp7	cosine_pred	              17	               8	 0.0599426514028	               0	  0.518139929325
+trj_levels_tp.tsv	1|A-main|C|default|M-G variants|lit1|tp8|all|NA|cosine_pred	A-main	C	default	M-G variants	lit1	tp8	cosine_pred	              17	               8	0.00563187903944	               0	  0.471003179001
+trj_levels_tp.tsv	1|A-main|C|default|M-G variants|lit2|tp5|all|NA|cosine_pred	A-main	C	default	M-G variants	lit2	tp5	cosine_pred	              14	               7	  0.442560670035	  0.321161631747	  0.854854929139
+trj_levels_tp.tsv	1|A-main|C|default|M-G variants|lit2|tp6|all|NA|cosine_pred	A-main	C	default	M-G variants	lit2	tp6	cosine_pred	              14	               7	  0.257728898898	  0.133093595025	  0.688020596793
+trj_levels_tp.tsv	1|A-main|C|default|M-G variants|lit2|tp7|all|NA|cosine_pred	A-main	C	default	M-G variants	lit2	tp7	cosine_pred	              14	               7	 0.0972397983464	 0.0141491467072	  0.447786157464
+trj_levels_tp.tsv	1|A-main|C|default|M-G variants|lit2|tp8|all|NA|cosine_pred	A-main	C	default	M-G variants	lit2	tp8	cosine_pred	              14	               7	 0.0328189600437	0.00288065588068	  0.190726856675
+trj_levels_tp.tsv	1|A-main|C|default|M-G variants|lit3|tp5|all|NA|cosine_pred	A-main	C	default	M-G variants	lit3	tp5	cosine_pred	               2	               2	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|C|default|M-G variants|lit3|tp6|all|NA|cosine_pred	A-main	C	default	M-G variants	lit3	tp6	cosine_pred	               2	               2	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|C|default|M-G variants|lit3|tp7|all|NA|cosine_pred	A-main	C	default	M-G variants	lit3	tp7	cosine_pred	               2	               2	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|C|default|M-G variants|lit3|tp8|all|NA|cosine_pred	A-main	C	default	M-G variants	lit3	tp8	cosine_pred	               2	               2	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|C|default|M-G variants|r1|tp5|all|NA|cosine_pred	A-main	C	default	M-G variants	r1	tp5	cosine_pred	              17	              14	   0.87594710305	  0.756005312099	  0.954839849301
+trj_levels_tp.tsv	1|A-main|C|default|M-G variants|r1|tp6|all|NA|cosine_pred	A-main	C	default	M-G variants	r1	tp6	cosine_pred	              17	              14	  0.661023096678	  0.189319491886	  0.944462100866
+trj_levels_tp.tsv	1|A-main|C|default|M-G variants|r1|tp7|all|NA|cosine_pred	A-main	C	default	M-G variants	r1	tp7	cosine_pred	              17	              14	  0.403402290925	 0.0250797698603	  0.638956575589
+trj_levels_tp.tsv	1|A-main|C|default|M-G variants|r1|tp8|all|NA|cosine_pred	A-main	C	default	M-G variants	r1	tp8	cosine_pred	              17	              14	 0.0529559162349	0.000491484123256	  0.268144471257
+trj_levels_tp.tsv	1|K|C|default|M-D|lit1|tp5|all|NA|cosine_pred	K	C	default	M-D	lit1	tp5	cosine_pred	              66	               8	  0.857091375391	  0.728721559186	  0.919614296335
+trj_levels_tp.tsv	1|K|C|default|M-D|lit1|tp6|all|NA|cosine_pred	K	C	default	M-D	lit1	tp6	cosine_pred	              66	               8	  0.710666815736	  0.470978495776	   0.86723915018
+trj_levels_tp.tsv	1|K|C|default|M-D|lit1|tp7|all|NA|cosine_pred	K	C	default	M-D	lit1	tp7	cosine_pred	              66	               8	  0.517214688306	  0.353926926476	   0.77912210692
+trj_levels_tp.tsv	1|K|C|default|M-D|lit1|tp8|all|NA|cosine_pred	K	C	default	M-D	lit1	tp8	cosine_pred	              66	               8	  0.398967017857	  0.294295850565	  0.590521641436
+trj_levels_tp.tsv	1|K|C|default|M-D|lit2|tp5|all|NA|cosine_pred	K	C	default	M-D	lit2	tp5	cosine_pred	              54	               7	  0.558645499083	  0.352041003189	  0.770683467684
+trj_levels_tp.tsv	1|K|C|default|M-D|lit2|tp6|all|NA|cosine_pred	K	C	default	M-D	lit2	tp6	cosine_pred	              54	               7	  0.474181610406	  0.262819529613	    0.6560648473
+trj_levels_tp.tsv	1|K|C|default|M-D|lit2|tp7|all|NA|cosine_pred	K	C	default	M-D	lit2	tp7	cosine_pred	              54	               7	  0.320313524516	   0.17315521449	  0.619917430667
+trj_levels_tp.tsv	1|K|C|default|M-D|lit2|tp8|all|NA|cosine_pred	K	C	default	M-D	lit2	tp8	cosine_pred	              54	               7	  0.200959445642	  0.167908066076	  0.398949830631
+trj_levels_tp.tsv	1|K|C|default|M-D|lit3|tp5|all|NA|cosine_pred	K	C	default	M-D	lit3	tp5	cosine_pred	              22	               8	   0.75221996573	  0.554312656412	  0.953804573199
+trj_levels_tp.tsv	1|K|C|default|M-D|lit3|tp6|all|NA|cosine_pred	K	C	default	M-D	lit3	tp6	cosine_pred	              22	               8	  0.534243590203	   0.47490649511	  0.755385748203
+trj_levels_tp.tsv	1|K|C|default|M-D|lit3|tp7|all|NA|cosine_pred	K	C	default	M-D	lit3	tp7	cosine_pred	              22	               8	  0.488697848038	  0.289316698806	  0.596044635578
+trj_levels_tp.tsv	1|K|C|default|M-D|lit3|tp8|all|NA|cosine_pred	K	C	default	M-D	lit3	tp8	cosine_pred	              22	               8	  0.431717570576	  0.233251855067	  0.547821663445
+trj_levels_tp.tsv	1|K|C|default|M-D|r1|tp5|all|NA|cosine_pred	K	C	default	M-D	r1	tp5	cosine_pred	              80	              30	  0.881672453656	  0.820502265478	  0.907415059041
+trj_levels_tp.tsv	1|K|C|default|M-D|r1|tp6|all|NA|cosine_pred	K	C	default	M-D	r1	tp6	cosine_pred	              80	              30	  0.635294344284	  0.547531633649	  0.683472026861
+trj_levels_tp.tsv	1|K|C|default|M-D|r1|tp7|all|NA|cosine_pred	K	C	default	M-D	r1	tp7	cosine_pred	              80	              30	  0.502813117899	  0.349363847812	  0.535877790461
+trj_levels_tp.tsv	1|K|C|default|M-D|r1|tp8|all|NA|cosine_pred	K	C	default	M-D	r1	tp8	cosine_pred	              80	              30	  0.473803824528	  0.245904169144	  0.500559975851
+trj_levels_tp.tsv	1|K|C|default|M-F|lit1|tp5|all|NA|cosine_pred	K	C	default	M-F	lit1	tp5	cosine_pred	             108	              19	  0.948462654828	  0.887623805947	  0.978313263701
+trj_levels_tp.tsv	1|K|C|default|M-F|lit1|tp6|all|NA|cosine_pred	K	C	default	M-F	lit1	tp6	cosine_pred	             108	              19	  0.754869660574	  0.693976458422	  0.904565320646
+trj_levels_tp.tsv	1|K|C|default|M-F|lit1|tp7|all|NA|cosine_pred	K	C	default	M-F	lit1	tp7	cosine_pred	             108	              19	  0.614205176041	  0.490891910067	  0.798059178752
+trj_levels_tp.tsv	1|K|C|default|M-F|lit1|tp8|all|NA|cosine_pred	K	C	default	M-F	lit1	tp8	cosine_pred	             108	              19	  0.446303424899	  0.296484788058	  0.748596775598
+trj_levels_tp.tsv	1|K|C|default|M-F|lit2|tp5|all|NA|cosine_pred	K	C	default	M-F	lit2	tp5	cosine_pred	              99	              20	  0.887996451736	  0.728145294296	  0.965675133688
+trj_levels_tp.tsv	1|K|C|default|M-F|lit2|tp6|all|NA|cosine_pred	K	C	default	M-F	lit2	tp6	cosine_pred	              97	              20	  0.771251948832	  0.541625246626	  0.933263984256
+trj_levels_tp.tsv	1|K|C|default|M-F|lit2|tp7|all|NA|cosine_pred	K	C	default	M-F	lit2	tp7	cosine_pred	              94	              20	  0.657875738387	  0.499336786338	  0.854324247462
+trj_levels_tp.tsv	1|K|C|default|M-F|lit2|tp8|all|NA|cosine_pred	K	C	default	M-F	lit2	tp8	cosine_pred	              94	              20	  0.538964970653	  0.426567712095	  0.794320816205
+trj_levels_tp.tsv	1|K|C|default|M-F|lit3|tp5|all|NA|cosine_pred	K	C	default	M-F	lit3	tp5	cosine_pred	              56	              15	  0.617547623093	  0.205189407079	  0.887599023702
+trj_levels_tp.tsv	1|K|C|default|M-F|lit3|tp6|all|NA|cosine_pred	K	C	default	M-F	lit3	tp6	cosine_pred	              56	              15	  0.503668561074	  0.146413300077	  0.751822697551
+trj_levels_tp.tsv	1|K|C|default|M-F|lit3|tp7|all|NA|cosine_pred	K	C	default	M-F	lit3	tp7	cosine_pred	              56	              15	  0.466057979832	 0.0987981925036	  0.827364311241
+trj_levels_tp.tsv	1|K|C|default|M-F|lit3|tp8|all|NA|cosine_pred	K	C	default	M-F	lit3	tp8	cosine_pred	              56	              15	  0.400597043605	  0.111407545413	  0.589685829592
+trj_levels_tp.tsv	1|K|C|default|M-F|lit4|tp5|all|NA|cosine_pred	K	C	default	M-F	lit4	tp5	cosine_pred	               2	               2	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|M-F|lit4|tp6|all|NA|cosine_pred	K	C	default	M-F	lit4	tp6	cosine_pred	               2	               2	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|M-F|lit4|tp7|all|NA|cosine_pred	K	C	default	M-F	lit4	tp7	cosine_pred	               2	               2	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|M-F|lit4|tp8|all|NA|cosine_pred	K	C	default	M-F	lit4	tp8	cosine_pred	               2	               2	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|M-F|r1|tp5|all|NA|cosine_pred	K	C	default	M-F	r1	tp5	cosine_pred	             100	              75	  0.991980673296	  0.964002322626	  0.995872521299
+trj_levels_tp.tsv	1|K|C|default|M-F|r1|tp6|all|NA|cosine_pred	K	C	default	M-F	r1	tp6	cosine_pred	             100	              75	  0.935285949094	   0.82451274001	  0.971284764626
+trj_levels_tp.tsv	1|K|C|default|M-F|r1|tp7|all|NA|cosine_pred	K	C	default	M-F	r1	tp7	cosine_pred	             100	              75	  0.812522395537	  0.531431215874	  0.920325492686
+trj_levels_tp.tsv	1|K|C|default|M-F|r1|tp8|all|NA|cosine_pred	K	C	default	M-F	r1	tp8	cosine_pred	             100	              75	  0.550933869905	  0.350453863434	  0.837196483564
+trj_levels_tp.tsv	1|K|C|default|M-G controls|lit1|tp5|all|NA|cosine_pred	K	C	default	M-G controls	lit1	tp5	cosine_pred	              21	              16	  0.924984191155	  0.896786856702	  0.976989649051
+trj_levels_tp.tsv	1|K|C|default|M-G controls|lit1|tp6|all|NA|cosine_pred	K	C	default	M-G controls	lit1	tp6	cosine_pred	              21	              16	  0.753629699549	  0.571678130209	  0.915831998518
+trj_levels_tp.tsv	1|K|C|default|M-G controls|lit1|tp7|all|NA|cosine_pred	K	C	default	M-G controls	lit1	tp7	cosine_pred	              21	              16	   0.47478580668	  0.271040695834	  0.717106093061
+trj_levels_tp.tsv	1|K|C|default|M-G controls|lit1|tp8|all|NA|cosine_pred	K	C	default	M-G controls	lit1	tp8	cosine_pred	              21	              16	  0.225813798893	  0.082903560657	   0.66658661329
+trj_levels_tp.tsv	1|K|C|default|M-G controls|lit2|tp5|all|NA|cosine_pred	K	C	default	M-G controls	lit2	tp5	cosine_pred	              18	              14	  0.863851170199	  0.462905853281	   0.94209912973
+trj_levels_tp.tsv	1|K|C|default|M-G controls|lit2|tp6|all|NA|cosine_pred	K	C	default	M-G controls	lit2	tp6	cosine_pred	              18	              14	  0.438935123026	  0.196884561023	  0.893736745193
+trj_levels_tp.tsv	1|K|C|default|M-G controls|lit2|tp7|all|NA|cosine_pred	K	C	default	M-G controls	lit2	tp7	cosine_pred	              18	              14	  0.177662913039	  0.041834471366	  0.859858483892
+trj_levels_tp.tsv	1|K|C|default|M-G controls|lit2|tp8|all|NA|cosine_pred	K	C	default	M-G controls	lit2	tp8	cosine_pred	              18	              14	 0.0815917185094	0.00808946905118	  0.672308085177
+trj_levels_tp.tsv	1|K|C|default|M-G controls|lit3|tp5|all|NA|cosine_pred	K	C	default	M-G controls	lit3	tp5	cosine_pred	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|M-G controls|lit3|tp6|all|NA|cosine_pred	K	C	default	M-G controls	lit3	tp6	cosine_pred	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|M-G controls|lit3|tp7|all|NA|cosine_pred	K	C	default	M-G controls	lit3	tp7	cosine_pred	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|M-G controls|lit3|tp8|all|NA|cosine_pred	K	C	default	M-G controls	lit3	tp8	cosine_pred	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|M-G controls|r1|tp5|all|NA|cosine_pred	K	C	default	M-G controls	r1	tp5	cosine_pred	              20	              15	  0.958992020186	  0.923174866503	  0.962356639858
+trj_levels_tp.tsv	1|K|C|default|M-G controls|r1|tp6|all|NA|cosine_pred	K	C	default	M-G controls	r1	tp6	cosine_pred	              20	              15	  0.617714727734	  0.433711662466	  0.812067447971
+trj_levels_tp.tsv	1|K|C|default|M-G controls|r1|tp7|all|NA|cosine_pred	K	C	default	M-G controls	r1	tp7	cosine_pred	              20	              15	   0.26272147326	  0.141783971819	  0.370980986637
+trj_levels_tp.tsv	1|K|C|default|M-G controls|r1|tp8|all|NA|cosine_pred	K	C	default	M-G controls	r1	tp8	cosine_pred	              20	              15	 0.0969427906305	 0.0242157632683	  0.206575209075
+trj_levels_tp.tsv	1|K|C|default|M-G global|lit1|tp5|all|NA|cosine_pred	K	C	default	M-G global	lit1	tp5	cosine_pred	              16	              12	  0.998082976961	  0.981009403996	   0.99954793222
+trj_levels_tp.tsv	1|K|C|default|M-G global|lit1|tp6|all|NA|cosine_pred	K	C	default	M-G global	lit1	tp6	cosine_pred	              16	              12	  0.991543867377	  0.808614118467	  0.999165456882
+trj_levels_tp.tsv	1|K|C|default|M-G global|lit1|tp7|all|NA|cosine_pred	K	C	default	M-G global	lit1	tp7	cosine_pred	              16	              12	  0.972949325098	  0.626180188344	  0.997505122811
+trj_levels_tp.tsv	1|K|C|default|M-G global|lit1|tp8|all|NA|cosine_pred	K	C	default	M-G global	lit1	tp8	cosine_pred	              16	              12	  0.877296282995	  0.626093007043	  0.993289940931
+trj_levels_tp.tsv	1|K|C|default|M-G global|lit2|tp5|all|NA|cosine_pred	K	C	default	M-G global	lit2	tp5	cosine_pred	              14	              11	  0.948907413362	  0.732874062104	  0.975075359935
+trj_levels_tp.tsv	1|K|C|default|M-G global|lit2|tp6|all|NA|cosine_pred	K	C	default	M-G global	lit2	tp6	cosine_pred	              14	              11	   0.87748555637	  0.567740750751	  0.938516815135
+trj_levels_tp.tsv	1|K|C|default|M-G global|lit2|tp7|all|NA|cosine_pred	K	C	default	M-G global	lit2	tp7	cosine_pred	              14	              11	  0.557594852776	  0.122832899469	  0.861920854971
+trj_levels_tp.tsv	1|K|C|default|M-G global|lit2|tp8|all|NA|cosine_pred	K	C	default	M-G global	lit2	tp8	cosine_pred	              14	              11	  0.368077367042	 0.0438528044102	  0.670346993487
+trj_levels_tp.tsv	1|K|C|default|M-G global|lit3|tp5|all|NA|cosine_pred	K	C	default	M-G global	lit3	tp5	cosine_pred	              16	              12	  0.466149741761	 0.0644537493317	  0.843797397368
+trj_levels_tp.tsv	1|K|C|default|M-G global|lit3|tp6|all|NA|cosine_pred	K	C	default	M-G global	lit3	tp6	cosine_pred	              16	              12	  0.207666568884	0.00468784793375	  0.609130790561
+trj_levels_tp.tsv	1|K|C|default|M-G global|lit3|tp7|all|NA|cosine_pred	K	C	default	M-G global	lit3	tp7	cosine_pred	              16	              12	  0.081350142687	               0	  0.239213841127
+trj_levels_tp.tsv	1|K|C|default|M-G global|lit3|tp8|all|NA|cosine_pred	K	C	default	M-G global	lit3	tp8	cosine_pred	              16	              12	 0.0151074133391	               0	 0.0814241417595
+trj_levels_tp.tsv	1|K|C|default|M-G global|r1|tp5|all|NA|cosine_pred	K	C	default	M-G global	r1	tp5	cosine_pred	              20	              15	  0.994146485294	  0.992113663769	  0.999131253958
+trj_levels_tp.tsv	1|K|C|default|M-G global|r1|tp6|all|NA|cosine_pred	K	C	default	M-G global	r1	tp6	cosine_pred	              20	              15	  0.986241929799	  0.972514125166	   0.99703222357
+trj_levels_tp.tsv	1|K|C|default|M-G global|r1|tp7|all|NA|cosine_pred	K	C	default	M-G global	r1	tp7	cosine_pred	              20	              15	  0.925246771343	  0.816060384054	  0.995232579879
+trj_levels_tp.tsv	1|K|C|default|M-G global|r1|tp8|all|NA|cosine_pred	K	C	default	M-G global	r1	tp8	cosine_pred	              20	              15	  0.905280596271	  0.273344234204	  0.956660647586
+trj_levels_tp.tsv	1|K|C|default|M-G patchy|lit1|tp5|all|NA|cosine_pred	K	C	default	M-G patchy	lit1	tp5	cosine_pred	              94	              36	   0.92857806297	  0.822838272977	  0.975874114341
+trj_levels_tp.tsv	1|K|C|default|M-G patchy|lit1|tp6|all|NA|cosine_pred	K	C	default	M-G patchy	lit1	tp6	cosine_pred	              94	              36	  0.758675739271	  0.516031754025	  0.872675242712
+trj_levels_tp.tsv	1|K|C|default|M-G patchy|lit1|tp7|all|NA|cosine_pred	K	C	default	M-G patchy	lit1	tp7	cosine_pred	              94	              36	  0.488625230262	  0.279391272917	    0.6127966272
+trj_levels_tp.tsv	1|K|C|default|M-G patchy|lit1|tp8|all|NA|cosine_pred	K	C	default	M-G patchy	lit1	tp8	cosine_pred	              94	              36	  0.247644731523	 0.0655482177753	  0.455112911703
+trj_levels_tp.tsv	1|K|C|default|M-G patchy|lit2|tp5|all|NA|cosine_pred	K	C	default	M-G patchy	lit2	tp5	cosine_pred	              85	              33	  0.840540472326	   0.76855362532	  0.891450010483
+trj_levels_tp.tsv	1|K|C|default|M-G patchy|lit2|tp6|all|NA|cosine_pred	K	C	default	M-G patchy	lit2	tp6	cosine_pred	              85	              33	  0.536717859199	  0.343196548959	  0.752370433421
+trj_levels_tp.tsv	1|K|C|default|M-G patchy|lit2|tp7|all|NA|cosine_pred	K	C	default	M-G patchy	lit2	tp7	cosine_pred	              85	              33	  0.365886566997	  0.168954427174	  0.611631972207
+trj_levels_tp.tsv	1|K|C|default|M-G patchy|lit2|tp8|all|NA|cosine_pred	K	C	default	M-G patchy	lit2	tp8	cosine_pred	              85	              33	  0.328445797949	 0.0570804831693	  0.465775137235
+trj_levels_tp.tsv	1|K|C|default|M-G patchy|lit3|tp5|all|NA|cosine_pred	K	C	default	M-G patchy	lit3	tp5	cosine_pred	              46	              19	  0.806558057399	  0.627485488186	  0.978157178073
+trj_levels_tp.tsv	1|K|C|default|M-G patchy|lit3|tp6|all|NA|cosine_pred	K	C	default	M-G patchy	lit3	tp6	cosine_pred	              46	              19	  0.464931589522	  0.363172961733	  0.979705832356
+trj_levels_tp.tsv	1|K|C|default|M-G patchy|lit3|tp7|all|NA|cosine_pred	K	C	default	M-G patchy	lit3	tp7	cosine_pred	              46	              19	  0.369938068493	 0.0796378639543	  0.886465095015
+trj_levels_tp.tsv	1|K|C|default|M-G patchy|lit3|tp8|all|NA|cosine_pred	K	C	default	M-G patchy	lit3	tp8	cosine_pred	              46	              19	  0.284754923212	 0.0028306785664	  0.448659212694
+trj_levels_tp.tsv	1|K|C|default|M-G patchy|r1|tp5|all|NA|cosine_pred	K	C	default	M-G patchy	r1	tp5	cosine_pred	             120	              45	   0.88970254893	  0.841932816529	  0.962621744271
+trj_levels_tp.tsv	1|K|C|default|M-G patchy|r1|tp6|all|NA|cosine_pred	K	C	default	M-G patchy	r1	tp6	cosine_pred	             120	              45	   0.73872391604	  0.597792622443	  0.824838110561
+trj_levels_tp.tsv	1|K|C|default|M-G patchy|r1|tp7|all|NA|cosine_pred	K	C	default	M-G patchy	r1	tp7	cosine_pred	             120	              45	  0.536927183315	  0.371978547452	  0.628364549551
+trj_levels_tp.tsv	1|K|C|default|M-G patchy|r1|tp8|all|NA|cosine_pred	K	C	default	M-G patchy	r1	tp8	cosine_pred	             120	              45	  0.339619327651	  0.235827922206	  0.498968496782
+trj_levels_tp.tsv	1|K|C|default|M-G variants|lit1|tp5|all|NA|cosine_pred	K	C	default	M-G variants	lit1	tp5	cosine_pred	              17	               8	  0.882171669681	  0.378860421396	  0.969824261161
+trj_levels_tp.tsv	1|K|C|default|M-G variants|lit1|tp6|all|NA|cosine_pred	K	C	default	M-G variants	lit1	tp6	cosine_pred	              17	               8	  0.531152276504	 0.0194489058646	  0.902010797122
+trj_levels_tp.tsv	1|K|C|default|M-G variants|lit1|tp7|all|NA|cosine_pred	K	C	default	M-G variants	lit1	tp7	cosine_pred	              17	               8	  0.202684713294	               0	  0.746759020687
+trj_levels_tp.tsv	1|K|C|default|M-G variants|lit1|tp8|all|NA|cosine_pred	K	C	default	M-G variants	lit1	tp8	cosine_pred	              17	               8	  0.130709370871	               0	   0.50832086602
+trj_levels_tp.tsv	1|K|C|default|M-G variants|lit2|tp5|all|NA|cosine_pred	K	C	default	M-G variants	lit2	tp5	cosine_pred	              16	               8	  0.802045125431	   0.56244621815	  0.918736856473
+trj_levels_tp.tsv	1|K|C|default|M-G variants|lit2|tp6|all|NA|cosine_pred	K	C	default	M-G variants	lit2	tp6	cosine_pred	              16	               8	  0.620071801715	  0.391464251545	  0.748020553074
+trj_levels_tp.tsv	1|K|C|default|M-G variants|lit2|tp7|all|NA|cosine_pred	K	C	default	M-G variants	lit2	tp7	cosine_pred	              16	               8	  0.326898960719	 0.0982701579554	  0.699748829266
+trj_levels_tp.tsv	1|K|C|default|M-G variants|lit2|tp8|all|NA|cosine_pred	K	C	default	M-G variants	lit2	tp8	cosine_pred	              16	               8	  0.157626346762	0.00497566665701	  0.542491061484
+trj_levels_tp.tsv	1|K|C|default|M-G variants|lit3|tp5|all|NA|cosine_pred	K	C	default	M-G variants	lit3	tp5	cosine_pred	               3	               2	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|M-G variants|lit3|tp6|all|NA|cosine_pred	K	C	default	M-G variants	lit3	tp6	cosine_pred	               3	               2	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|M-G variants|lit3|tp7|all|NA|cosine_pred	K	C	default	M-G variants	lit3	tp7	cosine_pred	               3	               2	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|M-G variants|lit3|tp8|all|NA|cosine_pred	K	C	default	M-G variants	lit3	tp8	cosine_pred	               3	               2	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|M-G variants|r1|tp5|all|NA|cosine_pred	K	C	default	M-G variants	r1	tp5	cosine_pred	              20	              15	  0.947341763723	  0.676995646228	   0.99398140471
+trj_levels_tp.tsv	1|K|C|default|M-G variants|r1|tp6|all|NA|cosine_pred	K	C	default	M-G variants	r1	tp6	cosine_pred	              20	              15	  0.765793601136	  0.377820056836	  0.958051834391
+trj_levels_tp.tsv	1|K|C|default|M-G variants|r1|tp7|all|NA|cosine_pred	K	C	default	M-G variants	r1	tp7	cosine_pred	              20	              15	  0.669435734346	 0.0971253846227	  0.770655902793
+trj_levels_tp.tsv	1|K|C|default|M-G variants|r1|tp8|all|NA|cosine_pred	K	C	default	M-G variants	r1	tp8	cosine_pred	              20	              15	  0.179221085603	0.00689326633558	  0.983643692536
+trj_levels_tp.tsv	1|K|C|default|N-flat|lit1|tp5|all|NA|cosine_pred	K	C	default	N-flat	lit1	tp5	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|N-flat|lit1|tp6|all|NA|cosine_pred	K	C	default	N-flat	lit1	tp6	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|N-flat|lit1|tp7|all|NA|cosine_pred	K	C	default	N-flat	lit1	tp7	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|N-flat|lit1|tp8|all|NA|cosine_pred	K	C	default	N-flat	lit1	tp8	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|N-flat|lit2|tp5|all|NA|cosine_pred	K	C	default	N-flat	lit2	tp5	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|N-flat|lit2|tp6|all|NA|cosine_pred	K	C	default	N-flat	lit2	tp6	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|N-flat|lit2|tp7|all|NA|cosine_pred	K	C	default	N-flat	lit2	tp7	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|N-flat|lit2|tp8|all|NA|cosine_pred	K	C	default	N-flat	lit2	tp8	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|C|default|N-flat|r1|tp5|all|NA|cosine_pred	K	C	default	N-flat	r1	tp5	cosine_pred	              20	              15	  0.998673646962	  0.998340668635	  0.998996589566
+trj_levels_tp.tsv	1|K|C|default|N-flat|r1|tp6|all|NA|cosine_pred	K	C	default	N-flat	r1	tp6	cosine_pred	              20	              15	  0.997895774541	  0.997215937465	  0.998235250278
+trj_levels_tp.tsv	1|K|C|default|N-flat|r1|tp7|all|NA|cosine_pred	K	C	default	N-flat	r1	tp7	cosine_pred	              20	              15	  0.997047213447	  0.995820820738	  0.997909485055
+trj_levels_tp.tsv	1|K|C|default|N-flat|r1|tp8|all|NA|cosine_pred	K	C	default	N-flat	r1	tp8	cosine_pred	              20	              15	   0.99590295527	  0.994570054643	  0.996934333183
+trj_levels_tp.tsv	1|N|C|default|M-D|lit1|tp5|all|NA|cosine_pred	N	C	default	M-D	lit1	tp5	cosine_pred	              66	               8	  0.813984007984	  0.705098257676	  0.866307182767
+trj_levels_tp.tsv	1|N|C|default|M-D|lit1|tp6|all|NA|cosine_pred	N	C	default	M-D	lit1	tp6	cosine_pred	              66	               8	  0.665503066623	   0.38323827921	  0.743695096721
+trj_levels_tp.tsv	1|N|C|default|M-D|lit1|tp7|all|NA|cosine_pred	N	C	default	M-D	lit1	tp7	cosine_pred	              66	               8	  0.469470201942	  0.298931679452	  0.635252413474
+trj_levels_tp.tsv	1|N|C|default|M-D|lit1|tp8|all|NA|cosine_pred	N	C	default	M-D	lit1	tp8	cosine_pred	              66	               8	  0.339882319027	  0.264522354244	  0.504036855393
+trj_levels_tp.tsv	1|N|C|default|M-D|lit2|tp5|all|NA|cosine_pred	N	C	default	M-D	lit2	tp5	cosine_pred	              54	               7	  0.623258052275	  0.491983122314	  0.762054025835
+trj_levels_tp.tsv	1|N|C|default|M-D|lit2|tp6|all|NA|cosine_pred	N	C	default	M-D	lit2	tp6	cosine_pred	              54	               7	  0.456980909952	  0.327680742643	  0.615613028302
+trj_levels_tp.tsv	1|N|C|default|M-D|lit2|tp7|all|NA|cosine_pred	N	C	default	M-D	lit2	tp7	cosine_pred	              54	               7	  0.317752426683	  0.237320960466	  0.566532491348
+trj_levels_tp.tsv	1|N|C|default|M-D|lit2|tp8|all|NA|cosine_pred	N	C	default	M-D	lit2	tp8	cosine_pred	              54	               7	  0.201220753307	  0.168718659738	  0.378167980629
+trj_levels_tp.tsv	1|N|C|default|M-D|lit3|tp5|all|NA|cosine_pred	N	C	default	M-D	lit3	tp5	cosine_pred	              60	               8	   0.30122745777	  0.199463050987	  0.319362997083
+trj_levels_tp.tsv	1|N|C|default|M-D|lit3|tp6|all|NA|cosine_pred	N	C	default	M-D	lit3	tp6	cosine_pred	              60	               8	  0.223554819141	  0.145972554665	  0.301986181114
+trj_levels_tp.tsv	1|N|C|default|M-D|lit3|tp7|all|NA|cosine_pred	N	C	default	M-D	lit3	tp7	cosine_pred	              60	               8	  0.178250561323	  0.118694121483	  0.237667047912
+trj_levels_tp.tsv	1|N|C|default|M-D|lit3|tp8|all|NA|cosine_pred	N	C	default	M-D	lit3	tp8	cosine_pred	              60	               8	  0.159331449445	 0.0610340225434	  0.223233200876
+trj_levels_tp.tsv	1|N|C|default|M-D|lit4|tp5|all|NA|cosine_pred	N	C	default	M-D	lit4	tp5	cosine_pred	              60	               7	               0	               0	7.39982932285e-06
+trj_levels_tp.tsv	1|N|C|default|M-D|lit4|tp6|all|NA|cosine_pred	N	C	default	M-D	lit4	tp6	cosine_pred	              60	               7	               0	               0	1.17962134238e-05
+trj_levels_tp.tsv	1|N|C|default|M-D|lit4|tp7|all|NA|cosine_pred	N	C	default	M-D	lit4	tp7	cosine_pred	              60	               7	               0	               0	2.2426264106e-05
+trj_levels_tp.tsv	1|N|C|default|M-D|lit4|tp8|all|NA|cosine_pred	N	C	default	M-D	lit4	tp8	cosine_pred	              60	               7	               0	               0	0.000440105447183
+trj_levels_tp.tsv	1|N|C|default|M-D|r1|tp5|all|NA|cosine_pred	N	C	default	M-D	r1	tp5	cosine_pred	              80	              30	  0.813954623892	  0.781665422064	  0.888369258044
+trj_levels_tp.tsv	1|N|C|default|M-D|r1|tp6|all|NA|cosine_pred	N	C	default	M-D	r1	tp6	cosine_pred	              80	              30	  0.554002567039	  0.499317821984	  0.651496884837
+trj_levels_tp.tsv	1|N|C|default|M-D|r1|tp7|all|NA|cosine_pred	N	C	default	M-D	r1	tp7	cosine_pred	              80	              30	  0.492976203284	  0.286756736437	  0.530899014566
+trj_levels_tp.tsv	1|N|C|default|M-D|r1|tp8|all|NA|cosine_pred	N	C	default	M-D	r1	tp8	cosine_pred	              80	              30	  0.308594400062	  0.143596588419	  0.501215794873
+trj_levels_tp.tsv	1|N|C|default|M-F|lit1|tp5|all|NA|cosine_pred	N	C	default	M-F	lit1	tp5	cosine_pred	             108	              19	  0.886927729991	  0.822213696194	  0.931092130515
+trj_levels_tp.tsv	1|N|C|default|M-F|lit1|tp6|all|NA|cosine_pred	N	C	default	M-F	lit1	tp6	cosine_pred	             108	              19	  0.622964733038	  0.544427803265	  0.763293466061
+trj_levels_tp.tsv	1|N|C|default|M-F|lit1|tp7|all|NA|cosine_pred	N	C	default	M-F	lit1	tp7	cosine_pred	             108	              19	   0.44820801234	  0.363229537293	  0.717777905627
+trj_levels_tp.tsv	1|N|C|default|M-F|lit1|tp8|all|NA|cosine_pred	N	C	default	M-F	lit1	tp8	cosine_pred	             108	              19	  0.263045880446	  0.194257057727	  0.529761477998
+trj_levels_tp.tsv	1|N|C|default|M-F|lit2|tp5|all|NA|cosine_pred	N	C	default	M-F	lit2	tp5	cosine_pred	             100	              20	  0.803760534691	  0.731848176499	  0.884078094155
+trj_levels_tp.tsv	1|N|C|default|M-F|lit2|tp6|all|NA|cosine_pred	N	C	default	M-F	lit2	tp6	cosine_pred	              98	              20	  0.621128290712	  0.454455646014	   0.78731916006
+trj_levels_tp.tsv	1|N|C|default|M-F|lit2|tp7|all|NA|cosine_pred	N	C	default	M-F	lit2	tp7	cosine_pred	              95	              20	  0.449234838995	  0.310013646968	  0.662748310586
+trj_levels_tp.tsv	1|N|C|default|M-F|lit2|tp8|all|NA|cosine_pred	N	C	default	M-F	lit2	tp8	cosine_pred	              95	              20	  0.365560708632	  0.240565075182	  0.595923924516
+trj_levels_tp.tsv	1|N|C|default|M-F|lit3|tp5|all|NA|cosine_pred	N	C	default	M-F	lit3	tp5	cosine_pred	              91	              18	  0.297555319843	  0.141908043096	   0.70113632272
+trj_levels_tp.tsv	1|N|C|default|M-F|lit3|tp6|all|NA|cosine_pred	N	C	default	M-F	lit3	tp6	cosine_pred	              91	              18	  0.221644240349	 0.0695867807273	    0.6454619214
+trj_levels_tp.tsv	1|N|C|default|M-F|lit3|tp7|all|NA|cosine_pred	N	C	default	M-F	lit3	tp7	cosine_pred	              91	              18	  0.196151751161	 0.0732402612694	  0.567773225529
+trj_levels_tp.tsv	1|N|C|default|M-F|lit3|tp8|all|NA|cosine_pred	N	C	default	M-F	lit3	tp8	cosine_pred	              91	              18	  0.196957821117	 0.0701792252196	  0.556233728598
+trj_levels_tp.tsv	1|N|C|default|M-F|lit4|tp5|all|NA|cosine_pred	N	C	default	M-F	lit4	tp5	cosine_pred	              93	              18	0.000806489076692	               0	 0.0385999042822
+trj_levels_tp.tsv	1|N|C|default|M-F|lit4|tp6|all|NA|cosine_pred	N	C	default	M-F	lit4	tp6	cosine_pred	              93	              18	0.000522310701195	               0	 0.0342320674681
+trj_levels_tp.tsv	1|N|C|default|M-F|lit4|tp7|all|NA|cosine_pred	N	C	default	M-F	lit4	tp7	cosine_pred	              93	              18	0.000830746151137	               0	 0.0386435182638
+trj_levels_tp.tsv	1|N|C|default|M-F|lit4|tp8|all|NA|cosine_pred	N	C	default	M-F	lit4	tp8	cosine_pred	              93	              18	0.000684313441536	               0	 0.0264638698881
+trj_levels_tp.tsv	1|N|C|default|M-F|r1|tp5|all|NA|cosine_pred	N	C	default	M-F	r1	tp5	cosine_pred	             100	              75	  0.951125414251	  0.904624385273	  0.980994077899
+trj_levels_tp.tsv	1|N|C|default|M-F|r1|tp6|all|NA|cosine_pred	N	C	default	M-F	r1	tp6	cosine_pred	             100	              75	   0.72148303692	  0.561937699731	  0.879293785058
+trj_levels_tp.tsv	1|N|C|default|M-F|r1|tp7|all|NA|cosine_pred	N	C	default	M-F	r1	tp7	cosine_pred	             100	              75	  0.428216736718	  0.288732873881	  0.565714009452
+trj_levels_tp.tsv	1|N|C|default|M-F|r1|tp8|all|NA|cosine_pred	N	C	default	M-F	r1	tp8	cosine_pred	             100	              75	   0.22252020933	  0.162063569624	  0.344923098192
+trj_levels_tp.tsv	1|N|C|default|M-G controls|lit1|tp5|all|NA|cosine_pred	N	C	default	M-G controls	lit1	tp5	cosine_pred	              21	              16	  0.864385222341	  0.776380540943	  0.935441352629
+trj_levels_tp.tsv	1|N|C|default|M-G controls|lit1|tp6|all|NA|cosine_pred	N	C	default	M-G controls	lit1	tp6	cosine_pred	              21	              16	  0.551266711365	  0.454320781382	  0.725196265571
+trj_levels_tp.tsv	1|N|C|default|M-G controls|lit1|tp7|all|NA|cosine_pred	N	C	default	M-G controls	lit1	tp7	cosine_pred	              21	              16	  0.292804695479	  0.139790032651	   0.42549969276
+trj_levels_tp.tsv	1|N|C|default|M-G controls|lit1|tp8|all|NA|cosine_pred	N	C	default	M-G controls	lit1	tp8	cosine_pred	              21	              16	  0.107895493091	 0.0320610858913	  0.266280901886
+trj_levels_tp.tsv	1|N|C|default|M-G controls|lit2|tp5|all|NA|cosine_pred	N	C	default	M-G controls	lit2	tp5	cosine_pred	              20	              15	  0.784370280907	  0.423823349347	  0.918980495607
+trj_levels_tp.tsv	1|N|C|default|M-G controls|lit2|tp6|all|NA|cosine_pred	N	C	default	M-G controls	lit2	tp6	cosine_pred	              20	              15	  0.302486934292	  0.172962890796	  0.832703135316
+trj_levels_tp.tsv	1|N|C|default|M-G controls|lit2|tp7|all|NA|cosine_pred	N	C	default	M-G controls	lit2	tp7	cosine_pred	              20	              15	  0.124218483905	 0.0690458745798	   0.81228427776
+trj_levels_tp.tsv	1|N|C|default|M-G controls|lit2|tp8|all|NA|cosine_pred	N	C	default	M-G controls	lit2	tp8	cosine_pred	              20	              15	 0.0763870006698	0.00988964564527	  0.215223676557
+trj_levels_tp.tsv	1|N|C|default|M-G controls|lit3|tp5|all|NA|cosine_pred	N	C	default	M-G controls	lit3	tp5	cosine_pred	              17	              13	 0.0152300310265	0.00397302174392	   0.47203327323
+trj_levels_tp.tsv	1|N|C|default|M-G controls|lit3|tp6|all|NA|cosine_pred	N	C	default	M-G controls	lit3	tp6	cosine_pred	              17	              13	0.00259480339178	6.58706808649e-06	  0.500813182217
+trj_levels_tp.tsv	1|N|C|default|M-G controls|lit3|tp7|all|NA|cosine_pred	N	C	default	M-G controls	lit3	tp7	cosine_pred	              17	              13	0.00135242883137	               0	   0.46882497882
+trj_levels_tp.tsv	1|N|C|default|M-G controls|lit3|tp8|all|NA|cosine_pred	N	C	default	M-G controls	lit3	tp8	cosine_pred	              17	              13	0.00127702383972	               0	   0.48327961358
+trj_levels_tp.tsv	1|N|C|default|M-G controls|lit4|tp5|all|NA|cosine_pred	N	C	default	M-G controls	lit4	tp5	cosine_pred	              22	              16	               0	               0	 5.837792529e-06
+trj_levels_tp.tsv	1|N|C|default|M-G controls|lit4|tp6|all|NA|cosine_pred	N	C	default	M-G controls	lit4	tp6	cosine_pred	              22	              16	               0	               0	1.28152241258e-05
+trj_levels_tp.tsv	1|N|C|default|M-G controls|lit4|tp7|all|NA|cosine_pred	N	C	default	M-G controls	lit4	tp7	cosine_pred	              22	              16	               0	               0	0.00126994852657
+trj_levels_tp.tsv	1|N|C|default|M-G controls|lit4|tp8|all|NA|cosine_pred	N	C	default	M-G controls	lit4	tp8	cosine_pred	              22	              16	               0	               0	0.00130881466513
+trj_levels_tp.tsv	1|N|C|default|M-G controls|r1|tp5|all|NA|cosine_pred	N	C	default	M-G controls	r1	tp5	cosine_pred	              20	              15	  0.880575270781	  0.798740058294	  0.936241981005
+trj_levels_tp.tsv	1|N|C|default|M-G controls|r1|tp6|all|NA|cosine_pred	N	C	default	M-G controls	r1	tp6	cosine_pred	              20	              15	  0.473199891586	  0.357943318738	  0.638762989639
+trj_levels_tp.tsv	1|N|C|default|M-G controls|r1|tp7|all|NA|cosine_pred	N	C	default	M-G controls	r1	tp7	cosine_pred	              20	              15	   0.14472227967	 0.0760437999411	  0.200431304813
+trj_levels_tp.tsv	1|N|C|default|M-G controls|r1|tp8|all|NA|cosine_pred	N	C	default	M-G controls	r1	tp8	cosine_pred	              20	              15	 0.0365630804962	 0.0186147762834	  0.101343905196
+trj_levels_tp.tsv	1|N|C|default|M-G global|lit1|tp5|all|NA|cosine_pred	N	C	default	M-G global	lit1	tp5	cosine_pred	              16	              12	  0.990016032835	  0.959441525693	  0.999383701069
+trj_levels_tp.tsv	1|N|C|default|M-G global|lit1|tp6|all|NA|cosine_pred	N	C	default	M-G global	lit1	tp6	cosine_pred	              16	              12	  0.966322897553	  0.760567562822	  0.998506608216
+trj_levels_tp.tsv	1|N|C|default|M-G global|lit1|tp7|all|NA|cosine_pred	N	C	default	M-G global	lit1	tp7	cosine_pred	              16	              12	  0.909524157075	  0.492151708832	  0.996964477812
+trj_levels_tp.tsv	1|N|C|default|M-G global|lit1|tp8|all|NA|cosine_pred	N	C	default	M-G global	lit1	tp8	cosine_pred	              16	              12	  0.708134239157	  0.361843440475	  0.993091979623
+trj_levels_tp.tsv	1|N|C|default|M-G global|lit2|tp5|all|NA|cosine_pred	N	C	default	M-G global	lit2	tp5	cosine_pred	              14	              11	  0.831348460316	  0.706198459829	  0.937354851427
+trj_levels_tp.tsv	1|N|C|default|M-G global|lit2|tp6|all|NA|cosine_pred	N	C	default	M-G global	lit2	tp6	cosine_pred	              14	              11	   0.51056511791	  0.397794815101	  0.841658114719
+trj_levels_tp.tsv	1|N|C|default|M-G global|lit2|tp7|all|NA|cosine_pred	N	C	default	M-G global	lit2	tp7	cosine_pred	              14	              11	  0.289412923193	   0.26029972558	  0.608376424336
+trj_levels_tp.tsv	1|N|C|default|M-G global|lit2|tp8|all|NA|cosine_pred	N	C	default	M-G global	lit2	tp8	cosine_pred	              14	              11	  0.157519137378	 0.0376582526784	  0.297075355695
+trj_levels_tp.tsv	1|N|C|default|M-G global|lit3|tp5|all|NA|cosine_pred	N	C	default	M-G global	lit3	tp5	cosine_pred	              17	              12	   0.50506753747	  0.218218216768	  0.801401077188
+trj_levels_tp.tsv	1|N|C|default|M-G global|lit3|tp6|all|NA|cosine_pred	N	C	default	M-G global	lit3	tp6	cosine_pred	              17	              12	  0.408287290463	  0.125474375545	  0.590573623665
+trj_levels_tp.tsv	1|N|C|default|M-G global|lit3|tp7|all|NA|cosine_pred	N	C	default	M-G global	lit3	tp7	cosine_pred	              17	              12	  0.192325106629	 0.0904846108665	  0.312017909928
+trj_levels_tp.tsv	1|N|C|default|M-G global|lit3|tp8|all|NA|cosine_pred	N	C	default	M-G global	lit3	tp8	cosine_pred	              17	              12	  0.088355472939	 0.0517909187125	  0.207083257829
+trj_levels_tp.tsv	1|N|C|default|M-G global|lit4|tp5|all|NA|cosine_pred	N	C	default	M-G global	lit4	tp5	cosine_pred	              13	              10	               0	               0	               0
+trj_levels_tp.tsv	1|N|C|default|M-G global|lit4|tp6|all|NA|cosine_pred	N	C	default	M-G global	lit4	tp6	cosine_pred	              13	              10	               0	               0	               0
+trj_levels_tp.tsv	1|N|C|default|M-G global|lit4|tp7|all|NA|cosine_pred	N	C	default	M-G global	lit4	tp7	cosine_pred	              13	              10	               0	               0	               0
+trj_levels_tp.tsv	1|N|C|default|M-G global|lit4|tp8|all|NA|cosine_pred	N	C	default	M-G global	lit4	tp8	cosine_pred	              13	              10	               0	               0	               0
+trj_levels_tp.tsv	1|N|C|default|M-G global|r1|tp5|all|NA|cosine_pred	N	C	default	M-G global	r1	tp5	cosine_pred	              20	              15	  0.970441343316	   0.91582374728	  0.997662070356
+trj_levels_tp.tsv	1|N|C|default|M-G global|r1|tp6|all|NA|cosine_pred	N	C	default	M-G global	r1	tp6	cosine_pred	              20	              15	  0.800171111544	  0.737734072509	  0.966365628861
+trj_levels_tp.tsv	1|N|C|default|M-G global|r1|tp7|all|NA|cosine_pred	N	C	default	M-G global	r1	tp7	cosine_pred	              20	              15	  0.517980288813	  0.343049256245	  0.928644210872
+trj_levels_tp.tsv	1|N|C|default|M-G global|r1|tp8|all|NA|cosine_pred	N	C	default	M-G global	r1	tp8	cosine_pred	              20	              15	  0.278090676751	  0.156330019741	  0.887795586593
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|lit1|tp5|all|NA|cosine_pred	N	C	default	M-G patchy	lit1	tp5	cosine_pred	              94	              36	  0.851901454867	  0.784922330639	  0.945615856201
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|lit1|tp6|all|NA|cosine_pred	N	C	default	M-G patchy	lit1	tp6	cosine_pred	              94	              36	  0.558365906815	  0.425106653479	  0.804664902448
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|lit1|tp7|all|NA|cosine_pred	N	C	default	M-G patchy	lit1	tp7	cosine_pred	              94	              36	  0.341553968676	  0.165351404128	  0.524832295115
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|lit1|tp8|all|NA|cosine_pred	N	C	default	M-G patchy	lit1	tp8	cosine_pred	              94	              36	  0.166794765967	 0.0678544187952	  0.284069984987
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|lit2|tp5|all|NA|cosine_pred	N	C	default	M-G patchy	lit2	tp5	cosine_pred	              86	              33	  0.807228989379	  0.732238055136	  0.870719154606
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|lit2|tp6|all|NA|cosine_pred	N	C	default	M-G patchy	lit2	tp6	cosine_pred	              86	              33	  0.408953985808	  0.315719514448	  0.628980445975
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|lit2|tp7|all|NA|cosine_pred	N	C	default	M-G patchy	lit2	tp7	cosine_pred	              86	              33	  0.252202367677	   0.14463741363	   0.53131229192
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|lit2|tp8|all|NA|cosine_pred	N	C	default	M-G patchy	lit2	tp8	cosine_pred	              86	              33	  0.115339879774	  0.043775915655	  0.352377341901
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|lit3|tp5|all|NA|cosine_pred	N	C	default	M-G patchy	lit3	tp5	cosine_pred	              92	              32	  0.306291958268	 0.0352205027539	  0.594713810036
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|lit3|tp6|all|NA|cosine_pred	N	C	default	M-G patchy	lit3	tp6	cosine_pred	              92	              32	 0.0811589872571	 0.0049657239388	  0.438496715979
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|lit3|tp7|all|NA|cosine_pred	N	C	default	M-G patchy	lit3	tp7	cosine_pred	              92	              32	 0.0254327762243	0.000815155575611	  0.240137972869
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|lit3|tp8|all|NA|cosine_pred	N	C	default	M-G patchy	lit3	tp8	cosine_pred	              92	              32	0.00552900800667	1.32666758054e-06	  0.187248542357
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|lit4|tp5|all|NA|cosine_pred	N	C	default	M-G patchy	lit4	tp5	cosine_pred	              88	              34	               0	               0	               0
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|lit4|tp6|all|NA|cosine_pred	N	C	default	M-G patchy	lit4	tp6	cosine_pred	              88	              34	               0	               0	               0
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|lit4|tp7|all|NA|cosine_pred	N	C	default	M-G patchy	lit4	tp7	cosine_pred	              88	              34	               0	               0	               0
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|lit4|tp8|all|NA|cosine_pred	N	C	default	M-G patchy	lit4	tp8	cosine_pred	              88	              34	               0	               0	               0
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|r1|tp5|all|NA|cosine_pred	N	C	default	M-G patchy	r1	tp5	cosine_pred	             120	              45	   0.81641157636	  0.763013497361	  0.876814412785
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|r1|tp6|all|NA|cosine_pred	N	C	default	M-G patchy	r1	tp6	cosine_pred	             120	              45	  0.576860368698	   0.39467787753	  0.691156038079
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|r1|tp7|all|NA|cosine_pred	N	C	default	M-G patchy	r1	tp7	cosine_pred	             120	              45	  0.359510289366	  0.250161549995	   0.50114180241
+trj_levels_tp.tsv	1|N|C|default|M-G patchy|r1|tp8|all|NA|cosine_pred	N	C	default	M-G patchy	r1	tp8	cosine_pred	             120	              45	  0.172914455242	 0.0968938903197	  0.338942515179
+trj_levels_tp.tsv	1|N|C|default|M-G variants|lit1|tp5|all|NA|cosine_pred	N	C	default	M-G variants	lit1	tp5	cosine_pred	              17	               8	  0.825676120686	  0.399027830957	  0.967643678039
+trj_levels_tp.tsv	1|N|C|default|M-G variants|lit1|tp6|all|NA|cosine_pred	N	C	default	M-G variants	lit1	tp6	cosine_pred	              17	               8	  0.437557564254	 0.0205737038254	  0.769395661916
+trj_levels_tp.tsv	1|N|C|default|M-G variants|lit1|tp7|all|NA|cosine_pred	N	C	default	M-G variants	lit1	tp7	cosine_pred	              17	               8	  0.107556903054	0.000119812415744	  0.589495552028
+trj_levels_tp.tsv	1|N|C|default|M-G variants|lit1|tp8|all|NA|cosine_pred	N	C	default	M-G variants	lit1	tp8	cosine_pred	              17	               8	 0.0457554174975	4.39509899426e-05	  0.505096478347
+trj_levels_tp.tsv	1|N|C|default|M-G variants|lit2|tp5|all|NA|cosine_pred	N	C	default	M-G variants	lit2	tp5	cosine_pred	              16	               8	     0.713626928	  0.433331899489	  0.814800225456
+trj_levels_tp.tsv	1|N|C|default|M-G variants|lit2|tp6|all|NA|cosine_pred	N	C	default	M-G variants	lit2	tp6	cosine_pred	              16	               8	  0.487425574872	  0.267790894176	  0.631169019108
+trj_levels_tp.tsv	1|N|C|default|M-G variants|lit2|tp7|all|NA|cosine_pred	N	C	default	M-G variants	lit2	tp7	cosine_pred	              16	               8	  0.178990603742	 0.0600879435927	  0.573964450738
+trj_levels_tp.tsv	1|N|C|default|M-G variants|lit2|tp8|all|NA|cosine_pred	N	C	default	M-G variants	lit2	tp8	cosine_pred	              16	               8	 0.0875043731236	0.00445230093725	  0.429158422281
+trj_levels_tp.tsv	1|N|C|default|M-G variants|lit3|tp5|all|NA|cosine_pred	N	C	default	M-G variants	lit3	tp5	cosine_pred	              15	               8	 0.0174593635003	0.00381103539019	  0.135893753989
+trj_levels_tp.tsv	1|N|C|default|M-G variants|lit3|tp6|all|NA|cosine_pred	N	C	default	M-G variants	lit3	tp6	cosine_pred	              15	               8	0.00579294907006	1.11211593607e-06	 0.0619036822753
+trj_levels_tp.tsv	1|N|C|default|M-G variants|lit3|tp7|all|NA|cosine_pred	N	C	default	M-G variants	lit3	tp7	cosine_pred	              15	               8	0.000929448158035	               0	 0.0036246810295
+trj_levels_tp.tsv	1|N|C|default|M-G variants|lit3|tp8|all|NA|cosine_pred	N	C	default	M-G variants	lit3	tp8	cosine_pred	              15	               8	               0	               0	2.69745504855e-05
+trj_levels_tp.tsv	1|N|C|default|M-G variants|lit4|tp5|all|NA|cosine_pred	N	C	default	M-G variants	lit4	tp5	cosine_pred	              12	               6	               0	               0	               0
+trj_levels_tp.tsv	1|N|C|default|M-G variants|lit4|tp6|all|NA|cosine_pred	N	C	default	M-G variants	lit4	tp6	cosine_pred	              12	               6	               0	               0	               0
+trj_levels_tp.tsv	1|N|C|default|M-G variants|lit4|tp7|all|NA|cosine_pred	N	C	default	M-G variants	lit4	tp7	cosine_pred	              12	               6	               0	               0	               0
+trj_levels_tp.tsv	1|N|C|default|M-G variants|lit4|tp8|all|NA|cosine_pred	N	C	default	M-G variants	lit4	tp8	cosine_pred	              12	               6	               0	               0	               0
+trj_levels_tp.tsv	1|N|C|default|M-G variants|r1|tp5|all|NA|cosine_pred	N	C	default	M-G variants	r1	tp5	cosine_pred	              20	              15	  0.805622208381	  0.636836523442	  0.991665340619
+trj_levels_tp.tsv	1|N|C|default|M-G variants|r1|tp6|all|NA|cosine_pred	N	C	default	M-G variants	r1	tp6	cosine_pred	              20	              15	  0.394379881915	   0.23165318806	  0.937460780062
+trj_levels_tp.tsv	1|N|C|default|M-G variants|r1|tp7|all|NA|cosine_pred	N	C	default	M-G variants	r1	tp7	cosine_pred	              20	              15	  0.297301173749	  0.109567696163	  0.596368713986
+trj_levels_tp.tsv	1|N|C|default|M-G variants|r1|tp8|all|NA|cosine_pred	N	C	default	M-G variants	r1	tp8	cosine_pred	              20	              15	 0.0743161880364	 0.0396866844225	  0.529925562353
+trj_levels_tp.tsv	1|N|C|default|N-flat|lit1|tp5|all|NA|cosine_pred	N	C	default	N-flat	lit1	tp5	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|C|default|N-flat|lit1|tp6|all|NA|cosine_pred	N	C	default	N-flat	lit1	tp6	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|C|default|N-flat|lit1|tp7|all|NA|cosine_pred	N	C	default	N-flat	lit1	tp7	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|C|default|N-flat|lit1|tp8|all|NA|cosine_pred	N	C	default	N-flat	lit1	tp8	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|C|default|N-flat|lit2|tp5|all|NA|cosine_pred	N	C	default	N-flat	lit2	tp5	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|C|default|N-flat|lit2|tp6|all|NA|cosine_pred	N	C	default	N-flat	lit2	tp6	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|C|default|N-flat|lit2|tp7|all|NA|cosine_pred	N	C	default	N-flat	lit2	tp7	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|C|default|N-flat|lit2|tp8|all|NA|cosine_pred	N	C	default	N-flat	lit2	tp8	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|C|default|N-flat|lit3|tp5|all|NA|cosine_pred	N	C	default	N-flat	lit3	tp5	cosine_pred	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|N|C|default|N-flat|lit3|tp6|all|NA|cosine_pred	N	C	default	N-flat	lit3	tp6	cosine_pred	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|N|C|default|N-flat|lit3|tp7|all|NA|cosine_pred	N	C	default	N-flat	lit3	tp7	cosine_pred	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|N|C|default|N-flat|lit3|tp8|all|NA|cosine_pred	N	C	default	N-flat	lit3	tp8	cosine_pred	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|N|C|default|N-flat|lit4|tp5|all|NA|cosine_pred	N	C	default	N-flat	lit4	tp5	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|C|default|N-flat|lit4|tp6|all|NA|cosine_pred	N	C	default	N-flat	lit4	tp6	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|C|default|N-flat|lit4|tp7|all|NA|cosine_pred	N	C	default	N-flat	lit4	tp7	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|C|default|N-flat|lit4|tp8|all|NA|cosine_pred	N	C	default	N-flat	lit4	tp8	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|C|default|N-flat|r1|tp5|all|NA|cosine_pred	N	C	default	N-flat	r1	tp5	cosine_pred	              20	              15	  0.998945410002	   0.99885671602	  0.999153373637
+trj_levels_tp.tsv	1|N|C|default|N-flat|r1|tp6|all|NA|cosine_pred	N	C	default	N-flat	r1	tp6	cosine_pred	              20	              15	  0.998850691332	  0.998285620502	  0.999066731999
+trj_levels_tp.tsv	1|N|C|default|N-flat|r1|tp7|all|NA|cosine_pred	N	C	default	N-flat	r1	tp7	cosine_pred	              20	              15	  0.998534414196	  0.998181886172	  0.998981127597
+trj_levels_tp.tsv	1|N|C|default|N-flat|r1|tp8|all|NA|cosine_pred	N	C	default	N-flat	r1	tp8	cosine_pred	              20	              15	  0.998291424961	  0.997953679455	  0.998564315285
+trj_levels_tp.tsv	1|NC|C|default|M-D|lit1|tp5|all|NA|cosine_pred	NC	C	default	M-D	lit1	tp5	cosine_pred	              66	               8	  0.814485929453	   0.70454752821	  0.866064784818
+trj_levels_tp.tsv	1|NC|C|default|M-D|lit1|tp6|all|NA|cosine_pred	NC	C	default	M-D	lit1	tp6	cosine_pred	              66	               8	  0.665360865996	  0.379782424547	  0.742288003996
+trj_levels_tp.tsv	1|NC|C|default|M-D|lit1|tp7|all|NA|cosine_pred	NC	C	default	M-D	lit1	tp7	cosine_pred	              66	               8	  0.469556007857	  0.298216697702	  0.633311877681
+trj_levels_tp.tsv	1|NC|C|default|M-D|lit1|tp8|all|NA|cosine_pred	NC	C	default	M-D	lit1	tp8	cosine_pred	              66	               8	  0.341550220696	  0.261934202453	  0.500561796432
+trj_levels_tp.tsv	1|NC|C|default|M-D|lit2|tp5|all|NA|cosine_pred	NC	C	default	M-D	lit2	tp5	cosine_pred	              54	               7	  0.622797979947	  0.488209457757	   0.76207377774
+trj_levels_tp.tsv	1|NC|C|default|M-D|lit2|tp6|all|NA|cosine_pred	NC	C	default	M-D	lit2	tp6	cosine_pred	              54	               7	  0.451403892515	  0.324135457891	  0.616430732361
+trj_levels_tp.tsv	1|NC|C|default|M-D|lit2|tp7|all|NA|cosine_pred	NC	C	default	M-D	lit2	tp7	cosine_pred	              54	               7	  0.316688722388	  0.236882438254	  0.567979740233
+trj_levels_tp.tsv	1|NC|C|default|M-D|lit2|tp8|all|NA|cosine_pred	NC	C	default	M-D	lit2	tp8	cosine_pred	              54	               7	   0.19668845858	  0.168911559612	  0.379370011171
+trj_levels_tp.tsv	1|NC|C|default|M-D|lit3|tp5|all|NA|cosine_pred	NC	C	default	M-D	lit3	tp5	cosine_pred	              60	               8	  0.301190334366	  0.199360252554	  0.319097852677
+trj_levels_tp.tsv	1|NC|C|default|M-D|lit3|tp6|all|NA|cosine_pred	NC	C	default	M-D	lit3	tp6	cosine_pred	              60	               8	  0.222930684232	  0.146787113043	  0.302000518697
+trj_levels_tp.tsv	1|NC|C|default|M-D|lit3|tp7|all|NA|cosine_pred	NC	C	default	M-D	lit3	tp7	cosine_pred	              60	               8	  0.178330657894	  0.118169595971	  0.239279523668
+trj_levels_tp.tsv	1|NC|C|default|M-D|lit3|tp8|all|NA|cosine_pred	NC	C	default	M-D	lit3	tp8	cosine_pred	              60	               8	  0.159552284542	 0.0610779146246	  0.225678239247
+trj_levels_tp.tsv	1|NC|C|default|M-D|lit4|tp5|all|NA|cosine_pred	NC	C	default	M-D	lit4	tp5	cosine_pred	              60	               7	               0	               0	               0
+trj_levels_tp.tsv	1|NC|C|default|M-D|lit4|tp6|all|NA|cosine_pred	NC	C	default	M-D	lit4	tp6	cosine_pred	              60	               7	               0	               0	               0
+trj_levels_tp.tsv	1|NC|C|default|M-D|lit4|tp7|all|NA|cosine_pred	NC	C	default	M-D	lit4	tp7	cosine_pred	              60	               7	               0	               0	               0
+trj_levels_tp.tsv	1|NC|C|default|M-D|lit4|tp8|all|NA|cosine_pred	NC	C	default	M-D	lit4	tp8	cosine_pred	              60	               7	               0	               0	0.00044210064672
+trj_levels_tp.tsv	1|NC|C|default|M-D|r1|tp5|all|NA|cosine_pred	NC	C	default	M-D	r1	tp5	cosine_pred	              80	              30	  0.813176356708	  0.781270673467	  0.887942093772
+trj_levels_tp.tsv	1|NC|C|default|M-D|r1|tp6|all|NA|cosine_pred	NC	C	default	M-D	r1	tp6	cosine_pred	              80	              30	  0.553873694574	  0.498671034089	  0.651439414662
+trj_levels_tp.tsv	1|NC|C|default|M-D|r1|tp7|all|NA|cosine_pred	NC	C	default	M-D	r1	tp7	cosine_pred	              80	              30	  0.492591327077	  0.285196449531	  0.531998692798
+trj_levels_tp.tsv	1|NC|C|default|M-D|r1|tp8|all|NA|cosine_pred	NC	C	default	M-D	r1	tp8	cosine_pred	              80	              30	  0.308536132229	  0.142761613213	  0.501573164547
+trj_levels_tp.tsv	1|NC|C|default|M-F|lit1|tp5|all|NA|cosine_pred	NC	C	default	M-F	lit1	tp5	cosine_pred	             108	              19	  0.886666457889	  0.821035464532	  0.931107267254
+trj_levels_tp.tsv	1|NC|C|default|M-F|lit1|tp6|all|NA|cosine_pred	NC	C	default	M-F	lit1	tp6	cosine_pred	             108	              19	   0.62182750401	  0.543644893548	  0.763209682012
+trj_levels_tp.tsv	1|NC|C|default|M-F|lit1|tp7|all|NA|cosine_pred	NC	C	default	M-F	lit1	tp7	cosine_pred	             108	              19	  0.446440086998	  0.361962202557	  0.717559706087
+trj_levels_tp.tsv	1|NC|C|default|M-F|lit1|tp8|all|NA|cosine_pred	NC	C	default	M-F	lit1	tp8	cosine_pred	             108	              19	  0.259820826429	  0.191531604643	  0.530320668518
+trj_levels_tp.tsv	1|NC|C|default|M-F|lit2|tp5|all|NA|cosine_pred	NC	C	default	M-F	lit2	tp5	cosine_pred	             100	              20	  0.804143159437	  0.732770206965	  0.883426608162
+trj_levels_tp.tsv	1|NC|C|default|M-F|lit2|tp6|all|NA|cosine_pred	NC	C	default	M-F	lit2	tp6	cosine_pred	              98	              20	   0.61987382964	  0.453019838247	  0.787259287719
+trj_levels_tp.tsv	1|NC|C|default|M-F|lit2|tp7|all|NA|cosine_pred	NC	C	default	M-F	lit2	tp7	cosine_pred	              95	              20	  0.447968700282	  0.309294011167	  0.662231308098
+trj_levels_tp.tsv	1|NC|C|default|M-F|lit2|tp8|all|NA|cosine_pred	NC	C	default	M-F	lit2	tp8	cosine_pred	              95	              20	   0.36286597159	  0.238397418515	  0.594878444528
+trj_levels_tp.tsv	1|NC|C|default|M-F|lit3|tp5|all|NA|cosine_pred	NC	C	default	M-F	lit3	tp5	cosine_pred	              91	              18	  0.295672133081	  0.138885434558	  0.700092571111
+trj_levels_tp.tsv	1|NC|C|default|M-F|lit3|tp6|all|NA|cosine_pred	NC	C	default	M-F	lit3	tp6	cosine_pred	              91	              18	  0.218063037042	 0.0687694904148	  0.643410478439
+trj_levels_tp.tsv	1|NC|C|default|M-F|lit3|tp7|all|NA|cosine_pred	NC	C	default	M-F	lit3	tp7	cosine_pred	              91	              18	  0.190618775668	 0.0714608662641	  0.574695454901
+trj_levels_tp.tsv	1|NC|C|default|M-F|lit3|tp8|all|NA|cosine_pred	NC	C	default	M-F	lit3	tp8	cosine_pred	              91	              18	  0.190571557588	 0.0659990967576	  0.551637339799
+trj_levels_tp.tsv	1|NC|C|default|M-F|lit4|tp5|all|NA|cosine_pred	NC	C	default	M-F	lit4	tp5	cosine_pred	              93	              18	0.000824897087193	               0	    0.0383118858
+trj_levels_tp.tsv	1|NC|C|default|M-F|lit4|tp6|all|NA|cosine_pred	NC	C	default	M-F	lit4	tp6	cosine_pred	              93	              18	0.000498402958477	               0	 0.0374980848727
+trj_levels_tp.tsv	1|NC|C|default|M-F|lit4|tp7|all|NA|cosine_pred	NC	C	default	M-F	lit4	tp7	cosine_pred	              93	              18	0.000825700602884	               0	 0.0377401764179
+trj_levels_tp.tsv	1|NC|C|default|M-F|lit4|tp8|all|NA|cosine_pred	NC	C	default	M-F	lit4	tp8	cosine_pred	              93	              18	0.000657891779631	               0	 0.0260226350406
+trj_levels_tp.tsv	1|NC|C|default|M-F|r1|tp5|all|NA|cosine_pred	NC	C	default	M-F	r1	tp5	cosine_pred	             100	              75	  0.950704164695	   0.90493415072	  0.980616009047
+trj_levels_tp.tsv	1|NC|C|default|M-F|r1|tp6|all|NA|cosine_pred	NC	C	default	M-F	r1	tp6	cosine_pred	             100	              75	  0.722781154306	  0.561602677652	  0.847050409256
+trj_levels_tp.tsv	1|NC|C|default|M-F|r1|tp7|all|NA|cosine_pred	NC	C	default	M-F	r1	tp7	cosine_pred	             100	              75	  0.425259256199	  0.283000021702	  0.554197924572
+trj_levels_tp.tsv	1|NC|C|default|M-F|r1|tp8|all|NA|cosine_pred	NC	C	default	M-F	r1	tp8	cosine_pred	             100	              75	  0.217705497322	  0.160559495948	   0.33687365782
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|lit1|tp5|all|NA|cosine_pred	NC	C	default	M-G controls	lit1	tp5	cosine_pred	              21	              16	  0.864890038406	  0.776256634541	  0.924895983124
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|lit1|tp6|all|NA|cosine_pred	NC	C	default	M-G controls	lit1	tp6	cosine_pred	              21	              16	  0.550986190632	   0.45513807233	  0.723609743643
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|lit1|tp7|all|NA|cosine_pred	NC	C	default	M-G controls	lit1	tp7	cosine_pred	              21	              16	  0.287919857635	   0.13928626658	  0.420120406173
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|lit1|tp8|all|NA|cosine_pred	NC	C	default	M-G controls	lit1	tp8	cosine_pred	              21	              16	  0.107026017552	 0.0299815660551	  0.265244404602
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|lit2|tp5|all|NA|cosine_pred	NC	C	default	M-G controls	lit2	tp5	cosine_pred	              20	              15	  0.781694296893	  0.425812114903	   0.84147683319
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|lit2|tp6|all|NA|cosine_pred	NC	C	default	M-G controls	lit2	tp6	cosine_pred	              20	              15	  0.298884472506	  0.214729109617	  0.609881163889
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|lit2|tp7|all|NA|cosine_pred	NC	C	default	M-G controls	lit2	tp7	cosine_pred	              20	              15	   0.12219829344	 0.0699597019907	  0.816465020393
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|lit2|tp8|all|NA|cosine_pred	NC	C	default	M-G controls	lit2	tp8	cosine_pred	              20	              15	 0.0748288537212	 0.0356553757198	  0.217223077527
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|lit3|tp5|all|NA|cosine_pred	NC	C	default	M-G controls	lit3	tp5	cosine_pred	              17	              13	 0.0150474980506	0.00388387345946	  0.469452540085
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|lit3|tp6|all|NA|cosine_pred	NC	C	default	M-G controls	lit3	tp6	cosine_pred	              17	              13	0.00253984707122	               0	   0.49910559127
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|lit3|tp7|all|NA|cosine_pred	NC	C	default	M-G controls	lit3	tp7	cosine_pred	              17	              13	 0.0012906503212	               0	  0.467912204083
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|lit3|tp8|all|NA|cosine_pred	NC	C	default	M-G controls	lit3	tp8	cosine_pred	              17	              13	0.00124433561131	               0	  0.482180150556
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|lit4|tp5|all|NA|cosine_pred	NC	C	default	M-G controls	lit4	tp5	cosine_pred	              22	              16	               0	               0	               0
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|lit4|tp6|all|NA|cosine_pred	NC	C	default	M-G controls	lit4	tp6	cosine_pred	              22	              16	               0	               0	               0
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|lit4|tp7|all|NA|cosine_pred	NC	C	default	M-G controls	lit4	tp7	cosine_pred	              22	              16	               0	               0	               0
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|lit4|tp8|all|NA|cosine_pred	NC	C	default	M-G controls	lit4	tp8	cosine_pred	              22	              16	               0	               0	0.00124373491825
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|r1|tp5|all|NA|cosine_pred	NC	C	default	M-G controls	r1	tp5	cosine_pred	              20	              15	  0.879806963273	  0.799700259468	  0.935562751933
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|r1|tp6|all|NA|cosine_pred	NC	C	default	M-G controls	r1	tp6	cosine_pred	              20	              15	   0.47182286286	  0.353323305521	  0.543227515286
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|r1|tp7|all|NA|cosine_pred	NC	C	default	M-G controls	r1	tp7	cosine_pred	              20	              15	  0.137401418204	  0.078091416275	  0.245239779439
+trj_levels_tp.tsv	1|NC|C|default|M-G controls|r1|tp8|all|NA|cosine_pred	NC	C	default	M-G controls	r1	tp8	cosine_pred	              20	              15	 0.0382289067095	 0.0237061801154	 0.0932951477771
+trj_levels_tp.tsv	1|NC|C|default|M-G global|lit1|tp5|all|NA|cosine_pred	NC	C	default	M-G global	lit1	tp5	cosine_pred	              16	              12	  0.990114674375	  0.959551167624	  0.999410748724
+trj_levels_tp.tsv	1|NC|C|default|M-G global|lit1|tp6|all|NA|cosine_pred	NC	C	default	M-G global	lit1	tp6	cosine_pred	              16	              12	  0.966324156218	  0.759786068674	  0.998542915146
+trj_levels_tp.tsv	1|NC|C|default|M-G global|lit1|tp7|all|NA|cosine_pred	NC	C	default	M-G global	lit1	tp7	cosine_pred	              16	              12	  0.909270478626	  0.492717153188	   0.99698916007
+trj_levels_tp.tsv	1|NC|C|default|M-G global|lit1|tp8|all|NA|cosine_pred	NC	C	default	M-G global	lit1	tp8	cosine_pred	              16	              12	  0.706878712211	  0.359543260893	  0.992927483212
+trj_levels_tp.tsv	1|NC|C|default|M-G global|lit2|tp5|all|NA|cosine_pred	NC	C	default	M-G global	lit2	tp5	cosine_pred	              14	              11	  0.831139161283	  0.703748545051	  0.938019060094
+trj_levels_tp.tsv	1|NC|C|default|M-G global|lit2|tp6|all|NA|cosine_pred	NC	C	default	M-G global	lit2	tp6	cosine_pred	              14	              11	  0.510721857061	  0.396485780094	  0.842229043415
+trj_levels_tp.tsv	1|NC|C|default|M-G global|lit2|tp7|all|NA|cosine_pred	NC	C	default	M-G global	lit2	tp7	cosine_pred	              14	              11	  0.290804915466	  0.260404606921	  0.608131926455
+trj_levels_tp.tsv	1|NC|C|default|M-G global|lit2|tp8|all|NA|cosine_pred	NC	C	default	M-G global	lit2	tp8	cosine_pred	              14	              11	  0.157676162716	 0.0375844526004	  0.293550006955
+trj_levels_tp.tsv	1|NC|C|default|M-G global|lit3|tp5|all|NA|cosine_pred	NC	C	default	M-G global	lit3	tp5	cosine_pred	              17	              12	  0.502875184714	  0.217105843483	  0.800217935841
+trj_levels_tp.tsv	1|NC|C|default|M-G global|lit3|tp6|all|NA|cosine_pred	NC	C	default	M-G global	lit3	tp6	cosine_pred	              17	              12	  0.403839021862	  0.124249331693	  0.588564195605
+trj_levels_tp.tsv	1|NC|C|default|M-G global|lit3|tp7|all|NA|cosine_pred	NC	C	default	M-G global	lit3	tp7	cosine_pred	              17	              12	   0.18845983623	 0.0891951709522	  0.309352037366
+trj_levels_tp.tsv	1|NC|C|default|M-G global|lit3|tp8|all|NA|cosine_pred	NC	C	default	M-G global	lit3	tp8	cosine_pred	              17	              12	 0.0873564288389	 0.0508712573897	  0.204262760153
+trj_levels_tp.tsv	1|NC|C|default|M-G global|lit4|tp5|all|NA|cosine_pred	NC	C	default	M-G global	lit4	tp5	cosine_pred	              13	              10	               0	               0	               0
+trj_levels_tp.tsv	1|NC|C|default|M-G global|lit4|tp6|all|NA|cosine_pred	NC	C	default	M-G global	lit4	tp6	cosine_pred	              13	              10	               0	               0	               0
+trj_levels_tp.tsv	1|NC|C|default|M-G global|lit4|tp7|all|NA|cosine_pred	NC	C	default	M-G global	lit4	tp7	cosine_pred	              13	              10	               0	               0	               0
+trj_levels_tp.tsv	1|NC|C|default|M-G global|lit4|tp8|all|NA|cosine_pred	NC	C	default	M-G global	lit4	tp8	cosine_pred	              13	              10	               0	               0	               0
+trj_levels_tp.tsv	1|NC|C|default|M-G global|r1|tp5|all|NA|cosine_pred	NC	C	default	M-G global	r1	tp5	cosine_pred	              20	              15	  0.970133459307	   0.96148929508	  0.997622757705
+trj_levels_tp.tsv	1|NC|C|default|M-G global|r1|tp6|all|NA|cosine_pred	NC	C	default	M-G global	r1	tp6	cosine_pred	              20	              15	  0.797457290032	  0.715292998403	  0.966496885363
+trj_levels_tp.tsv	1|NC|C|default|M-G global|r1|tp7|all|NA|cosine_pred	NC	C	default	M-G global	r1	tp7	cosine_pred	              20	              15	  0.515088205572	  0.338948404533	  0.928247282532
+trj_levels_tp.tsv	1|NC|C|default|M-G global|r1|tp8|all|NA|cosine_pred	NC	C	default	M-G global	r1	tp8	cosine_pred	              20	              15	  0.274578658815	   0.14987893359	  0.476089377048
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|lit1|tp5|all|NA|cosine_pred	NC	C	default	M-G patchy	lit1	tp5	cosine_pred	              94	              36	  0.851259225936	    0.7848194646	  0.944421552584
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|lit1|tp6|all|NA|cosine_pred	NC	C	default	M-G patchy	lit1	tp6	cosine_pred	              94	              36	  0.558521986515	  0.424982590695	  0.802534119551
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|lit1|tp7|all|NA|cosine_pred	NC	C	default	M-G patchy	lit1	tp7	cosine_pred	              94	              36	  0.338589236083	   0.19579954642	  0.521829508588
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|lit1|tp8|all|NA|cosine_pred	NC	C	default	M-G patchy	lit1	tp8	cosine_pred	              94	              36	  0.163911978382	 0.0648824183311	  0.285776177143
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|lit2|tp5|all|NA|cosine_pred	NC	C	default	M-G patchy	lit2	tp5	cosine_pred	              86	              33	  0.805765491403	  0.733224783294	  0.871715755382
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|lit2|tp6|all|NA|cosine_pred	NC	C	default	M-G patchy	lit2	tp6	cosine_pred	              86	              33	  0.409880615865	  0.339152821586	  0.630189290959
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|lit2|tp7|all|NA|cosine_pred	NC	C	default	M-G patchy	lit2	tp7	cosine_pred	              86	              33	    0.2530407656	  0.144052536796	  0.530397924552
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|lit2|tp8|all|NA|cosine_pred	NC	C	default	M-G patchy	lit2	tp8	cosine_pred	              86	              33	  0.112852292347	 0.0439757962629	  0.358571722092
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|lit3|tp5|all|NA|cosine_pred	NC	C	default	M-G patchy	lit3	tp5	cosine_pred	              92	              32	  0.305626027549	 0.0347353642226	   0.60768218607
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|lit3|tp6|all|NA|cosine_pred	NC	C	default	M-G patchy	lit3	tp6	cosine_pred	              92	              32	 0.0829756946429	0.00509580425264	  0.422287833599
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|lit3|tp7|all|NA|cosine_pred	NC	C	default	M-G patchy	lit3	tp7	cosine_pred	              92	              32	 0.0246321150242	0.00062688347991	  0.235799432318
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|lit3|tp8|all|NA|cosine_pred	NC	C	default	M-G patchy	lit3	tp8	cosine_pred	              92	              32	 0.0054979383599	               0	  0.186887312902
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|lit4|tp5|all|NA|cosine_pred	NC	C	default	M-G patchy	lit4	tp5	cosine_pred	              88	              34	               0	               0	               0
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|lit4|tp6|all|NA|cosine_pred	NC	C	default	M-G patchy	lit4	tp6	cosine_pred	              88	              34	               0	               0	               0
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|lit4|tp7|all|NA|cosine_pred	NC	C	default	M-G patchy	lit4	tp7	cosine_pred	              88	              34	               0	               0	               0
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|lit4|tp8|all|NA|cosine_pred	NC	C	default	M-G patchy	lit4	tp8	cosine_pred	              88	              34	               0	               0	               0
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|r1|tp5|all|NA|cosine_pred	NC	C	default	M-G patchy	r1	tp5	cosine_pred	             120	              45	  0.816380330794	  0.762347994593	    0.8778870931
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|r1|tp6|all|NA|cosine_pred	NC	C	default	M-G patchy	r1	tp6	cosine_pred	             120	              45	  0.577033894446	  0.490227955237	  0.691612249477
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|r1|tp7|all|NA|cosine_pred	NC	C	default	M-G patchy	r1	tp7	cosine_pred	             120	              45	  0.356175914075	  0.246809293158	  0.503185880624
+trj_levels_tp.tsv	1|NC|C|default|M-G patchy|r1|tp8|all|NA|cosine_pred	NC	C	default	M-G patchy	r1	tp8	cosine_pred	             120	              45	  0.167749030197	 0.0978859599843	  0.395103046426
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|lit1|tp5|all|NA|cosine_pred	NC	C	default	M-G variants	lit1	tp5	cosine_pred	              17	               8	  0.826119483354	  0.368015288307	  0.967732230596
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|lit1|tp6|all|NA|cosine_pred	NC	C	default	M-G variants	lit1	tp6	cosine_pred	              17	               8	  0.436343077335	 0.0205687910651	  0.769301288123
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|lit1|tp7|all|NA|cosine_pred	NC	C	default	M-G variants	lit1	tp7	cosine_pred	              17	               8	  0.107000976935	8.15233268835e-05	  0.588189624178
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|lit1|tp8|all|NA|cosine_pred	NC	C	default	M-G variants	lit1	tp8	cosine_pred	              17	               8	 0.0451216811547	               0	   0.50524860759
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|lit2|tp5|all|NA|cosine_pred	NC	C	default	M-G variants	lit2	tp5	cosine_pred	              16	               8	  0.714754146555	  0.428694543217	  0.814390733256
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|lit2|tp6|all|NA|cosine_pred	NC	C	default	M-G variants	lit2	tp6	cosine_pred	              16	               8	  0.485956225727	  0.264446249742	  0.632737249591
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|lit2|tp7|all|NA|cosine_pred	NC	C	default	M-G variants	lit2	tp7	cosine_pred	              16	               8	  0.180529594153	 0.0586171872022	   0.57606581865
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|lit2|tp8|all|NA|cosine_pred	NC	C	default	M-G variants	lit2	tp8	cosine_pred	              16	               8	 0.0865209915551	0.00335794065726	  0.433040804811
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|lit3|tp5|all|NA|cosine_pred	NC	C	default	M-G variants	lit3	tp5	cosine_pred	              15	               8	 0.0169048690713	0.00388957618875	  0.137378565464
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|lit3|tp6|all|NA|cosine_pred	NC	C	default	M-G variants	lit3	tp6	cosine_pred	              15	               8	0.00560663411125	               0	 0.0632133418676
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|lit3|tp7|all|NA|cosine_pred	NC	C	default	M-G variants	lit3	tp7	cosine_pred	              15	               8	0.000931500948137	               0	0.00377667251938
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|lit3|tp8|all|NA|cosine_pred	NC	C	default	M-G variants	lit3	tp8	cosine_pred	              15	               8	               0	               0	               0
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|lit4|tp5|all|NA|cosine_pred	NC	C	default	M-G variants	lit4	tp5	cosine_pred	              12	               6	               0	               0	               0
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|lit4|tp6|all|NA|cosine_pred	NC	C	default	M-G variants	lit4	tp6	cosine_pred	              12	               6	               0	               0	               0
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|lit4|tp7|all|NA|cosine_pred	NC	C	default	M-G variants	lit4	tp7	cosine_pred	              12	               6	               0	               0	               0
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|lit4|tp8|all|NA|cosine_pred	NC	C	default	M-G variants	lit4	tp8	cosine_pred	              12	               6	               0	               0	               0
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|r1|tp5|all|NA|cosine_pred	NC	C	default	M-G variants	r1	tp5	cosine_pred	              20	              15	  0.805554875221	  0.638450607335	  0.991371387045
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|r1|tp6|all|NA|cosine_pred	NC	C	default	M-G variants	r1	tp6	cosine_pred	              20	              15	  0.399154233855	  0.295178477955	  0.905039466422
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|r1|tp7|all|NA|cosine_pred	NC	C	default	M-G variants	r1	tp7	cosine_pred	              20	              15	  0.298816211083	 0.0546421942204	     0.784722578
+trj_levels_tp.tsv	1|NC|C|default|M-G variants|r1|tp8|all|NA|cosine_pred	NC	C	default	M-G variants	r1	tp8	cosine_pred	              20	              15	 0.0720648819869	  0.038953593666	  0.434036503557
+trj_levels_tp.tsv	1|NC|C|default|N-flat|lit1|tp5|all|NA|cosine_pred	NC	C	default	N-flat	lit1	tp5	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|C|default|N-flat|lit1|tp6|all|NA|cosine_pred	NC	C	default	N-flat	lit1	tp6	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|C|default|N-flat|lit1|tp7|all|NA|cosine_pred	NC	C	default	N-flat	lit1	tp7	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|C|default|N-flat|lit1|tp8|all|NA|cosine_pred	NC	C	default	N-flat	lit1	tp8	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|C|default|N-flat|lit2|tp5|all|NA|cosine_pred	NC	C	default	N-flat	lit2	tp5	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|C|default|N-flat|lit2|tp6|all|NA|cosine_pred	NC	C	default	N-flat	lit2	tp6	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|C|default|N-flat|lit2|tp7|all|NA|cosine_pred	NC	C	default	N-flat	lit2	tp7	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|C|default|N-flat|lit2|tp8|all|NA|cosine_pred	NC	C	default	N-flat	lit2	tp8	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|C|default|N-flat|lit3|tp5|all|NA|cosine_pred	NC	C	default	N-flat	lit3	tp5	cosine_pred	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|NC|C|default|N-flat|lit3|tp6|all|NA|cosine_pred	NC	C	default	N-flat	lit3	tp6	cosine_pred	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|NC|C|default|N-flat|lit3|tp7|all|NA|cosine_pred	NC	C	default	N-flat	lit3	tp7	cosine_pred	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|NC|C|default|N-flat|lit3|tp8|all|NA|cosine_pred	NC	C	default	N-flat	lit3	tp8	cosine_pred	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|NC|C|default|N-flat|lit4|tp5|all|NA|cosine_pred	NC	C	default	N-flat	lit4	tp5	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|C|default|N-flat|lit4|tp6|all|NA|cosine_pred	NC	C	default	N-flat	lit4	tp6	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|C|default|N-flat|lit4|tp7|all|NA|cosine_pred	NC	C	default	N-flat	lit4	tp7	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|C|default|N-flat|lit4|tp8|all|NA|cosine_pred	NC	C	default	N-flat	lit4	tp8	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|C|default|N-flat|r1|tp5|all|NA|cosine_pred	NC	C	default	N-flat	r1	tp5	cosine_pred	              20	              15	  0.998905356409	  0.998847429786	  0.999008868574
+trj_levels_tp.tsv	1|NC|C|default|N-flat|r1|tp6|all|NA|cosine_pred	NC	C	default	N-flat	r1	tp6	cosine_pred	              20	              15	  0.998724123971	    0.9983425582	    0.9988397358
+trj_levels_tp.tsv	1|NC|C|default|N-flat|r1|tp7|all|NA|cosine_pred	NC	C	default	N-flat	r1	tp7	cosine_pred	              20	              15	  0.998249996452	  0.997952426674	  0.998813273658
+trj_levels_tp.tsv	1|NC|C|default|N-flat|r1|tp8|all|NA|cosine_pred	NC	C	default	N-flat	r1	tp8	cosine_pred	              20	              15	  0.997786691865	  0.997370641465	  0.998111912279
+trj_levels_tp.tsv	1|T|C|default|M-D|lit1|tp5|all|NA|cosine_pred	T	C	default	M-D	lit1	tp5	cosine_pred	              66	               8	  0.982079684814	  0.946397689059	  0.999852625311
+trj_levels_tp.tsv	1|T|C|default|M-D|lit1|tp6|all|NA|cosine_pred	T	C	default	M-D	lit1	tp6	cosine_pred	              66	               8	  0.952330630555	   0.71536556061	  0.997160426003
+trj_levels_tp.tsv	1|T|C|default|M-D|lit1|tp7|all|NA|cosine_pred	T	C	default	M-D	lit1	tp7	cosine_pred	              66	               8	  0.808676914938	  0.583391138847	  0.894307649642
+trj_levels_tp.tsv	1|T|C|default|M-D|lit1|tp8|all|NA|cosine_pred	T	C	default	M-D	lit1	tp8	cosine_pred	              66	               8	  0.707634305653	  0.507289768192	  0.838263000354
+trj_levels_tp.tsv	1|T|C|default|M-D|lit2|tp5|all|NA|cosine_pred	T	C	default	M-D	lit2	tp5	cosine_pred	              54	               7	  0.760511300017	  0.732047556358	  0.959257949034
+trj_levels_tp.tsv	1|T|C|default|M-D|lit2|tp6|all|NA|cosine_pred	T	C	default	M-D	lit2	tp6	cosine_pred	              54	               7	  0.666192013624	  0.641033508427	  0.875961401507
+trj_levels_tp.tsv	1|T|C|default|M-D|lit2|tp7|all|NA|cosine_pred	T	C	default	M-D	lit2	tp7	cosine_pred	              54	               7	  0.590420856728	  0.452029783003	  0.887319567636
+trj_levels_tp.tsv	1|T|C|default|M-D|lit2|tp8|all|NA|cosine_pred	T	C	default	M-D	lit2	tp8	cosine_pred	              54	               7	  0.530719649556	  0.266654348386	   0.83555232653
+trj_levels_tp.tsv	1|T|C|default|M-D|lit3|tp5|all|NA|cosine_pred	T	C	default	M-D	lit3	tp5	cosine_pred	              60	               8	  0.336383004644	  0.296923827424	  0.413601846277
+trj_levels_tp.tsv	1|T|C|default|M-D|lit3|tp6|all|NA|cosine_pred	T	C	default	M-D	lit3	tp6	cosine_pred	              60	               8	  0.336137213563	  0.224970725383	  0.392182423865
+trj_levels_tp.tsv	1|T|C|default|M-D|lit3|tp7|all|NA|cosine_pred	T	C	default	M-D	lit3	tp7	cosine_pred	              60	               8	  0.314294020977	  0.174885735154	  0.359515977128
+trj_levels_tp.tsv	1|T|C|default|M-D|lit3|tp8|all|NA|cosine_pred	T	C	default	M-D	lit3	tp8	cosine_pred	              60	               8	  0.237476728375	  0.141538197233	   0.33151066849
+trj_levels_tp.tsv	1|T|C|default|M-D|lit4|tp5|all|NA|cosine_pred	T	C	default	M-D	lit4	tp5	cosine_pred	              60	               7	               0	               0	0.000328713005319
+trj_levels_tp.tsv	1|T|C|default|M-D|lit4|tp6|all|NA|cosine_pred	T	C	default	M-D	lit4	tp6	cosine_pred	              60	               7	               0	               0	0.000104636278062
+trj_levels_tp.tsv	1|T|C|default|M-D|lit4|tp7|all|NA|cosine_pred	T	C	default	M-D	lit4	tp7	cosine_pred	              60	               7	               0	               0	0.00217752483057
+trj_levels_tp.tsv	1|T|C|default|M-D|lit4|tp8|all|NA|cosine_pred	T	C	default	M-D	lit4	tp8	cosine_pred	              60	               7	               0	               0	0.00017795991701
+trj_levels_tp.tsv	1|T|C|default|M-D|r1|tp5|all|NA|cosine_pred	T	C	default	M-D	r1	tp5	cosine_pred	              80	              30	  0.984528483875	  0.971893651142	    0.9928403986
+trj_levels_tp.tsv	1|T|C|default|M-D|r1|tp6|all|NA|cosine_pred	T	C	default	M-D	r1	tp6	cosine_pred	              80	              30	  0.948033587014	  0.882939814153	  0.980496490339
+trj_levels_tp.tsv	1|T|C|default|M-D|r1|tp7|all|NA|cosine_pred	T	C	default	M-D	r1	tp7	cosine_pred	              80	              30	  0.821724013695	   0.76032524772	  0.880117619142
+trj_levels_tp.tsv	1|T|C|default|M-D|r1|tp8|all|NA|cosine_pred	T	C	default	M-D	r1	tp8	cosine_pred	              80	              30	  0.659679654722	  0.558384432844	  0.821901274021
+trj_levels_tp.tsv	1|T|C|default|M-F|lit1|tp5|all|NA|cosine_pred	T	C	default	M-F	lit1	tp5	cosine_pred	             108	              19	  0.982874553586	  0.970683431522	  0.995070848571
+trj_levels_tp.tsv	1|T|C|default|M-F|lit1|tp6|all|NA|cosine_pred	T	C	default	M-F	lit1	tp6	cosine_pred	             108	              19	  0.956984879849	  0.900253160372	  0.992175642619
+trj_levels_tp.tsv	1|T|C|default|M-F|lit1|tp7|all|NA|cosine_pred	T	C	default	M-F	lit1	tp7	cosine_pred	             108	              19	   0.91480559348	  0.816257336164	  0.982040790063
+trj_levels_tp.tsv	1|T|C|default|M-F|lit1|tp8|all|NA|cosine_pred	T	C	default	M-F	lit1	tp8	cosine_pred	             108	              19	   0.84813040203	  0.609755427205	  0.963030778448
+trj_levels_tp.tsv	1|T|C|default|M-F|lit2|tp5|all|NA|cosine_pred	T	C	default	M-F	lit2	tp5	cosine_pred	             100	              20	  0.965044172577	  0.911950650764	  0.988327121824
+trj_levels_tp.tsv	1|T|C|default|M-F|lit2|tp6|all|NA|cosine_pred	T	C	default	M-F	lit2	tp6	cosine_pred	              98	              20	  0.935399523728	  0.844535254078	  0.987103678926
+trj_levels_tp.tsv	1|T|C|default|M-F|lit2|tp7|all|NA|cosine_pred	T	C	default	M-F	lit2	tp7	cosine_pred	              95	              20	  0.909661977939	  0.808655500456	  0.981354286251
+trj_levels_tp.tsv	1|T|C|default|M-F|lit2|tp8|all|NA|cosine_pred	T	C	default	M-F	lit2	tp8	cosine_pred	              95	              20	  0.897062870935	  0.669112034266	  0.987048052704
+trj_levels_tp.tsv	1|T|C|default|M-F|lit3|tp5|all|NA|cosine_pred	T	C	default	M-F	lit3	tp5	cosine_pred	              91	              18	  0.549537346993	  0.336479079249	  0.794758040016
+trj_levels_tp.tsv	1|T|C|default|M-F|lit3|tp6|all|NA|cosine_pred	T	C	default	M-F	lit3	tp6	cosine_pred	              91	              18	  0.542795864478	  0.241048183314	  0.804525088726
+trj_levels_tp.tsv	1|T|C|default|M-F|lit3|tp7|all|NA|cosine_pred	T	C	default	M-F	lit3	tp7	cosine_pred	              91	              18	  0.517279038226	   0.23300420361	  0.786747490262
+trj_levels_tp.tsv	1|T|C|default|M-F|lit3|tp8|all|NA|cosine_pred	T	C	default	M-F	lit3	tp8	cosine_pred	              91	              18	  0.558729770861	   0.24729777796	  0.791941182035
+trj_levels_tp.tsv	1|T|C|default|M-F|lit4|tp5|all|NA|cosine_pred	T	C	default	M-F	lit4	tp5	cosine_pred	              93	              18	0.00354646380366	               0	  0.118293436851
+trj_levels_tp.tsv	1|T|C|default|M-F|lit4|tp6|all|NA|cosine_pred	T	C	default	M-F	lit4	tp6	cosine_pred	              93	              18	0.00294814361291	               0	  0.104812115454
+trj_levels_tp.tsv	1|T|C|default|M-F|lit4|tp7|all|NA|cosine_pred	T	C	default	M-F	lit4	tp7	cosine_pred	              93	              18	0.00463736767293	               0	 0.0966918101621
+trj_levels_tp.tsv	1|T|C|default|M-F|lit4|tp8|all|NA|cosine_pred	T	C	default	M-F	lit4	tp8	cosine_pred	              93	              18	0.00500379665676	               0	 0.0986073338537
+trj_levels_tp.tsv	1|T|C|default|M-F|r1|tp5|all|NA|cosine_pred	T	C	default	M-F	r1	tp5	cosine_pred	             100	              75	  0.996981151596	  0.994531893917	  0.998083107662
+trj_levels_tp.tsv	1|T|C|default|M-F|r1|tp6|all|NA|cosine_pred	T	C	default	M-F	r1	tp6	cosine_pred	             100	              75	  0.990707733861	    0.9817273069	  0.996634990004
+trj_levels_tp.tsv	1|T|C|default|M-F|r1|tp7|all|NA|cosine_pred	T	C	default	M-F	r1	tp7	cosine_pred	             100	              75	  0.989652540089	  0.966861791956	  0.997019107773
+trj_levels_tp.tsv	1|T|C|default|M-F|r1|tp8|all|NA|cosine_pred	T	C	default	M-F	r1	tp8	cosine_pred	             100	              75	   0.98521480702	  0.950565377153	  0.996957830365
+trj_levels_tp.tsv	1|T|C|default|M-G controls|lit1|tp5|all|NA|cosine_pred	T	C	default	M-G controls	lit1	tp5	cosine_pred	              21	              16	   0.98005205058	  0.957374681762	  0.996804132507
+trj_levels_tp.tsv	1|T|C|default|M-G controls|lit1|tp6|all|NA|cosine_pred	T	C	default	M-G controls	lit1	tp6	cosine_pred	              21	              16	  0.936393910403	  0.869450060289	   0.99798632912
+trj_levels_tp.tsv	1|T|C|default|M-G controls|lit1|tp7|all|NA|cosine_pred	T	C	default	M-G controls	lit1	tp7	cosine_pred	              21	              16	  0.831465304047	  0.672454723625	  0.997292342381
+trj_levels_tp.tsv	1|T|C|default|M-G controls|lit1|tp8|all|NA|cosine_pred	T	C	default	M-G controls	lit1	tp8	cosine_pred	              21	              16	  0.768577657949	  0.502294277822	  0.997965531097
+trj_levels_tp.tsv	1|T|C|default|M-G controls|lit2|tp5|all|NA|cosine_pred	T	C	default	M-G controls	lit2	tp5	cosine_pred	              20	              15	  0.974269171539	  0.615742331159	  0.990258047959
+trj_levels_tp.tsv	1|T|C|default|M-G controls|lit2|tp6|all|NA|cosine_pred	T	C	default	M-G controls	lit2	tp6	cosine_pred	              20	              15	  0.939048220952	   0.36054006147	  0.986880090767
+trj_levels_tp.tsv	1|T|C|default|M-G controls|lit2|tp7|all|NA|cosine_pred	T	C	default	M-G controls	lit2	tp7	cosine_pred	              20	              15	  0.878422874992	  0.403578710293	  0.980631159828
+trj_levels_tp.tsv	1|T|C|default|M-G controls|lit2|tp8|all|NA|cosine_pred	T	C	default	M-G controls	lit2	tp8	cosine_pred	              20	              15	  0.876060023639	  0.114531719964	  0.977247408496
+trj_levels_tp.tsv	1|T|C|default|M-G controls|lit3|tp5|all|NA|cosine_pred	T	C	default	M-G controls	lit3	tp5	cosine_pred	              17	              13	 0.0276411708021	 0.0155229396502	  0.757253260526
+trj_levels_tp.tsv	1|T|C|default|M-G controls|lit3|tp6|all|NA|cosine_pred	T	C	default	M-G controls	lit3	tp6	cosine_pred	              17	              13	 0.0073968584434	0.000105627616871	  0.818164401726
+trj_levels_tp.tsv	1|T|C|default|M-G controls|lit3|tp7|all|NA|cosine_pred	T	C	default	M-G controls	lit3	tp7	cosine_pred	              17	              13	0.00125912940311	               0	  0.860225284269
+trj_levels_tp.tsv	1|T|C|default|M-G controls|lit3|tp8|all|NA|cosine_pred	T	C	default	M-G controls	lit3	tp8	cosine_pred	              17	              13	0.00246247309954	               0	  0.680678755792
+trj_levels_tp.tsv	1|T|C|default|M-G controls|lit4|tp5|all|NA|cosine_pred	T	C	default	M-G controls	lit4	tp5	cosine_pred	              22	              16	               0	               0	0.00258454291306
+trj_levels_tp.tsv	1|T|C|default|M-G controls|lit4|tp6|all|NA|cosine_pred	T	C	default	M-G controls	lit4	tp6	cosine_pred	              22	              16	               0	               0	0.00241915685114
+trj_levels_tp.tsv	1|T|C|default|M-G controls|lit4|tp7|all|NA|cosine_pred	T	C	default	M-G controls	lit4	tp7	cosine_pred	              22	              16	               0	               0	               0
+trj_levels_tp.tsv	1|T|C|default|M-G controls|lit4|tp8|all|NA|cosine_pred	T	C	default	M-G controls	lit4	tp8	cosine_pred	              22	              16	               0	               0	8.2173490513e-05
+trj_levels_tp.tsv	1|T|C|default|M-G controls|r1|tp5|all|NA|cosine_pred	T	C	default	M-G controls	r1	tp5	cosine_pred	              20	              15	  0.966117184233	  0.964133706659	  0.989044652919
+trj_levels_tp.tsv	1|T|C|default|M-G controls|r1|tp6|all|NA|cosine_pred	T	C	default	M-G controls	r1	tp6	cosine_pred	              20	              15	  0.933448383443	  0.758137657918	  0.966668312887
+trj_levels_tp.tsv	1|T|C|default|M-G controls|r1|tp7|all|NA|cosine_pred	T	C	default	M-G controls	r1	tp7	cosine_pred	              20	              15	  0.891780267689	  0.628349827814	  0.955106809238
+trj_levels_tp.tsv	1|T|C|default|M-G controls|r1|tp8|all|NA|cosine_pred	T	C	default	M-G controls	r1	tp8	cosine_pred	              20	              15	  0.854847912012	   0.59537914791	  0.951604087902
+trj_levels_tp.tsv	1|T|C|default|M-G global|lit1|tp5|all|NA|cosine_pred	T	C	default	M-G global	lit1	tp5	cosine_pred	              16	              12	  0.999080399751	  0.992068349481	  0.999749125894
+trj_levels_tp.tsv	1|T|C|default|M-G global|lit1|tp6|all|NA|cosine_pred	T	C	default	M-G global	lit1	tp6	cosine_pred	              16	              12	  0.998786775924	  0.985195970598	  0.999345270477
+trj_levels_tp.tsv	1|T|C|default|M-G global|lit1|tp7|all|NA|cosine_pred	T	C	default	M-G global	lit1	tp7	cosine_pred	              16	              12	  0.998690468831	  0.970152199771	  0.999696491273
+trj_levels_tp.tsv	1|T|C|default|M-G global|lit1|tp8|all|NA|cosine_pred	T	C	default	M-G global	lit1	tp8	cosine_pred	              16	              12	  0.995335161059	  0.922275785086	   0.99897477048
+trj_levels_tp.tsv	1|T|C|default|M-G global|lit2|tp5|all|NA|cosine_pred	T	C	default	M-G global	lit2	tp5	cosine_pred	              14	              11	  0.977316932257	  0.876351109605	  0.991747892288
+trj_levels_tp.tsv	1|T|C|default|M-G global|lit2|tp6|all|NA|cosine_pred	T	C	default	M-G global	lit2	tp6	cosine_pred	              14	              11	  0.915958004427	  0.816406856432	  0.977467340142
+trj_levels_tp.tsv	1|T|C|default|M-G global|lit2|tp7|all|NA|cosine_pred	T	C	default	M-G global	lit2	tp7	cosine_pred	              14	              11	  0.759696062431	  0.686354003303	  0.974052953533
+trj_levels_tp.tsv	1|T|C|default|M-G global|lit2|tp8|all|NA|cosine_pred	T	C	default	M-G global	lit2	tp8	cosine_pred	              14	              11	  0.559171290582	  0.408012118126	  0.951770969468
+trj_levels_tp.tsv	1|T|C|default|M-G global|lit3|tp5|all|NA|cosine_pred	T	C	default	M-G global	lit3	tp5	cosine_pred	              17	              12	  0.733333386307	  0.494266209382	  0.932206823889
+trj_levels_tp.tsv	1|T|C|default|M-G global|lit3|tp6|all|NA|cosine_pred	T	C	default	M-G global	lit3	tp6	cosine_pred	              17	              12	  0.705187464486	   0.54476997608	  0.841717081744
+trj_levels_tp.tsv	1|T|C|default|M-G global|lit3|tp7|all|NA|cosine_pred	T	C	default	M-G global	lit3	tp7	cosine_pred	              17	              12	  0.533746840868	  0.385149176116	  0.824024208865
+trj_levels_tp.tsv	1|T|C|default|M-G global|lit3|tp8|all|NA|cosine_pred	T	C	default	M-G global	lit3	tp8	cosine_pred	              17	              12	  0.456459007602	  0.224124855821	  0.808020975373
+trj_levels_tp.tsv	1|T|C|default|M-G global|lit4|tp5|all|NA|cosine_pred	T	C	default	M-G global	lit4	tp5	cosine_pred	              13	              10	               0	               0	               0
+trj_levels_tp.tsv	1|T|C|default|M-G global|lit4|tp6|all|NA|cosine_pred	T	C	default	M-G global	lit4	tp6	cosine_pred	              13	              10	               0	               0	               0
+trj_levels_tp.tsv	1|T|C|default|M-G global|lit4|tp7|all|NA|cosine_pred	T	C	default	M-G global	lit4	tp7	cosine_pred	              13	              10	               0	               0	               0
+trj_levels_tp.tsv	1|T|C|default|M-G global|lit4|tp8|all|NA|cosine_pred	T	C	default	M-G global	lit4	tp8	cosine_pred	              13	              10	               0	               0	               0
+trj_levels_tp.tsv	1|T|C|default|M-G global|r1|tp5|all|NA|cosine_pred	T	C	default	M-G global	r1	tp5	cosine_pred	              20	              15	  0.996783510208	  0.992413208354	  0.999614942594
+trj_levels_tp.tsv	1|T|C|default|M-G global|r1|tp6|all|NA|cosine_pred	T	C	default	M-G global	r1	tp6	cosine_pred	              20	              15	  0.994873622765	  0.989472394068	  0.997766477684
+trj_levels_tp.tsv	1|T|C|default|M-G global|r1|tp7|all|NA|cosine_pred	T	C	default	M-G global	r1	tp7	cosine_pred	              20	              15	  0.996025776279	  0.979573421315	  0.999548449992
+trj_levels_tp.tsv	1|T|C|default|M-G global|r1|tp8|all|NA|cosine_pred	T	C	default	M-G global	r1	tp8	cosine_pred	              20	              15	  0.994512732619	  0.789991295613	  0.997879056009
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|lit1|tp5|all|NA|cosine_pred	T	C	default	M-G patchy	lit1	tp5	cosine_pred	              94	              36	  0.988793132429	  0.961480655296	   0.99420436618
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|lit1|tp6|all|NA|cosine_pred	T	C	default	M-G patchy	lit1	tp6	cosine_pred	              94	              36	  0.932980678588	  0.883171013245	  0.966724096632
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|lit1|tp7|all|NA|cosine_pred	T	C	default	M-G patchy	lit1	tp7	cosine_pred	              94	              36	  0.766074124414	  0.701832703269	  0.889348979795
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|lit1|tp8|all|NA|cosine_pred	T	C	default	M-G patchy	lit1	tp8	cosine_pred	              94	              36	  0.714706975699	  0.563246665918	  0.807092874611
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|lit2|tp5|all|NA|cosine_pred	T	C	default	M-G patchy	lit2	tp5	cosine_pred	              86	              33	  0.956251608097	   0.93885038925	  0.994148283752
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|lit2|tp6|all|NA|cosine_pred	T	C	default	M-G patchy	lit2	tp6	cosine_pred	              86	              33	  0.866272262945	  0.706698981262	  0.985997936746
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|lit2|tp7|all|NA|cosine_pred	T	C	default	M-G patchy	lit2	tp7	cosine_pred	              86	              33	  0.651593485138	  0.571145315765	   0.95671430718
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|lit2|tp8|all|NA|cosine_pred	T	C	default	M-G patchy	lit2	tp8	cosine_pred	              86	              33	  0.572935137962	  0.393442580584	  0.865059951795
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|lit3|tp5|all|NA|cosine_pred	T	C	default	M-G patchy	lit3	tp5	cosine_pred	              92	              32	   0.54455341394	  0.118002588307	  0.874149071628
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|lit3|tp6|all|NA|cosine_pred	T	C	default	M-G patchy	lit3	tp6	cosine_pred	              92	              32	  0.323558656524	 0.0273568068638	  0.712826487362
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|lit3|tp7|all|NA|cosine_pred	T	C	default	M-G patchy	lit3	tp7	cosine_pred	              92	              32	  0.252638419039	0.00487785196106	  0.548278667809
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|lit3|tp8|all|NA|cosine_pred	T	C	default	M-G patchy	lit3	tp8	cosine_pred	              92	              32	  0.076313218487	8.51346334887e-07	  0.354537773814
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|lit4|tp5|all|NA|cosine_pred	T	C	default	M-G patchy	lit4	tp5	cosine_pred	              88	              34	               0	               0	               0
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|lit4|tp6|all|NA|cosine_pred	T	C	default	M-G patchy	lit4	tp6	cosine_pred	              88	              34	               0	               0	               0
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|lit4|tp7|all|NA|cosine_pred	T	C	default	M-G patchy	lit4	tp7	cosine_pred	              88	              34	               0	               0	               0
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|lit4|tp8|all|NA|cosine_pred	T	C	default	M-G patchy	lit4	tp8	cosine_pred	              88	              34	               0	               0	               0
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|r1|tp5|all|NA|cosine_pred	T	C	default	M-G patchy	r1	tp5	cosine_pred	             120	              45	  0.989750301646	  0.986054164154	  0.994390704958
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|r1|tp6|all|NA|cosine_pred	T	C	default	M-G patchy	r1	tp6	cosine_pred	             120	              45	  0.946201530109	  0.922721876304	  0.986487204161
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|r1|tp7|all|NA|cosine_pred	T	C	default	M-G patchy	r1	tp7	cosine_pred	             120	              45	  0.856967767058	  0.820270789398	  0.957937246126
+trj_levels_tp.tsv	1|T|C|default|M-G patchy|r1|tp8|all|NA|cosine_pred	T	C	default	M-G patchy	r1	tp8	cosine_pred	             120	              45	  0.819850128384	  0.730884192775	  0.887958669744
+trj_levels_tp.tsv	1|T|C|default|M-G variants|lit1|tp5|all|NA|cosine_pred	T	C	default	M-G variants	lit1	tp5	cosine_pred	              17	               8	  0.974403280145	  0.894085049384	  0.998454524103
+trj_levels_tp.tsv	1|T|C|default|M-G variants|lit1|tp6|all|NA|cosine_pred	T	C	default	M-G variants	lit1	tp6	cosine_pred	              17	               8	  0.946012871424	  0.205317888726	  0.956191012026
+trj_levels_tp.tsv	1|T|C|default|M-G variants|lit1|tp7|all|NA|cosine_pred	T	C	default	M-G variants	lit1	tp7	cosine_pred	              17	               8	  0.767145435142	  0.666394305404	  0.917758529744
+trj_levels_tp.tsv	1|T|C|default|M-G variants|lit1|tp8|all|NA|cosine_pred	T	C	default	M-G variants	lit1	tp8	cosine_pred	              17	               8	  0.582858907629	  0.402792048848	  0.795353284529
+trj_levels_tp.tsv	1|T|C|default|M-G variants|lit2|tp5|all|NA|cosine_pred	T	C	default	M-G variants	lit2	tp5	cosine_pred	              16	               8	  0.963632920008	  0.868425154906	  0.995957781818
+trj_levels_tp.tsv	1|T|C|default|M-G variants|lit2|tp6|all|NA|cosine_pred	T	C	default	M-G variants	lit2	tp6	cosine_pred	              16	               8	  0.804941013697	  0.470723820017	  0.998051957108
+trj_levels_tp.tsv	1|T|C|default|M-G variants|lit2|tp7|all|NA|cosine_pred	T	C	default	M-G variants	lit2	tp7	cosine_pred	              16	               8	   0.73149396997	   0.36937590255	  0.964280463786
+trj_levels_tp.tsv	1|T|C|default|M-G variants|lit2|tp8|all|NA|cosine_pred	T	C	default	M-G variants	lit2	tp8	cosine_pred	              16	               8	  0.531174644404	   0.13070521031	  0.965631907917
+trj_levels_tp.tsv	1|T|C|default|M-G variants|lit3|tp5|all|NA|cosine_pred	T	C	default	M-G variants	lit3	tp5	cosine_pred	              15	               8	 0.0625068970707	  0.012636115838	  0.345648276183
+trj_levels_tp.tsv	1|T|C|default|M-G variants|lit3|tp6|all|NA|cosine_pred	T	C	default	M-G variants	lit3	tp6	cosine_pred	              15	               8	 0.0261355244846	7.5465350797e-05	  0.207168107324
+trj_levels_tp.tsv	1|T|C|default|M-G variants|lit3|tp7|all|NA|cosine_pred	T	C	default	M-G variants	lit3	tp7	cosine_pred	              15	               8	0.00240060566982	               0	 0.0190078517906
+trj_levels_tp.tsv	1|T|C|default|M-G variants|lit3|tp8|all|NA|cosine_pred	T	C	default	M-G variants	lit3	tp8	cosine_pred	              15	               8	               0	               0	0.00128264665197
+trj_levels_tp.tsv	1|T|C|default|M-G variants|lit4|tp5|all|NA|cosine_pred	T	C	default	M-G variants	lit4	tp5	cosine_pred	              12	               6	               0	               0	               0
+trj_levels_tp.tsv	1|T|C|default|M-G variants|lit4|tp6|all|NA|cosine_pred	T	C	default	M-G variants	lit4	tp6	cosine_pred	              12	               6	               0	               0	               0
+trj_levels_tp.tsv	1|T|C|default|M-G variants|lit4|tp7|all|NA|cosine_pred	T	C	default	M-G variants	lit4	tp7	cosine_pred	              12	               6	               0	               0	               0
+trj_levels_tp.tsv	1|T|C|default|M-G variants|lit4|tp8|all|NA|cosine_pred	T	C	default	M-G variants	lit4	tp8	cosine_pred	              12	               6	               0	               0	               0
+trj_levels_tp.tsv	1|T|C|default|M-G variants|r1|tp5|all|NA|cosine_pred	T	C	default	M-G variants	r1	tp5	cosine_pred	              20	              15	  0.992128144118	  0.981645013125	  0.999869157568
+trj_levels_tp.tsv	1|T|C|default|M-G variants|r1|tp6|all|NA|cosine_pred	T	C	default	M-G variants	r1	tp6	cosine_pred	              20	              15	  0.994987032172	  0.800058100383	  0.999212899063
+trj_levels_tp.tsv	1|T|C|default|M-G variants|r1|tp7|all|NA|cosine_pred	T	C	default	M-G variants	r1	tp7	cosine_pred	              20	              15	  0.968401318449	  0.709275377436	  0.999509995858
+trj_levels_tp.tsv	1|T|C|default|M-G variants|r1|tp8|all|NA|cosine_pred	T	C	default	M-G variants	r1	tp8	cosine_pred	              20	              15	  0.869979901198	  0.502253144627	  0.994373782378
+trj_levels_tp.tsv	1|T|C|default|N-flat|lit1|tp5|all|NA|cosine_pred	T	C	default	N-flat	lit1	tp5	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|C|default|N-flat|lit1|tp6|all|NA|cosine_pred	T	C	default	N-flat	lit1	tp6	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|C|default|N-flat|lit1|tp7|all|NA|cosine_pred	T	C	default	N-flat	lit1	tp7	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|C|default|N-flat|lit1|tp8|all|NA|cosine_pred	T	C	default	N-flat	lit1	tp8	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|C|default|N-flat|lit2|tp5|all|NA|cosine_pred	T	C	default	N-flat	lit2	tp5	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|C|default|N-flat|lit2|tp6|all|NA|cosine_pred	T	C	default	N-flat	lit2	tp6	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|C|default|N-flat|lit2|tp7|all|NA|cosine_pred	T	C	default	N-flat	lit2	tp7	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|C|default|N-flat|lit2|tp8|all|NA|cosine_pred	T	C	default	N-flat	lit2	tp8	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|C|default|N-flat|lit3|tp5|all|NA|cosine_pred	T	C	default	N-flat	lit3	tp5	cosine_pred	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|T|C|default|N-flat|lit3|tp6|all|NA|cosine_pred	T	C	default	N-flat	lit3	tp6	cosine_pred	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|T|C|default|N-flat|lit3|tp7|all|NA|cosine_pred	T	C	default	N-flat	lit3	tp7	cosine_pred	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|T|C|default|N-flat|lit3|tp8|all|NA|cosine_pred	T	C	default	N-flat	lit3	tp8	cosine_pred	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|T|C|default|N-flat|lit4|tp5|all|NA|cosine_pred	T	C	default	N-flat	lit4	tp5	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|C|default|N-flat|lit4|tp6|all|NA|cosine_pred	T	C	default	N-flat	lit4	tp6	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|C|default|N-flat|lit4|tp7|all|NA|cosine_pred	T	C	default	N-flat	lit4	tp7	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|C|default|N-flat|lit4|tp8|all|NA|cosine_pred	T	C	default	N-flat	lit4	tp8	cosine_pred	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|C|default|N-flat|r1|tp5|all|NA|cosine_pred	T	C	default	N-flat	r1	tp5	cosine_pred	              20	              15	  0.998945410002	  0.998477594385	  0.999153373637
+trj_levels_tp.tsv	1|T|C|default|N-flat|r1|tp6|all|NA|cosine_pred	T	C	default	N-flat	r1	tp6	cosine_pred	              20	              15	  0.998850691332	  0.998285620502	  0.999011679636
+trj_levels_tp.tsv	1|T|C|default|N-flat|r1|tp7|all|NA|cosine_pred	T	C	default	N-flat	r1	tp7	cosine_pred	              20	              15	  0.998534414196	  0.998013270066	  0.998981127597
+trj_levels_tp.tsv	1|T|C|default|N-flat|r1|tp8|all|NA|cosine_pred	T	C	default	N-flat	r1	tp8	cosine_pred	              20	              15	  0.998291424961	  0.997953679455	  0.998564315285

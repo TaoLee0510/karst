@@ -1,0 +1,301 @@
+source	key	measure	case	rate_key	method	level	low	high	n_pop	n_base	published_label	plotted_value	beyond_axis
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|r1|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	A	r1	KARST	0.732088990803	0.667853849337	0.78595399683	           64	           27	better	0.732088990803	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit1|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	A	lit1	KARST	0.696616568944	0.649010647582	0.77131142595	           62	            8	better	0.696616568944	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit2|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	A	lit2	KARST	0.907767070984	0.797249956188	1.03052028858	           52	            7	better	0.907767070984	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit3|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	A	lit3	KARST	1.01660957333	0.857052122615	1.06315266681	           27	            8	better	1.01660957333	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit4|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|r1|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	A	r1	KARST	0.738716033469	0.612879713941	0.936882538268	           66	           28	better	0.738716033469	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit1|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	A	lit1	KARST	0.726466966558	0.628724683529	0.792777277465	           62	            8	better	0.726466966558	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit2|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	A	lit2	KARST	0.995716189205	0.968643657298	 1.3949967857	           52	            7	better	0.995716189205	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit3|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	A	lit3	KARST	1.19731308421	1.05936780328	1.71262304446	           27	            8	unclear	1.19731308421	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit4|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|r1|-|sign_acc_01|M-dev	sign_acc_01	A	r1	KARST	0.706000343667	0.668366746534	0.725592650741	           66	           28	better	0.706000343667	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit1|-|sign_acc_01|M-dev	sign_acc_01	A	lit1	KARST	0.712715960033	0.669267214312	0.730587454968	           62	            8	better	0.712715960033	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit2|-|sign_acc_01|M-dev	sign_acc_01	A	lit2	KARST	0.477561983933	0.455486162725	0.54119390881	           52	            7	unclear	0.477561983933	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit3|-|sign_acc_01|M-dev	sign_acc_01	A	lit3	KARST	0.399032968858	0.315796319901	0.416885959421	           27	            8	worse	0.399032968858	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit4|-|sign_acc_01|M-dev	sign_acc_01	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|r1|-|pearson_d0|M-dev	pearson_d0	A	r1	KARST	0.764685027861	0.677196769039	0.799222330521	           64	           27	better	0.764685027861	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit1|-|pearson_d0|M-dev	pearson_d0	A	lit1	KARST	0.672769939232	0.641112144392	0.774232340455	           62	            8	better	0.672769939232	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit2|-|pearson_d0|M-dev	pearson_d0	A	lit2	KARST	0.500729324346	0.440019390404	0.594479342647	           52	            7	better	0.500729324346	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit3|-|pearson_d0|M-dev	pearson_d0	A	lit3	KARST	0.135230770549	0.0320463674014	0.183628664824	           27	            8	unclear	0.135230770549	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit4|-|pearson_d0|M-dev	pearson_d0	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|r1|-|pearson_d1|M-dev	pearson_d1	A	r1	KARST	0.460733435012	0.382692642687	0.52346100249	           66	           28	better	0.460733435012	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit1|-|pearson_d1|M-dev	pearson_d1	A	lit1	KARST	0.463104289184	0.24166871142	0.605900673584	           62	            8	better	0.463104289184	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit2|-|pearson_d1|M-dev	pearson_d1	A	lit2	KARST	0.435332452507	0.417226613701	0.608774882124	           52	            7	better	0.435332452507	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit3|-|pearson_d1|M-dev	pearson_d1	A	lit3	KARST	0.295941498037	0.119513353189	0.448736409372	           27	            8	unclear	0.295941498037	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit4|-|pearson_d1|M-dev	pearson_d1	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|r1|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	B	r1	KARST	0.665810065908	0.585805503781	0.712061980358	           76	           30	better	0.665810065908	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit1|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	B	lit1	KARST	0.676127487409	0.616302457239	0.738909097981	           66	            8	better	0.676127487409	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit2|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	B	lit2	KARST	0.850499673191	0.800462988165	0.882713147312	           54	            7	better	0.850499673191	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit3|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	B	lit3	KARST	0.95924268752	0.952378454807	0.97670800123	           25	            8	unclear	0.95924268752	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit4|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|r1|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	B	r1	KARST	0.716024604972	0.59190970735	0.784296292835	           78	           30	better	0.716024604972	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit1|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	B	lit1	KARST	0.632705387515	0.603175912258	0.738775809119	           66	            8	better	0.632705387515	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit2|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	B	lit2	KARST	0.826979144149	 0.7722161441	0.862627274927	           54	            7	better	0.826979144149	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit3|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	B	lit3	KARST	0.940171713334	0.927230986263	0.970893108322	           25	            8	unclear	0.940171713334	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit4|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|r1|-|sign_acc_01|M-dev	sign_acc_01	B	r1	KARST	0.692023626609	0.670483408346	0.721400654013	           78	           30	better	0.692023626609	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit1|-|sign_acc_01|M-dev	sign_acc_01	B	lit1	KARST	0.709289237273	0.69654840189	0.724924121007	           66	            8	better	0.709289237273	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit2|-|sign_acc_01|M-dev	sign_acc_01	B	lit2	KARST	0.569913813113	0.53333594245	0.619502309604	           54	            7	unclear	0.569913813113	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit3|-|sign_acc_01|M-dev	sign_acc_01	B	lit3	KARST	0.546738583997	0.500095344723	0.593402273506	           25	            8	unclear	0.546738583997	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit4|-|sign_acc_01|M-dev	sign_acc_01	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|r1|-|pearson_d0|M-dev	pearson_d0	B	r1	KARST	0.743119811555	0.726610129465	0.788181813024	           76	           30	better	0.743119811555	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit1|-|pearson_d0|M-dev	pearson_d0	B	lit1	KARST	0.707912715176	0.572400895221	0.794309795974	           66	            8	better	0.707912715176	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit2|-|pearson_d0|M-dev	pearson_d0	B	lit2	KARST	0.496432769051	0.424078027383	0.585481415225	           54	            7	unclear	0.496432769051	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit3|-|pearson_d0|M-dev	pearson_d0	B	lit3	KARST	0.242499197671	0.138586004723	0.425112954401	           25	            8	unclear	0.242499197671	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit4|-|pearson_d0|M-dev	pearson_d0	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|r1|-|pearson_d1|M-dev	pearson_d1	B	r1	KARST	0.474090318237	0.411959805283	0.545226406874	           78	           30	unclear	0.474090318237	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit1|-|pearson_d1|M-dev	pearson_d1	B	lit1	KARST	0.454735661668	0.191787629571	0.661008994168	           66	            8	better	0.454735661668	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit2|-|pearson_d1|M-dev	pearson_d1	B	lit2	KARST	0.535776928948	0.499036691925	0.599705578512	           54	            7	unclear	0.535776928948	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit3|-|pearson_d1|M-dev	pearson_d1	B	lit3	KARST	0.530417407427	0.291993587964	0.623659976854	           25	            8	better	0.530417407427	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit4|-|pearson_d1|M-dev	pearson_d1	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|r1|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	C	r1	KARST	0.728559089223	0.694317174104	0.759893853093	           72	           30	better	0.728559089223	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit1|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	C	lit1	KARST	0.742232288289	0.690187421908	0.786554691241	           66	            8	better	0.742232288289	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit2|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	C	lit2	KARST	0.881695822296	0.848395704927	0.904850004063	           54	            7	better	0.881695822296	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit3|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	C	lit3	KARST	0.974853065749	0.962275932385	0.983244690717	           25	            8	better	0.974853065749	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit4|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|r1|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	C	r1	KARST	0.671594253356	0.634017204662	0.766842363577	           75	           30	better	0.671594253356	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit1|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	C	lit1	KARST	0.678377028058	0.655068328391	0.794598160215	           66	            8	better	0.678377028058	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit2|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	C	lit2	KARST	0.854602845513	0.840520106793	0.871351118785	           54	            7	better	0.854602845513	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit3|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	C	lit3	KARST	0.943060510451	0.932384548931	0.966819483747	           25	            8	better	0.943060510451	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit4|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|r1|-|sign_acc_01|M-dev	sign_acc_01	C	r1	KARST	0.704001505703	0.661896518279	0.723132499737	           75	           30	better	0.704001505703	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit1|-|sign_acc_01|M-dev	sign_acc_01	C	lit1	KARST	0.718666099661	0.694625601069	0.742355139226	           66	            8	better	0.718666099661	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit2|-|sign_acc_01|M-dev	sign_acc_01	C	lit2	KARST	0.564414256418	0.537731340953	0.609026316529	           54	            7	unclear	0.564414256418	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit3|-|sign_acc_01|M-dev	sign_acc_01	C	lit3	KARST	0.561745668722	0.520464289401	0.601077942759	           25	            8	better	0.561745668722	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit4|-|sign_acc_01|M-dev	sign_acc_01	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|r1|-|pearson_d0|M-dev	pearson_d0	C	r1	KARST	0.761061889357	0.725819055126	0.802888774612	           72	           30	better	0.761061889357	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit1|-|pearson_d0|M-dev	pearson_d0	C	lit1	KARST	0.748879060831	0.655480464782	0.825485281953	           66	            8	better	0.748879060831	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit2|-|pearson_d0|M-dev	pearson_d0	C	lit2	KARST	0.53748383561	0.506406805693	0.654041985223	           54	            7	better	0.53748383561	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit3|-|pearson_d0|M-dev	pearson_d0	C	lit3	KARST	0.29072440184	0.171707401718	0.468656450229	           25	            8	unclear	0.29072440184	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit4|-|pearson_d0|M-dev	pearson_d0	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|r1|-|pearson_d1|M-dev	pearson_d1	C	r1	KARST	0.506632800131	0.388705262092	0.546895427887	           75	           30	better	0.506632800131	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit1|-|pearson_d1|M-dev	pearson_d1	C	lit1	KARST	0.493073210595	0.269788194663	0.652327581771	           66	            8	unclear	0.493073210595	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit2|-|pearson_d1|M-dev	pearson_d1	C	lit2	KARST	0.622161990336	 0.5281624174	0.667616624857	           54	            7	better	0.622161990336	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit3|-|pearson_d1|M-dev	pearson_d1	C	lit3	KARST	0.545922991398	0.274073140108	0.707047297972	           25	            8	better	0.545922991398	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit4|-|pearson_d1|M-dev	pearson_d1	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|r1|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	A	r1	KARST	0.699188552231	0.617505223554	0.753663588137	           51	           26	better	0.699188552231	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit1|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	A	lit1	KARST	0.708112046417	0.635627964828	0.75669175264	           57	            8	better	0.708112046417	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit2|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	A	lit2	KARST	0.902736017783	0.79666381335	 1.0016765354	           49	            7	better	0.902736017783	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit3|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	A	lit3	KARST	1.01660314131	1.00557756232	1.03844702307	           16	            6	better	1.01660314131	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit4|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|r1|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	A	r1	KARST	0.726603730921	0.62663380129	0.808988771444	           51	           26	better	0.726603730921	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit1|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	A	lit1	KARST	0.73043592036	0.626513488041	0.822515202004	           57	            8	better	0.73043592036	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit2|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	A	lit2	KARST	0.982948099987	0.958247900976	1.24572904819	           49	            7	better	0.982948099987	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit3|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	A	lit3	KARST	1.03100241922	 1.0094931787	 1.0787335533	           16	            6	unclear	1.03100241922	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit4|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|r1|-|sign_acc_01|M-main	sign_acc_01	A	r1	KARST	0.727575615687	0.67965985192	0.748533034105	           51	           26	unclear	0.727575615687	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit1|-|sign_acc_01|M-main	sign_acc_01	A	lit1	KARST	0.720694488662	0.692350765682	0.745926842909	           57	            8	unclear	0.720694488662	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit2|-|sign_acc_01|M-main	sign_acc_01	A	lit2	KARST	0.516339034539	0.491156390096	0.54110201362	           49	            7	worse	0.516339034539	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit3|-|sign_acc_01|M-main	sign_acc_01	A	lit3	KARST	0.424603108881	0.333825162854	0.477697399789	           16	            6	worse	0.424603108881	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit4|-|sign_acc_01|M-main	sign_acc_01	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|r1|-|pearson_d0|M-main	pearson_d0	A	r1	KARST	0.769364183312	0.695724124167	0.837682895519	           51	           26	better	0.769364183312	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit1|-|pearson_d0|M-main	pearson_d0	A	lit1	KARST	0.706207478507	0.653388092131	0.792908544815	           57	            8	better	0.706207478507	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit2|-|pearson_d0|M-main	pearson_d0	A	lit2	KARST	0.600005648907	0.548253927668	0.644656674776	           49	            7	better	0.600005648907	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit3|-|pearson_d0|M-main	pearson_d0	A	lit3	KARST	0.228327024362	0.118471588579	0.408893153753	           16	            6	unclear	0.228327024362	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit4|-|pearson_d0|M-main	pearson_d0	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|r1|-|pearson_d1|M-main	pearson_d1	A	r1	KARST	0.556949940273	0.514703971099	0.636754359059	           51	           26	better	0.556949940273	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit1|-|pearson_d1|M-main	pearson_d1	A	lit1	KARST	0.601880404424	0.260990822081	0.642004251799	           57	            8	better	0.601880404424	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit2|-|pearson_d1|M-main	pearson_d1	A	lit2	KARST	0.589012441567	0.457051925601	0.648193225273	           49	            7	better	0.589012441567	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit3|-|pearson_d1|M-main	pearson_d1	A	lit3	KARST	0.431676100769	0.244365298212	0.677529742998	           16	            6	unclear	0.431676100769	
+trj_same_populations.tsv	TRJ|levels|K|A|default|M-D|lit4|-|pearson_d1|M-main	pearson_d1	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|r1|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	B	r1	KARST	0.660950273763	0.572235908831	0.709415453583	           74	           30	better	0.660950273763	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit1|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	B	lit1	KARST	0.676220882872	0.598856014412	0.725636294565	           63	            8	better	0.676220882872	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit2|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	B	lit2	KARST	0.839944489191	0.783775146174	0.84772563727	           53	            7	better	0.839944489191	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit3|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	B	lit3	KARST	0.953837410879	0.948446162353	0.969914244768	           22	            8	unclear	0.953837410879	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit4|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|r1|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	B	r1	KARST	0.673428667559	0.570567644634	0.758444541503	           75	           30	better	0.673428667559	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit1|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	B	lit1	KARST	0.664616141044	0.607549512793	0.729211388654	           63	            8	better	0.664616141044	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit2|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	B	lit2	KARST	0.84560418246	0.785571823686	0.870474483463	           53	            7	better	0.84560418246	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit3|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	B	lit3	KARST	0.944914142096	0.925154239471	0.971148290563	           22	            8	unclear	0.944914142096	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit4|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|r1|-|sign_acc_01|M-main	sign_acc_01	B	r1	KARST	0.701648576706	0.684162921798	0.730543322977	           75	           30	unclear	0.701648576706	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit1|-|sign_acc_01|M-main	sign_acc_01	B	lit1	KARST	0.727509967748	0.718645868511	0.773499696569	           63	            8	unclear	0.727509967748	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit2|-|sign_acc_01|M-main	sign_acc_01	B	lit2	KARST	0.643403021074	0.613238528294	0.658930684444	           53	            7	worse	0.643403021074	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit3|-|sign_acc_01|M-main	sign_acc_01	B	lit3	KARST	0.592919172499	0.545452810618	0.609821210176	           22	            8	unclear	0.592919172499	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit4|-|sign_acc_01|M-main	sign_acc_01	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|r1|-|pearson_d0|M-main	pearson_d0	B	r1	KARST	0.743817437227	0.724783773576	0.791592098009	           74	           30	better	0.743817437227	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit1|-|pearson_d0|M-main	pearson_d0	B	lit1	KARST	0.745887233843	0.572400895221	0.80677207777	           63	            8	better	0.745887233843	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit2|-|pearson_d0|M-main	pearson_d0	B	lit2	KARST	0.626878756942	0.486446889234	0.64510010581	           53	            7	unclear	0.626878756942	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit3|-|pearson_d0|M-main	pearson_d0	B	lit3	KARST	0.370739890151	0.237857614496	0.610396050071	           22	            8	unclear	0.370739890151	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit4|-|pearson_d0|M-main	pearson_d0	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|r1|-|pearson_d1|M-main	pearson_d1	B	r1	KARST	0.51808389719	0.452550005813	0.642791556086	           75	           30	unclear	0.51808389719	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit1|-|pearson_d1|M-main	pearson_d1	B	lit1	KARST	0.597024864251	0.221807141852	0.696899327535	           63	            8	unclear	0.597024864251	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit2|-|pearson_d1|M-main	pearson_d1	B	lit2	KARST	0.594698860009	0.570971032182	0.656440798709	           53	            7	better	0.594698860009	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit3|-|pearson_d1|M-main	pearson_d1	B	lit3	KARST	0.558045350386	0.26320733839	0.660834477916	           22	            8	unclear	0.558045350386	
+trj_same_populations.tsv	TRJ|levels|K|B|default|M-D|lit4|-|pearson_d1|M-main	pearson_d1	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|r1|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	C	r1	KARST	0.724544840616	0.694875688697	0.761625256803	           70	           30	better	0.724544840616	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit1|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	C	lit1	KARST	0.760237098383	0.672417215666	0.767444392064	           62	            8	better	0.760237098383	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit2|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	C	lit2	KARST	0.843254854167	0.83865939371	0.879076865545	           47	            7	better	0.843254854167	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit3|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	C	lit3	KARST	0.96840318865	0.955198630625	0.984432417726	           19	            7	better	0.96840318865	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit4|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|r1|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	C	r1	KARST	0.663184595591	0.633554321448	0.74074026308	           71	           30	better	0.663184595591	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit1|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	C	lit1	KARST	0.752480323192	0.651188813555	0.771569947375	           62	            8	better	0.752480323192	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit2|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	C	lit2	KARST	0.850940790619	0.832059713339	0.888985028078	           47	            7	better	0.850940790619	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit3|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	C	lit3	KARST	0.951069875486	0.94065481383	0.984640227103	           19	            7	better	0.951069875486	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit4|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|r1|-|sign_acc_01|M-main	sign_acc_01	C	r1	KARST	0.706869793001	0.674165896904	0.739224340606	           71	           30	unclear	0.706869793001	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit1|-|sign_acc_01|M-main	sign_acc_01	C	lit1	KARST	0.743984936124	0.715163737187	0.762826368214	           62	            8	better	0.743984936124	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit2|-|sign_acc_01|M-main	sign_acc_01	C	lit2	KARST	0.646952774936	0.618152668544	0.678181615661	           47	            7	better	0.646952774936	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit3|-|sign_acc_01|M-main	sign_acc_01	C	lit3	KARST	0.621138688258	0.541113138686	0.659205328012	           19	            7	unclear	0.621138688258	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit4|-|sign_acc_01|M-main	sign_acc_01	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|r1|-|pearson_d0|M-main	pearson_d0	C	r1	KARST	0.776929149818	0.73735901348	0.817479654432	           70	           30	better	0.776929149818	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit1|-|pearson_d0|M-main	pearson_d0	C	lit1	KARST	0.812128704758	0.664450804614	0.846624203074	           62	            8	better	0.812128704758	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit2|-|pearson_d0|M-main	pearson_d0	C	lit2	KARST	0.696279214181	0.617567275793	0.758575566148	           47	            7	better	0.696279214181	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit3|-|pearson_d0|M-main	pearson_d0	C	lit3	KARST	0.314235252627	0.283312259157	0.583293011797	           19	            7	unclear	0.314235252627	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit4|-|pearson_d0|M-main	pearson_d0	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|r1|-|pearson_d1|M-main	pearson_d1	C	r1	KARST	0.613915475641	0.467382386174	0.692831903949	           71	           30	unclear	0.613915475641	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit1|-|pearson_d1|M-main	pearson_d1	C	lit1	KARST	 0.6626973629	0.254384717391	0.756563280263	           62	            8	unclear	 0.6626973629	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit2|-|pearson_d1|M-main	pearson_d1	C	lit2	KARST	0.664348396554	0.578722583785	0.688181156504	           47	            7	better	0.664348396554	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit3|-|pearson_d1|M-main	pearson_d1	C	lit3	KARST	0.614087512862	0.200568504316	0.772195421687	           19	            7	unclear	0.614087512862	
+trj_same_populations.tsv	TRJ|levels|K|C|default|M-D|lit4|-|pearson_d1|M-main	pearson_d1	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|r1|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	A	r1	alfak-dev	2.44121722362	1.24696416317	4.59769442193	           64	           27	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit1|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	A	lit1	alfak-dev	5.50318576602	1.23596184011	12.7565603318	           62	            8	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit2|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	A	lit2	alfak-dev	14.9029374175	1.80871900758	26.3921580152	           52	            7	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit3|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	A	lit3	alfak-dev	11.3713747946	1.06056086987	48.7634128937	           27	            8	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit4|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	A	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|r1|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	A	r1	alfak-dev	1.79411724306	1.50053282103	3.28480436587	           66	           28	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit1|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	A	lit1	alfak-dev	5.16015567876	  1.277907957	12.7839823297	           62	            8	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit2|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	A	lit2	alfak-dev	 9.4534576596	1.68738952284	23.6839453788	           52	            7	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit3|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	A	lit3	alfak-dev	11.6041204309	1.04747609802	42.1556557683	           27	            8	unclear	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit4|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	A	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|r1|-|sign_acc_01|M-dev	sign_acc_01	A	r1	alfak-dev	0.568885543165	0.532177817443	0.613892209149	           66	           28	better	0.568885543165	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit1|-|sign_acc_01|M-dev	sign_acc_01	A	lit1	alfak-dev	0.495399710878	0.462164175387	0.583977631757	           62	            8	better	0.495399710878	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit2|-|sign_acc_01|M-dev	sign_acc_01	A	lit2	alfak-dev	0.516434756898	0.490637524193	0.574746819255	           52	            7	unclear	0.516434756898	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit3|-|sign_acc_01|M-dev	sign_acc_01	A	lit3	alfak-dev	0.535433532741	0.503454937322	0.569166647382	           27	            8	worse	0.535433532741	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit4|-|sign_acc_01|M-dev	sign_acc_01	A	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|r1|-|pearson_d0|M-dev	pearson_d0	A	r1	alfak-dev	0.474255639201	0.264586568613	0.661664923706	           64	           27	better	0.474255639201	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit1|-|pearson_d0|M-dev	pearson_d0	A	lit1	alfak-dev	0.458032321798	0.269090221728	0.596888740716	           62	            8	better	0.458032321798	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit2|-|pearson_d0|M-dev	pearson_d0	A	lit2	alfak-dev	0.301188007758	0.189627823725	0.483431948367	           52	            7	better	0.301188007758	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit3|-|pearson_d0|M-dev	pearson_d0	A	lit3	alfak-dev	0.153127618575	-0.173765023063	0.278372554351	           27	            8	unclear	0.153127618575	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit4|-|pearson_d0|M-dev	pearson_d0	A	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|r1|-|pearson_d1|M-dev	pearson_d1	A	r1	alfak-dev	0.372940226168	0.186667278507	0.491015677761	           66	           28	better	0.372940226168	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit1|-|pearson_d1|M-dev	pearson_d1	A	lit1	alfak-dev	0.234571243146	0.197579378204	0.443587733145	           62	            8	better	0.234571243146	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit2|-|pearson_d1|M-dev	pearson_d1	A	lit2	alfak-dev	0.316533577787	0.186407043039	0.42501557301	           52	            7	better	0.316533577787	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit3|-|pearson_d1|M-dev	pearson_d1	A	lit3	alfak-dev	0.218772853122	-0.0634339047561	0.253950116545	           27	            8	unclear	0.218772853122	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|M-D|lit4|-|pearson_d1|M-dev	pearson_d1	A	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|r1|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	B	r1	alfak-dev	1.08962821588	0.864047006906	1.79498533062	           76	           30	better	1.08962821588	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit1|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	B	lit1	alfak-dev	2.25090802614	1.28878900012	 14.046968591	           66	            8	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit2|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	B	lit2	alfak-dev	6.23390681747	1.24452454933	17.4284656299	           54	            7	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit3|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	B	lit3	alfak-dev	1.08844948967	0.923211207266	20.4270262659	           25	            8	unclear	1.08844948967	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit4|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	B	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|r1|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	B	r1	alfak-dev	1.22212856583	1.11958936799	1.77237992374	           78	           30	better	1.22212856583	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit1|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	B	lit1	alfak-dev	1.93312257476	1.23038456031	13.9470216051	           66	            8	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit2|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	B	lit2	alfak-dev	6.06056738748	1.18946597867	16.4286981994	           54	            7	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit3|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	B	lit3	alfak-dev	1.04939920978	0.908415606872	18.5286684441	           25	            8	unclear	1.04939920978	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit4|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	B	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|r1|-|sign_acc_01|M-dev	sign_acc_01	B	r1	alfak-dev	0.546717111149	0.51989469322	0.573330282033	           78	           30	better	0.546717111149	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit1|-|sign_acc_01|M-dev	sign_acc_01	B	lit1	alfak-dev	0.480111883615	0.459791707282	0.537517463218	           66	            8	better	0.480111883615	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit2|-|sign_acc_01|M-dev	sign_acc_01	B	lit2	alfak-dev	0.542904503902	0.513789981272	0.570826296553	           54	            7	unclear	0.542904503902	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit3|-|sign_acc_01|M-dev	sign_acc_01	B	lit3	alfak-dev	0.515923055737	0.461762258583	0.570119032733	           25	            8	unclear	0.515923055737	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit4|-|sign_acc_01|M-dev	sign_acc_01	B	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|r1|-|pearson_d0|M-dev	pearson_d0	B	r1	alfak-dev	0.571863444733	0.469145674325	0.660899033363	           76	           30	better	0.571863444733	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit1|-|pearson_d0|M-dev	pearson_d0	B	lit1	alfak-dev	0.499146945793	0.398137972953	0.609925320423	           66	            8	better	0.499146945793	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit2|-|pearson_d0|M-dev	pearson_d0	B	lit2	alfak-dev	0.592786063107	0.435240731306	0.629650975783	           54	            7	unclear	0.592786063107	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit3|-|pearson_d0|M-dev	pearson_d0	B	lit3	alfak-dev	0.295334404306	0.224674511257	0.382954790979	           25	            8	unclear	0.295334404306	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit4|-|pearson_d0|M-dev	pearson_d0	B	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|r1|-|pearson_d1|M-dev	pearson_d1	B	r1	alfak-dev	0.393161844733	0.319555256174	0.475006648907	           78	           30	unclear	0.393161844733	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit1|-|pearson_d1|M-dev	pearson_d1	B	lit1	alfak-dev	0.36901302664	0.209734171138	0.502047320582	           66	            8	better	0.36901302664	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit2|-|pearson_d1|M-dev	pearson_d1	B	lit2	alfak-dev	0.530697591371	0.392785929348	0.58586108132	           54	            7	unclear	0.530697591371	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit3|-|pearson_d1|M-dev	pearson_d1	B	lit3	alfak-dev	0.367174517775	0.168971517051	0.497846942793	           25	            8	better	0.367174517775	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|M-D|lit4|-|pearson_d1|M-dev	pearson_d1	B	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|r1|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	C	r1	alfak-dev	2.59700162742	1.24129238203	28.8235581946	           72	           30	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit1|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	C	lit1	alfak-dev	31.8831850138	5.02569690376	221.235988762	           66	            8	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit2|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	C	lit2	alfak-dev	341.189585289	197.993957864	417.810155265	           54	            7	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit3|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	C	lit3	alfak-dev	91.0393220371	1.06231027167	200.492256173	           25	            8	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit4|-|rmse_rel_zero_d0|M-dev	rmse_rel_zero_d0	C	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|r1|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	C	r1	alfak-dev	2.29241368288	1.39517561221	26.1461074302	           75	           30	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit1|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	C	lit1	alfak-dev	24.5869945878	6.20751167741	167.819038369	           66	            8	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit2|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	C	lit2	alfak-dev	301.698427224	211.628518661	422.181052876	           54	            7	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit3|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	C	lit3	alfak-dev	87.8060082568	1.05479428657	210.615931781	           25	            8	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit4|-|rmse_rel_zero_d1|M-dev	rmse_rel_zero_d1	C	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|r1|-|sign_acc_01|M-dev	sign_acc_01	C	r1	alfak-dev	0.560907644967	0.519622630857	0.588532693666	           75	           30	better	0.560907644967	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit1|-|sign_acc_01|M-dev	sign_acc_01	C	lit1	alfak-dev	 0.5269290606	0.497036298429	0.633020488187	           66	            8	better	 0.5269290606	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit2|-|sign_acc_01|M-dev	sign_acc_01	C	lit2	alfak-dev	0.561898286024	0.543736135236	0.576230125185	           54	            7	unclear	0.561898286024	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit3|-|sign_acc_01|M-dev	sign_acc_01	C	lit3	alfak-dev	0.508802608709	0.479680165804	0.540566922034	           25	            8	better	0.508802608709	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit4|-|sign_acc_01|M-dev	sign_acc_01	C	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|r1|-|pearson_d0|M-dev	pearson_d0	C	r1	alfak-dev	0.541792928641	0.342639807442	0.636461043638	           72	           30	better	0.541792928641	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit1|-|pearson_d0|M-dev	pearson_d0	C	lit1	alfak-dev	0.519611356885	0.276043945575	0.688800770103	           66	            8	better	0.519611356885	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit2|-|pearson_d0|M-dev	pearson_d0	C	lit2	alfak-dev	0.355757769642	0.18837398811	0.454564305244	           54	            7	better	0.355757769642	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit3|-|pearson_d0|M-dev	pearson_d0	C	lit3	alfak-dev	0.191010371124	0.021952274362	0.330049482646	           25	            8	unclear	0.191010371124	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit4|-|pearson_d0|M-dev	pearson_d0	C	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|r1|-|pearson_d1|M-dev	pearson_d1	C	r1	alfak-dev	0.335646927893	0.29630065844	0.440350001935	           75	           30	better	0.335646927893	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit1|-|pearson_d1|M-dev	pearson_d1	C	lit1	alfak-dev	0.41728528701	0.0877699261848	0.682818216667	           66	            8	unclear	0.41728528701	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit2|-|pearson_d1|M-dev	pearson_d1	C	lit2	alfak-dev	0.322931511132	0.150596236533	0.433443518804	           54	            7	better	0.322931511132	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit3|-|pearson_d1|M-dev	pearson_d1	C	lit3	alfak-dev	0.214277419809	0.0909098401835	0.323876777974	           25	            8	better	0.214277419809	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|M-D|lit4|-|pearson_d1|M-dev	pearson_d1	C	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|r1|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	A	r1	alfak-main	1.27275343729	0.961942611745	4.79142240027	           51	           26	better	1.27275343729	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit1|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	A	lit1	alfak-main	6.21863709501	1.04898682169	21.6830772658	           57	            8	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit2|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	A	lit2	alfak-main	17.2818312246	2.27850726288	19.5303873803	           49	            7	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit3|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	A	lit3	alfak-main	 9.9325763871	1.05811703847	346.659358732	           16	            6	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit4|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	A	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|r1|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	A	r1	alfak-main	1.13812696474	1.02749886815	4.72791306846	           51	           26	better	1.13812696474	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit1|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	A	lit1	alfak-main	5.11208435194	1.00613431432	 19.787899908	           57	            8	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit2|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	A	lit2	alfak-main	 14.265384844	 1.7293205981	21.4106209137	           49	            7	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit3|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	A	lit3	alfak-main	10.8437791015	1.00509989638	264.891879752	           16	            6	unclear	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit4|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	A	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|r1|-|sign_acc_01|M-main	sign_acc_01	A	r1	alfak-main	0.691031388194	0.66361329147	0.729171411817	           51	           26	unclear	0.691031388194	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit1|-|sign_acc_01|M-main	sign_acc_01	A	lit1	alfak-main	0.663658983524	0.593810938793	0.724156053587	           57	            8	unclear	0.663658983524	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit2|-|sign_acc_01|M-main	sign_acc_01	A	lit2	alfak-main	0.651266875872	0.642486789983	0.665481439767	           49	            7	worse	0.651266875872	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit3|-|sign_acc_01|M-main	sign_acc_01	A	lit3	alfak-main	0.562830414358	0.536499327658	0.593544475396	           16	            6	worse	0.562830414358	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit4|-|sign_acc_01|M-main	sign_acc_01	A	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|r1|-|pearson_d0|M-main	pearson_d0	A	r1	alfak-main	0.627644548162	0.56710966046	0.671453269119	           51	           26	better	0.627644548162	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit1|-|pearson_d0|M-main	pearson_d0	A	lit1	alfak-main	0.542167096682	0.458647162037	0.615685039739	           57	            8	better	0.542167096682	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit2|-|pearson_d0|M-main	pearson_d0	A	lit2	alfak-main	0.414881996692	0.296065352247	0.532589501564	           49	            7	better	0.414881996692	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit3|-|pearson_d0|M-main	pearson_d0	A	lit3	alfak-main	0.163860763755	0.0920977009185	0.227724485326	           16	            6	unclear	0.163860763755	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit4|-|pearson_d0|M-main	pearson_d0	A	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|r1|-|pearson_d1|M-main	pearson_d1	A	r1	alfak-main	0.571526460153	0.454888790842	0.607448065496	           51	           26	better	0.571526460153	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit1|-|pearson_d1|M-main	pearson_d1	A	lit1	alfak-main	0.446706185246	0.249803185493	0.547196472931	           57	            8	better	0.446706185246	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit2|-|pearson_d1|M-main	pearson_d1	A	lit2	alfak-main	0.446928758091	0.366018214185	0.516314170833	           49	            7	better	0.446928758091	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit3|-|pearson_d1|M-main	pearson_d1	A	lit3	alfak-main	0.315727935372	0.110117694351	0.511853131281	           16	            6	unclear	0.315727935372	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|M-D|lit4|-|pearson_d1|M-main	pearson_d1	A	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|r1|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	B	r1	alfak-main	0.961274548485	0.783354332272	1.50712382236	           74	           30	better	0.961274548485	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit1|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	B	lit1	alfak-main	2.11077671785	0.907745726489	11.8074824509	           63	            8	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit2|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	B	lit2	alfak-main	11.2973107582	1.33130401629	 20.454181438	           53	            7	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit3|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	B	lit3	alfak-main	1.12787720728	0.953752301228	12.1866675275	           22	            8	unclear	1.12787720728	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit4|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	B	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|r1|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	B	r1	alfak-main	1.03328158058	0.868261234096	1.46799020283	           75	           30	better	1.03328158058	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit1|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	B	lit1	alfak-main	1.82148961979	0.928794939328	11.5141603175	           63	            8	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit2|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	B	lit2	alfak-main	8.58982065021	1.13917860603	24.0559392766	           53	            7	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit3|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	B	lit3	alfak-main	1.01831197109	0.92255832531	11.0993964054	           22	            8	unclear	1.01831197109	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit4|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	B	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|r1|-|sign_acc_01|M-main	sign_acc_01	B	r1	alfak-main	0.681932333574	0.637289831857	0.710369007322	           75	           30	unclear	0.681932333574	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit1|-|sign_acc_01|M-main	sign_acc_01	B	lit1	alfak-main	 0.6975579107	0.600010029668	0.752167600471	           63	            8	unclear	 0.6975579107	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit2|-|sign_acc_01|M-main	sign_acc_01	B	lit2	alfak-main	0.656187169743	0.650300268182	0.663079823898	           53	            7	worse	0.656187169743	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit3|-|sign_acc_01|M-main	sign_acc_01	B	lit3	alfak-main	0.588925422587	0.560409943278	0.610645649737	           22	            8	unclear	0.588925422587	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit4|-|sign_acc_01|M-main	sign_acc_01	B	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|r1|-|pearson_d0|M-main	pearson_d0	B	r1	alfak-main	0.615782358868	0.553100617863	0.725908780089	           74	           30	better	0.615782358868	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit1|-|pearson_d0|M-main	pearson_d0	B	lit1	alfak-main	0.622641903017	0.395088273932	0.766461110245	           63	            8	better	0.622641903017	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit2|-|pearson_d0|M-main	pearson_d0	B	lit2	alfak-main	0.614167726884	0.505178264336	0.724743710361	           53	            7	unclear	0.614167726884	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit3|-|pearson_d0|M-main	pearson_d0	B	lit3	alfak-main	0.347480518197	0.198973942324	0.608601497038	           22	            8	unclear	0.347480518197	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit4|-|pearson_d0|M-main	pearson_d0	B	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|r1|-|pearson_d1|M-main	pearson_d1	B	r1	alfak-main	0.549452754966	0.437243427865	0.63025273118	           75	           30	unclear	0.549452754966	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit1|-|pearson_d1|M-main	pearson_d1	B	lit1	alfak-main	0.520398804581	0.193284916595	0.690827065347	           63	            8	unclear	0.520398804581	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit2|-|pearson_d1|M-main	pearson_d1	B	lit2	alfak-main	0.584822122331	0.505897089846	0.649780385237	           53	            7	better	0.584822122331	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit3|-|pearson_d1|M-main	pearson_d1	B	lit3	alfak-main	0.513344824119	0.311265155522	0.584869829183	           22	            8	unclear	0.513344824119	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|M-D|lit4|-|pearson_d1|M-main	pearson_d1	B	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|r1|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	C	r1	alfak-main	25.1906769892	1.28399104963	272.897930603	           70	           30	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit1|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	C	lit1	alfak-main	91.9216333105	7.12050246294	358.579045106	           62	            8	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit2|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	C	lit2	alfak-main	536.826540232	276.304334668	689.703221402	           47	            7	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit3|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	C	lit3	alfak-main	 198.25782268	1.31811140906	699.209508189	           19	            7	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit4|-|rmse_rel_zero_d0|M-main	rmse_rel_zero_d0	C	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|r1|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	C	r1	alfak-main	16.9215601769	1.35726008535	 223.67839531	           71	           30	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit1|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	C	lit1	alfak-main	  83.31907985	9.54298169717	 261.79214735	           62	            8	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit2|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	C	lit2	alfak-main	 341.84998137	275.973055366	 603.82739302	           47	            7	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit3|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	C	lit3	alfak-main	192.388248214	1.36158693741	654.964794941	           19	            7	better	          1.5	above
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit4|-|rmse_rel_zero_d1|M-main	rmse_rel_zero_d1	C	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|r1|-|sign_acc_01|M-main	sign_acc_01	C	r1	alfak-main	0.650302809135	0.63103826826	0.688505820677	           71	           30	unclear	0.650302809135	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit1|-|sign_acc_01|M-main	sign_acc_01	C	lit1	alfak-main	0.651455515159	0.603201661306	0.703825970761	           62	            8	better	0.651455515159	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit2|-|sign_acc_01|M-main	sign_acc_01	C	lit2	alfak-main	0.627343051595	0.587297101226	0.640588162775	           47	            7	better	0.627343051595	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit3|-|sign_acc_01|M-main	sign_acc_01	C	lit3	alfak-main	0.544836896033	0.525641025641	0.582312627325	           19	            7	unclear	0.544836896033	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit4|-|sign_acc_01|M-main	sign_acc_01	C	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|r1|-|pearson_d0|M-main	pearson_d0	C	r1	alfak-main	0.567809653767	0.424402286276	0.666882130227	           70	           30	better	0.567809653767	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit1|-|pearson_d0|M-main	pearson_d0	C	lit1	alfak-main	0.627787251789	0.420251914815	0.768278383695	           62	            8	better	0.627787251789	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit2|-|pearson_d0|M-main	pearson_d0	C	lit2	alfak-main	0.38427704383	0.289729686342	0.646153626738	           47	            7	better	0.38427704383	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit3|-|pearson_d0|M-main	pearson_d0	C	lit3	alfak-main	0.216287813717	0.141951910859	0.433027943234	           19	            7	unclear	0.216287813717	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit4|-|pearson_d0|M-main	pearson_d0	C	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|r1|-|pearson_d1|M-main	pearson_d1	C	r1	alfak-main	0.546716135104	0.397951829069	0.632667211503	           71	           30	unclear	0.546716135104	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit1|-|pearson_d1|M-main	pearson_d1	C	lit1	alfak-main	0.565062032693	0.19923188891	0.759773352113	           62	            8	unclear	0.565062032693	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit2|-|pearson_d1|M-main	pearson_d1	C	lit2	alfak-main	0.465733484647	0.369282795571	0.615439305052	           47	            7	better	0.465733484647	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit3|-|pearson_d1|M-main	pearson_d1	C	lit3	alfak-main	0.389516756776	0.25674651828	0.517531114804	           19	            7	unclear	0.389516756776	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|M-D|lit4|-|pearson_d1|M-main	pearson_d1	C	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	

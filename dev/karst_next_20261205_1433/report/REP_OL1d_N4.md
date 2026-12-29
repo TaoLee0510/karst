@@ -1,0 +1,29 @@
+# O-L1d-N4 | Decision after P0-N4-1 through P0-N4-5
+
+December 16, 2026 EST · Local synthetic controls only · [Approved plan](../PLAN_OL1d_N4.md) · [Evidence index](../log/N4_20261216/README.md) · [Independent ruling](../log/N4_20261216/decision.md)
+
+**Keep L1, R3-D and the original σ₄ lower bound of 0.0001. Hold P1 and formal comparisons.** All five development stages are complete. No candidate satisfies the numerical requirements for integrated posterior inference. This result concerns the tested estimators. It does not select a prior, establish inferiority of L1 or measure KARST versus alfak prediction.
+
+| Stage | Result | Implication |
+|---|---|---|
+| P0-N4-1 | Replayed T1–T14 controls, including the earlier failures. The independent verifier reproduced the 15 new development references, with maximum scaled discrepancy 7.77 × 10⁻¹². All 4,096 allocations of the largest T17 fixture were checked individually. | Keep the [verified arithmetic](../log/N4_20261216/num_review.md), including small-region normalization. |
+| P0-N4-2 | Centered, partial and full transformations passed direct density, inverse and Jacobian checks. The independent audit verified 84 additional chart positions. At 4,096 the three SMC arms passed terminal ESS and top-weight checks in 81/84 sparse streams. | Weight concentration improved compared with the original S3 panel. Shared ancestry and limited exploration still invalidate precision claims. See [sampling](REP_OL1d_N4_sampling.md). |
+| P0-N4-3 | At four small-scale B1 locations 26, 38, 43 and 52 distinct fitted peaks corresponded one-to-one to broad-component patterns. Independent C added 7, 6, 14 and 15. | R3-D remains informative for finding competing modes. [Coverage and sensitivity](REP_OL1d_N4_modes.md) remain unresolved. |
+| P0-N4-4 | At 4,096, zero of 90 dense development, 36 transfer, 24 fresh artificial validation and 42 sparse case-by-arm comparisons passed. Six methods were scored at three doses. | [Dense scores](../log/N4_20261216/final/dense.tsv) and [sparse vetoes](../log/N4_20261216/final/vetoes.tsv) independently rule out two consecutive passes through 16,384. The four new held cases have been used once. |
+| P0-N4-5 | The [independent review](../log/N4_20261216/decision.md) confirmed the negative decision. The [final check](../log/N4_20261216/check.log) verified 28 source manifests and recomputed the decisive failures. Metered work used 657.505 CPU seconds, about 0.183 hours of 20. | No justified projection to a larger study. See [budget and retries](REP_OL1d_N4_budget.md). |
+
+## What the two problems now look like
+
+**Precision in high dimensions.** On the held correlated Gaussian and funnel the block SMC and AIS arms each had terminal ESS 4,096 in every stream. The largest absolute errors of the pooled 95% endpoints were 0.0498 and 0.0546 for the Gaussian, and 0.4068 and 0.2423 for the funnel, in fixture units. Even when the transformed reference is exact, empirical tail quantiles at these counts are too noisy for the prescribed tolerance. On the held T17 mixture both priority arms also missed the log integral by more than 1.8. [Dense results](REP_OL1d_N4_dense.md) distinguish these mechanisms. The known target parameters are used to evaluate each synthetic density. For T18 the target also affects the conditional-percentile locations in the N4-0 analogue. It does not determine reference-scale probabilities, switch weights or restart seeds.
+
+**Sparse fitness precision.** Across seven settings and six arms, the smallest four-stream log-integral range was 0.0346 versus a limit of 0.005. The smallest 95% endpoint range was 0.0166/day versus 0.01/day. These are between-run ranges without known sparse truth. The block SMC and AIS means agreed within 0.01/day in five of seven cases. Their interval endpoints missed the tolerance in all seven. Rank agreement on three observed states gives little protection against this discrepancy.
+
+**Conditional coverage.** On identical draws the N3 and N4 density calculations agreed within 6.36 × 10⁻¹¹ scaled and relative fitness agreed at saved precision. At fixed tiny scales the independent N4 paths assigned less than 0.2% to C-only modes, while the earlier union proposal that included C gave 8%–34%. Neither procedure established the true probability. Block SMC at 4,096 never reached its bank proposal in the two main B1 settings because the required sequence of resets never occurred. Fixed-location AIS reached its bank, but changed the broad-component pattern only three times in 131,072 bank proposals.
+
+**Impact on the prior.** Stratified B1 sampling put about 0.26%–0.34% in the first band below 0.0002. Changing the lower bound to 0.001 would exclude about 4.55%–6.23% in those runs. All four stratified groups failed both the log-integral and endpoint spread tests. These figures describe sensitivity within the sampled populations. They cannot bound missing posterior probability or justify changing the prior.
+
+## Decision boundary
+
+Preserve the stable log-count calculation, exact depth elimination and restoration, verified scale integration, conditional CDF and moment checks, M2-A, R3-D and the new independent reference and ancestry checks. Keep the complete original priors and scale boundaries. The next method question is whether to separate quantile precision from exploration, using conditional CDF calculations where valid and testing explicit mode changes independently of the number of resets. That work would require a new decision. No extension has been started.
+
+No 72/325 joint sampling, new pilot, empirical or protected inputs, remote submission, calibration, forecast changes, production package edits or publication occurred. Earlier large-dimensional T10 identity checks were replayed solely for regression. All 31 production and 717 earlier evidence checks passed. P1 remains pending Tao's decision.

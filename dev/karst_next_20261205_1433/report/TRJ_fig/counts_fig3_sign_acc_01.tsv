@@ -1,0 +1,2 @@
+figure	expected	in_source	drawn	median_NA	missing	reason
+fig3_sign_acc_01	385	333	279	54	52	missing or NA: fewer than 6 base landscapes, or the method has no record in the cell; N-flat has no landscape measures

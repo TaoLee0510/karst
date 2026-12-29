@@ -1,0 +1,121 @@
+source	key	measure	case	rate_key	method	level	low	high	n_pop	n_base	published_label	plotted_value	beyond_axis
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|r1|-|rmse_d0|M-dev	rmse_d0	A	r1	KARST	0.0297845373688	0.019854740007	0.0478328109539	           20	           15	better	0.0297845373688	
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit1|-|rmse_d0|M-dev	rmse_d0	A	lit1	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit2|-|rmse_d0|M-dev	rmse_d0	A	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit3|-|rmse_d0|M-dev	rmse_d0	A	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit4|-|rmse_d0|M-dev	rmse_d0	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|r1|-|rmse_d1|M-dev	rmse_d1	A	r1	KARST	0.0589624414334	0.0413576250005	0.078676251569	           20	           15	better	0.0589624414334	
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit1|-|rmse_d1|M-dev	rmse_d1	A	lit1	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit2|-|rmse_d1|M-dev	rmse_d1	A	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit3|-|rmse_d1|M-dev	rmse_d1	A	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit4|-|rmse_d1|M-dev	rmse_d1	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|r1|-|rmse_d0|M-dev	rmse_d0	B	r1	KARST	0.025804135712	0.0227363473616	0.0289273927157	           20	           15	better	0.025804135712	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit1|-|rmse_d0|M-dev	rmse_d0	B	lit1	KARST	NA	NA	NA	            4	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit2|-|rmse_d0|M-dev	rmse_d0	B	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit3|-|rmse_d0|M-dev	rmse_d0	B	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit4|-|rmse_d0|M-dev	rmse_d0	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|r1|-|rmse_d1|M-dev	rmse_d1	B	r1	KARST	0.0541293897005	0.05103069936	0.0604340524673	           20	           15	better	0.0541293897005	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit1|-|rmse_d1|M-dev	rmse_d1	B	lit1	KARST	NA	NA	NA	            4	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit2|-|rmse_d1|M-dev	rmse_d1	B	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit3|-|rmse_d1|M-dev	rmse_d1	B	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit4|-|rmse_d1|M-dev	rmse_d1	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|r1|-|rmse_d0|M-dev	rmse_d0	C	r1	KARST	0.0257150763581	0.023910472904	0.029337154735	           20	           15	better	0.0257150763581	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit1|-|rmse_d0|M-dev	rmse_d0	C	lit1	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit2|-|rmse_d0|M-dev	rmse_d0	C	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit3|-|rmse_d0|M-dev	rmse_d0	C	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit4|-|rmse_d0|M-dev	rmse_d0	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|r1|-|rmse_d1|M-dev	rmse_d1	C	r1	KARST	0.0511148982506	0.0496654771269	0.0592934319647	           20	           15	better	0.0511148982506	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit1|-|rmse_d1|M-dev	rmse_d1	C	lit1	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit2|-|rmse_d1|M-dev	rmse_d1	C	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit3|-|rmse_d1|M-dev	rmse_d1	C	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit4|-|rmse_d1|M-dev	rmse_d1	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|r1|-|rmse_d0|M-main	rmse_d0	A	r1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit1|-|rmse_d0|M-main	rmse_d0	A	lit1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit2|-|rmse_d0|M-main	rmse_d0	A	lit2	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit3|-|rmse_d0|M-main	rmse_d0	A	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit4|-|rmse_d0|M-main	rmse_d0	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|r1|-|rmse_d1|M-main	rmse_d1	A	r1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit1|-|rmse_d1|M-main	rmse_d1	A	lit1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit2|-|rmse_d1|M-main	rmse_d1	A	lit2	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit3|-|rmse_d1|M-main	rmse_d1	A	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|A|default|N-flat|lit4|-|rmse_d1|M-main	rmse_d1	A	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|r1|-|rmse_d0|M-main	rmse_d0	B	r1	KARST	NA	NA	NA	            1	            1	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit1|-|rmse_d0|M-main	rmse_d0	B	lit1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit2|-|rmse_d0|M-main	rmse_d0	B	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit3|-|rmse_d0|M-main	rmse_d0	B	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit4|-|rmse_d0|M-main	rmse_d0	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|r1|-|rmse_d1|M-main	rmse_d1	B	r1	KARST	NA	NA	NA	            1	            1	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit1|-|rmse_d1|M-main	rmse_d1	B	lit1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit2|-|rmse_d1|M-main	rmse_d1	B	lit2	KARST	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit3|-|rmse_d1|M-main	rmse_d1	B	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|B|default|N-flat|lit4|-|rmse_d1|M-main	rmse_d1	B	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|r1|-|rmse_d0|M-main	rmse_d0	C	r1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit1|-|rmse_d0|M-main	rmse_d0	C	lit1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit2|-|rmse_d0|M-main	rmse_d0	C	lit2	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit3|-|rmse_d0|M-main	rmse_d0	C	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit4|-|rmse_d0|M-main	rmse_d0	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|r1|-|rmse_d1|M-main	rmse_d1	C	r1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit1|-|rmse_d1|M-main	rmse_d1	C	lit1	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit2|-|rmse_d1|M-main	rmse_d1	C	lit2	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit3|-|rmse_d1|M-main	rmse_d1	C	lit3	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|K|C|default|N-flat|lit4|-|rmse_d1|M-main	rmse_d1	C	lit4	KARST	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|r1|-|rmse_d0|M-dev	rmse_d0	A	r1	alfak-dev	0.391393278892	0.362173774458	0.424773503806	           20	           15	better	0.391393278892	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit1|-|rmse_d0|M-dev	rmse_d0	A	lit1	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit2|-|rmse_d0|M-dev	rmse_d0	A	lit2	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit3|-|rmse_d0|M-dev	rmse_d0	A	lit3	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit4|-|rmse_d0|M-dev	rmse_d0	A	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|r1|-|rmse_d1|M-dev	rmse_d1	A	r1	alfak-dev	0.437466032031	0.387851071322	0.454840152911	           20	           15	better	0.437466032031	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit1|-|rmse_d1|M-dev	rmse_d1	A	lit1	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit2|-|rmse_d1|M-dev	rmse_d1	A	lit2	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit3|-|rmse_d1|M-dev	rmse_d1	A	lit3	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|A|default|N-flat|lit4|-|rmse_d1|M-dev	rmse_d1	A	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|r1|-|rmse_d0|M-dev	rmse_d0	B	r1	alfak-dev	0.159855845897	0.107294114523	0.174258885945	           20	           15	better	0.159855845897	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit1|-|rmse_d0|M-dev	rmse_d0	B	lit1	alfak-dev	NA	NA	NA	            4	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit2|-|rmse_d0|M-dev	rmse_d0	B	lit2	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit3|-|rmse_d0|M-dev	rmse_d0	B	lit3	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit4|-|rmse_d0|M-dev	rmse_d0	B	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|r1|-|rmse_d1|M-dev	rmse_d1	B	r1	alfak-dev	0.176968566341	0.127902842882	0.205686277708	           20	           15	better	0.176968566341	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit1|-|rmse_d1|M-dev	rmse_d1	B	lit1	alfak-dev	NA	NA	NA	            4	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit2|-|rmse_d1|M-dev	rmse_d1	B	lit2	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit3|-|rmse_d1|M-dev	rmse_d1	B	lit3	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|B|default|N-flat|lit4|-|rmse_d1|M-dev	rmse_d1	B	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|r1|-|rmse_d0|M-dev	rmse_d0	C	r1	alfak-dev	0.294242737422	0.277259977112	0.348522852785	           20	           15	better	0.294242737422	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit1|-|rmse_d0|M-dev	rmse_d0	C	lit1	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit2|-|rmse_d0|M-dev	rmse_d0	C	lit2	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit3|-|rmse_d0|M-dev	rmse_d0	C	lit3	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit4|-|rmse_d0|M-dev	rmse_d0	C	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|r1|-|rmse_d1|M-dev	rmse_d1	C	r1	alfak-dev	0.34050687605	0.26368720343	0.401234495572	           20	           15	better	0.34050687605	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit1|-|rmse_d1|M-dev	rmse_d1	C	lit1	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit2|-|rmse_d1|M-dev	rmse_d1	C	lit2	alfak-dev	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit3|-|rmse_d1|M-dev	rmse_d1	C	lit3	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-dev|C|default|N-flat|lit4|-|rmse_d1|M-dev	rmse_d1	C	lit4	alfak-dev	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|r1|-|rmse_d0|M-main	rmse_d0	A	r1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit1|-|rmse_d0|M-main	rmse_d0	A	lit1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit2|-|rmse_d0|M-main	rmse_d0	A	lit2	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit3|-|rmse_d0|M-main	rmse_d0	A	lit3	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit4|-|rmse_d0|M-main	rmse_d0	A	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|r1|-|rmse_d1|M-main	rmse_d1	A	r1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit1|-|rmse_d1|M-main	rmse_d1	A	lit1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit2|-|rmse_d1|M-main	rmse_d1	A	lit2	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit3|-|rmse_d1|M-main	rmse_d1	A	lit3	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|A|default|N-flat|lit4|-|rmse_d1|M-main	rmse_d1	A	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|r1|-|rmse_d0|M-main	rmse_d0	B	r1	alfak-main	NA	NA	NA	            1	            1	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit1|-|rmse_d0|M-main	rmse_d0	B	lit1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit2|-|rmse_d0|M-main	rmse_d0	B	lit2	alfak-main	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit3|-|rmse_d0|M-main	rmse_d0	B	lit3	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit4|-|rmse_d0|M-main	rmse_d0	B	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|r1|-|rmse_d1|M-main	rmse_d1	B	r1	alfak-main	NA	NA	NA	            1	            1	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit1|-|rmse_d1|M-main	rmse_d1	B	lit1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit2|-|rmse_d1|M-main	rmse_d1	B	lit2	alfak-main	NA	NA	NA	            5	            4	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit3|-|rmse_d1|M-main	rmse_d1	B	lit3	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|B|default|N-flat|lit4|-|rmse_d1|M-main	rmse_d1	B	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|r1|-|rmse_d0|M-main	rmse_d0	C	r1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit1|-|rmse_d0|M-main	rmse_d0	C	lit1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit2|-|rmse_d0|M-main	rmse_d0	C	lit2	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit3|-|rmse_d0|M-main	rmse_d0	C	lit3	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit4|-|rmse_d0|M-main	rmse_d0	C	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|r1|-|rmse_d1|M-main	rmse_d1	C	r1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit1|-|rmse_d1|M-main	rmse_d1	C	lit1	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit2|-|rmse_d1|M-main	rmse_d1	C	lit2	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit3|-|rmse_d1|M-main	rmse_d1	C	lit3	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	
+trj_same_populations.tsv	TRJ|levels|A-main|C|default|N-flat|lit4|-|rmse_d1|M-main	rmse_d1	C	lit4	alfak-main	NA	NA	NA	            0	            0	not evaluable	NA	

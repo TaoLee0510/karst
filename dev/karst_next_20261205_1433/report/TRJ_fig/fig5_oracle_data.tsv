@@ -1,0 +1,1345 @@
+source	key	arm	type	rate_set	case	build	column	label
+trj_combined.tsv	oracle|M-G controls|lit1|A|dev	oracle	M-G controls	lit1	A	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G controls|lit1|A|main	oracle	M-G controls	lit1	A	main	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|A|dev	oracle	M-G controls	lit2	A	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|A|main	oracle	M-G controls	lit2	A	main	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G controls|lit3|A|dev	oracle	M-G controls	lit3	A	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G controls|lit3|A|main	oracle	M-G controls	lit3	A	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|A|dev	oracle	M-G controls	lit4	A	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|A|main	oracle	M-G controls	lit4	A	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|A|dev	oracle	N-flat	lit1	A	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|A|main	oracle	N-flat	lit1	A	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|A|dev	oracle	N-flat	lit2	A	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|A|main	oracle	N-flat	lit2	A	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|A|dev	oracle	N-flat	lit3	A	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|A|main	oracle	N-flat	lit3	A	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|A|dev	oracle	N-flat	lit4	A	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|A|main	oracle	N-flat	lit4	A	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|A|dev	oracle	M-G global	lit1	A	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G global|lit1|A|main	oracle	M-G global	lit1	A	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G global|lit2|A|dev	oracle	M-G global	lit2	A	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G global|lit2|A|main	oracle	M-G global	lit2	A	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-G global|lit3|A|dev	oracle	M-G global	lit3	A	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G global|lit3|A|main	oracle	M-G global	lit3	A	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-G global|lit4|A|dev	oracle	M-G global	lit4	A	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|A|main	oracle	M-G global	lit4	A	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|A|dev	oracle	M-G patchy	lit1	A	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G patchy|lit1|A|main	oracle	M-G patchy	lit1	A	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-G patchy|lit2|A|dev	oracle	M-G patchy	lit2	A	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G patchy|lit2|A|main	oracle	M-G patchy	lit2	A	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-G patchy|lit3|A|dev	oracle	M-G patchy	lit3	A	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G patchy|lit3|A|main	oracle	M-G patchy	lit3	A	main	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G patchy|lit4|A|dev	oracle	M-G patchy	lit4	A	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|A|main	oracle	M-G patchy	lit4	A	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|A|dev	oracle	M-G variants	lit1	A	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G variants|lit1|A|main	oracle	M-G variants	lit1	A	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-G variants|lit2|A|dev	oracle	M-G variants	lit2	A	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|A|main	oracle	M-G variants	lit2	A	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-G variants|lit3|A|dev	oracle	M-G variants	lit3	A	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G variants|lit3|A|main	oracle	M-G variants	lit3	A	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|A|dev	oracle	M-G variants	lit4	A	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|A|main	oracle	M-G variants	lit4	A	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|A|dev	oracle	M-F	lit1	A	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-F|lit1|A|main	oracle	M-F	lit1	A	main	label_change_cor	unclear
+trj_combined.tsv	oracle|M-F|lit2|A|dev	oracle	M-F	lit2	A	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-F|lit2|A|main	oracle	M-F	lit2	A	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-F|lit3|A|dev	oracle	M-F	lit3	A	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-F|lit3|A|main	oracle	M-F	lit3	A	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-F|lit4|A|dev	oracle	M-F	lit4	A	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-F|lit4|A|main	oracle	M-F	lit4	A	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|A|dev	oracle	M-D	lit1	A	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-D|lit1|A|main	oracle	M-D	lit1	A	main	label_change_cor	unclear
+trj_combined.tsv	oracle|M-D|lit2|A|dev	oracle	M-D	lit2	A	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-D|lit2|A|main	oracle	M-D	lit2	A	main	label_change_cor	unclear
+trj_combined.tsv	oracle|M-D|lit3|A|dev	oracle	M-D	lit3	A	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-D|lit3|A|main	oracle	M-D	lit3	A	main	label_change_cor	unclear
+trj_combined.tsv	oracle|M-D|lit4|A|dev	oracle	M-D	lit4	A	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|A|main	oracle	M-D	lit4	A	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|B|dev	oracle	M-G controls	lit1	B	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G controls|lit1|B|main	oracle	M-G controls	lit1	B	main	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|B|dev	oracle	M-G controls	lit2	B	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|B|main	oracle	M-G controls	lit2	B	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-G controls|lit3|B|dev	oracle	M-G controls	lit3	B	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit3|B|main	oracle	M-G controls	lit3	B	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|B|dev	oracle	M-G controls	lit4	B	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|B|main	oracle	M-G controls	lit4	B	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|B|dev	oracle	N-flat	lit1	B	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|B|main	oracle	N-flat	lit1	B	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|B|dev	oracle	N-flat	lit2	B	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|B|main	oracle	N-flat	lit2	B	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|B|dev	oracle	N-flat	lit3	B	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|B|main	oracle	N-flat	lit3	B	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|B|dev	oracle	N-flat	lit4	B	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|B|main	oracle	N-flat	lit4	B	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|B|dev	oracle	M-G global	lit1	B	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G global|lit1|B|main	oracle	M-G global	lit1	B	main	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G global|lit2|B|dev	oracle	M-G global	lit2	B	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G global|lit2|B|main	oracle	M-G global	lit2	B	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-G global|lit3|B|dev	oracle	M-G global	lit3	B	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G global|lit3|B|main	oracle	M-G global	lit3	B	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-G global|lit4|B|dev	oracle	M-G global	lit4	B	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|B|main	oracle	M-G global	lit4	B	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|B|dev	oracle	M-G patchy	lit1	B	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G patchy|lit1|B|main	oracle	M-G patchy	lit1	B	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-G patchy|lit2|B|dev	oracle	M-G patchy	lit2	B	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G patchy|lit2|B|main	oracle	M-G patchy	lit2	B	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-G patchy|lit3|B|dev	oracle	M-G patchy	lit3	B	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G patchy|lit3|B|main	oracle	M-G patchy	lit3	B	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-G patchy|lit4|B|dev	oracle	M-G patchy	lit4	B	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|B|main	oracle	M-G patchy	lit4	B	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|B|dev	oracle	M-G variants	lit1	B	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G variants|lit1|B|main	oracle	M-G variants	lit1	B	main	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|B|dev	oracle	M-G variants	lit2	B	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|B|main	oracle	M-G variants	lit2	B	main	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G variants|lit3|B|dev	oracle	M-G variants	lit3	B	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit3|B|main	oracle	M-G variants	lit3	B	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|B|dev	oracle	M-G variants	lit4	B	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|B|main	oracle	M-G variants	lit4	B	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|B|dev	oracle	M-F	lit1	B	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-F|lit1|B|main	oracle	M-F	lit1	B	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-F|lit2|B|dev	oracle	M-F	lit2	B	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-F|lit2|B|main	oracle	M-F	lit2	B	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-F|lit3|B|dev	oracle	M-F	lit3	B	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-F|lit3|B|main	oracle	M-F	lit3	B	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-F|lit4|B|dev	oracle	M-F	lit4	B	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-F|lit4|B|main	oracle	M-F	lit4	B	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|B|dev	oracle	M-D	lit1	B	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-D|lit1|B|main	oracle	M-D	lit1	B	main	label_change_cor	unclear
+trj_combined.tsv	oracle|M-D|lit2|B|dev	oracle	M-D	lit2	B	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-D|lit2|B|main	oracle	M-D	lit2	B	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-D|lit3|B|dev	oracle	M-D	lit3	B	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-D|lit3|B|main	oracle	M-D	lit3	B	main	label_change_cor	unclear
+trj_combined.tsv	oracle|M-D|lit4|B|dev	oracle	M-D	lit4	B	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|B|main	oracle	M-D	lit4	B	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|C|dev	oracle	M-G controls	lit1	C	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G controls|lit1|C|main	oracle	M-G controls	lit1	C	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-G controls|lit2|C|dev	oracle	M-G controls	lit2	C	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G controls|lit2|C|main	oracle	M-G controls	lit2	C	main	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G controls|lit3|C|dev	oracle	M-G controls	lit3	C	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit3|C|main	oracle	M-G controls	lit3	C	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|C|dev	oracle	M-G controls	lit4	C	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|C|main	oracle	M-G controls	lit4	C	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|C|dev	oracle	N-flat	lit1	C	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|C|main	oracle	N-flat	lit1	C	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|C|dev	oracle	N-flat	lit2	C	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|C|main	oracle	N-flat	lit2	C	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|C|dev	oracle	N-flat	lit3	C	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|C|main	oracle	N-flat	lit3	C	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|C|dev	oracle	N-flat	lit4	C	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|C|main	oracle	N-flat	lit4	C	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|C|dev	oracle	M-G global	lit1	C	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G global|lit1|C|main	oracle	M-G global	lit1	C	main	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G global|lit2|C|dev	oracle	M-G global	lit2	C	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G global|lit2|C|main	oracle	M-G global	lit2	C	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-G global|lit3|C|dev	oracle	M-G global	lit3	C	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G global|lit3|C|main	oracle	M-G global	lit3	C	main	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G global|lit4|C|dev	oracle	M-G global	lit4	C	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|C|main	oracle	M-G global	lit4	C	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|C|dev	oracle	M-G patchy	lit1	C	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G patchy|lit1|C|main	oracle	M-G patchy	lit1	C	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-G patchy|lit2|C|dev	oracle	M-G patchy	lit2	C	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G patchy|lit2|C|main	oracle	M-G patchy	lit2	C	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-G patchy|lit3|C|dev	oracle	M-G patchy	lit3	C	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G patchy|lit3|C|main	oracle	M-G patchy	lit3	C	main	label_change_cor	unclear
+trj_combined.tsv	oracle|M-G patchy|lit4|C|dev	oracle	M-G patchy	lit4	C	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|C|main	oracle	M-G patchy	lit4	C	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|C|dev	oracle	M-G variants	lit1	C	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G variants|lit1|C|main	oracle	M-G variants	lit1	C	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-G variants|lit2|C|dev	oracle	M-G variants	lit2	C	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-G variants|lit2|C|main	oracle	M-G variants	lit2	C	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-G variants|lit3|C|dev	oracle	M-G variants	lit3	C	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit3|C|main	oracle	M-G variants	lit3	C	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|C|dev	oracle	M-G variants	lit4	C	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|C|main	oracle	M-G variants	lit4	C	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|C|dev	oracle	M-F	lit1	C	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-F|lit1|C|main	oracle	M-F	lit1	C	main	label_change_cor	unclear
+trj_combined.tsv	oracle|M-F|lit2|C|dev	oracle	M-F	lit2	C	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-F|lit2|C|main	oracle	M-F	lit2	C	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-F|lit3|C|dev	oracle	M-F	lit3	C	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-F|lit3|C|main	oracle	M-F	lit3	C	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-F|lit4|C|dev	oracle	M-F	lit4	C	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-F|lit4|C|main	oracle	M-F	lit4	C	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|C|dev	oracle	M-D	lit1	C	dev	label_change_cor	unclear
+trj_combined.tsv	oracle|M-D|lit1|C|main	oracle	M-D	lit1	C	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-D|lit2|C|dev	oracle	M-D	lit2	C	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-D|lit2|C|main	oracle	M-D	lit2	C	main	label_change_cor	worse
+trj_combined.tsv	oracle|M-D|lit3|C|dev	oracle	M-D	lit3	C	dev	label_change_cor	worse
+trj_combined.tsv	oracle|M-D|lit3|C|main	oracle	M-D	lit3	C	main	label_change_cor	unclear
+trj_combined.tsv	oracle|M-D|lit4|C|dev	oracle	M-D	lit4	C	dev	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|C|main	oracle	M-D	lit4	C	main	label_change_cor	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|A|dev	oracle	M-G controls	lit1	A	dev	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G controls|lit1|A|main	oracle	M-G controls	lit1	A	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G controls|lit2|A|dev	oracle	M-G controls	lit2	A	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G controls|lit2|A|main	oracle	M-G controls	lit2	A	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G controls|lit3|A|dev	oracle	M-G controls	lit3	A	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G controls|lit3|A|main	oracle	M-G controls	lit3	A	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|A|dev	oracle	M-G controls	lit4	A	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|A|main	oracle	M-G controls	lit4	A	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|A|dev	oracle	N-flat	lit1	A	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|A|main	oracle	N-flat	lit1	A	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|A|dev	oracle	N-flat	lit2	A	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|A|main	oracle	N-flat	lit2	A	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|A|dev	oracle	N-flat	lit3	A	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|A|main	oracle	N-flat	lit3	A	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|A|dev	oracle	N-flat	lit4	A	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|A|main	oracle	N-flat	lit4	A	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|A|dev	oracle	M-G global	lit1	A	dev	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G global|lit1|A|main	oracle	M-G global	lit1	A	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G global|lit2|A|dev	oracle	M-G global	lit2	A	dev	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G global|lit2|A|main	oracle	M-G global	lit2	A	main	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G global|lit3|A|dev	oracle	M-G global	lit3	A	dev	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G global|lit3|A|main	oracle	M-G global	lit3	A	main	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G global|lit4|A|dev	oracle	M-G global	lit4	A	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|A|main	oracle	M-G global	lit4	A	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|A|dev	oracle	M-G patchy	lit1	A	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G patchy|lit1|A|main	oracle	M-G patchy	lit1	A	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G patchy|lit2|A|dev	oracle	M-G patchy	lit2	A	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G patchy|lit2|A|main	oracle	M-G patchy	lit2	A	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G patchy|lit3|A|dev	oracle	M-G patchy	lit3	A	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G patchy|lit3|A|main	oracle	M-G patchy	lit3	A	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G patchy|lit4|A|dev	oracle	M-G patchy	lit4	A	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|A|main	oracle	M-G patchy	lit4	A	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|A|dev	oracle	M-G variants	lit1	A	dev	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G variants|lit1|A|main	oracle	M-G variants	lit1	A	main	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|A|dev	oracle	M-G variants	lit2	A	dev	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|A|main	oracle	M-G variants	lit2	A	main	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G variants|lit3|A|dev	oracle	M-G variants	lit3	A	dev	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G variants|lit3|A|main	oracle	M-G variants	lit3	A	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|A|dev	oracle	M-G variants	lit4	A	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|A|main	oracle	M-G variants	lit4	A	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|A|dev	oracle	M-F	lit1	A	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-F|lit1|A|main	oracle	M-F	lit1	A	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-F|lit2|A|dev	oracle	M-F	lit2	A	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-F|lit2|A|main	oracle	M-F	lit2	A	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-F|lit3|A|dev	oracle	M-F	lit3	A	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-F|lit3|A|main	oracle	M-F	lit3	A	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-F|lit4|A|dev	oracle	M-F	lit4	A	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-F|lit4|A|main	oracle	M-F	lit4	A	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|A|dev	oracle	M-D	lit1	A	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-D|lit1|A|main	oracle	M-D	lit1	A	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-D|lit2|A|dev	oracle	M-D	lit2	A	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-D|lit2|A|main	oracle	M-D	lit2	A	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-D|lit3|A|dev	oracle	M-D	lit3	A	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-D|lit3|A|main	oracle	M-D	lit3	A	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-D|lit4|A|dev	oracle	M-D	lit4	A	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|A|main	oracle	M-D	lit4	A	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|B|dev	oracle	M-G controls	lit1	B	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G controls|lit1|B|main	oracle	M-G controls	lit1	B	main	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|B|dev	oracle	M-G controls	lit2	B	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G controls|lit2|B|main	oracle	M-G controls	lit2	B	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G controls|lit3|B|dev	oracle	M-G controls	lit3	B	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit3|B|main	oracle	M-G controls	lit3	B	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|B|dev	oracle	M-G controls	lit4	B	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|B|main	oracle	M-G controls	lit4	B	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|B|dev	oracle	N-flat	lit1	B	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|B|main	oracle	N-flat	lit1	B	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|B|dev	oracle	N-flat	lit2	B	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|B|main	oracle	N-flat	lit2	B	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|B|dev	oracle	N-flat	lit3	B	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|B|main	oracle	N-flat	lit3	B	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|B|dev	oracle	N-flat	lit4	B	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|B|main	oracle	N-flat	lit4	B	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|B|dev	oracle	M-G global	lit1	B	dev	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G global|lit1|B|main	oracle	M-G global	lit1	B	main	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G global|lit2|B|dev	oracle	M-G global	lit2	B	dev	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G global|lit2|B|main	oracle	M-G global	lit2	B	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G global|lit3|B|dev	oracle	M-G global	lit3	B	dev	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G global|lit3|B|main	oracle	M-G global	lit3	B	main	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G global|lit4|B|dev	oracle	M-G global	lit4	B	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|B|main	oracle	M-G global	lit4	B	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|B|dev	oracle	M-G patchy	lit1	B	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G patchy|lit1|B|main	oracle	M-G patchy	lit1	B	main	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G patchy|lit2|B|dev	oracle	M-G patchy	lit2	B	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G patchy|lit2|B|main	oracle	M-G patchy	lit2	B	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G patchy|lit3|B|dev	oracle	M-G patchy	lit3	B	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G patchy|lit3|B|main	oracle	M-G patchy	lit3	B	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G patchy|lit4|B|dev	oracle	M-G patchy	lit4	B	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|B|main	oracle	M-G patchy	lit4	B	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|B|dev	oracle	M-G variants	lit1	B	dev	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G variants|lit1|B|main	oracle	M-G variants	lit1	B	main	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|B|dev	oracle	M-G variants	lit2	B	dev	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|B|main	oracle	M-G variants	lit2	B	main	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G variants|lit3|B|dev	oracle	M-G variants	lit3	B	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit3|B|main	oracle	M-G variants	lit3	B	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|B|dev	oracle	M-G variants	lit4	B	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|B|main	oracle	M-G variants	lit4	B	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|B|dev	oracle	M-F	lit1	B	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-F|lit1|B|main	oracle	M-F	lit1	B	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-F|lit2|B|dev	oracle	M-F	lit2	B	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-F|lit2|B|main	oracle	M-F	lit2	B	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-F|lit3|B|dev	oracle	M-F	lit3	B	dev	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-F|lit3|B|main	oracle	M-F	lit3	B	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-F|lit4|B|dev	oracle	M-F	lit4	B	dev	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-F|lit4|B|main	oracle	M-F	lit4	B	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|B|dev	oracle	M-D	lit1	B	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-D|lit1|B|main	oracle	M-D	lit1	B	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-D|lit2|B|dev	oracle	M-D	lit2	B	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-D|lit2|B|main	oracle	M-D	lit2	B	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-D|lit3|B|dev	oracle	M-D	lit3	B	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-D|lit3|B|main	oracle	M-D	lit3	B	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-D|lit4|B|dev	oracle	M-D	lit4	B	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|B|main	oracle	M-D	lit4	B	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|C|dev	oracle	M-G controls	lit1	C	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G controls|lit1|C|main	oracle	M-G controls	lit1	C	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G controls|lit2|C|dev	oracle	M-G controls	lit2	C	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G controls|lit2|C|main	oracle	M-G controls	lit2	C	main	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G controls|lit3|C|dev	oracle	M-G controls	lit3	C	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit3|C|main	oracle	M-G controls	lit3	C	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|C|dev	oracle	M-G controls	lit4	C	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|C|main	oracle	M-G controls	lit4	C	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|C|dev	oracle	N-flat	lit1	C	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|C|main	oracle	N-flat	lit1	C	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|C|dev	oracle	N-flat	lit2	C	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|C|main	oracle	N-flat	lit2	C	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|C|dev	oracle	N-flat	lit3	C	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|C|main	oracle	N-flat	lit3	C	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|C|dev	oracle	N-flat	lit4	C	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|C|main	oracle	N-flat	lit4	C	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|C|dev	oracle	M-G global	lit1	C	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G global|lit1|C|main	oracle	M-G global	lit1	C	main	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G global|lit2|C|dev	oracle	M-G global	lit2	C	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G global|lit2|C|main	oracle	M-G global	lit2	C	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G global|lit3|C|dev	oracle	M-G global	lit3	C	dev	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G global|lit3|C|main	oracle	M-G global	lit3	C	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G global|lit4|C|dev	oracle	M-G global	lit4	C	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|C|main	oracle	M-G global	lit4	C	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|C|dev	oracle	M-G patchy	lit1	C	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G patchy|lit1|C|main	oracle	M-G patchy	lit1	C	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G patchy|lit2|C|dev	oracle	M-G patchy	lit2	C	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G patchy|lit2|C|main	oracle	M-G patchy	lit2	C	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G patchy|lit3|C|dev	oracle	M-G patchy	lit3	C	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G patchy|lit3|C|main	oracle	M-G patchy	lit3	C	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G patchy|lit4|C|dev	oracle	M-G patchy	lit4	C	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|C|main	oracle	M-G patchy	lit4	C	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|C|dev	oracle	M-G variants	lit1	C	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G variants|lit1|C|main	oracle	M-G variants	lit1	C	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G variants|lit2|C|dev	oracle	M-G variants	lit2	C	dev	label_cosine_pred	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|C|main	oracle	M-G variants	lit2	C	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-G variants|lit3|C|dev	oracle	M-G variants	lit3	C	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit3|C|main	oracle	M-G variants	lit3	C	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|C|dev	oracle	M-G variants	lit4	C	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|C|main	oracle	M-G variants	lit4	C	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|C|dev	oracle	M-F	lit1	C	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-F|lit1|C|main	oracle	M-F	lit1	C	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-F|lit2|C|dev	oracle	M-F	lit2	C	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-F|lit2|C|main	oracle	M-F	lit2	C	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-F|lit3|C|dev	oracle	M-F	lit3	C	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-F|lit3|C|main	oracle	M-F	lit3	C	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-F|lit4|C|dev	oracle	M-F	lit4	C	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-F|lit4|C|main	oracle	M-F	lit4	C	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|C|dev	oracle	M-D	lit1	C	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-D|lit1|C|main	oracle	M-D	lit1	C	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-D|lit2|C|dev	oracle	M-D	lit2	C	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-D|lit2|C|main	oracle	M-D	lit2	C	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-D|lit3|C|dev	oracle	M-D	lit3	C	dev	label_cosine_pred	better
+trj_combined.tsv	oracle|M-D|lit3|C|main	oracle	M-D	lit3	C	main	label_cosine_pred	better
+trj_combined.tsv	oracle|M-D|lit4|C|dev	oracle	M-D	lit4	C	dev	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|C|main	oracle	M-D	lit4	C	main	label_cosine_pred	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|A|dev	oracle	M-G controls	lit1	A	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-G controls|lit1|A|main	oracle	M-G controls	lit1	A	main	label_log_score	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|A|dev	oracle	M-G controls	lit2	A	dev	label_log_score	better
+trj_combined.tsv	oracle|M-G controls|lit2|A|main	oracle	M-G controls	lit2	A	main	label_log_score	better
+trj_combined.tsv	oracle|M-G controls|lit3|A|dev	oracle	M-G controls	lit3	A	dev	label_log_score	better
+trj_combined.tsv	oracle|M-G controls|lit3|A|main	oracle	M-G controls	lit3	A	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|A|dev	oracle	M-G controls	lit4	A	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|A|main	oracle	M-G controls	lit4	A	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|A|dev	oracle	N-flat	lit1	A	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|A|main	oracle	N-flat	lit1	A	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|A|dev	oracle	N-flat	lit2	A	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|A|main	oracle	N-flat	lit2	A	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|A|dev	oracle	N-flat	lit3	A	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|A|main	oracle	N-flat	lit3	A	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|A|dev	oracle	N-flat	lit4	A	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|A|main	oracle	N-flat	lit4	A	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|A|dev	oracle	M-G global	lit1	A	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-G global|lit1|A|main	oracle	M-G global	lit1	A	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G global|lit2|A|dev	oracle	M-G global	lit2	A	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-G global|lit2|A|main	oracle	M-G global	lit2	A	main	label_log_score	unclear
+trj_combined.tsv	oracle|M-G global|lit3|A|dev	oracle	M-G global	lit3	A	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-G global|lit3|A|main	oracle	M-G global	lit3	A	main	label_log_score	unclear
+trj_combined.tsv	oracle|M-G global|lit4|A|dev	oracle	M-G global	lit4	A	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|A|main	oracle	M-G global	lit4	A	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|A|dev	oracle	M-G patchy	lit1	A	dev	label_log_score	better
+trj_combined.tsv	oracle|M-G patchy|lit1|A|main	oracle	M-G patchy	lit1	A	main	label_log_score	unclear
+trj_combined.tsv	oracle|M-G patchy|lit2|A|dev	oracle	M-G patchy	lit2	A	dev	label_log_score	better
+trj_combined.tsv	oracle|M-G patchy|lit2|A|main	oracle	M-G patchy	lit2	A	main	label_log_score	better
+trj_combined.tsv	oracle|M-G patchy|lit3|A|dev	oracle	M-G patchy	lit3	A	dev	label_log_score	better
+trj_combined.tsv	oracle|M-G patchy|lit3|A|main	oracle	M-G patchy	lit3	A	main	label_log_score	better
+trj_combined.tsv	oracle|M-G patchy|lit4|A|dev	oracle	M-G patchy	lit4	A	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|A|main	oracle	M-G patchy	lit4	A	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|A|dev	oracle	M-G variants	lit1	A	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-G variants|lit1|A|main	oracle	M-G variants	lit1	A	main	label_log_score	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|A|dev	oracle	M-G variants	lit2	A	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|A|main	oracle	M-G variants	lit2	A	main	label_log_score	unclear
+trj_combined.tsv	oracle|M-G variants|lit3|A|dev	oracle	M-G variants	lit3	A	dev	label_log_score	better
+trj_combined.tsv	oracle|M-G variants|lit3|A|main	oracle	M-G variants	lit3	A	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|A|dev	oracle	M-G variants	lit4	A	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|A|main	oracle	M-G variants	lit4	A	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|A|dev	oracle	M-F	lit1	A	dev	label_log_score	better
+trj_combined.tsv	oracle|M-F|lit1|A|main	oracle	M-F	lit1	A	main	label_log_score	better
+trj_combined.tsv	oracle|M-F|lit2|A|dev	oracle	M-F	lit2	A	dev	label_log_score	better
+trj_combined.tsv	oracle|M-F|lit2|A|main	oracle	M-F	lit2	A	main	label_log_score	unclear
+trj_combined.tsv	oracle|M-F|lit3|A|dev	oracle	M-F	lit3	A	dev	label_log_score	better
+trj_combined.tsv	oracle|M-F|lit3|A|main	oracle	M-F	lit3	A	main	label_log_score	better
+trj_combined.tsv	oracle|M-F|lit4|A|dev	oracle	M-F	lit4	A	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-F|lit4|A|main	oracle	M-F	lit4	A	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|A|dev	oracle	M-D	lit1	A	dev	label_log_score	better
+trj_combined.tsv	oracle|M-D|lit1|A|main	oracle	M-D	lit1	A	main	label_log_score	better
+trj_combined.tsv	oracle|M-D|lit2|A|dev	oracle	M-D	lit2	A	dev	label_log_score	better
+trj_combined.tsv	oracle|M-D|lit2|A|main	oracle	M-D	lit2	A	main	label_log_score	better
+trj_combined.tsv	oracle|M-D|lit3|A|dev	oracle	M-D	lit3	A	dev	label_log_score	better
+trj_combined.tsv	oracle|M-D|lit3|A|main	oracle	M-D	lit3	A	main	label_log_score	better
+trj_combined.tsv	oracle|M-D|lit4|A|dev	oracle	M-D	lit4	A	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|A|main	oracle	M-D	lit4	A	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|B|dev	oracle	M-G controls	lit1	B	dev	label_log_score	better
+trj_combined.tsv	oracle|M-G controls|lit1|B|main	oracle	M-G controls	lit1	B	main	label_log_score	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|B|dev	oracle	M-G controls	lit2	B	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|B|main	oracle	M-G controls	lit2	B	main	label_log_score	unclear
+trj_combined.tsv	oracle|M-G controls|lit3|B|dev	oracle	M-G controls	lit3	B	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit3|B|main	oracle	M-G controls	lit3	B	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|B|dev	oracle	M-G controls	lit4	B	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|B|main	oracle	M-G controls	lit4	B	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|B|dev	oracle	N-flat	lit1	B	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|B|main	oracle	N-flat	lit1	B	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|B|dev	oracle	N-flat	lit2	B	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|B|main	oracle	N-flat	lit2	B	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|B|dev	oracle	N-flat	lit3	B	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|B|main	oracle	N-flat	lit3	B	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|B|dev	oracle	N-flat	lit4	B	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|B|main	oracle	N-flat	lit4	B	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|B|dev	oracle	M-G global	lit1	B	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-G global|lit1|B|main	oracle	M-G global	lit1	B	main	label_log_score	unclear
+trj_combined.tsv	oracle|M-G global|lit2|B|dev	oracle	M-G global	lit2	B	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-G global|lit2|B|main	oracle	M-G global	lit2	B	main	label_log_score	unclear
+trj_combined.tsv	oracle|M-G global|lit3|B|dev	oracle	M-G global	lit3	B	dev	label_log_score	worse
+trj_combined.tsv	oracle|M-G global|lit3|B|main	oracle	M-G global	lit3	B	main	label_log_score	worse
+trj_combined.tsv	oracle|M-G global|lit4|B|dev	oracle	M-G global	lit4	B	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|B|main	oracle	M-G global	lit4	B	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|B|dev	oracle	M-G patchy	lit1	B	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-G patchy|lit1|B|main	oracle	M-G patchy	lit1	B	main	label_log_score	unclear
+trj_combined.tsv	oracle|M-G patchy|lit2|B|dev	oracle	M-G patchy	lit2	B	dev	label_log_score	better
+trj_combined.tsv	oracle|M-G patchy|lit2|B|main	oracle	M-G patchy	lit2	B	main	label_log_score	better
+trj_combined.tsv	oracle|M-G patchy|lit3|B|dev	oracle	M-G patchy	lit3	B	dev	label_log_score	better
+trj_combined.tsv	oracle|M-G patchy|lit3|B|main	oracle	M-G patchy	lit3	B	main	label_log_score	better
+trj_combined.tsv	oracle|M-G patchy|lit4|B|dev	oracle	M-G patchy	lit4	B	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|B|main	oracle	M-G patchy	lit4	B	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|B|dev	oracle	M-G variants	lit1	B	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-G variants|lit1|B|main	oracle	M-G variants	lit1	B	main	label_log_score	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|B|dev	oracle	M-G variants	lit2	B	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|B|main	oracle	M-G variants	lit2	B	main	label_log_score	unclear
+trj_combined.tsv	oracle|M-G variants|lit3|B|dev	oracle	M-G variants	lit3	B	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit3|B|main	oracle	M-G variants	lit3	B	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|B|dev	oracle	M-G variants	lit4	B	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|B|main	oracle	M-G variants	lit4	B	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|B|dev	oracle	M-F	lit1	B	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-F|lit1|B|main	oracle	M-F	lit1	B	main	label_log_score	unclear
+trj_combined.tsv	oracle|M-F|lit2|B|dev	oracle	M-F	lit2	B	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-F|lit2|B|main	oracle	M-F	lit2	B	main	label_log_score	better
+trj_combined.tsv	oracle|M-F|lit3|B|dev	oracle	M-F	lit3	B	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-F|lit3|B|main	oracle	M-F	lit3	B	main	label_log_score	unclear
+trj_combined.tsv	oracle|M-F|lit4|B|dev	oracle	M-F	lit4	B	dev	label_log_score	better
+trj_combined.tsv	oracle|M-F|lit4|B|main	oracle	M-F	lit4	B	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|B|dev	oracle	M-D	lit1	B	dev	label_log_score	better
+trj_combined.tsv	oracle|M-D|lit1|B|main	oracle	M-D	lit1	B	main	label_log_score	better
+trj_combined.tsv	oracle|M-D|lit2|B|dev	oracle	M-D	lit2	B	dev	label_log_score	better
+trj_combined.tsv	oracle|M-D|lit2|B|main	oracle	M-D	lit2	B	main	label_log_score	better
+trj_combined.tsv	oracle|M-D|lit3|B|dev	oracle	M-D	lit3	B	dev	label_log_score	better
+trj_combined.tsv	oracle|M-D|lit3|B|main	oracle	M-D	lit3	B	main	label_log_score	better
+trj_combined.tsv	oracle|M-D|lit4|B|dev	oracle	M-D	lit4	B	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|B|main	oracle	M-D	lit4	B	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|C|dev	oracle	M-G controls	lit1	C	dev	label_log_score	better
+trj_combined.tsv	oracle|M-G controls|lit1|C|main	oracle	M-G controls	lit1	C	main	label_log_score	better
+trj_combined.tsv	oracle|M-G controls|lit2|C|dev	oracle	M-G controls	lit2	C	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|C|main	oracle	M-G controls	lit2	C	main	label_log_score	unclear
+trj_combined.tsv	oracle|M-G controls|lit3|C|dev	oracle	M-G controls	lit3	C	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit3|C|main	oracle	M-G controls	lit3	C	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|C|dev	oracle	M-G controls	lit4	C	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|C|main	oracle	M-G controls	lit4	C	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|C|dev	oracle	N-flat	lit1	C	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|C|main	oracle	N-flat	lit1	C	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|C|dev	oracle	N-flat	lit2	C	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|C|main	oracle	N-flat	lit2	C	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|C|dev	oracle	N-flat	lit3	C	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|C|main	oracle	N-flat	lit3	C	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|C|dev	oracle	N-flat	lit4	C	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|C|main	oracle	N-flat	lit4	C	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|C|dev	oracle	M-G global	lit1	C	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-G global|lit1|C|main	oracle	M-G global	lit1	C	main	label_log_score	worse
+trj_combined.tsv	oracle|M-G global|lit2|C|dev	oracle	M-G global	lit2	C	dev	label_log_score	better
+trj_combined.tsv	oracle|M-G global|lit2|C|main	oracle	M-G global	lit2	C	main	label_log_score	better
+trj_combined.tsv	oracle|M-G global|lit3|C|dev	oracle	M-G global	lit3	C	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-G global|lit3|C|main	oracle	M-G global	lit3	C	main	label_log_score	unclear
+trj_combined.tsv	oracle|M-G global|lit4|C|dev	oracle	M-G global	lit4	C	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|C|main	oracle	M-G global	lit4	C	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|C|dev	oracle	M-G patchy	lit1	C	dev	label_log_score	better
+trj_combined.tsv	oracle|M-G patchy|lit1|C|main	oracle	M-G patchy	lit1	C	main	label_log_score	better
+trj_combined.tsv	oracle|M-G patchy|lit2|C|dev	oracle	M-G patchy	lit2	C	dev	label_log_score	better
+trj_combined.tsv	oracle|M-G patchy|lit2|C|main	oracle	M-G patchy	lit2	C	main	label_log_score	better
+trj_combined.tsv	oracle|M-G patchy|lit3|C|dev	oracle	M-G patchy	lit3	C	dev	label_log_score	better
+trj_combined.tsv	oracle|M-G patchy|lit3|C|main	oracle	M-G patchy	lit3	C	main	label_log_score	better
+trj_combined.tsv	oracle|M-G patchy|lit4|C|dev	oracle	M-G patchy	lit4	C	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|C|main	oracle	M-G patchy	lit4	C	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|C|dev	oracle	M-G variants	lit1	C	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-G variants|lit1|C|main	oracle	M-G variants	lit1	C	main	label_log_score	better
+trj_combined.tsv	oracle|M-G variants|lit2|C|dev	oracle	M-G variants	lit2	C	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|C|main	oracle	M-G variants	lit2	C	main	label_log_score	better
+trj_combined.tsv	oracle|M-G variants|lit3|C|dev	oracle	M-G variants	lit3	C	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit3|C|main	oracle	M-G variants	lit3	C	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|C|dev	oracle	M-G variants	lit4	C	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|C|main	oracle	M-G variants	lit4	C	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|C|dev	oracle	M-F	lit1	C	dev	label_log_score	better
+trj_combined.tsv	oracle|M-F|lit1|C|main	oracle	M-F	lit1	C	main	label_log_score	better
+trj_combined.tsv	oracle|M-F|lit2|C|dev	oracle	M-F	lit2	C	dev	label_log_score	better
+trj_combined.tsv	oracle|M-F|lit2|C|main	oracle	M-F	lit2	C	main	label_log_score	better
+trj_combined.tsv	oracle|M-F|lit3|C|dev	oracle	M-F	lit3	C	dev	label_log_score	unclear
+trj_combined.tsv	oracle|M-F|lit3|C|main	oracle	M-F	lit3	C	main	label_log_score	unclear
+trj_combined.tsv	oracle|M-F|lit4|C|dev	oracle	M-F	lit4	C	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-F|lit4|C|main	oracle	M-F	lit4	C	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|C|dev	oracle	M-D	lit1	C	dev	label_log_score	better
+trj_combined.tsv	oracle|M-D|lit1|C|main	oracle	M-D	lit1	C	main	label_log_score	better
+trj_combined.tsv	oracle|M-D|lit2|C|dev	oracle	M-D	lit2	C	dev	label_log_score	better
+trj_combined.tsv	oracle|M-D|lit2|C|main	oracle	M-D	lit2	C	main	label_log_score	better
+trj_combined.tsv	oracle|M-D|lit3|C|dev	oracle	M-D	lit3	C	dev	label_log_score	better
+trj_combined.tsv	oracle|M-D|lit3|C|main	oracle	M-D	lit3	C	main	label_log_score	better
+trj_combined.tsv	oracle|M-D|lit4|C|dev	oracle	M-D	lit4	C	dev	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|C|main	oracle	M-D	lit4	C	main	label_log_score	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|A|dev	oracle	M-G controls	lit1	A	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G controls|lit1|A|main	oracle	M-G controls	lit1	A	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G controls|lit2|A|dev	oracle	M-G controls	lit2	A	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G controls|lit2|A|main	oracle	M-G controls	lit2	A	main	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G controls|lit3|A|dev	oracle	M-G controls	lit3	A	dev	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G controls|lit3|A|main	oracle	M-G controls	lit3	A	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|A|dev	oracle	M-G controls	lit4	A	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|A|main	oracle	M-G controls	lit4	A	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|A|dev	oracle	N-flat	lit1	A	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|A|main	oracle	N-flat	lit1	A	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|A|dev	oracle	N-flat	lit2	A	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|A|main	oracle	N-flat	lit2	A	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|A|dev	oracle	N-flat	lit3	A	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|A|main	oracle	N-flat	lit3	A	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|A|dev	oracle	N-flat	lit4	A	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|A|main	oracle	N-flat	lit4	A	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|A|dev	oracle	M-G global	lit1	A	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G global|lit1|A|main	oracle	M-G global	lit1	A	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G global|lit2|A|dev	oracle	M-G global	lit2	A	dev	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G global|lit2|A|main	oracle	M-G global	lit2	A	main	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G global|lit3|A|dev	oracle	M-G global	lit3	A	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G global|lit3|A|main	oracle	M-G global	lit3	A	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G global|lit4|A|dev	oracle	M-G global	lit4	A	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|A|main	oracle	M-G global	lit4	A	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|A|dev	oracle	M-G patchy	lit1	A	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G patchy|lit1|A|main	oracle	M-G patchy	lit1	A	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G patchy|lit2|A|dev	oracle	M-G patchy	lit2	A	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G patchy|lit2|A|main	oracle	M-G patchy	lit2	A	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G patchy|lit3|A|dev	oracle	M-G patchy	lit3	A	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G patchy|lit3|A|main	oracle	M-G patchy	lit3	A	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G patchy|lit4|A|dev	oracle	M-G patchy	lit4	A	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|A|main	oracle	M-G patchy	lit4	A	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|A|dev	oracle	M-G variants	lit1	A	dev	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G variants|lit1|A|main	oracle	M-G variants	lit1	A	main	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|A|dev	oracle	M-G variants	lit2	A	dev	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|A|main	oracle	M-G variants	lit2	A	main	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G variants|lit3|A|dev	oracle	M-G variants	lit3	A	dev	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G variants|lit3|A|main	oracle	M-G variants	lit3	A	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|A|dev	oracle	M-G variants	lit4	A	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|A|main	oracle	M-G variants	lit4	A	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|A|dev	oracle	M-F	lit1	A	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-F|lit1|A|main	oracle	M-F	lit1	A	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-F|lit2|A|dev	oracle	M-F	lit2	A	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-F|lit2|A|main	oracle	M-F	lit2	A	main	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-F|lit3|A|dev	oracle	M-F	lit3	A	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-F|lit3|A|main	oracle	M-F	lit3	A	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-F|lit4|A|dev	oracle	M-F	lit4	A	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-F|lit4|A|main	oracle	M-F	lit4	A	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|A|dev	oracle	M-D	lit1	A	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-D|lit1|A|main	oracle	M-D	lit1	A	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-D|lit2|A|dev	oracle	M-D	lit2	A	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-D|lit2|A|main	oracle	M-D	lit2	A	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-D|lit3|A|dev	oracle	M-D	lit3	A	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-D|lit3|A|main	oracle	M-D	lit3	A	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-D|lit4|A|dev	oracle	M-D	lit4	A	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|A|main	oracle	M-D	lit4	A	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|B|dev	oracle	M-G controls	lit1	B	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G controls|lit1|B|main	oracle	M-G controls	lit1	B	main	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|B|dev	oracle	M-G controls	lit2	B	dev	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|B|main	oracle	M-G controls	lit2	B	main	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G controls|lit3|B|dev	oracle	M-G controls	lit3	B	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit3|B|main	oracle	M-G controls	lit3	B	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|B|dev	oracle	M-G controls	lit4	B	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|B|main	oracle	M-G controls	lit4	B	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|B|dev	oracle	N-flat	lit1	B	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|B|main	oracle	N-flat	lit1	B	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|B|dev	oracle	N-flat	lit2	B	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|B|main	oracle	N-flat	lit2	B	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|B|dev	oracle	N-flat	lit3	B	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|B|main	oracle	N-flat	lit3	B	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|B|dev	oracle	N-flat	lit4	B	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|B|main	oracle	N-flat	lit4	B	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|B|dev	oracle	M-G global	lit1	B	dev	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G global|lit1|B|main	oracle	M-G global	lit1	B	main	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G global|lit2|B|dev	oracle	M-G global	lit2	B	dev	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G global|lit2|B|main	oracle	M-G global	lit2	B	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G global|lit3|B|dev	oracle	M-G global	lit3	B	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G global|lit3|B|main	oracle	M-G global	lit3	B	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G global|lit4|B|dev	oracle	M-G global	lit4	B	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|B|main	oracle	M-G global	lit4	B	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|B|dev	oracle	M-G patchy	lit1	B	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G patchy|lit1|B|main	oracle	M-G patchy	lit1	B	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G patchy|lit2|B|dev	oracle	M-G patchy	lit2	B	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G patchy|lit2|B|main	oracle	M-G patchy	lit2	B	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G patchy|lit3|B|dev	oracle	M-G patchy	lit3	B	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G patchy|lit3|B|main	oracle	M-G patchy	lit3	B	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G patchy|lit4|B|dev	oracle	M-G patchy	lit4	B	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|B|main	oracle	M-G patchy	lit4	B	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|B|dev	oracle	M-G variants	lit1	B	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G variants|lit1|B|main	oracle	M-G variants	lit1	B	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G variants|lit2|B|dev	oracle	M-G variants	lit2	B	dev	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|B|main	oracle	M-G variants	lit2	B	main	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G variants|lit3|B|dev	oracle	M-G variants	lit3	B	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit3|B|main	oracle	M-G variants	lit3	B	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|B|dev	oracle	M-G variants	lit4	B	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|B|main	oracle	M-G variants	lit4	B	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|B|dev	oracle	M-F	lit1	B	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-F|lit1|B|main	oracle	M-F	lit1	B	main	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-F|lit2|B|dev	oracle	M-F	lit2	B	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-F|lit2|B|main	oracle	M-F	lit2	B	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-F|lit3|B|dev	oracle	M-F	lit3	B	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-F|lit3|B|main	oracle	M-F	lit3	B	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-F|lit4|B|dev	oracle	M-F	lit4	B	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-F|lit4|B|main	oracle	M-F	lit4	B	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|B|dev	oracle	M-D	lit1	B	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-D|lit1|B|main	oracle	M-D	lit1	B	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-D|lit2|B|dev	oracle	M-D	lit2	B	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-D|lit2|B|main	oracle	M-D	lit2	B	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-D|lit3|B|dev	oracle	M-D	lit3	B	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-D|lit3|B|main	oracle	M-D	lit3	B	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-D|lit4|B|dev	oracle	M-D	lit4	B	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|B|main	oracle	M-D	lit4	B	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|C|dev	oracle	M-G controls	lit1	C	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G controls|lit1|C|main	oracle	M-G controls	lit1	C	main	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|C|dev	oracle	M-G controls	lit2	C	dev	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|C|main	oracle	M-G controls	lit2	C	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G controls|lit3|C|dev	oracle	M-G controls	lit3	C	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit3|C|main	oracle	M-G controls	lit3	C	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|C|dev	oracle	M-G controls	lit4	C	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|C|main	oracle	M-G controls	lit4	C	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|C|dev	oracle	N-flat	lit1	C	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|C|main	oracle	N-flat	lit1	C	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|C|dev	oracle	N-flat	lit2	C	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|C|main	oracle	N-flat	lit2	C	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|C|dev	oracle	N-flat	lit3	C	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|C|main	oracle	N-flat	lit3	C	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|C|dev	oracle	N-flat	lit4	C	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|C|main	oracle	N-flat	lit4	C	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|C|dev	oracle	M-G global	lit1	C	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G global|lit1|C|main	oracle	M-G global	lit1	C	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G global|lit2|C|dev	oracle	M-G global	lit2	C	dev	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G global|lit2|C|main	oracle	M-G global	lit2	C	main	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G global|lit3|C|dev	oracle	M-G global	lit3	C	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G global|lit3|C|main	oracle	M-G global	lit3	C	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G global|lit4|C|dev	oracle	M-G global	lit4	C	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|C|main	oracle	M-G global	lit4	C	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|C|dev	oracle	M-G patchy	lit1	C	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G patchy|lit1|C|main	oracle	M-G patchy	lit1	C	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G patchy|lit2|C|dev	oracle	M-G patchy	lit2	C	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G patchy|lit2|C|main	oracle	M-G patchy	lit2	C	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G patchy|lit3|C|dev	oracle	M-G patchy	lit3	C	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G patchy|lit3|C|main	oracle	M-G patchy	lit3	C	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G patchy|lit4|C|dev	oracle	M-G patchy	lit4	C	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|C|main	oracle	M-G patchy	lit4	C	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|C|dev	oracle	M-G variants	lit1	C	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G variants|lit1|C|main	oracle	M-G variants	lit1	C	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G variants|lit2|C|dev	oracle	M-G variants	lit2	C	dev	label_rmse_rel_zero_d0	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|C|main	oracle	M-G variants	lit2	C	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-G variants|lit3|C|dev	oracle	M-G variants	lit3	C	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit3|C|main	oracle	M-G variants	lit3	C	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|C|dev	oracle	M-G variants	lit4	C	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|C|main	oracle	M-G variants	lit4	C	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|C|dev	oracle	M-F	lit1	C	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-F|lit1|C|main	oracle	M-F	lit1	C	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-F|lit2|C|dev	oracle	M-F	lit2	C	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-F|lit2|C|main	oracle	M-F	lit2	C	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-F|lit3|C|dev	oracle	M-F	lit3	C	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-F|lit3|C|main	oracle	M-F	lit3	C	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-F|lit4|C|dev	oracle	M-F	lit4	C	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-F|lit4|C|main	oracle	M-F	lit4	C	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|C|dev	oracle	M-D	lit1	C	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-D|lit1|C|main	oracle	M-D	lit1	C	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-D|lit2|C|dev	oracle	M-D	lit2	C	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-D|lit2|C|main	oracle	M-D	lit2	C	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-D|lit3|C|dev	oracle	M-D	lit3	C	dev	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-D|lit3|C|main	oracle	M-D	lit3	C	main	label_rmse_rel_zero_d0	better
+trj_combined.tsv	oracle|M-D|lit4|C|dev	oracle	M-D	lit4	C	dev	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|C|main	oracle	M-D	lit4	C	main	label_rmse_rel_zero_d0	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|A|dev	oracle	M-G controls	lit1	A	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G controls|lit1|A|main	oracle	M-G controls	lit1	A	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G controls|lit2|A|dev	oracle	M-G controls	lit2	A	dev	label_rmse_rel_zero_d1	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|A|main	oracle	M-G controls	lit2	A	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G controls|lit3|A|dev	oracle	M-G controls	lit3	A	dev	label_rmse_rel_zero_d1	unclear
+trj_combined.tsv	oracle|M-G controls|lit3|A|main	oracle	M-G controls	lit3	A	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|A|dev	oracle	M-G controls	lit4	A	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|A|main	oracle	M-G controls	lit4	A	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|A|dev	oracle	N-flat	lit1	A	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|A|main	oracle	N-flat	lit1	A	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|A|dev	oracle	N-flat	lit2	A	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|A|main	oracle	N-flat	lit2	A	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|A|dev	oracle	N-flat	lit3	A	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|A|main	oracle	N-flat	lit3	A	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|A|dev	oracle	N-flat	lit4	A	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|A|main	oracle	N-flat	lit4	A	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|A|dev	oracle	M-G global	lit1	A	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G global|lit1|A|main	oracle	M-G global	lit1	A	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G global|lit2|A|dev	oracle	M-G global	lit2	A	dev	label_rmse_rel_zero_d1	unclear
+trj_combined.tsv	oracle|M-G global|lit2|A|main	oracle	M-G global	lit2	A	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G global|lit3|A|dev	oracle	M-G global	lit3	A	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G global|lit3|A|main	oracle	M-G global	lit3	A	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G global|lit4|A|dev	oracle	M-G global	lit4	A	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|A|main	oracle	M-G global	lit4	A	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|A|dev	oracle	M-G patchy	lit1	A	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G patchy|lit1|A|main	oracle	M-G patchy	lit1	A	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G patchy|lit2|A|dev	oracle	M-G patchy	lit2	A	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G patchy|lit2|A|main	oracle	M-G patchy	lit2	A	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G patchy|lit3|A|dev	oracle	M-G patchy	lit3	A	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G patchy|lit3|A|main	oracle	M-G patchy	lit3	A	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G patchy|lit4|A|dev	oracle	M-G patchy	lit4	A	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|A|main	oracle	M-G patchy	lit4	A	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|A|dev	oracle	M-G variants	lit1	A	dev	label_rmse_rel_zero_d1	unclear
+trj_combined.tsv	oracle|M-G variants|lit1|A|main	oracle	M-G variants	lit1	A	main	label_rmse_rel_zero_d1	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|A|dev	oracle	M-G variants	lit2	A	dev	label_rmse_rel_zero_d1	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|A|main	oracle	M-G variants	lit2	A	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G variants|lit3|A|dev	oracle	M-G variants	lit3	A	dev	label_rmse_rel_zero_d1	unclear
+trj_combined.tsv	oracle|M-G variants|lit3|A|main	oracle	M-G variants	lit3	A	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|A|dev	oracle	M-G variants	lit4	A	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|A|main	oracle	M-G variants	lit4	A	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|A|dev	oracle	M-F	lit1	A	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-F|lit1|A|main	oracle	M-F	lit1	A	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-F|lit2|A|dev	oracle	M-F	lit2	A	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-F|lit2|A|main	oracle	M-F	lit2	A	main	label_rmse_rel_zero_d1	unclear
+trj_combined.tsv	oracle|M-F|lit3|A|dev	oracle	M-F	lit3	A	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-F|lit3|A|main	oracle	M-F	lit3	A	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-F|lit4|A|dev	oracle	M-F	lit4	A	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-F|lit4|A|main	oracle	M-F	lit4	A	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|A|dev	oracle	M-D	lit1	A	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-D|lit1|A|main	oracle	M-D	lit1	A	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-D|lit2|A|dev	oracle	M-D	lit2	A	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-D|lit2|A|main	oracle	M-D	lit2	A	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-D|lit3|A|dev	oracle	M-D	lit3	A	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-D|lit3|A|main	oracle	M-D	lit3	A	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-D|lit4|A|dev	oracle	M-D	lit4	A	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|A|main	oracle	M-D	lit4	A	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|B|dev	oracle	M-G controls	lit1	B	dev	label_rmse_rel_zero_d1	unclear
+trj_combined.tsv	oracle|M-G controls|lit1|B|main	oracle	M-G controls	lit1	B	main	label_rmse_rel_zero_d1	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|B|dev	oracle	M-G controls	lit2	B	dev	label_rmse_rel_zero_d1	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|B|main	oracle	M-G controls	lit2	B	main	label_rmse_rel_zero_d1	unclear
+trj_combined.tsv	oracle|M-G controls|lit3|B|dev	oracle	M-G controls	lit3	B	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit3|B|main	oracle	M-G controls	lit3	B	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|B|dev	oracle	M-G controls	lit4	B	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|B|main	oracle	M-G controls	lit4	B	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|B|dev	oracle	N-flat	lit1	B	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|B|main	oracle	N-flat	lit1	B	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|B|dev	oracle	N-flat	lit2	B	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|B|main	oracle	N-flat	lit2	B	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|B|dev	oracle	N-flat	lit3	B	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|B|main	oracle	N-flat	lit3	B	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|B|dev	oracle	N-flat	lit4	B	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|B|main	oracle	N-flat	lit4	B	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|B|dev	oracle	M-G global	lit1	B	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G global|lit1|B|main	oracle	M-G global	lit1	B	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G global|lit2|B|dev	oracle	M-G global	lit2	B	dev	label_rmse_rel_zero_d1	unclear
+trj_combined.tsv	oracle|M-G global|lit2|B|main	oracle	M-G global	lit2	B	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G global|lit3|B|dev	oracle	M-G global	lit3	B	dev	label_rmse_rel_zero_d1	unclear
+trj_combined.tsv	oracle|M-G global|lit3|B|main	oracle	M-G global	lit3	B	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G global|lit4|B|dev	oracle	M-G global	lit4	B	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|B|main	oracle	M-G global	lit4	B	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|B|dev	oracle	M-G patchy	lit1	B	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G patchy|lit1|B|main	oracle	M-G patchy	lit1	B	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G patchy|lit2|B|dev	oracle	M-G patchy	lit2	B	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G patchy|lit2|B|main	oracle	M-G patchy	lit2	B	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G patchy|lit3|B|dev	oracle	M-G patchy	lit3	B	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G patchy|lit3|B|main	oracle	M-G patchy	lit3	B	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G patchy|lit4|B|dev	oracle	M-G patchy	lit4	B	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|B|main	oracle	M-G patchy	lit4	B	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|B|dev	oracle	M-G variants	lit1	B	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G variants|lit1|B|main	oracle	M-G variants	lit1	B	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G variants|lit2|B|dev	oracle	M-G variants	lit2	B	dev	label_rmse_rel_zero_d1	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|B|main	oracle	M-G variants	lit2	B	main	label_rmse_rel_zero_d1	unclear
+trj_combined.tsv	oracle|M-G variants|lit3|B|dev	oracle	M-G variants	lit3	B	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit3|B|main	oracle	M-G variants	lit3	B	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|B|dev	oracle	M-G variants	lit4	B	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|B|main	oracle	M-G variants	lit4	B	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|B|dev	oracle	M-F	lit1	B	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-F|lit1|B|main	oracle	M-F	lit1	B	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-F|lit2|B|dev	oracle	M-F	lit2	B	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-F|lit2|B|main	oracle	M-F	lit2	B	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-F|lit3|B|dev	oracle	M-F	lit3	B	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-F|lit3|B|main	oracle	M-F	lit3	B	main	label_rmse_rel_zero_d1	unclear
+trj_combined.tsv	oracle|M-F|lit4|B|dev	oracle	M-F	lit4	B	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-F|lit4|B|main	oracle	M-F	lit4	B	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|B|dev	oracle	M-D	lit1	B	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-D|lit1|B|main	oracle	M-D	lit1	B	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-D|lit2|B|dev	oracle	M-D	lit2	B	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-D|lit2|B|main	oracle	M-D	lit2	B	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-D|lit3|B|dev	oracle	M-D	lit3	B	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-D|lit3|B|main	oracle	M-D	lit3	B	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-D|lit4|B|dev	oracle	M-D	lit4	B	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|B|main	oracle	M-D	lit4	B	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|C|dev	oracle	M-G controls	lit1	C	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G controls|lit1|C|main	oracle	M-G controls	lit1	C	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G controls|lit2|C|dev	oracle	M-G controls	lit2	C	dev	label_rmse_rel_zero_d1	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|C|main	oracle	M-G controls	lit2	C	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G controls|lit3|C|dev	oracle	M-G controls	lit3	C	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit3|C|main	oracle	M-G controls	lit3	C	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|C|dev	oracle	M-G controls	lit4	C	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|C|main	oracle	M-G controls	lit4	C	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|C|dev	oracle	N-flat	lit1	C	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|C|main	oracle	N-flat	lit1	C	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|C|dev	oracle	N-flat	lit2	C	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|C|main	oracle	N-flat	lit2	C	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|C|dev	oracle	N-flat	lit3	C	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|C|main	oracle	N-flat	lit3	C	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|C|dev	oracle	N-flat	lit4	C	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|C|main	oracle	N-flat	lit4	C	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|C|dev	oracle	M-G global	lit1	C	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G global|lit1|C|main	oracle	M-G global	lit1	C	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G global|lit2|C|dev	oracle	M-G global	lit2	C	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G global|lit2|C|main	oracle	M-G global	lit2	C	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G global|lit3|C|dev	oracle	M-G global	lit3	C	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G global|lit3|C|main	oracle	M-G global	lit3	C	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G global|lit4|C|dev	oracle	M-G global	lit4	C	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|C|main	oracle	M-G global	lit4	C	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|C|dev	oracle	M-G patchy	lit1	C	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G patchy|lit1|C|main	oracle	M-G patchy	lit1	C	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G patchy|lit2|C|dev	oracle	M-G patchy	lit2	C	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G patchy|lit2|C|main	oracle	M-G patchy	lit2	C	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G patchy|lit3|C|dev	oracle	M-G patchy	lit3	C	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G patchy|lit3|C|main	oracle	M-G patchy	lit3	C	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G patchy|lit4|C|dev	oracle	M-G patchy	lit4	C	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|C|main	oracle	M-G patchy	lit4	C	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|C|dev	oracle	M-G variants	lit1	C	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G variants|lit1|C|main	oracle	M-G variants	lit1	C	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G variants|lit2|C|dev	oracle	M-G variants	lit2	C	dev	label_rmse_rel_zero_d1	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|C|main	oracle	M-G variants	lit2	C	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-G variants|lit3|C|dev	oracle	M-G variants	lit3	C	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit3|C|main	oracle	M-G variants	lit3	C	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|C|dev	oracle	M-G variants	lit4	C	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|C|main	oracle	M-G variants	lit4	C	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|C|dev	oracle	M-F	lit1	C	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-F|lit1|C|main	oracle	M-F	lit1	C	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-F|lit2|C|dev	oracle	M-F	lit2	C	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-F|lit2|C|main	oracle	M-F	lit2	C	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-F|lit3|C|dev	oracle	M-F	lit3	C	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-F|lit3|C|main	oracle	M-F	lit3	C	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-F|lit4|C|dev	oracle	M-F	lit4	C	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-F|lit4|C|main	oracle	M-F	lit4	C	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|C|dev	oracle	M-D	lit1	C	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-D|lit1|C|main	oracle	M-D	lit1	C	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-D|lit2|C|dev	oracle	M-D	lit2	C	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-D|lit2|C|main	oracle	M-D	lit2	C	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-D|lit3|C|dev	oracle	M-D	lit3	C	dev	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-D|lit3|C|main	oracle	M-D	lit3	C	main	label_rmse_rel_zero_d1	better
+trj_combined.tsv	oracle|M-D|lit4|C|dev	oracle	M-D	lit4	C	dev	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|C|main	oracle	M-D	lit4	C	main	label_rmse_rel_zero_d1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|A|dev	oracle	M-G controls	lit1	A	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G controls|lit1|A|main	oracle	M-G controls	lit1	A	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G controls|lit2|A|dev	oracle	M-G controls	lit2	A	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G controls|lit2|A|main	oracle	M-G controls	lit2	A	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G controls|lit3|A|dev	oracle	M-G controls	lit3	A	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G controls|lit3|A|main	oracle	M-G controls	lit3	A	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|A|dev	oracle	M-G controls	lit4	A	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|A|main	oracle	M-G controls	lit4	A	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|A|dev	oracle	N-flat	lit1	A	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|A|main	oracle	N-flat	lit1	A	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|A|dev	oracle	N-flat	lit2	A	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|A|main	oracle	N-flat	lit2	A	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|A|dev	oracle	N-flat	lit3	A	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|A|main	oracle	N-flat	lit3	A	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|A|dev	oracle	N-flat	lit4	A	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|A|main	oracle	N-flat	lit4	A	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|A|dev	oracle	M-G global	lit1	A	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G global|lit1|A|main	oracle	M-G global	lit1	A	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G global|lit2|A|dev	oracle	M-G global	lit2	A	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G global|lit2|A|main	oracle	M-G global	lit2	A	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G global|lit3|A|dev	oracle	M-G global	lit3	A	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G global|lit3|A|main	oracle	M-G global	lit3	A	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G global|lit4|A|dev	oracle	M-G global	lit4	A	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|A|main	oracle	M-G global	lit4	A	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|A|dev	oracle	M-G patchy	lit1	A	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G patchy|lit1|A|main	oracle	M-G patchy	lit1	A	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G patchy|lit2|A|dev	oracle	M-G patchy	lit2	A	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G patchy|lit2|A|main	oracle	M-G patchy	lit2	A	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G patchy|lit3|A|dev	oracle	M-G patchy	lit3	A	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G patchy|lit3|A|main	oracle	M-G patchy	lit3	A	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G patchy|lit4|A|dev	oracle	M-G patchy	lit4	A	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|A|main	oracle	M-G patchy	lit4	A	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|A|dev	oracle	M-G variants	lit1	A	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G variants|lit1|A|main	oracle	M-G variants	lit1	A	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G variants|lit2|A|dev	oracle	M-G variants	lit2	A	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G variants|lit2|A|main	oracle	M-G variants	lit2	A	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G variants|lit3|A|dev	oracle	M-G variants	lit3	A	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G variants|lit3|A|main	oracle	M-G variants	lit3	A	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|A|dev	oracle	M-G variants	lit4	A	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|A|main	oracle	M-G variants	lit4	A	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|A|dev	oracle	M-F	lit1	A	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-F|lit1|A|main	oracle	M-F	lit1	A	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-F|lit2|A|dev	oracle	M-F	lit2	A	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-F|lit2|A|main	oracle	M-F	lit2	A	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-F|lit3|A|dev	oracle	M-F	lit3	A	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-F|lit3|A|main	oracle	M-F	lit3	A	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-F|lit4|A|dev	oracle	M-F	lit4	A	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-F|lit4|A|main	oracle	M-F	lit4	A	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|A|dev	oracle	M-D	lit1	A	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-D|lit1|A|main	oracle	M-D	lit1	A	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-D|lit2|A|dev	oracle	M-D	lit2	A	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-D|lit2|A|main	oracle	M-D	lit2	A	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-D|lit3|A|dev	oracle	M-D	lit3	A	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-D|lit3|A|main	oracle	M-D	lit3	A	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-D|lit4|A|dev	oracle	M-D	lit4	A	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|A|main	oracle	M-D	lit4	A	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|B|dev	oracle	M-G controls	lit1	B	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G controls|lit1|B|main	oracle	M-G controls	lit1	B	main	label_sign_acc_01	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|B|dev	oracle	M-G controls	lit2	B	dev	label_sign_acc_01	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|B|main	oracle	M-G controls	lit2	B	main	label_sign_acc_01	unclear
+trj_combined.tsv	oracle|M-G controls|lit3|B|dev	oracle	M-G controls	lit3	B	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit3|B|main	oracle	M-G controls	lit3	B	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|B|dev	oracle	M-G controls	lit4	B	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|B|main	oracle	M-G controls	lit4	B	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|B|dev	oracle	N-flat	lit1	B	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|B|main	oracle	N-flat	lit1	B	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|B|dev	oracle	N-flat	lit2	B	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|B|main	oracle	N-flat	lit2	B	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|B|dev	oracle	N-flat	lit3	B	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|B|main	oracle	N-flat	lit3	B	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|B|dev	oracle	N-flat	lit4	B	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|B|main	oracle	N-flat	lit4	B	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|B|dev	oracle	M-G global	lit1	B	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G global|lit1|B|main	oracle	M-G global	lit1	B	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G global|lit2|B|dev	oracle	M-G global	lit2	B	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G global|lit2|B|main	oracle	M-G global	lit2	B	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G global|lit3|B|dev	oracle	M-G global	lit3	B	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G global|lit3|B|main	oracle	M-G global	lit3	B	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G global|lit4|B|dev	oracle	M-G global	lit4	B	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|B|main	oracle	M-G global	lit4	B	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|B|dev	oracle	M-G patchy	lit1	B	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G patchy|lit1|B|main	oracle	M-G patchy	lit1	B	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G patchy|lit2|B|dev	oracle	M-G patchy	lit2	B	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G patchy|lit2|B|main	oracle	M-G patchy	lit2	B	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G patchy|lit3|B|dev	oracle	M-G patchy	lit3	B	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G patchy|lit3|B|main	oracle	M-G patchy	lit3	B	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G patchy|lit4|B|dev	oracle	M-G patchy	lit4	B	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|B|main	oracle	M-G patchy	lit4	B	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|B|dev	oracle	M-G variants	lit1	B	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G variants|lit1|B|main	oracle	M-G variants	lit1	B	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G variants|lit2|B|dev	oracle	M-G variants	lit2	B	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G variants|lit2|B|main	oracle	M-G variants	lit2	B	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G variants|lit3|B|dev	oracle	M-G variants	lit3	B	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit3|B|main	oracle	M-G variants	lit3	B	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|B|dev	oracle	M-G variants	lit4	B	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|B|main	oracle	M-G variants	lit4	B	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|B|dev	oracle	M-F	lit1	B	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-F|lit1|B|main	oracle	M-F	lit1	B	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-F|lit2|B|dev	oracle	M-F	lit2	B	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-F|lit2|B|main	oracle	M-F	lit2	B	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-F|lit3|B|dev	oracle	M-F	lit3	B	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-F|lit3|B|main	oracle	M-F	lit3	B	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-F|lit4|B|dev	oracle	M-F	lit4	B	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-F|lit4|B|main	oracle	M-F	lit4	B	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|B|dev	oracle	M-D	lit1	B	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-D|lit1|B|main	oracle	M-D	lit1	B	main	label_sign_acc_01	unclear
+trj_combined.tsv	oracle|M-D|lit2|B|dev	oracle	M-D	lit2	B	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-D|lit2|B|main	oracle	M-D	lit2	B	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-D|lit3|B|dev	oracle	M-D	lit3	B	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-D|lit3|B|main	oracle	M-D	lit3	B	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-D|lit4|B|dev	oracle	M-D	lit4	B	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|B|main	oracle	M-D	lit4	B	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|C|dev	oracle	M-G controls	lit1	C	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G controls|lit1|C|main	oracle	M-G controls	lit1	C	main	label_sign_acc_01	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|C|dev	oracle	M-G controls	lit2	C	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G controls|lit2|C|main	oracle	M-G controls	lit2	C	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G controls|lit3|C|dev	oracle	M-G controls	lit3	C	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit3|C|main	oracle	M-G controls	lit3	C	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|C|dev	oracle	M-G controls	lit4	C	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|C|main	oracle	M-G controls	lit4	C	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|C|dev	oracle	N-flat	lit1	C	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|C|main	oracle	N-flat	lit1	C	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|C|dev	oracle	N-flat	lit2	C	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|C|main	oracle	N-flat	lit2	C	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|C|dev	oracle	N-flat	lit3	C	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|C|main	oracle	N-flat	lit3	C	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|C|dev	oracle	N-flat	lit4	C	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|C|main	oracle	N-flat	lit4	C	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|C|dev	oracle	M-G global	lit1	C	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G global|lit1|C|main	oracle	M-G global	lit1	C	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G global|lit2|C|dev	oracle	M-G global	lit2	C	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G global|lit2|C|main	oracle	M-G global	lit2	C	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G global|lit3|C|dev	oracle	M-G global	lit3	C	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G global|lit3|C|main	oracle	M-G global	lit3	C	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G global|lit4|C|dev	oracle	M-G global	lit4	C	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|C|main	oracle	M-G global	lit4	C	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|C|dev	oracle	M-G patchy	lit1	C	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G patchy|lit1|C|main	oracle	M-G patchy	lit1	C	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G patchy|lit2|C|dev	oracle	M-G patchy	lit2	C	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G patchy|lit2|C|main	oracle	M-G patchy	lit2	C	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G patchy|lit3|C|dev	oracle	M-G patchy	lit3	C	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G patchy|lit3|C|main	oracle	M-G patchy	lit3	C	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G patchy|lit4|C|dev	oracle	M-G patchy	lit4	C	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|C|main	oracle	M-G patchy	lit4	C	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|C|dev	oracle	M-G variants	lit1	C	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G variants|lit1|C|main	oracle	M-G variants	lit1	C	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G variants|lit2|C|dev	oracle	M-G variants	lit2	C	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G variants|lit2|C|main	oracle	M-G variants	lit2	C	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-G variants|lit3|C|dev	oracle	M-G variants	lit3	C	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit3|C|main	oracle	M-G variants	lit3	C	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|C|dev	oracle	M-G variants	lit4	C	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|C|main	oracle	M-G variants	lit4	C	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|C|dev	oracle	M-F	lit1	C	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-F|lit1|C|main	oracle	M-F	lit1	C	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-F|lit2|C|dev	oracle	M-F	lit2	C	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-F|lit2|C|main	oracle	M-F	lit2	C	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-F|lit3|C|dev	oracle	M-F	lit3	C	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-F|lit3|C|main	oracle	M-F	lit3	C	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-F|lit4|C|dev	oracle	M-F	lit4	C	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-F|lit4|C|main	oracle	M-F	lit4	C	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|C|dev	oracle	M-D	lit1	C	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-D|lit1|C|main	oracle	M-D	lit1	C	main	label_sign_acc_01	unclear
+trj_combined.tsv	oracle|M-D|lit2|C|dev	oracle	M-D	lit2	C	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-D|lit2|C|main	oracle	M-D	lit2	C	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-D|lit3|C|dev	oracle	M-D	lit3	C	dev	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-D|lit3|C|main	oracle	M-D	lit3	C	main	label_sign_acc_01	better
+trj_combined.tsv	oracle|M-D|lit4|C|dev	oracle	M-D	lit4	C	dev	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|C|main	oracle	M-D	lit4	C	main	label_sign_acc_01	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|A|dev	oracle	M-G controls	lit1	A	dev	summary_1	worse
+trj_combined.tsv	oracle|M-G controls|lit1|A|main	oracle	M-G controls	lit1	A	main	summary_1	better
+trj_combined.tsv	oracle|M-G controls|lit2|A|dev	oracle	M-G controls	lit2	A	dev	summary_1	better
+trj_combined.tsv	oracle|M-G controls|lit2|A|main	oracle	M-G controls	lit2	A	main	summary_1	better
+trj_combined.tsv	oracle|M-G controls|lit3|A|dev	oracle	M-G controls	lit3	A	dev	summary_1	better
+trj_combined.tsv	oracle|M-G controls|lit3|A|main	oracle	M-G controls	lit3	A	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|A|dev	oracle	M-G controls	lit4	A	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|A|main	oracle	M-G controls	lit4	A	main	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|A|dev	oracle	N-flat	lit1	A	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|A|main	oracle	N-flat	lit1	A	main	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|A|dev	oracle	N-flat	lit2	A	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|A|main	oracle	N-flat	lit2	A	main	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|A|dev	oracle	N-flat	lit3	A	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|A|main	oracle	N-flat	lit3	A	main	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|A|dev	oracle	N-flat	lit4	A	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|A|main	oracle	N-flat	lit4	A	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|A|dev	oracle	M-G global	lit1	A	dev	summary_1	worse
+trj_combined.tsv	oracle|M-G global|lit1|A|main	oracle	M-G global	lit1	A	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G global|lit2|A|dev	oracle	M-G global	lit2	A	dev	summary_1	worse
+trj_combined.tsv	oracle|M-G global|lit2|A|main	oracle	M-G global	lit2	A	main	summary_1	worse
+trj_combined.tsv	oracle|M-G global|lit3|A|dev	oracle	M-G global	lit3	A	dev	summary_1	worse
+trj_combined.tsv	oracle|M-G global|lit3|A|main	oracle	M-G global	lit3	A	main	summary_1	worse
+trj_combined.tsv	oracle|M-G global|lit4|A|dev	oracle	M-G global	lit4	A	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|A|main	oracle	M-G global	lit4	A	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|A|dev	oracle	M-G patchy	lit1	A	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-G patchy|lit1|A|main	oracle	M-G patchy	lit1	A	main	summary_1	mixed
+trj_combined.tsv	oracle|M-G patchy|lit2|A|dev	oracle	M-G patchy	lit2	A	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-G patchy|lit2|A|main	oracle	M-G patchy	lit2	A	main	summary_1	mixed
+trj_combined.tsv	oracle|M-G patchy|lit3|A|dev	oracle	M-G patchy	lit3	A	dev	summary_1	better
+trj_combined.tsv	oracle|M-G patchy|lit3|A|main	oracle	M-G patchy	lit3	A	main	summary_1	better
+trj_combined.tsv	oracle|M-G patchy|lit4|A|dev	oracle	M-G patchy	lit4	A	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|A|main	oracle	M-G patchy	lit4	A	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|A|dev	oracle	M-G variants	lit1	A	dev	summary_1	worse
+trj_combined.tsv	oracle|M-G variants|lit1|A|main	oracle	M-G variants	lit1	A	main	summary_1	worse
+trj_combined.tsv	oracle|M-G variants|lit2|A|dev	oracle	M-G variants	lit2	A	dev	summary_1	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|A|main	oracle	M-G variants	lit2	A	main	summary_1	worse
+trj_combined.tsv	oracle|M-G variants|lit3|A|dev	oracle	M-G variants	lit3	A	dev	summary_1	better
+trj_combined.tsv	oracle|M-G variants|lit3|A|main	oracle	M-G variants	lit3	A	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|A|dev	oracle	M-G variants	lit4	A	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|A|main	oracle	M-G variants	lit4	A	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|A|dev	oracle	M-F	lit1	A	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-F|lit1|A|main	oracle	M-F	lit1	A	main	summary_1	better
+trj_combined.tsv	oracle|M-F|lit2|A|dev	oracle	M-F	lit2	A	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-F|lit2|A|main	oracle	M-F	lit2	A	main	summary_1	mixed
+trj_combined.tsv	oracle|M-F|lit3|A|dev	oracle	M-F	lit3	A	dev	summary_1	better
+trj_combined.tsv	oracle|M-F|lit3|A|main	oracle	M-F	lit3	A	main	summary_1	mixed
+trj_combined.tsv	oracle|M-F|lit4|A|dev	oracle	M-F	lit4	A	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-F|lit4|A|main	oracle	M-F	lit4	A	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|A|dev	oracle	M-D	lit1	A	dev	summary_1	better
+trj_combined.tsv	oracle|M-D|lit1|A|main	oracle	M-D	lit1	A	main	summary_1	better
+trj_combined.tsv	oracle|M-D|lit2|A|dev	oracle	M-D	lit2	A	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-D|lit2|A|main	oracle	M-D	lit2	A	main	summary_1	better
+trj_combined.tsv	oracle|M-D|lit3|A|dev	oracle	M-D	lit3	A	dev	summary_1	better
+trj_combined.tsv	oracle|M-D|lit3|A|main	oracle	M-D	lit3	A	main	summary_1	better
+trj_combined.tsv	oracle|M-D|lit4|A|dev	oracle	M-D	lit4	A	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|A|main	oracle	M-D	lit4	A	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|B|dev	oracle	M-G controls	lit1	B	dev	summary_1	better
+trj_combined.tsv	oracle|M-G controls|lit1|B|main	oracle	M-G controls	lit1	B	main	summary_1	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|B|dev	oracle	M-G controls	lit2	B	dev	summary_1	better
+trj_combined.tsv	oracle|M-G controls|lit2|B|main	oracle	M-G controls	lit2	B	main	summary_1	mixed
+trj_combined.tsv	oracle|M-G controls|lit3|B|dev	oracle	M-G controls	lit3	B	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit3|B|main	oracle	M-G controls	lit3	B	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|B|dev	oracle	M-G controls	lit4	B	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|B|main	oracle	M-G controls	lit4	B	main	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|B|dev	oracle	N-flat	lit1	B	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|B|main	oracle	N-flat	lit1	B	main	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|B|dev	oracle	N-flat	lit2	B	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|B|main	oracle	N-flat	lit2	B	main	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|B|dev	oracle	N-flat	lit3	B	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|B|main	oracle	N-flat	lit3	B	main	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|B|dev	oracle	N-flat	lit4	B	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|B|main	oracle	N-flat	lit4	B	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|B|dev	oracle	M-G global	lit1	B	dev	summary_1	unclear
+trj_combined.tsv	oracle|M-G global|lit1|B|main	oracle	M-G global	lit1	B	main	summary_1	unclear
+trj_combined.tsv	oracle|M-G global|lit2|B|dev	oracle	M-G global	lit2	B	dev	summary_1	worse
+trj_combined.tsv	oracle|M-G global|lit2|B|main	oracle	M-G global	lit2	B	main	summary_1	mixed
+trj_combined.tsv	oracle|M-G global|lit3|B|dev	oracle	M-G global	lit3	B	dev	summary_1	worse
+trj_combined.tsv	oracle|M-G global|lit3|B|main	oracle	M-G global	lit3	B	main	summary_1	worse
+trj_combined.tsv	oracle|M-G global|lit4|B|dev	oracle	M-G global	lit4	B	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|B|main	oracle	M-G global	lit4	B	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|B|dev	oracle	M-G patchy	lit1	B	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-G patchy|lit1|B|main	oracle	M-G patchy	lit1	B	main	summary_1	worse
+trj_combined.tsv	oracle|M-G patchy|lit2|B|dev	oracle	M-G patchy	lit2	B	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-G patchy|lit2|B|main	oracle	M-G patchy	lit2	B	main	summary_1	mixed
+trj_combined.tsv	oracle|M-G patchy|lit3|B|dev	oracle	M-G patchy	lit3	B	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-G patchy|lit3|B|main	oracle	M-G patchy	lit3	B	main	summary_1	mixed
+trj_combined.tsv	oracle|M-G patchy|lit4|B|dev	oracle	M-G patchy	lit4	B	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|B|main	oracle	M-G patchy	lit4	B	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|B|dev	oracle	M-G variants	lit1	B	dev	summary_1	worse
+trj_combined.tsv	oracle|M-G variants|lit1|B|main	oracle	M-G variants	lit1	B	main	summary_1	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|B|dev	oracle	M-G variants	lit2	B	dev	summary_1	unclear
+trj_combined.tsv	oracle|M-G variants|lit2|B|main	oracle	M-G variants	lit2	B	main	summary_1	unclear
+trj_combined.tsv	oracle|M-G variants|lit3|B|dev	oracle	M-G variants	lit3	B	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit3|B|main	oracle	M-G variants	lit3	B	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|B|dev	oracle	M-G variants	lit4	B	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|B|main	oracle	M-G variants	lit4	B	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|B|dev	oracle	M-F	lit1	B	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-F|lit1|B|main	oracle	M-F	lit1	B	main	summary_1	mixed
+trj_combined.tsv	oracle|M-F|lit2|B|dev	oracle	M-F	lit2	B	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-F|lit2|B|main	oracle	M-F	lit2	B	main	summary_1	mixed
+trj_combined.tsv	oracle|M-F|lit3|B|dev	oracle	M-F	lit3	B	dev	summary_1	worse
+trj_combined.tsv	oracle|M-F|lit3|B|main	oracle	M-F	lit3	B	main	summary_1	mixed
+trj_combined.tsv	oracle|M-F|lit4|B|dev	oracle	M-F	lit4	B	dev	summary_1	better
+trj_combined.tsv	oracle|M-F|lit4|B|main	oracle	M-F	lit4	B	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|B|dev	oracle	M-D	lit1	B	dev	summary_1	better
+trj_combined.tsv	oracle|M-D|lit1|B|main	oracle	M-D	lit1	B	main	summary_1	better
+trj_combined.tsv	oracle|M-D|lit2|B|dev	oracle	M-D	lit2	B	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-D|lit2|B|main	oracle	M-D	lit2	B	main	summary_1	mixed
+trj_combined.tsv	oracle|M-D|lit3|B|dev	oracle	M-D	lit3	B	dev	summary_1	better
+trj_combined.tsv	oracle|M-D|lit3|B|main	oracle	M-D	lit3	B	main	summary_1	better
+trj_combined.tsv	oracle|M-D|lit4|B|dev	oracle	M-D	lit4	B	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|B|main	oracle	M-D	lit4	B	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|C|dev	oracle	M-G controls	lit1	C	dev	summary_1	better
+trj_combined.tsv	oracle|M-G controls|lit1|C|main	oracle	M-G controls	lit1	C	main	summary_1	mixed
+trj_combined.tsv	oracle|M-G controls|lit2|C|dev	oracle	M-G controls	lit2	C	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-G controls|lit2|C|main	oracle	M-G controls	lit2	C	main	summary_1	unclear
+trj_combined.tsv	oracle|M-G controls|lit3|C|dev	oracle	M-G controls	lit3	C	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit3|C|main	oracle	M-G controls	lit3	C	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|C|dev	oracle	M-G controls	lit4	C	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|C|main	oracle	M-G controls	lit4	C	main	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|C|dev	oracle	N-flat	lit1	C	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|C|main	oracle	N-flat	lit1	C	main	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|C|dev	oracle	N-flat	lit2	C	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|C|main	oracle	N-flat	lit2	C	main	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|C|dev	oracle	N-flat	lit3	C	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|C|main	oracle	N-flat	lit3	C	main	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|C|dev	oracle	N-flat	lit4	C	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|C|main	oracle	N-flat	lit4	C	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|C|dev	oracle	M-G global	lit1	C	dev	summary_1	better
+trj_combined.tsv	oracle|M-G global|lit1|C|main	oracle	M-G global	lit1	C	main	summary_1	worse
+trj_combined.tsv	oracle|M-G global|lit2|C|dev	oracle	M-G global	lit2	C	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-G global|lit2|C|main	oracle	M-G global	lit2	C	main	summary_1	mixed
+trj_combined.tsv	oracle|M-G global|lit3|C|dev	oracle	M-G global	lit3	C	dev	summary_1	unclear
+trj_combined.tsv	oracle|M-G global|lit3|C|main	oracle	M-G global	lit3	C	main	summary_1	better
+trj_combined.tsv	oracle|M-G global|lit4|C|dev	oracle	M-G global	lit4	C	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|C|main	oracle	M-G global	lit4	C	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|C|dev	oracle	M-G patchy	lit1	C	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-G patchy|lit1|C|main	oracle	M-G patchy	lit1	C	main	summary_1	mixed
+trj_combined.tsv	oracle|M-G patchy|lit2|C|dev	oracle	M-G patchy	lit2	C	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-G patchy|lit2|C|main	oracle	M-G patchy	lit2	C	main	summary_1	mixed
+trj_combined.tsv	oracle|M-G patchy|lit3|C|dev	oracle	M-G patchy	lit3	C	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-G patchy|lit3|C|main	oracle	M-G patchy	lit3	C	main	summary_1	better
+trj_combined.tsv	oracle|M-G patchy|lit4|C|dev	oracle	M-G patchy	lit4	C	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|C|main	oracle	M-G patchy	lit4	C	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|C|dev	oracle	M-G variants	lit1	C	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-G variants|lit1|C|main	oracle	M-G variants	lit1	C	main	summary_1	mixed
+trj_combined.tsv	oracle|M-G variants|lit2|C|dev	oracle	M-G variants	lit2	C	dev	summary_1	worse
+trj_combined.tsv	oracle|M-G variants|lit2|C|main	oracle	M-G variants	lit2	C	main	summary_1	mixed
+trj_combined.tsv	oracle|M-G variants|lit3|C|dev	oracle	M-G variants	lit3	C	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit3|C|main	oracle	M-G variants	lit3	C	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|C|dev	oracle	M-G variants	lit4	C	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|C|main	oracle	M-G variants	lit4	C	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|C|dev	oracle	M-F	lit1	C	dev	summary_1	better
+trj_combined.tsv	oracle|M-F|lit1|C|main	oracle	M-F	lit1	C	main	summary_1	better
+trj_combined.tsv	oracle|M-F|lit2|C|dev	oracle	M-F	lit2	C	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-F|lit2|C|main	oracle	M-F	lit2	C	main	summary_1	mixed
+trj_combined.tsv	oracle|M-F|lit3|C|dev	oracle	M-F	lit3	C	dev	summary_1	better
+trj_combined.tsv	oracle|M-F|lit3|C|main	oracle	M-F	lit3	C	main	summary_1	mixed
+trj_combined.tsv	oracle|M-F|lit4|C|dev	oracle	M-F	lit4	C	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-F|lit4|C|main	oracle	M-F	lit4	C	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|C|dev	oracle	M-D	lit1	C	dev	summary_1	better
+trj_combined.tsv	oracle|M-D|lit1|C|main	oracle	M-D	lit1	C	main	summary_1	mixed
+trj_combined.tsv	oracle|M-D|lit2|C|dev	oracle	M-D	lit2	C	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-D|lit2|C|main	oracle	M-D	lit2	C	main	summary_1	mixed
+trj_combined.tsv	oracle|M-D|lit3|C|dev	oracle	M-D	lit3	C	dev	summary_1	mixed
+trj_combined.tsv	oracle|M-D|lit3|C|main	oracle	M-D	lit3	C	main	summary_1	better
+trj_combined.tsv	oracle|M-D|lit4|C|dev	oracle	M-D	lit4	C	dev	summary_1	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|C|main	oracle	M-D	lit4	C	main	summary_1	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|A|dev	oracle	M-G controls	lit1	A	dev	summary_2	better
+trj_combined.tsv	oracle|M-G controls|lit1|A|main	oracle	M-G controls	lit1	A	main	summary_2	better
+trj_combined.tsv	oracle|M-G controls|lit2|A|dev	oracle	M-G controls	lit2	A	dev	summary_2	better
+trj_combined.tsv	oracle|M-G controls|lit2|A|main	oracle	M-G controls	lit2	A	main	summary_2	better
+trj_combined.tsv	oracle|M-G controls|lit3|A|dev	oracle	M-G controls	lit3	A	dev	summary_2	better
+trj_combined.tsv	oracle|M-G controls|lit3|A|main	oracle	M-G controls	lit3	A	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|A|dev	oracle	M-G controls	lit4	A	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|A|main	oracle	M-G controls	lit4	A	main	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|A|dev	oracle	N-flat	lit1	A	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|A|main	oracle	N-flat	lit1	A	main	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|A|dev	oracle	N-flat	lit2	A	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|A|main	oracle	N-flat	lit2	A	main	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|A|dev	oracle	N-flat	lit3	A	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|A|main	oracle	N-flat	lit3	A	main	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|A|dev	oracle	N-flat	lit4	A	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|A|main	oracle	N-flat	lit4	A	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|A|dev	oracle	M-G global	lit1	A	dev	summary_2	better
+trj_combined.tsv	oracle|M-G global|lit1|A|main	oracle	M-G global	lit1	A	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G global|lit2|A|dev	oracle	M-G global	lit2	A	dev	summary_2	better
+trj_combined.tsv	oracle|M-G global|lit2|A|main	oracle	M-G global	lit2	A	main	summary_2	better
+trj_combined.tsv	oracle|M-G global|lit3|A|dev	oracle	M-G global	lit3	A	dev	summary_2	better
+trj_combined.tsv	oracle|M-G global|lit3|A|main	oracle	M-G global	lit3	A	main	summary_2	better
+trj_combined.tsv	oracle|M-G global|lit4|A|dev	oracle	M-G global	lit4	A	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|A|main	oracle	M-G global	lit4	A	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|A|dev	oracle	M-G patchy	lit1	A	dev	summary_2	better
+trj_combined.tsv	oracle|M-G patchy|lit1|A|main	oracle	M-G patchy	lit1	A	main	summary_2	better
+trj_combined.tsv	oracle|M-G patchy|lit2|A|dev	oracle	M-G patchy	lit2	A	dev	summary_2	better
+trj_combined.tsv	oracle|M-G patchy|lit2|A|main	oracle	M-G patchy	lit2	A	main	summary_2	better
+trj_combined.tsv	oracle|M-G patchy|lit3|A|dev	oracle	M-G patchy	lit3	A	dev	summary_2	better
+trj_combined.tsv	oracle|M-G patchy|lit3|A|main	oracle	M-G patchy	lit3	A	main	summary_2	better
+trj_combined.tsv	oracle|M-G patchy|lit4|A|dev	oracle	M-G patchy	lit4	A	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|A|main	oracle	M-G patchy	lit4	A	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|A|dev	oracle	M-G variants	lit1	A	dev	summary_2	better
+trj_combined.tsv	oracle|M-G variants|lit1|A|main	oracle	M-G variants	lit1	A	main	summary_2	better
+trj_combined.tsv	oracle|M-G variants|lit2|A|dev	oracle	M-G variants	lit2	A	dev	summary_2	better
+trj_combined.tsv	oracle|M-G variants|lit2|A|main	oracle	M-G variants	lit2	A	main	summary_2	better
+trj_combined.tsv	oracle|M-G variants|lit3|A|dev	oracle	M-G variants	lit3	A	dev	summary_2	better
+trj_combined.tsv	oracle|M-G variants|lit3|A|main	oracle	M-G variants	lit3	A	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|A|dev	oracle	M-G variants	lit4	A	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|A|main	oracle	M-G variants	lit4	A	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|A|dev	oracle	M-F	lit1	A	dev	summary_2	better
+trj_combined.tsv	oracle|M-F|lit1|A|main	oracle	M-F	lit1	A	main	summary_2	better
+trj_combined.tsv	oracle|M-F|lit2|A|dev	oracle	M-F	lit2	A	dev	summary_2	better
+trj_combined.tsv	oracle|M-F|lit2|A|main	oracle	M-F	lit2	A	main	summary_2	better
+trj_combined.tsv	oracle|M-F|lit3|A|dev	oracle	M-F	lit3	A	dev	summary_2	better
+trj_combined.tsv	oracle|M-F|lit3|A|main	oracle	M-F	lit3	A	main	summary_2	better
+trj_combined.tsv	oracle|M-F|lit4|A|dev	oracle	M-F	lit4	A	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-F|lit4|A|main	oracle	M-F	lit4	A	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|A|dev	oracle	M-D	lit1	A	dev	summary_2	better
+trj_combined.tsv	oracle|M-D|lit1|A|main	oracle	M-D	lit1	A	main	summary_2	better
+trj_combined.tsv	oracle|M-D|lit2|A|dev	oracle	M-D	lit2	A	dev	summary_2	better
+trj_combined.tsv	oracle|M-D|lit2|A|main	oracle	M-D	lit2	A	main	summary_2	better
+trj_combined.tsv	oracle|M-D|lit3|A|dev	oracle	M-D	lit3	A	dev	summary_2	better
+trj_combined.tsv	oracle|M-D|lit3|A|main	oracle	M-D	lit3	A	main	summary_2	better
+trj_combined.tsv	oracle|M-D|lit4|A|dev	oracle	M-D	lit4	A	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|A|main	oracle	M-D	lit4	A	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|B|dev	oracle	M-G controls	lit1	B	dev	summary_2	better
+trj_combined.tsv	oracle|M-G controls|lit1|B|main	oracle	M-G controls	lit1	B	main	summary_2	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|B|dev	oracle	M-G controls	lit2	B	dev	summary_2	unclear
+trj_combined.tsv	oracle|M-G controls|lit2|B|main	oracle	M-G controls	lit2	B	main	summary_2	unclear
+trj_combined.tsv	oracle|M-G controls|lit3|B|dev	oracle	M-G controls	lit3	B	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit3|B|main	oracle	M-G controls	lit3	B	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|B|dev	oracle	M-G controls	lit4	B	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|B|main	oracle	M-G controls	lit4	B	main	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|B|dev	oracle	N-flat	lit1	B	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|B|main	oracle	N-flat	lit1	B	main	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|B|dev	oracle	N-flat	lit2	B	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|B|main	oracle	N-flat	lit2	B	main	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|B|dev	oracle	N-flat	lit3	B	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|B|main	oracle	N-flat	lit3	B	main	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|B|dev	oracle	N-flat	lit4	B	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|B|main	oracle	N-flat	lit4	B	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|B|dev	oracle	M-G global	lit1	B	dev	summary_2	better
+trj_combined.tsv	oracle|M-G global|lit1|B|main	oracle	M-G global	lit1	B	main	summary_2	better
+trj_combined.tsv	oracle|M-G global|lit2|B|dev	oracle	M-G global	lit2	B	dev	summary_2	better
+trj_combined.tsv	oracle|M-G global|lit2|B|main	oracle	M-G global	lit2	B	main	summary_2	better
+trj_combined.tsv	oracle|M-G global|lit3|B|dev	oracle	M-G global	lit3	B	dev	summary_2	better
+trj_combined.tsv	oracle|M-G global|lit3|B|main	oracle	M-G global	lit3	B	main	summary_2	better
+trj_combined.tsv	oracle|M-G global|lit4|B|dev	oracle	M-G global	lit4	B	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|B|main	oracle	M-G global	lit4	B	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|B|dev	oracle	M-G patchy	lit1	B	dev	summary_2	better
+trj_combined.tsv	oracle|M-G patchy|lit1|B|main	oracle	M-G patchy	lit1	B	main	summary_2	better
+trj_combined.tsv	oracle|M-G patchy|lit2|B|dev	oracle	M-G patchy	lit2	B	dev	summary_2	better
+trj_combined.tsv	oracle|M-G patchy|lit2|B|main	oracle	M-G patchy	lit2	B	main	summary_2	better
+trj_combined.tsv	oracle|M-G patchy|lit3|B|dev	oracle	M-G patchy	lit3	B	dev	summary_2	better
+trj_combined.tsv	oracle|M-G patchy|lit3|B|main	oracle	M-G patchy	lit3	B	main	summary_2	better
+trj_combined.tsv	oracle|M-G patchy|lit4|B|dev	oracle	M-G patchy	lit4	B	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|B|main	oracle	M-G patchy	lit4	B	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|B|dev	oracle	M-G variants	lit1	B	dev	summary_2	better
+trj_combined.tsv	oracle|M-G variants|lit1|B|main	oracle	M-G variants	lit1	B	main	summary_2	better
+trj_combined.tsv	oracle|M-G variants|lit2|B|dev	oracle	M-G variants	lit2	B	dev	summary_2	better
+trj_combined.tsv	oracle|M-G variants|lit2|B|main	oracle	M-G variants	lit2	B	main	summary_2	better
+trj_combined.tsv	oracle|M-G variants|lit3|B|dev	oracle	M-G variants	lit3	B	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit3|B|main	oracle	M-G variants	lit3	B	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|B|dev	oracle	M-G variants	lit4	B	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|B|main	oracle	M-G variants	lit4	B	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|B|dev	oracle	M-F	lit1	B	dev	summary_2	better
+trj_combined.tsv	oracle|M-F|lit1|B|main	oracle	M-F	lit1	B	main	summary_2	better
+trj_combined.tsv	oracle|M-F|lit2|B|dev	oracle	M-F	lit2	B	dev	summary_2	better
+trj_combined.tsv	oracle|M-F|lit2|B|main	oracle	M-F	lit2	B	main	summary_2	better
+trj_combined.tsv	oracle|M-F|lit3|B|dev	oracle	M-F	lit3	B	dev	summary_2	better
+trj_combined.tsv	oracle|M-F|lit3|B|main	oracle	M-F	lit3	B	main	summary_2	better
+trj_combined.tsv	oracle|M-F|lit4|B|dev	oracle	M-F	lit4	B	dev	summary_2	better
+trj_combined.tsv	oracle|M-F|lit4|B|main	oracle	M-F	lit4	B	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|B|dev	oracle	M-D	lit1	B	dev	summary_2	better
+trj_combined.tsv	oracle|M-D|lit1|B|main	oracle	M-D	lit1	B	main	summary_2	better
+trj_combined.tsv	oracle|M-D|lit2|B|dev	oracle	M-D	lit2	B	dev	summary_2	better
+trj_combined.tsv	oracle|M-D|lit2|B|main	oracle	M-D	lit2	B	main	summary_2	better
+trj_combined.tsv	oracle|M-D|lit3|B|dev	oracle	M-D	lit3	B	dev	summary_2	better
+trj_combined.tsv	oracle|M-D|lit3|B|main	oracle	M-D	lit3	B	main	summary_2	better
+trj_combined.tsv	oracle|M-D|lit4|B|dev	oracle	M-D	lit4	B	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|B|main	oracle	M-D	lit4	B	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit1|C|dev	oracle	M-G controls	lit1	C	dev	summary_2	better
+trj_combined.tsv	oracle|M-G controls|lit1|C|main	oracle	M-G controls	lit1	C	main	summary_2	better
+trj_combined.tsv	oracle|M-G controls|lit2|C|dev	oracle	M-G controls	lit2	C	dev	summary_2	better
+trj_combined.tsv	oracle|M-G controls|lit2|C|main	oracle	M-G controls	lit2	C	main	summary_2	better
+trj_combined.tsv	oracle|M-G controls|lit3|C|dev	oracle	M-G controls	lit3	C	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit3|C|main	oracle	M-G controls	lit3	C	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|C|dev	oracle	M-G controls	lit4	C	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G controls|lit4|C|main	oracle	M-G controls	lit4	C	main	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|C|dev	oracle	N-flat	lit1	C	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit1|C|main	oracle	N-flat	lit1	C	main	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|C|dev	oracle	N-flat	lit2	C	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit2|C|main	oracle	N-flat	lit2	C	main	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|C|dev	oracle	N-flat	lit3	C	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit3|C|main	oracle	N-flat	lit3	C	main	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|C|dev	oracle	N-flat	lit4	C	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|N-flat|lit4|C|main	oracle	N-flat	lit4	C	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G global|lit1|C|dev	oracle	M-G global	lit1	C	dev	summary_2	better
+trj_combined.tsv	oracle|M-G global|lit1|C|main	oracle	M-G global	lit1	C	main	summary_2	better
+trj_combined.tsv	oracle|M-G global|lit2|C|dev	oracle	M-G global	lit2	C	dev	summary_2	better
+trj_combined.tsv	oracle|M-G global|lit2|C|main	oracle	M-G global	lit2	C	main	summary_2	better
+trj_combined.tsv	oracle|M-G global|lit3|C|dev	oracle	M-G global	lit3	C	dev	summary_2	better
+trj_combined.tsv	oracle|M-G global|lit3|C|main	oracle	M-G global	lit3	C	main	summary_2	better
+trj_combined.tsv	oracle|M-G global|lit4|C|dev	oracle	M-G global	lit4	C	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G global|lit4|C|main	oracle	M-G global	lit4	C	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit1|C|dev	oracle	M-G patchy	lit1	C	dev	summary_2	better
+trj_combined.tsv	oracle|M-G patchy|lit1|C|main	oracle	M-G patchy	lit1	C	main	summary_2	better
+trj_combined.tsv	oracle|M-G patchy|lit2|C|dev	oracle	M-G patchy	lit2	C	dev	summary_2	better
+trj_combined.tsv	oracle|M-G patchy|lit2|C|main	oracle	M-G patchy	lit2	C	main	summary_2	better
+trj_combined.tsv	oracle|M-G patchy|lit3|C|dev	oracle	M-G patchy	lit3	C	dev	summary_2	better
+trj_combined.tsv	oracle|M-G patchy|lit3|C|main	oracle	M-G patchy	lit3	C	main	summary_2	better
+trj_combined.tsv	oracle|M-G patchy|lit4|C|dev	oracle	M-G patchy	lit4	C	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G patchy|lit4|C|main	oracle	M-G patchy	lit4	C	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit1|C|dev	oracle	M-G variants	lit1	C	dev	summary_2	better
+trj_combined.tsv	oracle|M-G variants|lit1|C|main	oracle	M-G variants	lit1	C	main	summary_2	better
+trj_combined.tsv	oracle|M-G variants|lit2|C|dev	oracle	M-G variants	lit2	C	dev	summary_2	better
+trj_combined.tsv	oracle|M-G variants|lit2|C|main	oracle	M-G variants	lit2	C	main	summary_2	better
+trj_combined.tsv	oracle|M-G variants|lit3|C|dev	oracle	M-G variants	lit3	C	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit3|C|main	oracle	M-G variants	lit3	C	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|C|dev	oracle	M-G variants	lit4	C	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-G variants|lit4|C|main	oracle	M-G variants	lit4	C	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-F|lit1|C|dev	oracle	M-F	lit1	C	dev	summary_2	better
+trj_combined.tsv	oracle|M-F|lit1|C|main	oracle	M-F	lit1	C	main	summary_2	better
+trj_combined.tsv	oracle|M-F|lit2|C|dev	oracle	M-F	lit2	C	dev	summary_2	better
+trj_combined.tsv	oracle|M-F|lit2|C|main	oracle	M-F	lit2	C	main	summary_2	better
+trj_combined.tsv	oracle|M-F|lit3|C|dev	oracle	M-F	lit3	C	dev	summary_2	better
+trj_combined.tsv	oracle|M-F|lit3|C|main	oracle	M-F	lit3	C	main	summary_2	better
+trj_combined.tsv	oracle|M-F|lit4|C|dev	oracle	M-F	lit4	C	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-F|lit4|C|main	oracle	M-F	lit4	C	main	summary_2	not evaluable
+trj_combined.tsv	oracle|M-D|lit1|C|dev	oracle	M-D	lit1	C	dev	summary_2	better
+trj_combined.tsv	oracle|M-D|lit1|C|main	oracle	M-D	lit1	C	main	summary_2	better
+trj_combined.tsv	oracle|M-D|lit2|C|dev	oracle	M-D	lit2	C	dev	summary_2	better
+trj_combined.tsv	oracle|M-D|lit2|C|main	oracle	M-D	lit2	C	main	summary_2	better
+trj_combined.tsv	oracle|M-D|lit3|C|dev	oracle	M-D	lit3	C	dev	summary_2	better
+trj_combined.tsv	oracle|M-D|lit3|C|main	oracle	M-D	lit3	C	main	summary_2	better
+trj_combined.tsv	oracle|M-D|lit4|C|dev	oracle	M-D	lit4	C	dev	summary_2	not evaluable
+trj_combined.tsv	oracle|M-D|lit4|C|main	oracle	M-D	lit4	C	main	summary_2	not evaluable

@@ -1,0 +1,2 @@
+figure	expected	in_source	drawn	not_evaluable_tiles	missing	reason
+fig5_oracle	1344	1344	1344	560	0	not evaluable tiles are drawn white with NE; N-flat has no landscape primaries; cells with fewer than 6 base landscapes

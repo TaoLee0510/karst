@@ -1,0 +1,749 @@
+source	key	member	case	arm	type	rate_set	points	measure	n_units	n_base	median	low	high
+trj_levels_tp.tsv	1|A-dev|B|default|M-D|lit1|tp5|all|NA|log_score	A-dev	B	default	M-D	lit1	tp5	log_score	              66	               8	  -4.32587430734	  -5.80345318823	  -3.75706439762
+trj_levels_tp.tsv	1|A-dev|B|default|M-D|lit1|tp6|all|NA|log_score	A-dev	B	default	M-D	lit1	tp6	log_score	              66	               8	  -6.26593729381	  -9.03178208868	  -4.80148817979
+trj_levels_tp.tsv	1|A-dev|B|default|M-D|lit1|tp7|all|NA|log_score	A-dev	B	default	M-D	lit1	tp7	log_score	              66	               8	  -8.96443171816	  -11.1168360943	  -6.53925179865
+trj_levels_tp.tsv	1|A-dev|B|default|M-D|lit1|tp8|all|NA|log_score	A-dev	B	default	M-D	lit1	tp8	log_score	              66	               8	  -10.6276116184	   -11.879141751	   -8.1723607804
+trj_levels_tp.tsv	1|A-dev|B|default|M-D|lit2|tp5|all|NA|log_score	A-dev	B	default	M-D	lit2	tp5	log_score	              54	               7	  -9.33317119352	  -10.3621819852	  -7.56151982186
+trj_levels_tp.tsv	1|A-dev|B|default|M-D|lit2|tp6|all|NA|log_score	A-dev	B	default	M-D	lit2	tp6	log_score	              54	               7	  -10.3365759739	  -11.2162399934	  -7.82632145354
+trj_levels_tp.tsv	1|A-dev|B|default|M-D|lit2|tp7|all|NA|log_score	A-dev	B	default	M-D	lit2	tp7	log_score	              54	               7	  -10.8678396315	  -11.9997651101	  -9.58187312882
+trj_levels_tp.tsv	1|A-dev|B|default|M-D|lit2|tp8|all|NA|log_score	A-dev	B	default	M-D	lit2	tp8	log_score	              54	               7	  -11.4690687294	  -12.8958993424	  -11.1484022403
+trj_levels_tp.tsv	1|A-dev|B|default|M-D|lit3|tp5|all|NA|log_score	A-dev	B	default	M-D	lit3	tp5	log_score	              23	               8	  -7.82360042212	  -8.40723018847	  -5.69168101223
+trj_levels_tp.tsv	1|A-dev|B|default|M-D|lit3|tp6|all|NA|log_score	A-dev	B	default	M-D	lit3	tp6	log_score	              23	               8	  -9.48747766136	  -10.5282936726	  -7.84821405853
+trj_levels_tp.tsv	1|A-dev|B|default|M-D|lit3|tp7|all|NA|log_score	A-dev	B	default	M-D	lit3	tp7	log_score	              23	               8	  -10.2194205129	   -12.614478928	  -9.58267384597
+trj_levels_tp.tsv	1|A-dev|B|default|M-D|lit3|tp8|all|NA|log_score	A-dev	B	default	M-D	lit3	tp8	log_score	              23	               8	  -11.4361967587	  -13.2700289734	  -9.60241697704
+trj_levels_tp.tsv	1|A-dev|B|default|M-D|r1|tp5|all|NA|log_score	A-dev	B	default	M-D	r1	tp5	log_score	              78	              30	  -3.50317188247	  -4.53523300421	  -1.96719700863
+trj_levels_tp.tsv	1|A-dev|B|default|M-D|r1|tp6|all|NA|log_score	A-dev	B	default	M-D	r1	tp6	log_score	              78	              30	  -6.02232340952	  -7.24410797537	  -3.66041795959
+trj_levels_tp.tsv	1|A-dev|B|default|M-D|r1|tp7|all|NA|log_score	A-dev	B	default	M-D	r1	tp7	log_score	              78	              30	  -7.91397876448	  -8.65032237311	  -6.55209031038
+trj_levels_tp.tsv	1|A-dev|B|default|M-D|r1|tp8|all|NA|log_score	A-dev	B	default	M-D	r1	tp8	log_score	              78	              30	  -9.13627434642	  -10.3338905155	  -7.69623280958
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|lit1|tp5|all|NA|log_score	A-dev	B	default	M-F	lit1	tp5	log_score	             107	              19	  -2.86876917727	  -4.61670658246	  -1.85573557144
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|lit1|tp6|all|NA|log_score	A-dev	B	default	M-F	lit1	tp6	log_score	             107	              19	  -4.71081691972	  -5.50821521632	  -3.84568477695
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|lit1|tp7|all|NA|log_score	A-dev	B	default	M-F	lit1	tp7	log_score	             107	              19	  -6.69606047981	   -7.4538509474	  -4.28027567424
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|lit1|tp8|all|NA|log_score	A-dev	B	default	M-F	lit1	tp8	log_score	             107	              19	  -7.47846306285	  -9.34730241208	  -5.06690995643
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|lit2|tp5|all|NA|log_score	A-dev	B	default	M-F	lit2	tp5	log_score	              99	              20	  -5.78910059797	   -7.5079011095	  -4.10048073091
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|lit2|tp6|all|NA|log_score	A-dev	B	default	M-F	lit2	tp6	log_score	              97	              20	  -7.71468378514	  -9.06290750613	  -5.03791125485
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|lit2|tp7|all|NA|log_score	A-dev	B	default	M-F	lit2	tp7	log_score	              94	              20	   -8.5341274829	  -10.1400541965	  -5.75270418081
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|lit2|tp8|all|NA|log_score	A-dev	B	default	M-F	lit2	tp8	log_score	              94	              20	  -9.14811240573	  -10.7592459028	  -6.74533009743
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|lit3|tp5|all|NA|log_score	A-dev	B	default	M-F	lit3	tp5	log_score	              68	              16	  -12.0502727128	  -13.3100463291	  -8.34997553567
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|lit3|tp6|all|NA|log_score	A-dev	B	default	M-F	lit3	tp6	log_score	              68	              16	  -12.0265198476	  -14.0916383129	  -9.82429102189
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|lit3|tp7|all|NA|log_score	A-dev	B	default	M-F	lit3	tp7	log_score	              68	              16	  -12.2173663149	   -14.631145769	   -10.583936858
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|lit3|tp8|all|NA|log_score	A-dev	B	default	M-F	lit3	tp8	log_score	              68	              16	   -12.245037393	  -14.6857180106	  -11.0827702235
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|lit4|tp5|all|NA|log_score	A-dev	B	default	M-F	lit4	tp5	log_score	              10	               7	  -14.6521126368	  -15.5021366461	  -12.7674670666
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|lit4|tp6|all|NA|log_score	A-dev	B	default	M-F	lit4	tp6	log_score	              10	               7	  -15.2116957169	  -15.5170589317	  -14.0976201282
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|lit4|tp7|all|NA|log_score	A-dev	B	default	M-F	lit4	tp7	log_score	              10	               7	  -15.3511518561	  -15.5693585524	  -14.2773832831
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|lit4|tp8|all|NA|log_score	A-dev	B	default	M-F	lit4	tp8	log_score	              10	               7	  -15.4080229612	  -15.5005908001	  -14.6627580393
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|r1|tp5|all|NA|log_score	A-dev	B	default	M-F	r1	tp5	log_score	              92	              71	  -1.92825326075	  -2.37717735042	  -1.50446583504
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|r1|tp6|all|NA|log_score	A-dev	B	default	M-F	r1	tp6	log_score	              92	              71	  -3.11458864318	   -4.2210992882	  -2.14129794375
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|r1|tp7|all|NA|log_score	A-dev	B	default	M-F	r1	tp7	log_score	              92	              71	  -4.80667708814	  -6.03466973576	  -3.64726518775
+trj_levels_tp.tsv	1|A-dev|B|default|M-F|r1|tp8|all|NA|log_score	A-dev	B	default	M-F	r1	tp8	log_score	              92	              71	  -6.45658254513	  -8.35218565234	  -5.05072128099
+trj_levels_tp.tsv	1|A-dev|B|default|M-G controls|lit1|tp5|all|NA|log_score	A-dev	B	default	M-G controls	lit1	tp5	log_score	              21	              16	  -4.60123726487	  -5.94364974456	  -2.58984662762
+trj_levels_tp.tsv	1|A-dev|B|default|M-G controls|lit1|tp6|all|NA|log_score	A-dev	B	default	M-G controls	lit1	tp6	log_score	              21	              16	  -5.79373044809	  -7.54106444734	  -2.46429743554
+trj_levels_tp.tsv	1|A-dev|B|default|M-G controls|lit1|tp7|all|NA|log_score	A-dev	B	default	M-G controls	lit1	tp7	log_score	              21	              16	  -7.83175437682	   -10.159622834	  -3.38941676899
+trj_levels_tp.tsv	1|A-dev|B|default|M-G controls|lit1|tp8|all|NA|log_score	A-dev	B	default	M-G controls	lit1	tp8	log_score	              21	              16	   -9.9071408467	  -11.8495610948	  -6.55428066917
+trj_levels_tp.tsv	1|A-dev|B|default|M-G controls|lit2|tp5|all|NA|log_score	A-dev	B	default	M-G controls	lit2	tp5	log_score	              20	              15	  -8.47550616398	  -12.2289806286	  -4.13491981888
+trj_levels_tp.tsv	1|A-dev|B|default|M-G controls|lit2|tp6|all|NA|log_score	A-dev	B	default	M-G controls	lit2	tp6	log_score	              20	              15	  -12.8179308234	  -13.7071099312	  -5.38146643626
+trj_levels_tp.tsv	1|A-dev|B|default|M-G controls|lit2|tp7|all|NA|log_score	A-dev	B	default	M-G controls	lit2	tp7	log_score	              20	              15	  -13.6330201968	   -14.224623448	  -7.30341936602
+trj_levels_tp.tsv	1|A-dev|B|default|M-G controls|lit2|tp8|all|NA|log_score	A-dev	B	default	M-G controls	lit2	tp8	log_score	              20	              15	  -13.7285739386	  -14.4104209792	  -9.20085816382
+trj_levels_tp.tsv	1|A-dev|B|default|M-G controls|lit3|tp5|all|NA|log_score	A-dev	B	default	M-G controls	lit3	tp5	log_score	               6	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|B|default|M-G controls|lit3|tp6|all|NA|log_score	A-dev	B	default	M-G controls	lit3	tp6	log_score	               6	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|B|default|M-G controls|lit3|tp7|all|NA|log_score	A-dev	B	default	M-G controls	lit3	tp7	log_score	               6	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|B|default|M-G controls|lit3|tp8|all|NA|log_score	A-dev	B	default	M-G controls	lit3	tp8	log_score	               6	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|B|default|M-G controls|r1|tp5|all|NA|log_score	A-dev	B	default	M-G controls	r1	tp5	log_score	              19	              14	  -4.03766719499	  -4.95598911277	   -3.4015073427
+trj_levels_tp.tsv	1|A-dev|B|default|M-G controls|r1|tp6|all|NA|log_score	A-dev	B	default	M-G controls	r1	tp6	log_score	              19	              14	  -4.97834944528	  -8.30586132803	  -4.36580057158
+trj_levels_tp.tsv	1|A-dev|B|default|M-G controls|r1|tp7|all|NA|log_score	A-dev	B	default	M-G controls	r1	tp7	log_score	              19	              14	  -6.19593057877	  -10.8223350586	  -5.03618569805
+trj_levels_tp.tsv	1|A-dev|B|default|M-G controls|r1|tp8|all|NA|log_score	A-dev	B	default	M-G controls	r1	tp8	log_score	              19	              14	  -7.92210968462	  -12.4172478841	  -6.37187530592
+trj_levels_tp.tsv	1|A-dev|B|default|M-G global|lit1|tp5|all|NA|log_score	A-dev	B	default	M-G global	lit1	tp5	log_score	              16	              12	  -1.42109575001	  -1.90407550375	  -1.01560619892
+trj_levels_tp.tsv	1|A-dev|B|default|M-G global|lit1|tp6|all|NA|log_score	A-dev	B	default	M-G global	lit1	tp6	log_score	              16	              12	  -2.09017215038	  -2.88331375833	  -1.58445282733
+trj_levels_tp.tsv	1|A-dev|B|default|M-G global|lit1|tp7|all|NA|log_score	A-dev	B	default	M-G global	lit1	tp7	log_score	              16	              12	  -2.06520995282	  -4.93726665465	  -1.28551888692
+trj_levels_tp.tsv	1|A-dev|B|default|M-G global|lit1|tp8|all|NA|log_score	A-dev	B	default	M-G global	lit1	tp8	log_score	              16	              12	  -2.26559642268	  -6.59869702526	  -1.66284890222
+trj_levels_tp.tsv	1|A-dev|B|default|M-G global|lit2|tp5|all|NA|log_score	A-dev	B	default	M-G global	lit2	tp5	log_score	              14	              11	  -5.00514057378	  -7.26472573501	  -3.19852026696
+trj_levels_tp.tsv	1|A-dev|B|default|M-G global|lit2|tp6|all|NA|log_score	A-dev	B	default	M-G global	lit2	tp6	log_score	              14	              11	  -7.27967177126	  -9.27690561761	  -4.64863747508
+trj_levels_tp.tsv	1|A-dev|B|default|M-G global|lit2|tp7|all|NA|log_score	A-dev	B	default	M-G global	lit2	tp7	log_score	              14	              11	  -8.26131781778	  -11.9917255683	  -6.40658673614
+trj_levels_tp.tsv	1|A-dev|B|default|M-G global|lit2|tp8|all|NA|log_score	A-dev	B	default	M-G global	lit2	tp8	log_score	              14	              11	  -11.5145792204	  -13.6091628235	  -7.54746957102
+trj_levels_tp.tsv	1|A-dev|B|default|M-G global|lit3|tp5|all|NA|log_score	A-dev	B	default	M-G global	lit3	tp5	log_score	              16	              12	  -12.2387595331	  -14.3294300938	  -10.7877325003
+trj_levels_tp.tsv	1|A-dev|B|default|M-G global|lit3|tp6|all|NA|log_score	A-dev	B	default	M-G global	lit3	tp6	log_score	              16	              12	  -13.4268361206	  -15.5951143697	  -11.8487237458
+trj_levels_tp.tsv	1|A-dev|B|default|M-G global|lit3|tp7|all|NA|log_score	A-dev	B	default	M-G global	lit3	tp7	log_score	              16	              12	  -14.1826660714	   -14.681411902	  -12.8989698934
+trj_levels_tp.tsv	1|A-dev|B|default|M-G global|lit3|tp8|all|NA|log_score	A-dev	B	default	M-G global	lit3	tp8	log_score	              16	              12	  -14.4231498196	  -15.3803925947	  -13.6166709376
+trj_levels_tp.tsv	1|A-dev|B|default|M-G global|r1|tp5|all|NA|log_score	A-dev	B	default	M-G global	r1	tp5	log_score	              17	              13	  -1.06687110834	  -1.34174292816	 -0.862636240915
+trj_levels_tp.tsv	1|A-dev|B|default|M-G global|r1|tp6|all|NA|log_score	A-dev	B	default	M-G global	r1	tp6	log_score	              17	              13	  -1.47462347509	  -2.02241237829	 -0.896929565355
+trj_levels_tp.tsv	1|A-dev|B|default|M-G global|r1|tp7|all|NA|log_score	A-dev	B	default	M-G global	r1	tp7	log_score	              17	              13	  -1.41327310367	  -2.83287302923	 -0.887693974285
+trj_levels_tp.tsv	1|A-dev|B|default|M-G global|r1|tp8|all|NA|log_score	A-dev	B	default	M-G global	r1	tp8	log_score	              17	              13	  -1.93692642737	  -4.14711998217	  -1.00676000476
+trj_levels_tp.tsv	1|A-dev|B|default|M-G patchy|lit1|tp5|all|NA|log_score	A-dev	B	default	M-G patchy	lit1	tp5	log_score	              93	              36	  -3.55210000159	  -4.99841606234	  -2.18615341314
+trj_levels_tp.tsv	1|A-dev|B|default|M-G patchy|lit1|tp6|all|NA|log_score	A-dev	B	default	M-G patchy	lit1	tp6	log_score	              93	              36	  -6.09921992347	  -6.85865520971	  -4.39401470631
+trj_levels_tp.tsv	1|A-dev|B|default|M-G patchy|lit1|tp7|all|NA|log_score	A-dev	B	default	M-G patchy	lit1	tp7	log_score	              93	              36	  -8.08722157973	  -9.60363568021	  -6.85739581427
+trj_levels_tp.tsv	1|A-dev|B|default|M-G patchy|lit1|tp8|all|NA|log_score	A-dev	B	default	M-G patchy	lit1	tp8	log_score	              93	              36	  -9.24032939461	  -11.4660485848	  -8.05533576159
+trj_levels_tp.tsv	1|A-dev|B|default|M-G patchy|lit2|tp5|all|NA|log_score	A-dev	B	default	M-G patchy	lit2	tp5	log_score	              86	              33	  -5.31000028694	  -7.23904755943	  -3.84193493501
+trj_levels_tp.tsv	1|A-dev|B|default|M-G patchy|lit2|tp6|all|NA|log_score	A-dev	B	default	M-G patchy	lit2	tp6	log_score	              86	              33	  -8.24781780199	  -10.1180843103	  -5.61459536865
+trj_levels_tp.tsv	1|A-dev|B|default|M-G patchy|lit2|tp7|all|NA|log_score	A-dev	B	default	M-G patchy	lit2	tp7	log_score	              86	              33	   -11.304779698	  -12.1372642128	  -8.35841527145
+trj_levels_tp.tsv	1|A-dev|B|default|M-G patchy|lit2|tp8|all|NA|log_score	A-dev	B	default	M-G patchy	lit2	tp8	log_score	              86	              33	  -12.2873375613	  -13.6222959407	  -10.3744622511
+trj_levels_tp.tsv	1|A-dev|B|default|M-G patchy|lit3|tp5|all|NA|log_score	A-dev	B	default	M-G patchy	lit3	tp5	log_score	              54	              22	  -12.2349154831	  -13.7457562518	   -7.1962045952
+trj_levels_tp.tsv	1|A-dev|B|default|M-G patchy|lit3|tp6|all|NA|log_score	A-dev	B	default	M-G patchy	lit3	tp6	log_score	              54	              22	  -13.6361602937	  -14.6879275807	   -9.5569366346
+trj_levels_tp.tsv	1|A-dev|B|default|M-G patchy|lit3|tp7|all|NA|log_score	A-dev	B	default	M-G patchy	lit3	tp7	log_score	              54	              22	   -14.582584054	  -15.2883710307	  -11.4587267696
+trj_levels_tp.tsv	1|A-dev|B|default|M-G patchy|lit3|tp8|all|NA|log_score	A-dev	B	default	M-G patchy	lit3	tp8	log_score	              54	              22	  -14.2119916906	  -14.6260166856	  -13.2018757555
+trj_levels_tp.tsv	1|A-dev|B|default|M-G patchy|r1|tp5|all|NA|log_score	A-dev	B	default	M-G patchy	r1	tp5	log_score	             117	              45	  -2.47490525735	  -3.03991641071	  -1.88255434367
+trj_levels_tp.tsv	1|A-dev|B|default|M-G patchy|r1|tp6|all|NA|log_score	A-dev	B	default	M-G patchy	r1	tp6	log_score	             117	              45	  -4.05997394957	  -4.39372993421	  -2.72082658726
+trj_levels_tp.tsv	1|A-dev|B|default|M-G patchy|r1|tp7|all|NA|log_score	A-dev	B	default	M-G patchy	r1	tp7	log_score	             117	              45	  -5.87656994703	   -6.4838184877	  -4.00395566007
+trj_levels_tp.tsv	1|A-dev|B|default|M-G patchy|r1|tp8|all|NA|log_score	A-dev	B	default	M-G patchy	r1	tp8	log_score	             117	              45	  -7.43031247812	  -8.67341123165	  -5.85757575438
+trj_levels_tp.tsv	1|A-dev|B|default|M-G variants|lit1|tp5|all|NA|log_score	A-dev	B	default	M-G variants	lit1	tp5	log_score	              17	               8	  -4.39815644919	  -6.48531132881	  -1.06212358131
+trj_levels_tp.tsv	1|A-dev|B|default|M-G variants|lit1|tp6|all|NA|log_score	A-dev	B	default	M-G variants	lit1	tp6	log_score	              17	               8	   -5.6765569201	  -12.9514350312	  -1.10346274463
+trj_levels_tp.tsv	1|A-dev|B|default|M-G variants|lit1|tp7|all|NA|log_score	A-dev	B	default	M-G variants	lit1	tp7	log_score	              17	               8	  -7.78635083497	  -13.2582725855	   -2.3965958543
+trj_levels_tp.tsv	1|A-dev|B|default|M-G variants|lit1|tp8|all|NA|log_score	A-dev	B	default	M-G variants	lit1	tp8	log_score	              17	               8	  -10.5584558776	  -13.2761844581	  -5.36722988949
+trj_levels_tp.tsv	1|A-dev|B|default|M-G variants|lit2|tp5|all|NA|log_score	A-dev	B	default	M-G variants	lit2	tp5	log_score	              16	               8	  -6.38197880137	  -8.57708867256	  -3.62659376576
+trj_levels_tp.tsv	1|A-dev|B|default|M-G variants|lit2|tp6|all|NA|log_score	A-dev	B	default	M-G variants	lit2	tp6	log_score	              16	               8	   -8.3381438231	  -10.6574254914	  -5.39115286317
+trj_levels_tp.tsv	1|A-dev|B|default|M-G variants|lit2|tp7|all|NA|log_score	A-dev	B	default	M-G variants	lit2	tp7	log_score	              16	               8	  -9.49005543234	  -12.9279285509	  -6.24529496798
+trj_levels_tp.tsv	1|A-dev|B|default|M-G variants|lit2|tp8|all|NA|log_score	A-dev	B	default	M-G variants	lit2	tp8	log_score	              16	               8	  -11.1276010064	  -14.2291624475	  -6.15530490993
+trj_levels_tp.tsv	1|A-dev|B|default|M-G variants|lit3|tp5|all|NA|log_score	A-dev	B	default	M-G variants	lit3	tp5	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|B|default|M-G variants|lit3|tp6|all|NA|log_score	A-dev	B	default	M-G variants	lit3	tp6	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|B|default|M-G variants|lit3|tp7|all|NA|log_score	A-dev	B	default	M-G variants	lit3	tp7	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|B|default|M-G variants|lit3|tp8|all|NA|log_score	A-dev	B	default	M-G variants	lit3	tp8	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|B|default|M-G variants|r1|tp5|all|NA|log_score	A-dev	B	default	M-G variants	r1	tp5	log_score	              18	              14	  -2.90562058562	   -6.3985137919	   -1.8726495537
+trj_levels_tp.tsv	1|A-dev|B|default|M-G variants|r1|tp6|all|NA|log_score	A-dev	B	default	M-G variants	r1	tp6	log_score	              18	              14	  -6.03336018274	  -8.88035041298	  -2.68052849243
+trj_levels_tp.tsv	1|A-dev|B|default|M-G variants|r1|tp7|all|NA|log_score	A-dev	B	default	M-G variants	r1	tp7	log_score	              18	              14	  -8.34003021422	   -11.761730637	  -4.07651072703
+trj_levels_tp.tsv	1|A-dev|B|default|M-G variants|r1|tp8|all|NA|log_score	A-dev	B	default	M-G variants	r1	tp8	log_score	              18	              14	  -10.3270274553	  -12.8218254683	  -5.29975569423
+trj_levels_tp.tsv	1|A-dev|B|default|N-flat|lit1|tp5|all|NA|log_score	A-dev	B	default	N-flat	lit1	tp5	log_score	               4	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|B|default|N-flat|lit1|tp6|all|NA|log_score	A-dev	B	default	N-flat	lit1	tp6	log_score	               4	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|B|default|N-flat|lit1|tp7|all|NA|log_score	A-dev	B	default	N-flat	lit1	tp7	log_score	               4	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|B|default|N-flat|lit1|tp8|all|NA|log_score	A-dev	B	default	N-flat	lit1	tp8	log_score	               4	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|B|default|N-flat|lit2|tp5|all|NA|log_score	A-dev	B	default	N-flat	lit2	tp5	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|B|default|N-flat|lit2|tp6|all|NA|log_score	A-dev	B	default	N-flat	lit2	tp6	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|B|default|N-flat|lit2|tp7|all|NA|log_score	A-dev	B	default	N-flat	lit2	tp7	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|B|default|N-flat|lit2|tp8|all|NA|log_score	A-dev	B	default	N-flat	lit2	tp8	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-dev|B|default|N-flat|r1|tp5|all|NA|log_score	A-dev	B	default	N-flat	r1	tp5	log_score	              20	              15	  -2.09487143476	  -2.31484260073	  -1.97595736608
+trj_levels_tp.tsv	1|A-dev|B|default|N-flat|r1|tp6|all|NA|log_score	A-dev	B	default	N-flat	r1	tp6	log_score	              20	              15	  -4.27212970765	  -7.47116262046	  -3.30480098767
+trj_levels_tp.tsv	1|A-dev|B|default|N-flat|r1|tp7|all|NA|log_score	A-dev	B	default	N-flat	r1	tp7	log_score	              20	              15	  -9.66862218454	  -12.5350915134	   -5.1181484103
+trj_levels_tp.tsv	1|A-dev|B|default|N-flat|r1|tp8|all|NA|log_score	A-dev	B	default	N-flat	r1	tp8	log_score	              20	              15	   -12.400950559	  -12.6576294951	  -8.26136046083
+trj_levels_tp.tsv	1|A-main|B|default|M-D|lit1|tp5|all|NA|log_score	A-main	B	default	M-D	lit1	tp5	log_score	              63	               8	  -4.89775343311	  -6.60585243344	  -3.41985189844
+trj_levels_tp.tsv	1|A-main|B|default|M-D|lit1|tp6|all|NA|log_score	A-main	B	default	M-D	lit1	tp6	log_score	              63	               8	  -7.03096922296	   -8.6064287773	  -4.92537086466
+trj_levels_tp.tsv	1|A-main|B|default|M-D|lit1|tp7|all|NA|log_score	A-main	B	default	M-D	lit1	tp7	log_score	              63	               8	  -9.54410785195	  -10.6885608094	  -6.81147404651
+trj_levels_tp.tsv	1|A-main|B|default|M-D|lit1|tp8|all|NA|log_score	A-main	B	default	M-D	lit1	tp8	log_score	              63	               8	  -10.8180831174	  -11.9948785647	  -8.39452249238
+trj_levels_tp.tsv	1|A-main|B|default|M-D|lit2|tp5|all|NA|log_score	A-main	B	default	M-D	lit2	tp5	log_score	              53	               7	  -9.93227010565	   -10.425825584	  -7.57690117772
+trj_levels_tp.tsv	1|A-main|B|default|M-D|lit2|tp6|all|NA|log_score	A-main	B	default	M-D	lit2	tp6	log_score	              53	               7	  -10.8845176418	   -11.359225135	  -7.81634640467
+trj_levels_tp.tsv	1|A-main|B|default|M-D|lit2|tp7|all|NA|log_score	A-main	B	default	M-D	lit2	tp7	log_score	              53	               7	  -11.9155013561	  -12.0636585544	  -9.41428442115
+trj_levels_tp.tsv	1|A-main|B|default|M-D|lit2|tp8|all|NA|log_score	A-main	B	default	M-D	lit2	tp8	log_score	              53	               7	  -12.1285368125	  -13.0456906531	  -11.0415845809
+trj_levels_tp.tsv	1|A-main|B|default|M-D|lit3|tp5|all|NA|log_score	A-main	B	default	M-D	lit3	tp5	log_score	              22	               8	  -8.16493159869	  -10.1567467221	  -5.98691057278
+trj_levels_tp.tsv	1|A-main|B|default|M-D|lit3|tp6|all|NA|log_score	A-main	B	default	M-D	lit3	tp6	log_score	              22	               8	  -9.94611828489	  -12.9414305617	  -7.94918735718
+trj_levels_tp.tsv	1|A-main|B|default|M-D|lit3|tp7|all|NA|log_score	A-main	B	default	M-D	lit3	tp7	log_score	              22	               8	  -10.4229259832	  -14.3349252797	  -7.67551448546
+trj_levels_tp.tsv	1|A-main|B|default|M-D|lit3|tp8|all|NA|log_score	A-main	B	default	M-D	lit3	tp8	log_score	              22	               8	  -10.6305642038	  -13.8986561391	  -9.55475544044
+trj_levels_tp.tsv	1|A-main|B|default|M-D|r1|tp5|all|NA|log_score	A-main	B	default	M-D	r1	tp5	log_score	              75	              30	  -3.39360849088	  -4.48136065436	  -2.21613350967
+trj_levels_tp.tsv	1|A-main|B|default|M-D|r1|tp6|all|NA|log_score	A-main	B	default	M-D	r1	tp6	log_score	              75	              30	  -4.69054645505	   -7.1331802272	  -3.61563248639
+trj_levels_tp.tsv	1|A-main|B|default|M-D|r1|tp7|all|NA|log_score	A-main	B	default	M-D	r1	tp7	log_score	              75	              30	  -6.87809941616	  -8.89120578788	  -6.01565100047
+trj_levels_tp.tsv	1|A-main|B|default|M-D|r1|tp8|all|NA|log_score	A-main	B	default	M-D	r1	tp8	log_score	              75	              30	  -8.29918094213	    -11.35956791	  -6.81778262746
+trj_levels_tp.tsv	1|A-main|B|default|M-F|lit1|tp5|all|NA|log_score	A-main	B	default	M-F	lit1	tp5	log_score	              98	              19	  -2.58231737252	  -3.61054301106	  -2.35738273833
+trj_levels_tp.tsv	1|A-main|B|default|M-F|lit1|tp6|all|NA|log_score	A-main	B	default	M-F	lit1	tp6	log_score	              98	              19	  -4.05661589566	  -5.67863696861	  -3.34073315554
+trj_levels_tp.tsv	1|A-main|B|default|M-F|lit1|tp7|all|NA|log_score	A-main	B	default	M-F	lit1	tp7	log_score	              98	              19	  -5.18445214328	  -7.19388304473	  -4.06096309817
+trj_levels_tp.tsv	1|A-main|B|default|M-F|lit1|tp8|all|NA|log_score	A-main	B	default	M-F	lit1	tp8	log_score	              98	              19	  -7.23096698788	  -8.94516590032	  -4.78016495488
+trj_levels_tp.tsv	1|A-main|B|default|M-F|lit2|tp5|all|NA|log_score	A-main	B	default	M-F	lit2	tp5	log_score	              99	              20	  -5.74756026711	  -8.63013274034	  -4.07924699509
+trj_levels_tp.tsv	1|A-main|B|default|M-F|lit2|tp6|all|NA|log_score	A-main	B	default	M-F	lit2	tp6	log_score	              97	              20	   -7.0392740865	  -9.99612266323	   -4.4961439686
+trj_levels_tp.tsv	1|A-main|B|default|M-F|lit2|tp7|all|NA|log_score	A-main	B	default	M-F	lit2	tp7	log_score	              94	              20	   -7.9920375389	  -10.2842054326	  -4.88289757699
+trj_levels_tp.tsv	1|A-main|B|default|M-F|lit2|tp8|all|NA|log_score	A-main	B	default	M-F	lit2	tp8	log_score	              94	              20	  -8.75422912121	  -10.9547085493	  -5.91896216823
+trj_levels_tp.tsv	1|A-main|B|default|M-F|lit3|tp5|all|NA|log_score	A-main	B	default	M-F	lit3	tp5	log_score	              56	              15	  -10.9974636588	  -13.3113890659	  -8.40517533298
+trj_levels_tp.tsv	1|A-main|B|default|M-F|lit3|tp6|all|NA|log_score	A-main	B	default	M-F	lit3	tp6	log_score	              56	              15	  -11.1546176115	  -14.3837774945	  -9.41077459101
+trj_levels_tp.tsv	1|A-main|B|default|M-F|lit3|tp7|all|NA|log_score	A-main	B	default	M-F	lit3	tp7	log_score	              56	              15	  -11.5827999676	    -13.52395952	  -10.4084759041
+trj_levels_tp.tsv	1|A-main|B|default|M-F|lit3|tp8|all|NA|log_score	A-main	B	default	M-F	lit3	tp8	log_score	              56	              15	  -12.2429323081	  -14.0176512828	  -10.5925062678
+trj_levels_tp.tsv	1|A-main|B|default|M-F|r1|tp5|all|NA|log_score	A-main	B	default	M-F	r1	tp5	log_score	              76	              59	  -2.14318695035	   -2.8658026915	  -1.79223197657
+trj_levels_tp.tsv	1|A-main|B|default|M-F|r1|tp6|all|NA|log_score	A-main	B	default	M-F	r1	tp6	log_score	              76	              59	   -3.5205907489	  -4.37122852506	  -2.71527687459
+trj_levels_tp.tsv	1|A-main|B|default|M-F|r1|tp7|all|NA|log_score	A-main	B	default	M-F	r1	tp7	log_score	              76	              59	   -4.9453560721	  -5.95905710939	  -3.64001084416
+trj_levels_tp.tsv	1|A-main|B|default|M-F|r1|tp8|all|NA|log_score	A-main	B	default	M-F	r1	tp8	log_score	              76	              59	  -6.26485140788	  -7.71930075184	  -5.31803133752
+trj_levels_tp.tsv	1|A-main|B|default|M-G controls|lit1|tp5|all|NA|log_score	A-main	B	default	M-G controls	lit1	tp5	log_score	              20	              16	  -4.56454208979	  -6.02103595455	  -2.23252458612
+trj_levels_tp.tsv	1|A-main|B|default|M-G controls|lit1|tp6|all|NA|log_score	A-main	B	default	M-G controls	lit1	tp6	log_score	              20	              16	  -4.70916359238	   -7.6174339307	  -2.02728613899
+trj_levels_tp.tsv	1|A-main|B|default|M-G controls|lit1|tp7|all|NA|log_score	A-main	B	default	M-G controls	lit1	tp7	log_score	              20	              16	  -6.61148611439	  -9.56424946519	  -2.53262675944
+trj_levels_tp.tsv	1|A-main|B|default|M-G controls|lit1|tp8|all|NA|log_score	A-main	B	default	M-G controls	lit1	tp8	log_score	              20	              16	  -8.48888110266	  -11.5296313004	  -2.47618844058
+trj_levels_tp.tsv	1|A-main|B|default|M-G controls|lit2|tp5|all|NA|log_score	A-main	B	default	M-G controls	lit2	tp5	log_score	              19	              14	  -5.73906984035	   -12.202920319	  -3.93315995571
+trj_levels_tp.tsv	1|A-main|B|default|M-G controls|lit2|tp6|all|NA|log_score	A-main	B	default	M-G controls	lit2	tp6	log_score	              19	              14	  -7.18545489509	  -13.5215358223	  -5.84463053308
+trj_levels_tp.tsv	1|A-main|B|default|M-G controls|lit2|tp7|all|NA|log_score	A-main	B	default	M-G controls	lit2	tp7	log_score	              19	              14	  -8.86426480987	  -14.2105753496	  -7.13105096774
+trj_levels_tp.tsv	1|A-main|B|default|M-G controls|lit2|tp8|all|NA|log_score	A-main	B	default	M-G controls	lit2	tp8	log_score	              19	              14	  -11.3932213835	  -14.3271776438	  -8.82482859098
+trj_levels_tp.tsv	1|A-main|B|default|M-G controls|lit3|tp5|all|NA|log_score	A-main	B	default	M-G controls	lit3	tp5	log_score	               6	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|B|default|M-G controls|lit3|tp6|all|NA|log_score	A-main	B	default	M-G controls	lit3	tp6	log_score	               6	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|B|default|M-G controls|lit3|tp7|all|NA|log_score	A-main	B	default	M-G controls	lit3	tp7	log_score	               6	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|B|default|M-G controls|lit3|tp8|all|NA|log_score	A-main	B	default	M-G controls	lit3	tp8	log_score	               6	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|B|default|M-G controls|r1|tp5|all|NA|log_score	A-main	B	default	M-G controls	r1	tp5	log_score	              19	              14	  -3.91598695441	  -4.54109021739	  -3.45994002633
+trj_levels_tp.tsv	1|A-main|B|default|M-G controls|r1|tp6|all|NA|log_score	A-main	B	default	M-G controls	r1	tp6	log_score	              19	              14	  -5.12637329173	   -6.9824255297	  -4.47120460223
+trj_levels_tp.tsv	1|A-main|B|default|M-G controls|r1|tp7|all|NA|log_score	A-main	B	default	M-G controls	r1	tp7	log_score	              19	              14	  -6.59230434105	  -9.53619928851	   -5.2406366257
+trj_levels_tp.tsv	1|A-main|B|default|M-G controls|r1|tp8|all|NA|log_score	A-main	B	default	M-G controls	r1	tp8	log_score	              19	              14	  -8.20451460631	   -11.745686112	  -6.88958426444
+trj_levels_tp.tsv	1|A-main|B|default|M-G global|lit1|tp5|all|NA|log_score	A-main	B	default	M-G global	lit1	tp5	log_score	              13	              10	  -1.41412473874	  -1.97489977471	  -1.13233644796
+trj_levels_tp.tsv	1|A-main|B|default|M-G global|lit1|tp6|all|NA|log_score	A-main	B	default	M-G global	lit1	tp6	log_score	              13	              10	  -1.56706780423	   -2.2941194073	  -1.24997498934
+trj_levels_tp.tsv	1|A-main|B|default|M-G global|lit1|tp7|all|NA|log_score	A-main	B	default	M-G global	lit1	tp7	log_score	              13	              10	  -1.82888142694	  -2.66195068917	  -1.10807711011
+trj_levels_tp.tsv	1|A-main|B|default|M-G global|lit1|tp8|all|NA|log_score	A-main	B	default	M-G global	lit1	tp8	log_score	              13	              10	  -2.11929001525	  -3.81729778448	  -1.73203030239
+trj_levels_tp.tsv	1|A-main|B|default|M-G global|lit2|tp5|all|NA|log_score	A-main	B	default	M-G global	lit2	tp5	log_score	              14	              11	  -5.07557328773	  -7.22208030147	  -3.20215236212
+trj_levels_tp.tsv	1|A-main|B|default|M-G global|lit2|tp6|all|NA|log_score	A-main	B	default	M-G global	lit2	tp6	log_score	              14	              11	  -7.24808993152	  -9.30003662996	  -3.99019849137
+trj_levels_tp.tsv	1|A-main|B|default|M-G global|lit2|tp7|all|NA|log_score	A-main	B	default	M-G global	lit2	tp7	log_score	              14	              11	  -8.37758166081	  -11.9532269266	  -4.61034915621
+trj_levels_tp.tsv	1|A-main|B|default|M-G global|lit2|tp8|all|NA|log_score	A-main	B	default	M-G global	lit2	tp8	log_score	              14	              11	  -11.3007059814	  -13.6055608272	  -6.55075975145
+trj_levels_tp.tsv	1|A-main|B|default|M-G global|lit3|tp5|all|NA|log_score	A-main	B	default	M-G global	lit3	tp5	log_score	              15	              11	  -12.1643579368	  -14.1391873864	  -10.5716212754
+trj_levels_tp.tsv	1|A-main|B|default|M-G global|lit3|tp6|all|NA|log_score	A-main	B	default	M-G global	lit3	tp6	log_score	              15	              11	  -13.7097352471	  -15.3882353587	  -11.5057792419
+trj_levels_tp.tsv	1|A-main|B|default|M-G global|lit3|tp7|all|NA|log_score	A-main	B	default	M-G global	lit3	tp7	log_score	              15	              11	  -14.0228544044	  -14.7059645391	  -13.1770953789
+trj_levels_tp.tsv	1|A-main|B|default|M-G global|lit3|tp8|all|NA|log_score	A-main	B	default	M-G global	lit3	tp8	log_score	              15	              11	  -14.3233971865	  -15.1070231405	  -13.8575712632
+trj_levels_tp.tsv	1|A-main|B|default|M-G global|r1|tp5|all|NA|log_score	A-main	B	default	M-G global	r1	tp5	log_score	              16	              12	  -1.06899261141	  -1.50579200631	 -0.845806851345
+trj_levels_tp.tsv	1|A-main|B|default|M-G global|r1|tp6|all|NA|log_score	A-main	B	default	M-G global	r1	tp6	log_score	              16	              12	  -1.36194910695	  -1.94427114143	 -0.823884100764
+trj_levels_tp.tsv	1|A-main|B|default|M-G global|r1|tp7|all|NA|log_score	A-main	B	default	M-G global	r1	tp7	log_score	              16	              12	  -1.34309167489	  -2.63187073523	  -0.81490475219
+trj_levels_tp.tsv	1|A-main|B|default|M-G global|r1|tp8|all|NA|log_score	A-main	B	default	M-G global	r1	tp8	log_score	              16	              12	  -1.44151181649	  -3.58510499136	 -0.954479633255
+trj_levels_tp.tsv	1|A-main|B|default|M-G patchy|lit1|tp5|all|NA|log_score	A-main	B	default	M-G patchy	lit1	tp5	log_score	              89	              35	  -3.51268923391	   -4.9514250034	  -2.27119531406
+trj_levels_tp.tsv	1|A-main|B|default|M-G patchy|lit1|tp6|all|NA|log_score	A-main	B	default	M-G patchy	lit1	tp6	log_score	              89	              35	  -6.03202848832	  -7.05316482316	  -4.35665256117
+trj_levels_tp.tsv	1|A-main|B|default|M-G patchy|lit1|tp7|all|NA|log_score	A-main	B	default	M-G patchy	lit1	tp7	log_score	              89	              35	  -7.77603340115	  -8.91347740373	   -6.5861727682
+trj_levels_tp.tsv	1|A-main|B|default|M-G patchy|lit1|tp8|all|NA|log_score	A-main	B	default	M-G patchy	lit1	tp8	log_score	              89	              35	   -9.4858266685	   -11.227695215	  -7.95021910277
+trj_levels_tp.tsv	1|A-main|B|default|M-G patchy|lit2|tp5|all|NA|log_score	A-main	B	default	M-G patchy	lit2	tp5	log_score	              85	              33	  -5.39087896285	   -7.7955890143	   -3.9214617965
+trj_levels_tp.tsv	1|A-main|B|default|M-G patchy|lit2|tp6|all|NA|log_score	A-main	B	default	M-G patchy	lit2	tp6	log_score	              85	              33	  -9.46207710096	   -9.9419971438	  -6.52247437467
+trj_levels_tp.tsv	1|A-main|B|default|M-G patchy|lit2|tp7|all|NA|log_score	A-main	B	default	M-G patchy	lit2	tp7	log_score	              85	              33	   -11.078543152	  -12.4864691138	  -10.0834751401
+trj_levels_tp.tsv	1|A-main|B|default|M-G patchy|lit2|tp8|all|NA|log_score	A-main	B	default	M-G patchy	lit2	tp8	log_score	              85	              33	  -12.6549886977	  -13.6695368752	  -10.7466084561
+trj_levels_tp.tsv	1|A-main|B|default|M-G patchy|lit3|tp5|all|NA|log_score	A-main	B	default	M-G patchy	lit3	tp5	log_score	              49	              21	  -11.9345276639	  -13.1914304294	  -7.06675396267
+trj_levels_tp.tsv	1|A-main|B|default|M-G patchy|lit3|tp6|all|NA|log_score	A-main	B	default	M-G patchy	lit3	tp6	log_score	              49	              21	  -13.6039532329	  -14.7000367722	  -8.13549441967
+trj_levels_tp.tsv	1|A-main|B|default|M-G patchy|lit3|tp7|all|NA|log_score	A-main	B	default	M-G patchy	lit3	tp7	log_score	              49	              21	  -14.5922206154	  -15.0916416867	  -10.5285712562
+trj_levels_tp.tsv	1|A-main|B|default|M-G patchy|lit3|tp8|all|NA|log_score	A-main	B	default	M-G patchy	lit3	tp8	log_score	              49	              21	  -14.1326310313	  -14.5764047678	  -13.1288479023
+trj_levels_tp.tsv	1|A-main|B|default|M-G patchy|r1|tp5|all|NA|log_score	A-main	B	default	M-G patchy	r1	tp5	log_score	             110	              44	  -2.33185260544	  -2.90511751592	  -2.03867441113
+trj_levels_tp.tsv	1|A-main|B|default|M-G patchy|r1|tp6|all|NA|log_score	A-main	B	default	M-G patchy	r1	tp6	log_score	             110	              44	  -3.75740274309	  -4.69190175586	  -2.77826472506
+trj_levels_tp.tsv	1|A-main|B|default|M-G patchy|r1|tp7|all|NA|log_score	A-main	B	default	M-G patchy	r1	tp7	log_score	             110	              44	  -5.63128178625	  -6.52715886064	  -4.44035240645
+trj_levels_tp.tsv	1|A-main|B|default|M-G patchy|r1|tp8|all|NA|log_score	A-main	B	default	M-G patchy	r1	tp8	log_score	             110	              44	  -7.66026325762	  -8.67495861492	  -6.30437283106
+trj_levels_tp.tsv	1|A-main|B|default|M-G variants|lit1|tp5|all|NA|log_score	A-main	B	default	M-G variants	lit1	tp5	log_score	              17	               8	  -4.28064122376	  -6.55134999525	  -1.08034775612
+trj_levels_tp.tsv	1|A-main|B|default|M-G variants|lit1|tp6|all|NA|log_score	A-main	B	default	M-G variants	lit1	tp6	log_score	              17	               8	  -5.40455868246	   -12.969897862	  -1.09439174578
+trj_levels_tp.tsv	1|A-main|B|default|M-G variants|lit1|tp7|all|NA|log_score	A-main	B	default	M-G variants	lit1	tp7	log_score	              17	               8	  -7.65612296276	  -13.2589124694	  -2.38251237805
+trj_levels_tp.tsv	1|A-main|B|default|M-G variants|lit1|tp8|all|NA|log_score	A-main	B	default	M-G variants	lit1	tp8	log_score	              17	               8	  -10.9489741439	    -13.27623387	  -5.11967091156
+trj_levels_tp.tsv	1|A-main|B|default|M-G variants|lit2|tp5|all|NA|log_score	A-main	B	default	M-G variants	lit2	tp5	log_score	              16	               8	  -5.73757917238	  -9.05727570077	  -3.61201762054
+trj_levels_tp.tsv	1|A-main|B|default|M-G variants|lit2|tp6|all|NA|log_score	A-main	B	default	M-G variants	lit2	tp6	log_score	              16	               8	  -8.00469733314	  -10.0514608742	  -4.69631014571
+trj_levels_tp.tsv	1|A-main|B|default|M-G variants|lit2|tp7|all|NA|log_score	A-main	B	default	M-G variants	lit2	tp7	log_score	              16	               8	  -10.8301681546	  -12.4484777005	  -5.22451087153
+trj_levels_tp.tsv	1|A-main|B|default|M-G variants|lit2|tp8|all|NA|log_score	A-main	B	default	M-G variants	lit2	tp8	log_score	              16	               8	  -12.2320174818	  -14.2321874613	  -6.22536241623
+trj_levels_tp.tsv	1|A-main|B|default|M-G variants|lit3|tp5|all|NA|log_score	A-main	B	default	M-G variants	lit3	tp5	log_score	               3	               2	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|B|default|M-G variants|lit3|tp6|all|NA|log_score	A-main	B	default	M-G variants	lit3	tp6	log_score	               3	               2	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|B|default|M-G variants|lit3|tp7|all|NA|log_score	A-main	B	default	M-G variants	lit3	tp7	log_score	               3	               2	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|B|default|M-G variants|lit3|tp8|all|NA|log_score	A-main	B	default	M-G variants	lit3	tp8	log_score	               3	               2	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|B|default|M-G variants|r1|tp5|all|NA|log_score	A-main	B	default	M-G variants	r1	tp5	log_score	              18	              14	  -2.45494717408	  -3.38990719512	  -1.11355921768
+trj_levels_tp.tsv	1|A-main|B|default|M-G variants|r1|tp6|all|NA|log_score	A-main	B	default	M-G variants	r1	tp6	log_score	              18	              14	  -4.04398702501	  -5.80946951373	  -2.68920906725
+trj_levels_tp.tsv	1|A-main|B|default|M-G variants|r1|tp7|all|NA|log_score	A-main	B	default	M-G variants	r1	tp7	log_score	              18	              14	  -7.55251682361	  -9.36590091952	   -3.5757388709
+trj_levels_tp.tsv	1|A-main|B|default|M-G variants|r1|tp8|all|NA|log_score	A-main	B	default	M-G variants	r1	tp8	log_score	              18	              14	  -10.7016056378	  -11.9855498693	  -5.31243976728
+trj_levels_tp.tsv	1|A-main|B|default|N-flat|lit2|tp5|all|NA|log_score	A-main	B	default	N-flat	lit2	tp5	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|B|default|N-flat|lit2|tp6|all|NA|log_score	A-main	B	default	N-flat	lit2	tp6	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|B|default|N-flat|lit2|tp7|all|NA|log_score	A-main	B	default	N-flat	lit2	tp7	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|B|default|N-flat|lit2|tp8|all|NA|log_score	A-main	B	default	N-flat	lit2	tp8	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|B|default|N-flat|r1|tp5|all|NA|log_score	A-main	B	default	N-flat	r1	tp5	log_score	               1	               1	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|B|default|N-flat|r1|tp6|all|NA|log_score	A-main	B	default	N-flat	r1	tp6	log_score	               1	               1	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|B|default|N-flat|r1|tp7|all|NA|log_score	A-main	B	default	N-flat	r1	tp7	log_score	               1	               1	NA	NA	NA
+trj_levels_tp.tsv	1|A-main|B|default|N-flat|r1|tp8|all|NA|log_score	A-main	B	default	N-flat	r1	tp8	log_score	               1	               1	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|M-D|lit1|tp5|all|NA|log_score	K	B	default	M-D	lit1	tp5	log_score	              66	               8	  -3.63187636023	  -4.25538280618	 -0.686164352148
+trj_levels_tp.tsv	1|K|B|default|M-D|lit1|tp6|all|NA|log_score	K	B	default	M-D	lit1	tp6	log_score	              66	               8	  -4.53219151853	  -6.06041210007	  -0.79315103751
+trj_levels_tp.tsv	1|K|B|default|M-D|lit1|tp7|all|NA|log_score	K	B	default	M-D	lit1	tp7	log_score	              66	               8	  -6.67853548031	  -8.18651051497	  -2.49260047624
+trj_levels_tp.tsv	1|K|B|default|M-D|lit1|tp8|all|NA|log_score	K	B	default	M-D	lit1	tp8	log_score	              66	               8	  -7.97732341663	  -9.75525754163	  -4.70525400548
+trj_levels_tp.tsv	1|K|B|default|M-D|lit2|tp5|all|NA|log_score	K	B	default	M-D	lit2	tp5	log_score	              54	               7	  -7.60360648622	    -9.010038388	  -5.53411634119
+trj_levels_tp.tsv	1|K|B|default|M-D|lit2|tp6|all|NA|log_score	K	B	default	M-D	lit2	tp6	log_score	              54	               7	  -8.67734824998	   -9.5258945991	  -6.30031282541
+trj_levels_tp.tsv	1|K|B|default|M-D|lit2|tp7|all|NA|log_score	K	B	default	M-D	lit2	tp7	log_score	              54	               7	  -9.82640082443	  -11.2166809507	  -7.53584183846
+trj_levels_tp.tsv	1|K|B|default|M-D|lit2|tp8|all|NA|log_score	K	B	default	M-D	lit2	tp8	log_score	              54	               7	  -11.1382555963	  -11.8847711333	  -9.83062072757
+trj_levels_tp.tsv	1|K|B|default|M-D|lit3|tp5|all|NA|log_score	K	B	default	M-D	lit3	tp5	log_score	              23	               8	  -7.19469617816	  -7.79907790033	  -5.42526844642
+trj_levels_tp.tsv	1|K|B|default|M-D|lit3|tp6|all|NA|log_score	K	B	default	M-D	lit3	tp6	log_score	              23	               8	  -7.63292567989	  -8.53887234088	     -5.97293594
+trj_levels_tp.tsv	1|K|B|default|M-D|lit3|tp7|all|NA|log_score	K	B	default	M-D	lit3	tp7	log_score	              23	               8	  -8.34743908193	  -10.3356234604	  -6.97547997993
+trj_levels_tp.tsv	1|K|B|default|M-D|lit3|tp8|all|NA|log_score	K	B	default	M-D	lit3	tp8	log_score	              23	               8	  -8.98014380192	  -10.7606885191	   -7.4504472433
+trj_levels_tp.tsv	1|K|B|default|M-D|r1|tp5|all|NA|log_score	K	B	default	M-D	r1	tp5	log_score	              80	              30	  -2.10469790575	  -2.43203089386	  -1.79391696911
+trj_levels_tp.tsv	1|K|B|default|M-D|r1|tp6|all|NA|log_score	K	B	default	M-D	r1	tp6	log_score	              80	              30	  -3.30949818737	  -4.34652020459	  -2.84321033729
+trj_levels_tp.tsv	1|K|B|default|M-D|r1|tp7|all|NA|log_score	K	B	default	M-D	r1	tp7	log_score	              80	              30	  -5.20701154223	  -6.56770065111	  -4.12897040247
+trj_levels_tp.tsv	1|K|B|default|M-D|r1|tp8|all|NA|log_score	K	B	default	M-D	r1	tp8	log_score	              80	              30	  -6.51307144723	  -7.34958381862	  -5.72465369561
+trj_levels_tp.tsv	1|K|B|default|M-F|lit1|tp5|all|NA|log_score	K	B	default	M-F	lit1	tp5	log_score	             108	              19	  -2.56806980302	  -3.14874012908	  -1.49078864343
+trj_levels_tp.tsv	1|K|B|default|M-F|lit1|tp6|all|NA|log_score	K	B	default	M-F	lit1	tp6	log_score	             108	              19	  -3.40972418315	  -5.80030044549	  -2.40675509565
+trj_levels_tp.tsv	1|K|B|default|M-F|lit1|tp7|all|NA|log_score	K	B	default	M-F	lit1	tp7	log_score	             108	              19	   -4.2556732943	  -6.66132619938	  -2.48721817859
+trj_levels_tp.tsv	1|K|B|default|M-F|lit1|tp8|all|NA|log_score	K	B	default	M-F	lit1	tp8	log_score	             108	              19	  -5.65812427624	  -8.50823403507	  -2.71695712399
+trj_levels_tp.tsv	1|K|B|default|M-F|lit2|tp5|all|NA|log_score	K	B	default	M-F	lit2	tp5	log_score	              99	              20	  -5.09990173455	  -7.37892630085	  -3.85179479841
+trj_levels_tp.tsv	1|K|B|default|M-F|lit2|tp6|all|NA|log_score	K	B	default	M-F	lit2	tp6	log_score	              97	              20	  -5.31153254651	  -8.53713513331	  -3.88794096337
+trj_levels_tp.tsv	1|K|B|default|M-F|lit2|tp7|all|NA|log_score	K	B	default	M-F	lit2	tp7	log_score	              94	              20	  -5.55612924947	  -9.28058337746	  -4.24392540559
+trj_levels_tp.tsv	1|K|B|default|M-F|lit2|tp8|all|NA|log_score	K	B	default	M-F	lit2	tp8	log_score	              94	              20	  -6.18340195162	  -9.90559916606	  -4.46210561985
+trj_levels_tp.tsv	1|K|B|default|M-F|lit3|tp5|all|NA|log_score	K	B	default	M-F	lit3	tp5	log_score	              69	              16	  -11.7976581791	  -13.3201140257	  -7.47285222016
+trj_levels_tp.tsv	1|K|B|default|M-F|lit3|tp6|all|NA|log_score	K	B	default	M-F	lit3	tp6	log_score	              69	              16	  -11.7208178606	  -13.7389517472	  -7.70694711952
+trj_levels_tp.tsv	1|K|B|default|M-F|lit3|tp7|all|NA|log_score	K	B	default	M-F	lit3	tp7	log_score	              69	              16	  -12.1443731578	    -14.21215926	  -7.48904873856
+trj_levels_tp.tsv	1|K|B|default|M-F|lit3|tp8|all|NA|log_score	K	B	default	M-F	lit3	tp8	log_score	              69	              16	  -11.9168580465	   -14.128035782	  -7.89959213774
+trj_levels_tp.tsv	1|K|B|default|M-F|lit4|tp5|all|NA|log_score	K	B	default	M-F	lit4	tp5	log_score	               9	               7	  -13.5853380429	  -14.7482971233	  -13.1269141792
+trj_levels_tp.tsv	1|K|B|default|M-F|lit4|tp6|all|NA|log_score	K	B	default	M-F	lit4	tp6	log_score	               9	               7	  -14.0456617649	  -14.5570418843	  -12.2682492325
+trj_levels_tp.tsv	1|K|B|default|M-F|lit4|tp7|all|NA|log_score	K	B	default	M-F	lit4	tp7	log_score	               9	               7	  -13.8435079926	  -14.3476841223	  -12.2585717028
+trj_levels_tp.tsv	1|K|B|default|M-F|lit4|tp8|all|NA|log_score	K	B	default	M-F	lit4	tp8	log_score	               9	               7	    -13.59565957	  -14.0700522915	  -12.5160600125
+trj_levels_tp.tsv	1|K|B|default|M-F|r1|tp5|all|NA|log_score	K	B	default	M-F	r1	tp5	log_score	             100	              75	  -1.61130752296	  -1.91192419917	  -1.37422356611
+trj_levels_tp.tsv	1|K|B|default|M-F|r1|tp6|all|NA|log_score	K	B	default	M-F	r1	tp6	log_score	             100	              75	  -2.19032864667	  -3.39090085784	  -1.71141689829
+trj_levels_tp.tsv	1|K|B|default|M-F|r1|tp7|all|NA|log_score	K	B	default	M-F	r1	tp7	log_score	             100	              75	  -3.27142912676	  -4.53743633992	  -2.04036317128
+trj_levels_tp.tsv	1|K|B|default|M-F|r1|tp8|all|NA|log_score	K	B	default	M-F	r1	tp8	log_score	             100	              75	  -5.11405450258	  -6.27861746685	  -2.63946213244
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit1|tp5|all|NA|log_score	K	B	default	M-G controls	lit1	tp5	log_score	              21	              16	  -3.63737531877	  -5.29144828892	  -1.75953677556
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit1|tp6|all|NA|log_score	K	B	default	M-G controls	lit1	tp6	log_score	              21	              16	  -4.61409419725	  -6.44177035369	  -2.63646453534
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit1|tp7|all|NA|log_score	K	B	default	M-G controls	lit1	tp7	log_score	              21	              16	  -6.36364366671	  -8.75945919559	   -3.6845919267
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit1|tp8|all|NA|log_score	K	B	default	M-G controls	lit1	tp8	log_score	              21	              16	  -8.23418069233	  -11.9523813044	  -4.64791781699
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit2|tp5|all|NA|log_score	K	B	default	M-G controls	lit2	tp5	log_score	              20	              15	  -5.99772198223	  -12.5265205018	  -3.86256206523
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit2|tp6|all|NA|log_score	K	B	default	M-G controls	lit2	tp6	log_score	              20	              15	  -6.24895606609	  -13.6782129869	  -4.24298541567
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit2|tp7|all|NA|log_score	K	B	default	M-G controls	lit2	tp7	log_score	              20	              15	  -9.79630469053	  -14.2202940609	  -5.75863695529
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit2|tp8|all|NA|log_score	K	B	default	M-G controls	lit2	tp8	log_score	              20	              15	  -13.1142619083	  -14.3051079166	  -6.08817352317
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit3|tp5|all|NA|log_score	K	B	default	M-G controls	lit3	tp5	log_score	               7	               5	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit3|tp6|all|NA|log_score	K	B	default	M-G controls	lit3	tp6	log_score	               7	               5	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit3|tp7|all|NA|log_score	K	B	default	M-G controls	lit3	tp7	log_score	               7	               5	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|M-G controls|lit3|tp8|all|NA|log_score	K	B	default	M-G controls	lit3	tp8	log_score	               7	               5	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|M-G controls|r1|tp5|all|NA|log_score	K	B	default	M-G controls	r1	tp5	log_score	              20	              15	  -3.87743296867	  -4.36578750712	  -3.09077831243
+trj_levels_tp.tsv	1|K|B|default|M-G controls|r1|tp6|all|NA|log_score	K	B	default	M-G controls	r1	tp6	log_score	              20	              15	  -5.61608790348	  -6.45678969588	  -3.94022214513
+trj_levels_tp.tsv	1|K|B|default|M-G controls|r1|tp7|all|NA|log_score	K	B	default	M-G controls	r1	tp7	log_score	              20	              15	  -7.54517701177	  -10.0632891249	  -5.14018394411
+trj_levels_tp.tsv	1|K|B|default|M-G controls|r1|tp8|all|NA|log_score	K	B	default	M-G controls	r1	tp8	log_score	              20	              15	  -9.27065862791	  -12.4275481554	  -8.45564793911
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit1|tp5|all|NA|log_score	K	B	default	M-G global	lit1	tp5	log_score	              16	              12	  -1.34356350073	  -1.77955015129	 -0.925911209238
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit1|tp6|all|NA|log_score	K	B	default	M-G global	lit1	tp6	log_score	              16	              12	  -1.54007004497	  -2.20942122661	  -1.03638151484
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit1|tp7|all|NA|log_score	K	B	default	M-G global	lit1	tp7	log_score	              16	              12	  -1.87485738994	  -2.77602360692	  -1.15570298306
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit1|tp8|all|NA|log_score	K	B	default	M-G global	lit1	tp8	log_score	              16	              12	  -2.24651472086	  -4.09436041096	  -1.59819354022
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit2|tp5|all|NA|log_score	K	B	default	M-G global	lit2	tp5	log_score	              14	              11	  -5.05330276579	  -7.21769930206	   -3.2176025028
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit2|tp6|all|NA|log_score	K	B	default	M-G global	lit2	tp6	log_score	              14	              11	  -6.85069457018	  -8.76326703897	  -3.90348740998
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit2|tp7|all|NA|log_score	K	B	default	M-G global	lit2	tp7	log_score	              14	              11	  -8.30103404484	  -11.8940586157	   -5.2025656533
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit2|tp8|all|NA|log_score	K	B	default	M-G global	lit2	tp8	log_score	              14	              11	  -11.1967187759	  -12.8232679364	  -6.85572267513
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit3|tp5|all|NA|log_score	K	B	default	M-G global	lit3	tp5	log_score	              16	              12	  -12.2476998941	  -14.3328633168	  -10.7355141673
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit3|tp6|all|NA|log_score	K	B	default	M-G global	lit3	tp6	log_score	              16	              12	  -13.4504234747	  -15.5952686948	  -11.6285946951
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit3|tp7|all|NA|log_score	K	B	default	M-G global	lit3	tp7	log_score	              16	              12	  -14.0698970459	  -14.5879318622	  -12.8278436987
+trj_levels_tp.tsv	1|K|B|default|M-G global|lit3|tp8|all|NA|log_score	K	B	default	M-G global	lit3	tp8	log_score	              16	              12	  -14.4582795027	  -15.2365954561	  -13.5261007231
+trj_levels_tp.tsv	1|K|B|default|M-G global|r1|tp5|all|NA|log_score	K	B	default	M-G global	r1	tp5	log_score	              20	              15	  -1.08687523232	  -1.38600352657	 -0.830508565824
+trj_levels_tp.tsv	1|K|B|default|M-G global|r1|tp6|all|NA|log_score	K	B	default	M-G global	r1	tp6	log_score	              20	              15	  -1.41113631348	  -2.25447167733	 -0.970522277772
+trj_levels_tp.tsv	1|K|B|default|M-G global|r1|tp7|all|NA|log_score	K	B	default	M-G global	r1	tp7	log_score	              20	              15	  -2.11355218229	  -3.88815415852	  -1.39819819488
+trj_levels_tp.tsv	1|K|B|default|M-G global|r1|tp8|all|NA|log_score	K	B	default	M-G global	r1	tp8	log_score	              20	              15	  -3.75914998521	  -6.69288138485	  -1.17898695632
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit1|tp5|all|NA|log_score	K	B	default	M-G patchy	lit1	tp5	log_score	              94	              36	  -2.85862595942	  -3.71533059746	  -2.12365229251
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit1|tp6|all|NA|log_score	K	B	default	M-G patchy	lit1	tp6	log_score	              94	              36	  -4.65792290393	  -6.02188755125	  -3.43318729261
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit1|tp7|all|NA|log_score	K	B	default	M-G patchy	lit1	tp7	log_score	              94	              36	  -6.97443716756	  -8.04009947884	  -5.45940473968
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit1|tp8|all|NA|log_score	K	B	default	M-G patchy	lit1	tp8	log_score	              94	              36	  -8.28574346099	  -10.0677961898	  -7.15082153221
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit2|tp5|all|NA|log_score	K	B	default	M-G patchy	lit2	tp5	log_score	              86	              33	  -5.33137591483	  -6.59841928772	  -3.72247727394
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit2|tp6|all|NA|log_score	K	B	default	M-G patchy	lit2	tp6	log_score	              86	              33	  -7.63147143839	  -9.79770891925	  -3.76157572889
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit2|tp7|all|NA|log_score	K	B	default	M-G patchy	lit2	tp7	log_score	              86	              33	  -8.87645721523	  -11.5998251198	  -6.09591135741
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit2|tp8|all|NA|log_score	K	B	default	M-G patchy	lit2	tp8	log_score	              86	              33	  -10.0230843364	  -12.9563798682	  -7.70823011561
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit3|tp5|all|NA|log_score	K	B	default	M-G patchy	lit3	tp5	log_score	              53	              22	  -11.2841429133	  -12.7184752154	  -6.98689434477
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit3|tp6|all|NA|log_score	K	B	default	M-G patchy	lit3	tp6	log_score	              53	              22	  -12.6519295135	  -14.4131628979	  -7.54443789848
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit3|tp7|all|NA|log_score	K	B	default	M-G patchy	lit3	tp7	log_score	              53	              22	   -13.492775887	   -14.843799742	  -9.77613712847
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|lit3|tp8|all|NA|log_score	K	B	default	M-G patchy	lit3	tp8	log_score	              53	              22	  -13.9177249495	  -14.5772738484	  -11.0998746308
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|r1|tp5|all|NA|log_score	K	B	default	M-G patchy	r1	tp5	log_score	             120	              45	  -2.08249968763	  -2.57527729262	  -1.65278925096
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|r1|tp6|all|NA|log_score	K	B	default	M-G patchy	r1	tp6	log_score	             120	              45	  -3.30599594743	  -4.04399954096	  -2.39484600325
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|r1|tp7|all|NA|log_score	K	B	default	M-G patchy	r1	tp7	log_score	             120	              45	  -5.33940967095	  -6.68754876504	  -3.82707304173
+trj_levels_tp.tsv	1|K|B|default|M-G patchy|r1|tp8|all|NA|log_score	K	B	default	M-G patchy	r1	tp8	log_score	             120	              45	  -7.25125629921	  -8.62193268368	   -5.8994371367
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit1|tp5|all|NA|log_score	K	B	default	M-G variants	lit1	tp5	log_score	              17	               8	  -4.05817078051	  -6.48610553793	  -1.00052146523
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit1|tp6|all|NA|log_score	K	B	default	M-G variants	lit1	tp6	log_score	              17	               8	  -5.20692142037	  -12.9464087406	  -1.12081437904
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit1|tp7|all|NA|log_score	K	B	default	M-G variants	lit1	tp7	log_score	              17	               8	  -8.98786334359	  -13.2585012153	  -3.26187478876
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit1|tp8|all|NA|log_score	K	B	default	M-G variants	lit1	tp8	log_score	              17	               8	  -11.5020467718	  -13.5756424022	  -6.66721339296
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit2|tp5|all|NA|log_score	K	B	default	M-G variants	lit2	tp5	log_score	              16	               8	  -5.27149695567	  -8.63163717296	  -3.18068483861
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit2|tp6|all|NA|log_score	K	B	default	M-G variants	lit2	tp6	log_score	              16	               8	  -7.41484777294	  -10.3976503632	  -3.34487098431
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit2|tp7|all|NA|log_score	K	B	default	M-G variants	lit2	tp7	log_score	              16	               8	  -9.82269777892	  -12.4845671955	  -3.21566496849
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit2|tp8|all|NA|log_score	K	B	default	M-G variants	lit2	tp8	log_score	              16	               8	  -11.4073331181	  -14.1251409273	  -3.26796970033
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit3|tp5|all|NA|log_score	K	B	default	M-G variants	lit3	tp5	log_score	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit3|tp6|all|NA|log_score	K	B	default	M-G variants	lit3	tp6	log_score	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit3|tp7|all|NA|log_score	K	B	default	M-G variants	lit3	tp7	log_score	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|M-G variants|lit3|tp8|all|NA|log_score	K	B	default	M-G variants	lit3	tp8	log_score	               4	               3	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|M-G variants|r1|tp5|all|NA|log_score	K	B	default	M-G variants	r1	tp5	log_score	              20	              15	  -2.39616906017	   -3.1727749979	 -0.828107178187
+trj_levels_tp.tsv	1|K|B|default|M-G variants|r1|tp6|all|NA|log_score	K	B	default	M-G variants	r1	tp6	log_score	              20	              15	  -3.01075327106	  -5.16441132013	  -1.33419460823
+trj_levels_tp.tsv	1|K|B|default|M-G variants|r1|tp7|all|NA|log_score	K	B	default	M-G variants	r1	tp7	log_score	              20	              15	  -4.52966870767	  -8.96552798503	 -0.912829262679
+trj_levels_tp.tsv	1|K|B|default|M-G variants|r1|tp8|all|NA|log_score	K	B	default	M-G variants	r1	tp8	log_score	              20	              15	  -6.55291586874	    -11.51717038	  -1.51027261831
+trj_levels_tp.tsv	1|K|B|default|N-flat|lit1|tp5|all|NA|log_score	K	B	default	N-flat	lit1	tp5	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|N-flat|lit1|tp6|all|NA|log_score	K	B	default	N-flat	lit1	tp6	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|N-flat|lit1|tp7|all|NA|log_score	K	B	default	N-flat	lit1	tp7	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|N-flat|lit1|tp8|all|NA|log_score	K	B	default	N-flat	lit1	tp8	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|N-flat|lit2|tp5|all|NA|log_score	K	B	default	N-flat	lit2	tp5	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|N-flat|lit2|tp6|all|NA|log_score	K	B	default	N-flat	lit2	tp6	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|N-flat|lit2|tp7|all|NA|log_score	K	B	default	N-flat	lit2	tp7	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|N-flat|lit2|tp8|all|NA|log_score	K	B	default	N-flat	lit2	tp8	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|K|B|default|N-flat|r1|tp5|all|NA|log_score	K	B	default	N-flat	r1	tp5	log_score	              20	              15	  -1.88618947081	  -2.08694803233	  -1.75830600252
+trj_levels_tp.tsv	1|K|B|default|N-flat|r1|tp6|all|NA|log_score	K	B	default	N-flat	r1	tp6	log_score	              20	              15	  -2.22842731727	  -2.41471066407	  -2.11624388372
+trj_levels_tp.tsv	1|K|B|default|N-flat|r1|tp7|all|NA|log_score	K	B	default	N-flat	r1	tp7	log_score	              20	              15	  -2.56190237601	  -2.73511356036	  -2.45772581632
+trj_levels_tp.tsv	1|K|B|default|N-flat|r1|tp8|all|NA|log_score	K	B	default	N-flat	r1	tp8	log_score	              20	              15	  -2.92202997954	  -3.04838033842	  -2.86574634891
+trj_levels_tp.tsv	1|N|B|default|M-D|lit1|tp5|all|NA|log_score	N	B	default	M-D	lit1	tp5	log_score	              66	               8	  -3.52327419447	  -4.20086942672	  -1.14925916833
+trj_levels_tp.tsv	1|N|B|default|M-D|lit1|tp6|all|NA|log_score	N	B	default	M-D	lit1	tp6	log_score	              66	               8	  -4.33598930169	  -5.99767135569	  -1.64025543698
+trj_levels_tp.tsv	1|N|B|default|M-D|lit1|tp7|all|NA|log_score	N	B	default	M-D	lit1	tp7	log_score	              66	               8	  -6.17893783563	  -7.90686230004	  -3.07750413258
+trj_levels_tp.tsv	1|N|B|default|M-D|lit1|tp8|all|NA|log_score	N	B	default	M-D	lit1	tp8	log_score	              66	               8	  -7.56746782173	    -9.236440446	  -4.95077805959
+trj_levels_tp.tsv	1|N|B|default|M-D|lit2|tp5|all|NA|log_score	N	B	default	M-D	lit2	tp5	log_score	              54	               7	  -7.12805509424	  -8.07575202027	  -4.72992107384
+trj_levels_tp.tsv	1|N|B|default|M-D|lit2|tp6|all|NA|log_score	N	B	default	M-D	lit2	tp6	log_score	              54	               7	  -7.86257424449	  -8.95740536002	  -5.99605571671
+trj_levels_tp.tsv	1|N|B|default|M-D|lit2|tp7|all|NA|log_score	N	B	default	M-D	lit2	tp7	log_score	              54	               7	  -9.57835261686	   -10.405562846	  -7.06551301732
+trj_levels_tp.tsv	1|N|B|default|M-D|lit2|tp8|all|NA|log_score	N	B	default	M-D	lit2	tp8	log_score	              54	               7	  -10.2058178181	  -11.4278426675	  -8.48513179016
+trj_levels_tp.tsv	1|N|B|default|M-D|lit3|tp5|all|NA|log_score	N	B	default	M-D	lit3	tp5	log_score	              60	               8	  -12.1413642245	  -12.7003375353	  -11.4248516381
+trj_levels_tp.tsv	1|N|B|default|M-D|lit3|tp6|all|NA|log_score	N	B	default	M-D	lit3	tp6	log_score	              60	               8	  -12.3390231633	  -13.2183607122	  -11.4707746709
+trj_levels_tp.tsv	1|N|B|default|M-D|lit3|tp7|all|NA|log_score	N	B	default	M-D	lit3	tp7	log_score	              60	               8	  -12.8159196592	  -13.4238541823	  -11.7153370728
+trj_levels_tp.tsv	1|N|B|default|M-D|lit3|tp8|all|NA|log_score	N	B	default	M-D	lit3	tp8	log_score	              60	               8	  -12.9922004117	  -14.5442176387	  -11.9808976469
+trj_levels_tp.tsv	1|N|B|default|M-D|lit4|tp5|all|NA|log_score	N	B	default	M-D	lit4	tp5	log_score	              60	               7	  -16.4924738925	  -16.8043711734	  -15.9500531979
+trj_levels_tp.tsv	1|N|B|default|M-D|lit4|tp6|all|NA|log_score	N	B	default	M-D	lit4	tp6	log_score	              60	               7	  -16.5721481056	  -17.0140982755	  -16.4845500838
+trj_levels_tp.tsv	1|N|B|default|M-D|lit4|tp7|all|NA|log_score	N	B	default	M-D	lit4	tp7	log_score	              60	               7	  -15.7445658656	  -16.2732289544	  -15.5523589844
+trj_levels_tp.tsv	1|N|B|default|M-D|lit4|tp8|all|NA|log_score	N	B	default	M-D	lit4	tp8	log_score	              60	               7	  -16.5641975055	  -16.6972791839	  -16.1146766943
+trj_levels_tp.tsv	1|N|B|default|M-D|r1|tp5|all|NA|log_score	N	B	default	M-D	r1	tp5	log_score	              80	              30	  -2.21432456742	  -2.63803948394	  -1.90411135885
+trj_levels_tp.tsv	1|N|B|default|M-D|r1|tp6|all|NA|log_score	N	B	default	M-D	r1	tp6	log_score	              80	              30	  -3.52676396494	  -4.01932809322	   -3.1899242294
+trj_levels_tp.tsv	1|N|B|default|M-D|r1|tp7|all|NA|log_score	N	B	default	M-D	r1	tp7	log_score	              80	              30	  -4.94633686461	  -6.08867161069	  -4.58827389539
+trj_levels_tp.tsv	1|N|B|default|M-D|r1|tp8|all|NA|log_score	N	B	default	M-D	r1	tp8	log_score	              80	              30	  -6.44906570771	  -7.23143944367	  -5.55782773651
+trj_levels_tp.tsv	1|N|B|default|M-F|lit1|tp5|all|NA|log_score	N	B	default	M-F	lit1	tp5	log_score	             108	              19	  -2.66042418753	  -3.35798728348	  -1.46555086729
+trj_levels_tp.tsv	1|N|B|default|M-F|lit1|tp6|all|NA|log_score	N	B	default	M-F	lit1	tp6	log_score	             108	              19	  -3.94190470076	  -5.41118368628	   -2.3333276722
+trj_levels_tp.tsv	1|N|B|default|M-F|lit1|tp7|all|NA|log_score	N	B	default	M-F	lit1	tp7	log_score	             108	              19	  -5.23496976851	  -6.36448754693	  -2.81307748899
+trj_levels_tp.tsv	1|N|B|default|M-F|lit1|tp8|all|NA|log_score	N	B	default	M-F	lit1	tp8	log_score	             108	              19	  -6.24589086954	  -8.52108595402	  -3.34634905643
+trj_levels_tp.tsv	1|N|B|default|M-F|lit2|tp5|all|NA|log_score	N	B	default	M-F	lit2	tp5	log_score	             100	              20	  -5.06534840929	  -6.92222393046	  -3.80474754752
+trj_levels_tp.tsv	1|N|B|default|M-F|lit2|tp6|all|NA|log_score	N	B	default	M-F	lit2	tp6	log_score	              98	              20	  -5.53123651682	  -8.17592987663	  -4.05470898841
+trj_levels_tp.tsv	1|N|B|default|M-F|lit2|tp7|all|NA|log_score	N	B	default	M-F	lit2	tp7	log_score	              95	              20	  -5.95675586629	  -9.28566291407	  -4.45233865975
+trj_levels_tp.tsv	1|N|B|default|M-F|lit2|tp8|all|NA|log_score	N	B	default	M-F	lit2	tp8	log_score	              95	              20	  -6.40553373664	  -10.0255841132	  -4.78363059225
+trj_levels_tp.tsv	1|N|B|default|M-F|lit3|tp5|all|NA|log_score	N	B	default	M-F	lit3	tp5	log_score	              91	              18	  -13.0348260475	  -14.3407534134	  -8.59380082294
+trj_levels_tp.tsv	1|N|B|default|M-F|lit3|tp6|all|NA|log_score	N	B	default	M-F	lit3	tp6	log_score	              91	              18	  -13.5196776168	  -14.2809976097	  -8.88431086812
+trj_levels_tp.tsv	1|N|B|default|M-F|lit3|tp7|all|NA|log_score	N	B	default	M-F	lit3	tp7	log_score	              91	              18	  -13.3620307315	   -14.625490739	  -8.72767629958
+trj_levels_tp.tsv	1|N|B|default|M-F|lit3|tp8|all|NA|log_score	N	B	default	M-F	lit3	tp8	log_score	              91	              18	  -13.6613459873	  -14.5029598613	  -8.99916316832
+trj_levels_tp.tsv	1|N|B|default|M-F|lit4|tp5|all|NA|log_score	N	B	default	M-F	lit4	tp5	log_score	              93	              18	  -16.1639289596	  -16.4491011575	  -15.8125760949
+trj_levels_tp.tsv	1|N|B|default|M-F|lit4|tp6|all|NA|log_score	N	B	default	M-F	lit4	tp6	log_score	              93	              18	   -16.102231889	  -16.3157172923	   -15.676312803
+trj_levels_tp.tsv	1|N|B|default|M-F|lit4|tp7|all|NA|log_score	N	B	default	M-F	lit4	tp7	log_score	              93	              18	   -15.986183954	  -16.3159273492	   -15.714086513
+trj_levels_tp.tsv	1|N|B|default|M-F|lit4|tp8|all|NA|log_score	N	B	default	M-F	lit4	tp8	log_score	              93	              18	  -16.0992999314	  -16.7538777422	  -15.3985008939
+trj_levels_tp.tsv	1|N|B|default|M-F|r1|tp5|all|NA|log_score	N	B	default	M-F	r1	tp5	log_score	             100	              75	  -1.68144844635	  -2.05397874461	  -1.40627289741
+trj_levels_tp.tsv	1|N|B|default|M-F|r1|tp6|all|NA|log_score	N	B	default	M-F	r1	tp6	log_score	             100	              75	  -2.54757779911	  -3.37250088577	  -2.12077865497
+trj_levels_tp.tsv	1|N|B|default|M-F|r1|tp7|all|NA|log_score	N	B	default	M-F	r1	tp7	log_score	             100	              75	  -3.68232152122	  -5.03960204678	  -2.77083452496
+trj_levels_tp.tsv	1|N|B|default|M-F|r1|tp8|all|NA|log_score	N	B	default	M-F	r1	tp8	log_score	             100	              75	  -5.41880245343	  -6.02802459445	  -3.17766675655
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit1|tp5|all|NA|log_score	N	B	default	M-G controls	lit1	tp5	log_score	              21	              16	  -3.77553314248	  -5.27707078624	   -2.1277633112
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit1|tp6|all|NA|log_score	N	B	default	M-G controls	lit1	tp6	log_score	              21	              16	  -4.79840764902	  -6.04964422549	  -2.95260203613
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit1|tp7|all|NA|log_score	N	B	default	M-G controls	lit1	tp7	log_score	              21	              16	  -5.97637292317	  -8.24267106271	  -3.93461791619
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit1|tp8|all|NA|log_score	N	B	default	M-G controls	lit1	tp8	log_score	              21	              16	   -7.5365248385	  -10.3920365491	   -5.3940234265
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit2|tp5|all|NA|log_score	N	B	default	M-G controls	lit2	tp5	log_score	              20	              15	  -5.85849765186	  -11.9523468502	  -3.60364046733
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit2|tp6|all|NA|log_score	N	B	default	M-G controls	lit2	tp6	log_score	              20	              15	  -6.24066411931	  -13.1245999254	  -3.98341111005
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit2|tp7|all|NA|log_score	N	B	default	M-G controls	lit2	tp7	log_score	              20	              15	  -9.49691203954	  -13.2525809674	    -5.699180777
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit2|tp8|all|NA|log_score	N	B	default	M-G controls	lit2	tp8	log_score	              20	              15	  -12.9840772156	   -14.299252702	  -5.89590805497
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit3|tp5|all|NA|log_score	N	B	default	M-G controls	lit3	tp5	log_score	              17	              13	  -14.6003987462	  -15.6320055055	  -12.3419559474
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit3|tp6|all|NA|log_score	N	B	default	M-G controls	lit3	tp6	log_score	              17	              13	  -15.0944959387	  -15.6527144504	  -12.4897279808
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit3|tp7|all|NA|log_score	N	B	default	M-G controls	lit3	tp7	log_score	              17	              13	   -14.619890834	  -15.3682621284	  -11.2461199523
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit3|tp8|all|NA|log_score	N	B	default	M-G controls	lit3	tp8	log_score	              17	              13	  -14.7611747764	  -15.0573167018	  -11.1953408149
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit4|tp5|all|NA|log_score	N	B	default	M-G controls	lit4	tp5	log_score	              22	              16	  -16.1533730688	  -17.3009239674	  -15.5193241845
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit4|tp6|all|NA|log_score	N	B	default	M-G controls	lit4	tp6	log_score	              22	              16	  -16.0693294183	  -16.8947572584	    -15.27063111
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit4|tp7|all|NA|log_score	N	B	default	M-G controls	lit4	tp7	log_score	              22	              16	  -16.6573954099	  -17.0346763432	   -15.181929385
+trj_levels_tp.tsv	1|N|B|default|M-G controls|lit4|tp8|all|NA|log_score	N	B	default	M-G controls	lit4	tp8	log_score	              22	              16	  -16.4486650138	  -16.9062112897	  -15.7445224478
+trj_levels_tp.tsv	1|N|B|default|M-G controls|r1|tp5|all|NA|log_score	N	B	default	M-G controls	r1	tp5	log_score	              20	              15	  -3.91660631439	  -4.22916885382	  -3.16125052951
+trj_levels_tp.tsv	1|N|B|default|M-G controls|r1|tp6|all|NA|log_score	N	B	default	M-G controls	r1	tp6	log_score	              20	              15	  -5.13885614009	   -6.3443538007	  -4.14094359637
+trj_levels_tp.tsv	1|N|B|default|M-G controls|r1|tp7|all|NA|log_score	N	B	default	M-G controls	r1	tp7	log_score	              20	              15	  -6.03923352867	  -8.81360662901	  -5.63846358397
+trj_levels_tp.tsv	1|N|B|default|M-G controls|r1|tp8|all|NA|log_score	N	B	default	M-G controls	r1	tp8	log_score	              20	              15	  -7.49598549348	  -10.7478935178	   -6.6559615438
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit1|tp5|all|NA|log_score	N	B	default	M-G global	lit1	tp5	log_score	              16	              12	  -1.33347841729	  -1.88532824806	 -0.886573211352
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit1|tp6|all|NA|log_score	N	B	default	M-G global	lit1	tp6	log_score	              16	              12	  -1.58577697508	  -2.63771443834	 -0.944063989688
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit1|tp7|all|NA|log_score	N	B	default	M-G global	lit1	tp7	log_score	              16	              12	  -1.86696218531	   -3.1569896759	  -1.42968872998
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit1|tp8|all|NA|log_score	N	B	default	M-G global	lit1	tp8	log_score	              16	              12	  -3.12418539381	  -3.55492738906	  -1.95078524129
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit2|tp5|all|NA|log_score	N	B	default	M-G global	lit2	tp5	log_score	              14	              11	  -5.18019593363	  -6.77649921626	   -3.1734962145
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit2|tp6|all|NA|log_score	N	B	default	M-G global	lit2	tp6	log_score	              14	              11	  -6.63220876433	  -8.36619817091	  -3.94721902739
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit2|tp7|all|NA|log_score	N	B	default	M-G global	lit2	tp7	log_score	              14	              11	  -7.63578728702	  -10.4015789833	   -5.0053364745
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit2|tp8|all|NA|log_score	N	B	default	M-G global	lit2	tp8	log_score	              14	              11	  -10.9404378622	  -11.4915960507	    -6.788230129
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit3|tp5|all|NA|log_score	N	B	default	M-G global	lit3	tp5	log_score	              17	              12	  -12.1622960707	  -13.1748602243	  -9.96315878128
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit3|tp6|all|NA|log_score	N	B	default	M-G global	lit3	tp6	log_score	              17	              12	  -12.4196783625	  -14.2678586317	   -10.805833503
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit3|tp7|all|NA|log_score	N	B	default	M-G global	lit3	tp7	log_score	              17	              12	  -13.0345453271	  -14.5456720576	  -11.4055134806
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit3|tp8|all|NA|log_score	N	B	default	M-G global	lit3	tp8	log_score	              17	              12	  -13.7342746284	  -14.9918317994	  -11.9992728519
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit4|tp5|all|NA|log_score	N	B	default	M-G global	lit4	tp5	log_score	              13	              10	  -15.9276212896	  -17.9432538848	  -15.1398055402
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit4|tp6|all|NA|log_score	N	B	default	M-G global	lit4	tp6	log_score	              13	              10	  -16.3088201407	  -16.8142406225	  -15.8444342736
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit4|tp7|all|NA|log_score	N	B	default	M-G global	lit4	tp7	log_score	              13	              10	  -16.2246201761	  -17.2265870834	  -15.1371063851
+trj_levels_tp.tsv	1|N|B|default|M-G global|lit4|tp8|all|NA|log_score	N	B	default	M-G global	lit4	tp8	log_score	              13	              10	  -16.6318091079	  -17.8602312039	  -15.8028027592
+trj_levels_tp.tsv	1|N|B|default|M-G global|r1|tp5|all|NA|log_score	N	B	default	M-G global	r1	tp5	log_score	              20	              15	  -1.09879547632	  -1.25760581791	 -0.965339086277
+trj_levels_tp.tsv	1|N|B|default|M-G global|r1|tp6|all|NA|log_score	N	B	default	M-G global	r1	tp6	log_score	              20	              15	  -1.66353568277	  -2.34744193629	  -1.17554667583
+trj_levels_tp.tsv	1|N|B|default|M-G global|r1|tp7|all|NA|log_score	N	B	default	M-G global	r1	tp7	log_score	              20	              15	  -2.53142209133	  -3.66031107059	  -1.64646048094
+trj_levels_tp.tsv	1|N|B|default|M-G global|r1|tp8|all|NA|log_score	N	B	default	M-G global	r1	tp8	log_score	              20	              15	  -3.85835131943	  -4.97522299302	  -2.65316196373
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit1|tp5|all|NA|log_score	N	B	default	M-G patchy	lit1	tp5	log_score	              94	              36	  -2.89935644325	  -3.81160067015	   -2.1593746634
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit1|tp6|all|NA|log_score	N	B	default	M-G patchy	lit1	tp6	log_score	              94	              36	  -4.77992771523	   -5.9388369509	  -3.29697898835
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit1|tp7|all|NA|log_score	N	B	default	M-G patchy	lit1	tp7	log_score	              94	              36	  -6.48108691635	  -7.70955875059	  -5.11960316384
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit1|tp8|all|NA|log_score	N	B	default	M-G patchy	lit1	tp8	log_score	              94	              36	   -8.1138716751	  -8.80281368314	  -6.90645516677
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit2|tp5|all|NA|log_score	N	B	default	M-G patchy	lit2	tp5	log_score	              86	              33	  -4.71013539511	  -5.87177735345	  -3.54839545124
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit2|tp6|all|NA|log_score	N	B	default	M-G patchy	lit2	tp6	log_score	              86	              33	  -7.10141832291	   -9.5093646949	  -4.01905131995
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit2|tp7|all|NA|log_score	N	B	default	M-G patchy	lit2	tp7	log_score	              86	              33	   -8.0557156357	  -11.1655843443	  -5.08288969694
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit2|tp8|all|NA|log_score	N	B	default	M-G patchy	lit2	tp8	log_score	              86	              33	  -9.10374308155	  -12.1840294019	  -7.40933148197
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit3|tp5|all|NA|log_score	N	B	default	M-G patchy	lit3	tp5	log_score	              92	              32	  -13.6488358564	  -14.8425484163	  -10.5268638814
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit3|tp6|all|NA|log_score	N	B	default	M-G patchy	lit3	tp6	log_score	              92	              32	  -14.2251596808	  -14.8357314046	  -12.3740093003
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit3|tp7|all|NA|log_score	N	B	default	M-G patchy	lit3	tp7	log_score	              92	              32	  -14.4772596035	  -15.0710424286	  -13.1222952696
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit3|tp8|all|NA|log_score	N	B	default	M-G patchy	lit3	tp8	log_score	              92	              32	   -14.521932954	  -15.4830778142	  -13.4522138358
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit4|tp5|all|NA|log_score	N	B	default	M-G patchy	lit4	tp5	log_score	              88	              34	  -16.3244079664	  -16.4938685481	  -15.8491550124
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit4|tp6|all|NA|log_score	N	B	default	M-G patchy	lit4	tp6	log_score	              88	              34	  -16.5171244288	  -16.7807569277	   -16.094712692
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit4|tp7|all|NA|log_score	N	B	default	M-G patchy	lit4	tp7	log_score	              88	              34	  -16.2305305563	  -16.4046077891	  -15.9870567143
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|lit4|tp8|all|NA|log_score	N	B	default	M-G patchy	lit4	tp8	log_score	              88	              34	  -16.4706648965	  -16.7094827162	  -15.9735358249
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|r1|tp5|all|NA|log_score	N	B	default	M-G patchy	r1	tp5	log_score	             120	              45	  -2.30958946744	  -2.68456105101	  -1.87075763032
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|r1|tp6|all|NA|log_score	N	B	default	M-G patchy	r1	tp6	log_score	             120	              45	  -3.51605350927	  -4.21008934055	  -2.72897485158
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|r1|tp7|all|NA|log_score	N	B	default	M-G patchy	r1	tp7	log_score	             120	              45	  -4.98934878448	  -5.98616308004	  -3.75915347705
+trj_levels_tp.tsv	1|N|B|default|M-G patchy|r1|tp8|all|NA|log_score	N	B	default	M-G patchy	r1	tp8	log_score	             120	              45	  -6.22105017859	  -7.71851871615	  -5.24028863003
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit1|tp5|all|NA|log_score	N	B	default	M-G variants	lit1	tp5	log_score	              17	               8	   -4.0514471577	  -5.55736361515	  -1.30379920771
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit1|tp6|all|NA|log_score	N	B	default	M-G variants	lit1	tp6	log_score	              17	               8	  -5.29000658272	  -11.4260933747	  -1.48681058338
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit1|tp7|all|NA|log_score	N	B	default	M-G variants	lit1	tp7	log_score	              17	               8	  -8.18353290742	  -11.8571577378	  -3.39534189443
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit1|tp8|all|NA|log_score	N	B	default	M-G variants	lit1	tp8	log_score	              17	               8	  -10.1924082379	  -12.3858123363	  -5.54065327622
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit2|tp5|all|NA|log_score	N	B	default	M-G variants	lit2	tp5	log_score	              16	               8	  -5.27104394074	  -8.45533172683	  -3.42803440818
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit2|tp6|all|NA|log_score	N	B	default	M-G variants	lit2	tp6	log_score	              16	               8	  -7.29940604384	  -10.2018230039	  -3.80410218382
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit2|tp7|all|NA|log_score	N	B	default	M-G variants	lit2	tp7	log_score	              16	               8	  -9.37492726481	  -12.3615850064	  -3.84392322196
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit2|tp8|all|NA|log_score	N	B	default	M-G variants	lit2	tp8	log_score	              16	               8	  -10.9599856492	  -13.7242466657	  -4.23935493492
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit3|tp5|all|NA|log_score	N	B	default	M-G variants	lit3	tp5	log_score	              15	               8	  -15.8715399843	  -16.0971116902	  -14.2307087031
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit3|tp6|all|NA|log_score	N	B	default	M-G variants	lit3	tp6	log_score	              15	               8	  -15.8957448479	  -16.1607934207	  -14.1794591773
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit3|tp7|all|NA|log_score	N	B	default	M-G variants	lit3	tp7	log_score	              15	               8	  -15.1613461186	   -15.446816359	  -14.8740504116
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit3|tp8|all|NA|log_score	N	B	default	M-G variants	lit3	tp8	log_score	              15	               8	  -15.4025269036	  -15.9766414258	  -14.6411218678
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit4|tp5|all|NA|log_score	N	B	default	M-G variants	lit4	tp5	log_score	              12	               6	  -16.9656086196	  -18.2213338891	  -16.4644902301
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit4|tp6|all|NA|log_score	N	B	default	M-G variants	lit4	tp6	log_score	              12	               6	  -17.0545962421	   -17.613031062	    -15.77420422
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit4|tp7|all|NA|log_score	N	B	default	M-G variants	lit4	tp7	log_score	              12	               6	  -16.4993427421	  -17.0456313972	  -16.1234612922
+trj_levels_tp.tsv	1|N|B|default|M-G variants|lit4|tp8|all|NA|log_score	N	B	default	M-G variants	lit4	tp8	log_score	              12	               6	  -16.1246045884	  -16.6917308285	  -15.3103037224
+trj_levels_tp.tsv	1|N|B|default|M-G variants|r1|tp5|all|NA|log_score	N	B	default	M-G variants	r1	tp5	log_score	              20	              15	  -2.49177887712	   -3.3256440832	  -1.74385899711
+trj_levels_tp.tsv	1|N|B|default|M-G variants|r1|tp6|all|NA|log_score	N	B	default	M-G variants	r1	tp6	log_score	              20	              15	  -3.27901888127	  -5.32954822824	  -1.70374085063
+trj_levels_tp.tsv	1|N|B|default|M-G variants|r1|tp7|all|NA|log_score	N	B	default	M-G variants	r1	tp7	log_score	              20	              15	  -4.33213197383	  -6.92179843387	  -3.70711812348
+trj_levels_tp.tsv	1|N|B|default|M-G variants|r1|tp8|all|NA|log_score	N	B	default	M-G variants	r1	tp8	log_score	              20	              15	  -6.95067582459	  -10.4594077224	     -5.19539738
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit1|tp5|all|NA|log_score	N	B	default	N-flat	lit1	tp5	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit1|tp6|all|NA|log_score	N	B	default	N-flat	lit1	tp6	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit1|tp7|all|NA|log_score	N	B	default	N-flat	lit1	tp7	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit1|tp8|all|NA|log_score	N	B	default	N-flat	lit1	tp8	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit2|tp5|all|NA|log_score	N	B	default	N-flat	lit2	tp5	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit2|tp6|all|NA|log_score	N	B	default	N-flat	lit2	tp6	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit2|tp7|all|NA|log_score	N	B	default	N-flat	lit2	tp7	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit2|tp8|all|NA|log_score	N	B	default	N-flat	lit2	tp8	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit3|tp5|all|NA|log_score	N	B	default	N-flat	lit3	tp5	log_score	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit3|tp6|all|NA|log_score	N	B	default	N-flat	lit3	tp6	log_score	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit3|tp7|all|NA|log_score	N	B	default	N-flat	lit3	tp7	log_score	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit3|tp8|all|NA|log_score	N	B	default	N-flat	lit3	tp8	log_score	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit4|tp5|all|NA|log_score	N	B	default	N-flat	lit4	tp5	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit4|tp6|all|NA|log_score	N	B	default	N-flat	lit4	tp6	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit4|tp7|all|NA|log_score	N	B	default	N-flat	lit4	tp7	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|lit4|tp8|all|NA|log_score	N	B	default	N-flat	lit4	tp8	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|N|B|default|N-flat|r1|tp5|all|NA|log_score	N	B	default	N-flat	r1	tp5	log_score	              20	              15	  -1.72755869265	  -1.98194873525	  -1.62048196719
+trj_levels_tp.tsv	1|N|B|default|N-flat|r1|tp6|all|NA|log_score	N	B	default	N-flat	r1	tp6	log_score	              20	              15	   -1.9527717692	  -2.22285570067	  -1.82776413206
+trj_levels_tp.tsv	1|N|B|default|N-flat|r1|tp7|all|NA|log_score	N	B	default	N-flat	r1	tp7	log_score	              20	              15	    -2.139571973	  -2.41175152713	  -2.06107839454
+trj_levels_tp.tsv	1|N|B|default|N-flat|r1|tp8|all|NA|log_score	N	B	default	N-flat	r1	tp8	log_score	              20	              15	  -2.37581543737	  -2.61179570985	  -2.33761900439
+trj_levels_tp.tsv	1|NC|B|default|M-D|lit1|tp5|all|NA|log_score	NC	B	default	M-D	lit1	tp5	log_score	              66	               8	  -4.28717245864	  -5.00326170328	  -1.20900379532
+trj_levels_tp.tsv	1|NC|B|default|M-D|lit1|tp6|all|NA|log_score	NC	B	default	M-D	lit1	tp6	log_score	              66	               8	  -5.34558118585	  -7.19832948775	  -1.70650712202
+trj_levels_tp.tsv	1|NC|B|default|M-D|lit1|tp7|all|NA|log_score	NC	B	default	M-D	lit1	tp7	log_score	              66	               8	  -7.49846706653	  -9.19737285333	  -3.59405692652
+trj_levels_tp.tsv	1|NC|B|default|M-D|lit1|tp8|all|NA|log_score	NC	B	default	M-D	lit1	tp8	log_score	              66	               8	  -8.71266962746	  -10.2658039163	  -5.82708765711
+trj_levels_tp.tsv	1|NC|B|default|M-D|lit2|tp5|all|NA|log_score	NC	B	default	M-D	lit2	tp5	log_score	              54	               7	  -8.07021785975	  -8.74059205601	  -5.41546080904
+trj_levels_tp.tsv	1|NC|B|default|M-D|lit2|tp6|all|NA|log_score	NC	B	default	M-D	lit2	tp6	log_score	              54	               7	  -8.76511715477	  -9.52993351921	  -6.54444179288
+trj_levels_tp.tsv	1|NC|B|default|M-D|lit2|tp7|all|NA|log_score	NC	B	default	M-D	lit2	tp7	log_score	              54	               7	  -9.93878509204	  -10.7150808704	  -7.59230548238
+trj_levels_tp.tsv	1|NC|B|default|M-D|lit2|tp8|all|NA|log_score	NC	B	default	M-D	lit2	tp8	log_score	              54	               7	  -10.7524551603	  -11.5717192543	  -9.41490934125
+trj_levels_tp.tsv	1|NC|B|default|M-D|lit3|tp5|all|NA|log_score	NC	B	default	M-D	lit3	tp5	log_score	              60	               8	  -12.4876182715	  -13.0637065356	   -11.741163482
+trj_levels_tp.tsv	1|NC|B|default|M-D|lit3|tp6|all|NA|log_score	NC	B	default	M-D	lit3	tp6	log_score	              60	               8	  -12.7078343263	  -13.5627954317	  -11.7816649877
+trj_levels_tp.tsv	1|NC|B|default|M-D|lit3|tp7|all|NA|log_score	NC	B	default	M-D	lit3	tp7	log_score	              60	               8	  -13.1245595519	  -13.5338237022	  -12.0274422249
+trj_levels_tp.tsv	1|NC|B|default|M-D|lit3|tp8|all|NA|log_score	NC	B	default	M-D	lit3	tp8	log_score	              60	               8	  -13.3513162919	  -14.6953984115	   -12.265662044
+trj_levels_tp.tsv	1|NC|B|default|M-D|lit4|tp5|all|NA|log_score	NC	B	default	M-D	lit4	tp5	log_score	              60	               7	  -16.5347358807	  -16.8044060287	  -15.9539034857
+trj_levels_tp.tsv	1|NC|B|default|M-D|lit4|tp6|all|NA|log_score	NC	B	default	M-D	lit4	tp6	log_score	              60	               7	  -16.5721546772	  -17.0140982755	  -16.4845500838
+trj_levels_tp.tsv	1|NC|B|default|M-D|lit4|tp7|all|NA|log_score	NC	B	default	M-D	lit4	tp7	log_score	              60	               7	  -15.7475668435	  -16.3137771756	  -15.5524510356
+trj_levels_tp.tsv	1|NC|B|default|M-D|lit4|tp8|all|NA|log_score	NC	B	default	M-D	lit4	tp8	log_score	              60	               7	  -16.5642540335	  -16.6972791839	  -16.1184730876
+trj_levels_tp.tsv	1|NC|B|default|M-D|r1|tp5|all|NA|log_score	NC	B	default	M-D	r1	tp5	log_score	              80	              30	   -2.5876107433	  -2.92510134638	  -2.12725207043
+trj_levels_tp.tsv	1|NC|B|default|M-D|r1|tp6|all|NA|log_score	NC	B	default	M-D	r1	tp6	log_score	              80	              30	  -4.18876322418	  -4.71041542973	  -3.91411149599
+trj_levels_tp.tsv	1|NC|B|default|M-D|r1|tp7|all|NA|log_score	NC	B	default	M-D	r1	tp7	log_score	              80	              30	  -6.23038635862	  -6.93596190087	  -5.37172692887
+trj_levels_tp.tsv	1|NC|B|default|M-D|r1|tp8|all|NA|log_score	NC	B	default	M-D	r1	tp8	log_score	              80	              30	  -7.16433455127	  -8.21839570944	  -6.56388453276
+trj_levels_tp.tsv	1|NC|B|default|M-F|lit1|tp5|all|NA|log_score	NC	B	default	M-F	lit1	tp5	log_score	             108	              19	  -3.17536480727	  -3.87478132244	  -2.08186377026
+trj_levels_tp.tsv	1|NC|B|default|M-F|lit1|tp6|all|NA|log_score	NC	B	default	M-F	lit1	tp6	log_score	             108	              19	  -4.61155737191	  -6.55745271462	  -2.83298760086
+trj_levels_tp.tsv	1|NC|B|default|M-F|lit1|tp7|all|NA|log_score	NC	B	default	M-F	lit1	tp7	log_score	             108	              19	  -6.27759958025	  -8.26235766442	  -3.85491224259
+trj_levels_tp.tsv	1|NC|B|default|M-F|lit1|tp8|all|NA|log_score	NC	B	default	M-F	lit1	tp8	log_score	             108	              19	  -7.59951514183	  -10.0411058418	  -4.29319708881
+trj_levels_tp.tsv	1|NC|B|default|M-F|lit2|tp5|all|NA|log_score	NC	B	default	M-F	lit2	tp5	log_score	             100	              20	  -6.01676363876	  -8.10261911663	  -4.55580341785
+trj_levels_tp.tsv	1|NC|B|default|M-F|lit2|tp6|all|NA|log_score	NC	B	default	M-F	lit2	tp6	log_score	              98	              20	  -6.72438590635	  -9.44641628141	  -4.93418087491
+trj_levels_tp.tsv	1|NC|B|default|M-F|lit2|tp7|all|NA|log_score	NC	B	default	M-F	lit2	tp7	log_score	              95	              20	  -7.28607241898	  -10.4858445424	  -5.46113149265
+trj_levels_tp.tsv	1|NC|B|default|M-F|lit2|tp8|all|NA|log_score	NC	B	default	M-F	lit2	tp8	log_score	              95	              20	  -7.84077475184	  -11.2484858941	  -5.89072490202
+trj_levels_tp.tsv	1|NC|B|default|M-F|lit3|tp5|all|NA|log_score	NC	B	default	M-F	lit3	tp5	log_score	              91	              18	  -13.6248336756	  -14.7038041681	  -9.45228079292
+trj_levels_tp.tsv	1|NC|B|default|M-F|lit3|tp6|all|NA|log_score	NC	B	default	M-F	lit3	tp6	log_score	              91	              18	  -14.2175364368	   -14.642591073	  -9.97633970596
+trj_levels_tp.tsv	1|NC|B|default|M-F|lit3|tp7|all|NA|log_score	NC	B	default	M-F	lit3	tp7	log_score	              91	              18	  -13.9239065437	  -14.7807436452	  -9.87406288821
+trj_levels_tp.tsv	1|NC|B|default|M-F|lit3|tp8|all|NA|log_score	NC	B	default	M-F	lit3	tp8	log_score	              91	              18	  -14.2474718848	  -14.9714955706	  -10.1666380832
+trj_levels_tp.tsv	1|NC|B|default|M-F|lit4|tp5|all|NA|log_score	NC	B	default	M-F	lit4	tp5	log_score	              93	              18	  -16.1850320041	  -16.4884275461	  -15.9851980184
+trj_levels_tp.tsv	1|NC|B|default|M-F|lit4|tp6|all|NA|log_score	NC	B	default	M-F	lit4	tp6	log_score	              93	              18	  -16.1658185129	  -16.3610891731	  -15.8660463155
+trj_levels_tp.tsv	1|NC|B|default|M-F|lit4|tp7|all|NA|log_score	NC	B	default	M-F	lit4	tp7	log_score	              93	              18	  -16.0929210531	  -16.3446983975	  -15.8017893831
+trj_levels_tp.tsv	1|NC|B|default|M-F|lit4|tp8|all|NA|log_score	NC	B	default	M-F	lit4	tp8	log_score	              93	              18	  -16.1804941384	   -16.755826232	  -15.6730590882
+trj_levels_tp.tsv	1|NC|B|default|M-F|r1|tp5|all|NA|log_score	NC	B	default	M-F	r1	tp5	log_score	             100	              75	  -1.99009964455	  -2.33907136859	  -1.60210849675
+trj_levels_tp.tsv	1|NC|B|default|M-F|r1|tp6|all|NA|log_score	NC	B	default	M-F	r1	tp6	log_score	             100	              75	  -2.84459379689	  -3.84661479167	  -2.44559393551
+trj_levels_tp.tsv	1|NC|B|default|M-F|r1|tp7|all|NA|log_score	NC	B	default	M-F	r1	tp7	log_score	             100	              75	  -4.68644762486	  -6.28211004723	  -3.25097328894
+trj_levels_tp.tsv	1|NC|B|default|M-F|r1|tp8|all|NA|log_score	NC	B	default	M-F	r1	tp8	log_score	             100	              75	  -6.87115816504	   -8.3279676989	   -3.8206451051
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|lit1|tp5|all|NA|log_score	NC	B	default	M-G controls	lit1	tp5	log_score	              21	              16	  -4.55642751875	  -6.28483700419	  -2.58998121474
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|lit1|tp6|all|NA|log_score	NC	B	default	M-G controls	lit1	tp6	log_score	              21	              16	  -5.76927366553	  -7.64159079409	  -3.32927165255
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|lit1|tp7|all|NA|log_score	NC	B	default	M-G controls	lit1	tp7	log_score	              21	              16	  -7.91772273263	  -9.60127476957	  -4.37144672232
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|lit1|tp8|all|NA|log_score	NC	B	default	M-G controls	lit1	tp8	log_score	              21	              16	  -9.27226587646	   -12.453746877	  -5.46086466901
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|lit2|tp5|all|NA|log_score	NC	B	default	M-G controls	lit2	tp5	log_score	              20	              15	  -7.09164875008	  -12.4770056573	  -4.51280614484
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|lit2|tp6|all|NA|log_score	NC	B	default	M-G controls	lit2	tp6	log_score	              20	              15	  -7.63114045653	    -13.36254364	  -4.88931378417
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|lit2|tp7|all|NA|log_score	NC	B	default	M-G controls	lit2	tp7	log_score	              20	              15	  -9.58527720971	  -13.7774049594	  -5.65361237442
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|lit2|tp8|all|NA|log_score	NC	B	default	M-G controls	lit2	tp8	log_score	              20	              15	  -12.9952894645	   -14.313830162	  -6.60022131943
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|lit3|tp5|all|NA|log_score	NC	B	default	M-G controls	lit3	tp5	log_score	              17	              13	   -14.747090564	  -15.7985059218	  -13.2736016761
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|lit3|tp6|all|NA|log_score	NC	B	default	M-G controls	lit3	tp6	log_score	              17	              13	  -15.2685734133	  -15.6538524941	  -13.8434723369
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|lit3|tp7|all|NA|log_score	NC	B	default	M-G controls	lit3	tp7	log_score	              17	              13	  -14.6211378496	    -15.36868327	  -12.4364081544
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|lit3|tp8|all|NA|log_score	NC	B	default	M-G controls	lit3	tp8	log_score	              17	              13	  -14.7612824192	  -15.0586085518	  -12.6236307793
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|lit4|tp5|all|NA|log_score	NC	B	default	M-G controls	lit4	tp5	log_score	              22	              16	   -16.161804685	  -17.3010398968	  -15.5195004275
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|lit4|tp6|all|NA|log_score	NC	B	default	M-G controls	lit4	tp6	log_score	              22	              16	  -16.0744014026	  -16.8947572584	    -15.27063111
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|lit4|tp7|all|NA|log_score	NC	B	default	M-G controls	lit4	tp7	log_score	              22	              16	  -16.6573954099	  -17.0565224934	   -15.181929385
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|lit4|tp8|all|NA|log_score	NC	B	default	M-G controls	lit4	tp8	log_score	              22	              16	  -16.4527679888	  -16.9324582431	  -15.7668740353
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|r1|tp5|all|NA|log_score	NC	B	default	M-G controls	r1	tp5	log_score	              20	              15	  -4.38825783677	  -4.94919517601	  -3.62713504881
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|r1|tp6|all|NA|log_score	NC	B	default	M-G controls	r1	tp6	log_score	              20	              15	  -5.86906939668	  -7.21839161981	  -4.95295889514
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|r1|tp7|all|NA|log_score	NC	B	default	M-G controls	r1	tp7	log_score	              20	              15	  -7.26102909101	  -9.93428627789	  -6.65211552566
+trj_levels_tp.tsv	1|NC|B|default|M-G controls|r1|tp8|all|NA|log_score	NC	B	default	M-G controls	r1	tp8	log_score	              20	              15	   -10.001447557	  -11.9989124353	  -8.06196021507
+trj_levels_tp.tsv	1|NC|B|default|M-G global|lit1|tp5|all|NA|log_score	NC	B	default	M-G global	lit1	tp5	log_score	              16	              12	  -1.59191735114	  -2.08563404118	  -1.09894039197
+trj_levels_tp.tsv	1|NC|B|default|M-G global|lit1|tp6|all|NA|log_score	NC	B	default	M-G global	lit1	tp6	log_score	              16	              12	  -1.81948316696	  -2.85528490533	  -1.17897778431
+trj_levels_tp.tsv	1|NC|B|default|M-G global|lit1|tp7|all|NA|log_score	NC	B	default	M-G global	lit1	tp7	log_score	              16	              12	   -2.2385586182	  -3.23207848444	  -1.63198748356
+trj_levels_tp.tsv	1|NC|B|default|M-G global|lit1|tp8|all|NA|log_score	NC	B	default	M-G global	lit1	tp8	log_score	              16	              12	  -3.25585623683	  -4.34047881129	  -2.09783268124
+trj_levels_tp.tsv	1|NC|B|default|M-G global|lit2|tp5|all|NA|log_score	NC	B	default	M-G global	lit2	tp5	log_score	              14	              11	  -6.21287266617	  -7.80760028164	  -3.70357898986
+trj_levels_tp.tsv	1|NC|B|default|M-G global|lit2|tp6|all|NA|log_score	NC	B	default	M-G global	lit2	tp6	log_score	              14	              11	  -7.77798578609	  -9.31869410736	  -4.50910701377
+trj_levels_tp.tsv	1|NC|B|default|M-G global|lit2|tp7|all|NA|log_score	NC	B	default	M-G global	lit2	tp7	log_score	              14	              11	  -9.11086162199	  -12.0638660299	  -5.63505725104
+trj_levels_tp.tsv	1|NC|B|default|M-G global|lit2|tp8|all|NA|log_score	NC	B	default	M-G global	lit2	tp8	log_score	              14	              11	  -11.6240858071	  -12.7100142204	  -7.78053583364
+trj_levels_tp.tsv	1|NC|B|default|M-G global|lit3|tp5|all|NA|log_score	NC	B	default	M-G global	lit3	tp5	log_score	              17	              12	   -12.772706415	  -13.4607253063	  -11.0632867756
+trj_levels_tp.tsv	1|NC|B|default|M-G global|lit3|tp6|all|NA|log_score	NC	B	default	M-G global	lit3	tp6	log_score	              17	              12	  -12.9416635841	  -14.7634227945	  -11.8066350585
+trj_levels_tp.tsv	1|NC|B|default|M-G global|lit3|tp7|all|NA|log_score	NC	B	default	M-G global	lit3	tp7	log_score	              17	              12	   -13.511469945	  -14.6889486013	  -12.3061497306
+trj_levels_tp.tsv	1|NC|B|default|M-G global|lit3|tp8|all|NA|log_score	NC	B	default	M-G global	lit3	tp8	log_score	              17	              12	  -13.9314784564	  -15.2700560138	  -12.8828715134
+trj_levels_tp.tsv	1|NC|B|default|M-G global|lit4|tp5|all|NA|log_score	NC	B	default	M-G global	lit4	tp5	log_score	              13	              10	  -15.9285908763	  -17.9440711725	   -15.139847718
+trj_levels_tp.tsv	1|NC|B|default|M-G global|lit4|tp6|all|NA|log_score	NC	B	default	M-G global	lit4	tp6	log_score	              13	              10	  -16.3088611619	  -16.8163123807	  -15.8788479574
+trj_levels_tp.tsv	1|NC|B|default|M-G global|lit4|tp7|all|NA|log_score	NC	B	default	M-G global	lit4	tp7	log_score	              13	              10	  -16.2251676583	  -17.2265984506	  -15.1371063851
+trj_levels_tp.tsv	1|NC|B|default|M-G global|lit4|tp8|all|NA|log_score	NC	B	default	M-G global	lit4	tp8	log_score	              13	              10	  -16.6318497079	   -17.860975115	  -15.8028121395
+trj_levels_tp.tsv	1|NC|B|default|M-G global|r1|tp5|all|NA|log_score	NC	B	default	M-G global	r1	tp5	log_score	              20	              15	  -1.24294487824	  -1.69435294337	  -1.05531226626
+trj_levels_tp.tsv	1|NC|B|default|M-G global|r1|tp6|all|NA|log_score	NC	B	default	M-G global	r1	tp6	log_score	              20	              15	   -1.8045410278	  -2.22362523971	  -1.25640891028
+trj_levels_tp.tsv	1|NC|B|default|M-G global|r1|tp7|all|NA|log_score	NC	B	default	M-G global	r1	tp7	log_score	              20	              15	  -2.67807002514	   -4.0453125275	  -1.76035627717
+trj_levels_tp.tsv	1|NC|B|default|M-G global|r1|tp8|all|NA|log_score	NC	B	default	M-G global	r1	tp8	log_score	              20	              15	  -3.96676411214	  -6.47123651718	  -2.76918209608
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|lit1|tp5|all|NA|log_score	NC	B	default	M-G patchy	lit1	tp5	log_score	              94	              36	  -3.35076264011	  -4.51566044573	  -2.49915679023
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|lit1|tp6|all|NA|log_score	NC	B	default	M-G patchy	lit1	tp6	log_score	              94	              36	  -5.43410419833	  -7.19081246626	   -3.9323566133
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|lit1|tp7|all|NA|log_score	NC	B	default	M-G patchy	lit1	tp7	log_score	              94	              36	  -8.29724796622	  -9.27007027312	  -6.19740835982
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|lit1|tp8|all|NA|log_score	NC	B	default	M-G patchy	lit1	tp8	log_score	              94	              36	  -9.81521462062	  -11.4660436897	  -7.76695359202
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|lit2|tp5|all|NA|log_score	NC	B	default	M-G patchy	lit2	tp5	log_score	              86	              33	  -5.56332922224	  -6.84022266126	  -4.33743367116
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|lit2|tp6|all|NA|log_score	NC	B	default	M-G patchy	lit2	tp6	log_score	              86	              33	  -7.90298251789	  -10.3028149403	  -4.68184925357
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|lit2|tp7|all|NA|log_score	NC	B	default	M-G patchy	lit2	tp7	log_score	              86	              33	  -10.2423656746	  -12.2671988839	  -6.03404373217
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|lit2|tp8|all|NA|log_score	NC	B	default	M-G patchy	lit2	tp8	log_score	              86	              33	  -11.3703796184	  -13.4786045828	   -8.2537430674
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|lit3|tp5|all|NA|log_score	NC	B	default	M-G patchy	lit3	tp5	log_score	              92	              32	  -13.8634833206	  -14.9285131906	   -11.546501682
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|lit3|tp6|all|NA|log_score	NC	B	default	M-G patchy	lit3	tp6	log_score	              92	              32	  -14.4081341496	  -14.8857970238	   -12.941064792
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|lit3|tp7|all|NA|log_score	NC	B	default	M-G patchy	lit3	tp7	log_score	              92	              32	  -14.5968206889	  -15.0941619634	  -13.5286955951
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|lit3|tp8|all|NA|log_score	NC	B	default	M-G patchy	lit3	tp8	log_score	              92	              32	  -14.7073605866	  -15.5026066921	  -13.6886696794
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|lit4|tp5|all|NA|log_score	NC	B	default	M-G patchy	lit4	tp5	log_score	              88	              34	  -16.3413704162	  -16.4954914837	  -15.8514791093
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|lit4|tp6|all|NA|log_score	NC	B	default	M-G patchy	lit4	tp6	log_score	              88	              34	  -16.5173320625	  -16.7991142375	  -16.1037321674
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|lit4|tp7|all|NA|log_score	NC	B	default	M-G patchy	lit4	tp7	log_score	              88	              34	  -16.2305345092	  -16.4046077891	  -15.9875667366
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|lit4|tp8|all|NA|log_score	NC	B	default	M-G patchy	lit4	tp8	log_score	              88	              34	  -16.4706648763	  -16.7094827162	  -15.9735358249
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|r1|tp5|all|NA|log_score	NC	B	default	M-G patchy	r1	tp5	log_score	             120	              45	  -2.55611333285	  -2.97667192776	  -1.97055671221
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|r1|tp6|all|NA|log_score	NC	B	default	M-G patchy	r1	tp6	log_score	             120	              45	  -4.06242024927	  -4.92920535433	  -3.09300148081
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|r1|tp7|all|NA|log_score	NC	B	default	M-G patchy	r1	tp7	log_score	             120	              45	  -6.36257106202	  -7.17094721582	  -4.64141011646
+trj_levels_tp.tsv	1|NC|B|default|M-G patchy|r1|tp8|all|NA|log_score	NC	B	default	M-G patchy	r1	tp8	log_score	             120	              45	  -7.64444339419	  -9.57853654768	  -6.59856380712
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|lit1|tp5|all|NA|log_score	NC	B	default	M-G variants	lit1	tp5	log_score	              17	               8	  -4.69203835009	  -6.34597280728	  -1.40681594945
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|lit1|tp6|all|NA|log_score	NC	B	default	M-G variants	lit1	tp6	log_score	              17	               8	  -6.32307351204	   -12.542544451	  -1.57365608892
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|lit1|tp7|all|NA|log_score	NC	B	default	M-G variants	lit1	tp7	log_score	              17	               8	  -9.79064616883	  -13.2320978155	  -3.77849184187
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|lit1|tp8|all|NA|log_score	NC	B	default	M-G variants	lit1	tp8	log_score	              17	               8	  -12.0368522927	  -13.8412030982	  -6.82503066424
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|lit2|tp5|all|NA|log_score	NC	B	default	M-G variants	lit2	tp5	log_score	              16	               8	  -6.31898058047	  -9.87438209762	  -4.04477062907
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|lit2|tp6|all|NA|log_score	NC	B	default	M-G variants	lit2	tp6	log_score	              16	               8	  -8.66565338201	  -11.8180338081	  -4.78615613433
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|lit2|tp7|all|NA|log_score	NC	B	default	M-G variants	lit2	tp7	log_score	              16	               8	  -10.5973867289	  -13.4188065313	  -4.85513329463
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|lit2|tp8|all|NA|log_score	NC	B	default	M-G variants	lit2	tp8	log_score	              16	               8	  -11.8746396349	  -14.1093650534	  -5.05781654987
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|lit3|tp5|all|NA|log_score	NC	B	default	M-G variants	lit3	tp5	log_score	              15	               8	  -15.9323155029	  -16.1945852245	  -14.4299941524
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|lit3|tp6|all|NA|log_score	NC	B	default	M-G variants	lit3	tp6	log_score	              15	               8	  -15.8979850635	  -16.1800718842	  -14.2557598852
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|lit3|tp7|all|NA|log_score	NC	B	default	M-G variants	lit3	tp7	log_score	              15	               8	  -15.1654140474	  -15.4643874395	  -14.8744971051
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|lit3|tp8|all|NA|log_score	NC	B	default	M-G variants	lit3	tp8	log_score	              15	               8	  -15.4025269036	  -15.9861223456	  -14.6896321981
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|lit4|tp5|all|NA|log_score	NC	B	default	M-G variants	lit4	tp5	log_score	              12	               6	  -16.9656823414	  -18.2214128411	  -16.4644931277
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|lit4|tp6|all|NA|log_score	NC	B	default	M-G variants	lit4	tp6	log_score	              12	               6	  -17.0545962421	  -17.6130324737	  -15.7742285538
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|lit4|tp7|all|NA|log_score	NC	B	default	M-G variants	lit4	tp7	log_score	              12	               6	  -16.4993427421	  -17.0456347114	  -16.1234818027
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|lit4|tp8|all|NA|log_score	NC	B	default	M-G variants	lit4	tp8	log_score	              12	               6	  -16.1246272461	  -16.6917308285	  -15.3103037224
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|r1|tp5|all|NA|log_score	NC	B	default	M-G variants	r1	tp5	log_score	              20	              15	  -2.75972585899	  -3.56556551183	  -1.79978481239
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|r1|tp6|all|NA|log_score	NC	B	default	M-G variants	r1	tp6	log_score	              20	              15	  -3.76093305277	  -6.19998601166	  -1.83803044652
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|r1|tp7|all|NA|log_score	NC	B	default	M-G variants	r1	tp7	log_score	              20	              15	   -5.3662801072	  -7.34054543072	  -4.53475459907
+trj_levels_tp.tsv	1|NC|B|default|M-G variants|r1|tp8|all|NA|log_score	NC	B	default	M-G variants	r1	tp8	log_score	              20	              15	  -8.20255099766	  -12.9565025279	  -6.61164037744
+trj_levels_tp.tsv	1|NC|B|default|N-flat|lit1|tp5|all|NA|log_score	NC	B	default	N-flat	lit1	tp5	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|B|default|N-flat|lit1|tp6|all|NA|log_score	NC	B	default	N-flat	lit1	tp6	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|B|default|N-flat|lit1|tp7|all|NA|log_score	NC	B	default	N-flat	lit1	tp7	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|B|default|N-flat|lit1|tp8|all|NA|log_score	NC	B	default	N-flat	lit1	tp8	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|B|default|N-flat|lit2|tp5|all|NA|log_score	NC	B	default	N-flat	lit2	tp5	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|B|default|N-flat|lit2|tp6|all|NA|log_score	NC	B	default	N-flat	lit2	tp6	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|B|default|N-flat|lit2|tp7|all|NA|log_score	NC	B	default	N-flat	lit2	tp7	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|B|default|N-flat|lit2|tp8|all|NA|log_score	NC	B	default	N-flat	lit2	tp8	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|B|default|N-flat|lit3|tp5|all|NA|log_score	NC	B	default	N-flat	lit3	tp5	log_score	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|NC|B|default|N-flat|lit3|tp6|all|NA|log_score	NC	B	default	N-flat	lit3	tp6	log_score	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|NC|B|default|N-flat|lit3|tp7|all|NA|log_score	NC	B	default	N-flat	lit3	tp7	log_score	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|NC|B|default|N-flat|lit3|tp8|all|NA|log_score	NC	B	default	N-flat	lit3	tp8	log_score	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|NC|B|default|N-flat|lit4|tp5|all|NA|log_score	NC	B	default	N-flat	lit4	tp5	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|B|default|N-flat|lit4|tp6|all|NA|log_score	NC	B	default	N-flat	lit4	tp6	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|B|default|N-flat|lit4|tp7|all|NA|log_score	NC	B	default	N-flat	lit4	tp7	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|B|default|N-flat|lit4|tp8|all|NA|log_score	NC	B	default	N-flat	lit4	tp8	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|NC|B|default|N-flat|r1|tp5|all|NA|log_score	NC	B	default	N-flat	r1	tp5	log_score	              20	              15	  -2.19886791164	  -2.43795651226	  -2.12273495236
+trj_levels_tp.tsv	1|NC|B|default|N-flat|r1|tp6|all|NA|log_score	NC	B	default	N-flat	r1	tp6	log_score	              20	              15	  -2.59268789283	  -2.80752634283	  -2.48521243291
+trj_levels_tp.tsv	1|NC|B|default|N-flat|r1|tp7|all|NA|log_score	NC	B	default	N-flat	r1	tp7	log_score	              20	              15	   -2.8856513131	   -3.0930826387	  -2.84538346265
+trj_levels_tp.tsv	1|NC|B|default|N-flat|r1|tp8|all|NA|log_score	NC	B	default	N-flat	r1	tp8	log_score	              20	              15	  -3.33852627496	   -3.5461379985	  -3.15940067949
+trj_levels_tp.tsv	1|T|B|default|M-D|lit1|tp5|all|NA|log_score	T	B	default	M-D	lit1	tp5	log_score	              66	               8	  -2.77363878123	  -3.40935432914	  -0.59102101984
+trj_levels_tp.tsv	1|T|B|default|M-D|lit1|tp6|all|NA|log_score	T	B	default	M-D	lit1	tp6	log_score	              66	               8	  -3.33487816414	  -4.54907240825	 -0.609647141696
+trj_levels_tp.tsv	1|T|B|default|M-D|lit1|tp7|all|NA|log_score	T	B	default	M-D	lit1	tp7	log_score	              66	               8	   -4.1995415956	  -6.77006096311	 -0.857604390845
+trj_levels_tp.tsv	1|T|B|default|M-D|lit1|tp8|all|NA|log_score	T	B	default	M-D	lit1	tp8	log_score	              66	               8	   -5.4843048688	  -8.03298543232	  -1.17775829861
+trj_levels_tp.tsv	1|T|B|default|M-D|lit2|tp5|all|NA|log_score	T	B	default	M-D	lit2	tp5	log_score	              54	               7	  -6.18178474853	  -7.54687952676	   -4.1369816527
+trj_levels_tp.tsv	1|T|B|default|M-D|lit2|tp6|all|NA|log_score	T	B	default	M-D	lit2	tp6	log_score	              54	               7	  -6.89609625216	  -8.37806490237	  -5.37616541223
+trj_levels_tp.tsv	1|T|B|default|M-D|lit2|tp7|all|NA|log_score	T	B	default	M-D	lit2	tp7	log_score	              54	               7	  -8.84212171549	  -9.43105391282	  -6.18073822133
+trj_levels_tp.tsv	1|T|B|default|M-D|lit2|tp8|all|NA|log_score	T	B	default	M-D	lit2	tp8	log_score	              54	               7	  -9.40671394389	   -10.702743898	  -6.52255588059
+trj_levels_tp.tsv	1|T|B|default|M-D|lit3|tp5|all|NA|log_score	T	B	default	M-D	lit3	tp5	log_score	              60	               8	   -11.654767736	   -12.757979175	  -10.9026402479
+trj_levels_tp.tsv	1|T|B|default|M-D|lit3|tp6|all|NA|log_score	T	B	default	M-D	lit3	tp6	log_score	              60	               8	  -11.8885330798	  -13.3981604913	  -11.1880001485
+trj_levels_tp.tsv	1|T|B|default|M-D|lit3|tp7|all|NA|log_score	T	B	default	M-D	lit3	tp7	log_score	              60	               8	  -12.3973955633	  -13.3950602215	  -11.3664820221
+trj_levels_tp.tsv	1|T|B|default|M-D|lit3|tp8|all|NA|log_score	T	B	default	M-D	lit3	tp8	log_score	              60	               8	  -12.7955793083	  -14.2807985264	  -11.5690328087
+trj_levels_tp.tsv	1|T|B|default|M-D|lit4|tp5|all|NA|log_score	T	B	default	M-D	lit4	tp5	log_score	              60	               7	  -16.4436004474	  -16.8043149327	   -15.945480192
+trj_levels_tp.tsv	1|T|B|default|M-D|lit4|tp6|all|NA|log_score	T	B	default	M-D	lit4	tp6	log_score	              60	               7	  -16.5721279823	  -17.0140982755	  -16.4433378769
+trj_levels_tp.tsv	1|T|B|default|M-D|lit4|tp7|all|NA|log_score	T	B	default	M-D	lit4	tp7	log_score	              60	               7	  -15.7425273832	   -16.239532744	  -15.5527926292
+trj_levels_tp.tsv	1|T|B|default|M-D|lit4|tp8|all|NA|log_score	T	B	default	M-D	lit4	tp8	log_score	              60	               7	  -16.5643441062	  -16.6972791839	  -16.1135319568
+trj_levels_tp.tsv	1|T|B|default|M-D|r1|tp5|all|NA|log_score	T	B	default	M-D	r1	tp5	log_score	              80	              30	   -1.6728236025	  -1.96271038291	  -1.43995039503
+trj_levels_tp.tsv	1|T|B|default|M-D|r1|tp6|all|NA|log_score	T	B	default	M-D	r1	tp6	log_score	              80	              30	  -1.89686242126	  -2.30443007328	  -1.67123402496
+trj_levels_tp.tsv	1|T|B|default|M-D|r1|tp7|all|NA|log_score	T	B	default	M-D	r1	tp7	log_score	              80	              30	  -2.82208608447	  -3.31284103613	  -2.11555936637
+trj_levels_tp.tsv	1|T|B|default|M-D|r1|tp8|all|NA|log_score	T	B	default	M-D	r1	tp8	log_score	              80	              30	  -3.89859946994	  -4.93443962069	  -2.49674847921
+trj_levels_tp.tsv	1|T|B|default|M-F|lit1|tp5|all|NA|log_score	T	B	default	M-F	lit1	tp5	log_score	             108	              19	  -1.92717314284	  -2.89131072995	  -1.26880018304
+trj_levels_tp.tsv	1|T|B|default|M-F|lit1|tp6|all|NA|log_score	T	B	default	M-F	lit1	tp6	log_score	             108	              19	  -2.14694586494	  -2.89840169756	  -1.42373464919
+trj_levels_tp.tsv	1|T|B|default|M-F|lit1|tp7|all|NA|log_score	T	B	default	M-F	lit1	tp7	log_score	             108	              19	  -2.19895028566	  -3.63948808551	  -1.56275740462
+trj_levels_tp.tsv	1|T|B|default|M-F|lit1|tp8|all|NA|log_score	T	B	default	M-F	lit1	tp8	log_score	             108	              19	  -2.81407668906	  -6.08846404731	  -2.01581930516
+trj_levels_tp.tsv	1|T|B|default|M-F|lit2|tp5|all|NA|log_score	T	B	default	M-F	lit2	tp5	log_score	             100	              20	  -4.34022886734	  -5.86273045453	  -3.33091792058
+trj_levels_tp.tsv	1|T|B|default|M-F|lit2|tp6|all|NA|log_score	T	B	default	M-F	lit2	tp6	log_score	              98	              20	  -4.36607945185	   -6.5478838199	  -3.25902059087
+trj_levels_tp.tsv	1|T|B|default|M-F|lit2|tp7|all|NA|log_score	T	B	default	M-F	lit2	tp7	log_score	              95	              20	  -4.46928417374	  -7.47747693083	  -3.38790372302
+trj_levels_tp.tsv	1|T|B|default|M-F|lit2|tp8|all|NA|log_score	T	B	default	M-F	lit2	tp8	log_score	              95	              20	  -4.65097779401	  -8.23073358797	  -3.55102074282
+trj_levels_tp.tsv	1|T|B|default|M-F|lit3|tp5|all|NA|log_score	T	B	default	M-F	lit3	tp5	log_score	              91	              18	  -12.1723279605	   -13.758883868	  -7.66712730789
+trj_levels_tp.tsv	1|T|B|default|M-F|lit3|tp6|all|NA|log_score	T	B	default	M-F	lit3	tp6	log_score	              91	              18	  -12.7864798985	  -13.8732488668	  -8.04030378831
+trj_levels_tp.tsv	1|T|B|default|M-F|lit3|tp7|all|NA|log_score	T	B	default	M-F	lit3	tp7	log_score	              91	              18	  -12.7660210619	  -14.3620679492	   -7.9775754411
+trj_levels_tp.tsv	1|T|B|default|M-F|lit3|tp8|all|NA|log_score	T	B	default	M-F	lit3	tp8	log_score	              91	              18	  -13.1717424364	  -14.2042413457	  -8.30933974394
+trj_levels_tp.tsv	1|T|B|default|M-F|lit4|tp5|all|NA|log_score	T	B	default	M-F	lit4	tp5	log_score	              93	              18	  -16.0353311049	  -16.4437027608	  -15.5956544307
+trj_levels_tp.tsv	1|T|B|default|M-F|lit4|tp6|all|NA|log_score	T	B	default	M-F	lit4	tp6	log_score	              93	              18	  -16.0476551368	   -16.307576684	  -15.4684972637
+trj_levels_tp.tsv	1|T|B|default|M-F|lit4|tp7|all|NA|log_score	T	B	default	M-F	lit4	tp7	log_score	              93	              18	  -15.9288267435	   -16.229261573	  -15.5975411187
+trj_levels_tp.tsv	1|T|B|default|M-F|lit4|tp8|all|NA|log_score	T	B	default	M-F	lit4	tp8	log_score	              93	              18	  -16.0015918434	  -16.7523736474	   -15.064668604
+trj_levels_tp.tsv	1|T|B|default|M-F|r1|tp5|all|NA|log_score	T	B	default	M-F	r1	tp5	log_score	             100	              75	  -1.45190440368	  -1.66043810149	  -1.21264681948
+trj_levels_tp.tsv	1|T|B|default|M-F|r1|tp6|all|NA|log_score	T	B	default	M-F	r1	tp6	log_score	             100	              75	  -1.64003250437	  -1.97892196076	  -1.35251593995
+trj_levels_tp.tsv	1|T|B|default|M-F|r1|tp7|all|NA|log_score	T	B	default	M-F	r1	tp7	log_score	             100	              75	  -1.63478179029	  -2.04577067181	   -1.3436264128
+trj_levels_tp.tsv	1|T|B|default|M-F|r1|tp8|all|NA|log_score	T	B	default	M-F	r1	tp8	log_score	             100	              75	  -1.75833015223	  -2.32858148732	  -1.21461973467
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit1|tp5|all|NA|log_score	T	B	default	M-G controls	lit1	tp5	log_score	              21	              16	  -3.14829645738	  -4.60185056517	  -1.47221917228
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit1|tp6|all|NA|log_score	T	B	default	M-G controls	lit1	tp6	log_score	              21	              16	   -3.1785791351	  -5.28336676843	  -1.49165879631
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit1|tp7|all|NA|log_score	T	B	default	M-G controls	lit1	tp7	log_score	              21	              16	  -3.73110878503	  -6.38201340994	 -0.888412014822
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit1|tp8|all|NA|log_score	T	B	default	M-G controls	lit1	tp8	log_score	              21	              16	  -4.20970233083	  -7.42462118352	  -1.06781985116
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit2|tp5|all|NA|log_score	T	B	default	M-G controls	lit2	tp5	log_score	              20	              15	  -5.05005550771	  -11.4435509559	  -3.21619081552
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit2|tp6|all|NA|log_score	T	B	default	M-G controls	lit2	tp6	log_score	              20	              15	   -4.9308499214	  -12.7320216118	  -3.68087105095
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit2|tp7|all|NA|log_score	T	B	default	M-G controls	lit2	tp7	log_score	              20	              15	  -7.76828146893	  -12.7926060151	  -3.67980473962
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit2|tp8|all|NA|log_score	T	B	default	M-G controls	lit2	tp8	log_score	              20	              15	  -11.9787985749	  -14.1876605553	  -4.98590901478
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit3|tp5|all|NA|log_score	T	B	default	M-G controls	lit3	tp5	log_score	              17	              13	  -14.5680333084	  -15.3936202739	  -11.0526486593
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit3|tp6|all|NA|log_score	T	B	default	M-G controls	lit3	tp6	log_score	              17	              13	  -15.0835958424	  -15.6511202404	  -11.1084652743
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit3|tp7|all|NA|log_score	T	B	default	M-G controls	lit3	tp7	log_score	              17	              13	  -14.6177383269	  -15.3673445655	  -9.93795858393
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit3|tp8|all|NA|log_score	T	B	default	M-G controls	lit3	tp8	log_score	              17	              13	  -14.7610761915	  -15.0558452694	  -9.82121535608
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit4|tp5|all|NA|log_score	T	B	default	M-G controls	lit4	tp5	log_score	              22	              16	   -16.135756531	   -17.300814276	  -15.3917457964
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit4|tp6|all|NA|log_score	T	B	default	M-G controls	lit4	tp6	log_score	              22	              16	  -16.0413824923	  -16.8947572584	    -15.27063111
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit4|tp7|all|NA|log_score	T	B	default	M-G controls	lit4	tp7	log_score	              22	              16	  -16.6573954099	  -16.9947591405	   -15.181929385
+trj_levels_tp.tsv	1|T|B|default|M-G controls|lit4|tp8|all|NA|log_score	T	B	default	M-G controls	lit4	tp8	log_score	              22	              16	  -16.4486650138	  -16.8935515979	  -15.7590729558
+trj_levels_tp.tsv	1|T|B|default|M-G controls|r1|tp5|all|NA|log_score	T	B	default	M-G controls	r1	tp5	log_score	              20	              15	  -3.57688240512	  -3.78044234817	   -2.8953685388
+trj_levels_tp.tsv	1|T|B|default|M-G controls|r1|tp6|all|NA|log_score	T	B	default	M-G controls	r1	tp6	log_score	              20	              15	  -3.70655783623	  -4.31341486649	   -2.9464359947
+trj_levels_tp.tsv	1|T|B|default|M-G controls|r1|tp7|all|NA|log_score	T	B	default	M-G controls	r1	tp7	log_score	              20	              15	  -3.88180108015	  -5.03166613636	  -2.89791798258
+trj_levels_tp.tsv	1|T|B|default|M-G controls|r1|tp8|all|NA|log_score	T	B	default	M-G controls	r1	tp8	log_score	              20	              15	  -4.30263731835	  -7.01570394111	  -3.39994215008
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit1|tp5|all|NA|log_score	T	B	default	M-G global	lit1	tp5	log_score	              16	              12	  -1.23383179654	  -1.63759615356	 -0.832665331113
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit1|tp6|all|NA|log_score	T	B	default	M-G global	lit1	tp6	log_score	              16	              12	  -1.36755866861	  -1.53220572731	 -0.854665127055
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit1|tp7|all|NA|log_score	T	B	default	M-G global	lit1	tp7	log_score	              16	              12	  -1.32863562192	  -1.54662219576	  -0.88293863263
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit1|tp8|all|NA|log_score	T	B	default	M-G global	lit1	tp8	log_score	              16	              12	  -1.39588153917	  -1.85207387755	  -1.01901589757
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit2|tp5|all|NA|log_score	T	B	default	M-G global	lit2	tp5	log_score	              14	              11	  -4.06774087388	  -5.91791999951	  -2.83726286452
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit2|tp6|all|NA|log_score	T	B	default	M-G global	lit2	tp6	log_score	              14	              11	   -4.9968698891	  -5.86854310756	  -3.25754165622
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit2|tp7|all|NA|log_score	T	B	default	M-G global	lit2	tp7	log_score	              14	              11	  -5.26342628659	  -6.86678900041	  -3.79534038741
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit2|tp8|all|NA|log_score	T	B	default	M-G global	lit2	tp8	log_score	              14	              11	  -6.54553291245	  -9.79023410345	  -3.11041011792
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit3|tp5|all|NA|log_score	T	B	default	M-G global	lit3	tp5	log_score	              17	              12	  -11.2509970126	  -12.6373634734	  -8.82796160235
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit3|tp6|all|NA|log_score	T	B	default	M-G global	lit3	tp6	log_score	              17	              12	  -11.3998766781	  -13.7907463705	  -9.64235525665
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit3|tp7|all|NA|log_score	T	B	default	M-G global	lit3	tp7	log_score	              17	              12	  -12.3060078822	  -14.4079130235	   -9.9586485433
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit3|tp8|all|NA|log_score	T	B	default	M-G global	lit3	tp8	log_score	              17	              12	  -13.2441930376	  -14.6942463304	  -10.6363451341
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit4|tp5|all|NA|log_score	T	B	default	M-G global	lit4	tp5	log_score	              13	              10	  -15.9257388212	  -17.9423365119	  -15.1396212788
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit4|tp6|all|NA|log_score	T	B	default	M-G global	lit4	tp6	log_score	              13	              10	  -16.3087681143	   -16.811861872	  -15.8788479574
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit4|tp7|all|NA|log_score	T	B	default	M-G global	lit4	tp7	log_score	              13	              10	  -16.2241196698	   -17.226566046	  -15.1371063851
+trj_levels_tp.tsv	1|T|B|default|M-G global|lit4|tp8|all|NA|log_score	T	B	default	M-G global	lit4	tp8	log_score	              13	              10	  -16.6317811257	  -17.8597342449	  -15.8027916352
+trj_levels_tp.tsv	1|T|B|default|M-G global|r1|tp5|all|NA|log_score	T	B	default	M-G global	r1	tp5	log_score	              20	              15	 -0.990084907399	  -1.07724899941	 -0.789509706574
+trj_levels_tp.tsv	1|T|B|default|M-G global|r1|tp6|all|NA|log_score	T	B	default	M-G global	r1	tp6	log_score	              20	              15	  -1.16747500111	  -1.57742961906	 -0.808180550648
+trj_levels_tp.tsv	1|T|B|default|M-G global|r1|tp7|all|NA|log_score	T	B	default	M-G global	r1	tp7	log_score	              20	              15	  -1.18568171412	  -1.91125978922	 -0.716733323431
+trj_levels_tp.tsv	1|T|B|default|M-G global|r1|tp8|all|NA|log_score	T	B	default	M-G global	r1	tp8	log_score	              20	              15	  -1.40374685832	  -2.20988266608	 -0.734301039271
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit1|tp5|all|NA|log_score	T	B	default	M-G patchy	lit1	tp5	log_score	              94	              36	  -2.25061605215	    -3.107567434	  -1.62233648305
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit1|tp6|all|NA|log_score	T	B	default	M-G patchy	lit1	tp6	log_score	              94	              36	  -2.89882282496	  -4.00964650671	  -2.03403609376
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit1|tp7|all|NA|log_score	T	B	default	M-G patchy	lit1	tp7	log_score	              94	              36	  -3.69371050892	  -5.46685202723	  -2.47567266136
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit1|tp8|all|NA|log_score	T	B	default	M-G patchy	lit1	tp8	log_score	              94	              36	  -4.63917781143	    -6.594652627	  -2.53501855662
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit2|tp5|all|NA|log_score	T	B	default	M-G patchy	lit2	tp5	log_score	              86	              33	  -3.78153765326	  -4.69536388913	  -3.03107544477
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit2|tp6|all|NA|log_score	T	B	default	M-G patchy	lit2	tp6	log_score	              86	              33	  -4.60787212172	  -7.03340800803	  -3.16346711471
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit2|tp7|all|NA|log_score	T	B	default	M-G patchy	lit2	tp7	log_score	              86	              33	  -5.72859080516	  -9.07266845275	  -3.87479851184
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit2|tp8|all|NA|log_score	T	B	default	M-G patchy	lit2	tp8	log_score	              86	              33	  -7.06093261969	  -9.82033627666	  -5.45039400976
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit3|tp5|all|NA|log_score	T	B	default	M-G patchy	lit3	tp5	log_score	              92	              32	  -13.1898394879	   -14.774323375	  -9.53883813969
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit3|tp6|all|NA|log_score	T	B	default	M-G patchy	lit3	tp6	log_score	              92	              32	  -13.9983688638	  -14.8179691425	  -11.5295908958
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit3|tp7|all|NA|log_score	T	B	default	M-G patchy	lit3	tp7	log_score	              92	              32	  -14.3089479753	  -14.9940536748	  -12.7358051284
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit3|tp8|all|NA|log_score	T	B	default	M-G patchy	lit3	tp8	log_score	              92	              32	  -14.4822839468	  -15.4757323735	  -13.1460371456
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit4|tp5|all|NA|log_score	T	B	default	M-G patchy	lit4	tp5	log_score	              88	              34	  -16.2832838143	  -16.4911732991	  -15.8459537507
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit4|tp6|all|NA|log_score	T	B	default	M-G patchy	lit4	tp6	log_score	              88	              34	  -16.5169474931	  -16.7991142375	   -16.094712692
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit4|tp7|all|NA|log_score	T	B	default	M-G patchy	lit4	tp7	log_score	              88	              34	  -16.2305318217	  -16.4046077891	   -15.986853021
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|lit4|tp8|all|NA|log_score	T	B	default	M-G patchy	lit4	tp8	log_score	              88	              34	  -16.4706729376	  -16.7094827162	  -15.9735358249
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|r1|tp5|all|NA|log_score	T	B	default	M-G patchy	r1	tp5	log_score	             120	              45	  -1.68960031069	  -1.96583874619	  -1.48170911958
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|r1|tp6|all|NA|log_score	T	B	default	M-G patchy	r1	tp6	log_score	             120	              45	  -1.88278221583	  -2.08347237734	  -1.44799856395
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|r1|tp7|all|NA|log_score	T	B	default	M-G patchy	r1	tp7	log_score	             120	              45	   -1.8642245048	   -2.5772198953	  -1.47605091544
+trj_levels_tp.tsv	1|T|B|default|M-G patchy|r1|tp8|all|NA|log_score	T	B	default	M-G patchy	r1	tp8	log_score	             120	              45	  -2.63086476609	  -3.06518080314	  -1.68618896354
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit1|tp5|all|NA|log_score	T	B	default	M-G variants	lit1	tp5	log_score	              17	               8	  -3.56782956476	  -4.34140112461	  -1.14388665133
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit1|tp6|all|NA|log_score	T	B	default	M-G variants	lit1	tp6	log_score	              17	               8	   -3.9811030725	  -7.64064941693	 -0.930114911564
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit1|tp7|all|NA|log_score	T	B	default	M-G variants	lit1	tp7	log_score	              17	               8	  -5.06226603884	  -6.76128036132	  -1.31806051482
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit1|tp8|all|NA|log_score	T	B	default	M-G variants	lit1	tp8	log_score	              17	               8	  -6.17567327062	  -8.70703192871	  -1.81460081109
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit2|tp5|all|NA|log_score	T	B	default	M-G variants	lit2	tp5	log_score	              16	               8	  -4.44492644468	  -7.31147872484	  -2.54666382535
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit2|tp6|all|NA|log_score	T	B	default	M-G variants	lit2	tp6	log_score	              16	               8	  -5.81373844002	  -8.24262947188	  -2.70044394895
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit2|tp7|all|NA|log_score	T	B	default	M-G variants	lit2	tp7	log_score	              16	               8	  -6.95202487349	  -10.7932384741	  -1.72928086336
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit2|tp8|all|NA|log_score	T	B	default	M-G variants	lit2	tp8	log_score	              16	               8	  -8.37232124106	  -13.0171248612	  -1.58287672482
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit3|tp5|all|NA|log_score	T	B	default	M-G variants	lit3	tp5	log_score	              15	               8	  -15.8172168775	  -16.0234866384	    -13.93189155
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit3|tp6|all|NA|log_score	T	B	default	M-G variants	lit3	tp6	log_score	              15	               8	  -15.8923142747	  -16.1489338352	  -14.0477101196
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit3|tp7|all|NA|log_score	T	B	default	M-G variants	lit3	tp7	log_score	              15	               8	  -15.1555650112	  -15.4268512926	  -14.8734639006
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit3|tp8|all|NA|log_score	T	B	default	M-G variants	lit3	tp8	log_score	              15	               8	  -15.4025269036	    -15.96571567	  -14.5880183622
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit4|tp5|all|NA|log_score	T	B	default	M-G variants	lit4	tp5	log_score	              12	               6	   -16.965518275	  -18.2212530361	  -16.4644195983
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit4|tp6|all|NA|log_score	T	B	default	M-G variants	lit4	tp6	log_score	              12	               6	  -17.0545962421	  -17.6130281815	  -15.7741919687
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit4|tp7|all|NA|log_score	T	B	default	M-G variants	lit4	tp7	log_score	              12	               6	  -16.4993427421	  -17.0456107166	  -16.1234403734
+trj_levels_tp.tsv	1|T|B|default|M-G variants|lit4|tp8|all|NA|log_score	T	B	default	M-G variants	lit4	tp8	log_score	              12	               6	  -16.1245723498	  -16.6917308285	  -15.3103037224
+trj_levels_tp.tsv	1|T|B|default|M-G variants|r1|tp5|all|NA|log_score	T	B	default	M-G variants	r1	tp5	log_score	              20	              15	  -1.93957770542	  -2.77905084553	 -0.771819803413
+trj_levels_tp.tsv	1|T|B|default|M-G variants|r1|tp6|all|NA|log_score	T	B	default	M-G variants	r1	tp6	log_score	              20	              15	  -1.77485850428	  -3.90611469359	 -0.539467707289
+trj_levels_tp.tsv	1|T|B|default|M-G variants|r1|tp7|all|NA|log_score	T	B	default	M-G variants	r1	tp7	log_score	              20	              15	  -1.92315811805	  -4.54411233407	 -0.726590862343
+trj_levels_tp.tsv	1|T|B|default|M-G variants|r1|tp8|all|NA|log_score	T	B	default	M-G variants	r1	tp8	log_score	              20	              15	  -2.75013474704	   -5.0529628788	  -1.92900632177
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit1|tp5|all|NA|log_score	T	B	default	N-flat	lit1	tp5	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit1|tp6|all|NA|log_score	T	B	default	N-flat	lit1	tp6	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit1|tp7|all|NA|log_score	T	B	default	N-flat	lit1	tp7	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit1|tp8|all|NA|log_score	T	B	default	N-flat	lit1	tp8	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit2|tp5|all|NA|log_score	T	B	default	N-flat	lit2	tp5	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit2|tp6|all|NA|log_score	T	B	default	N-flat	lit2	tp6	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit2|tp7|all|NA|log_score	T	B	default	N-flat	lit2	tp7	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit2|tp8|all|NA|log_score	T	B	default	N-flat	lit2	tp8	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit3|tp5|all|NA|log_score	T	B	default	N-flat	lit3	tp5	log_score	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit3|tp6|all|NA|log_score	T	B	default	N-flat	lit3	tp6	log_score	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit3|tp7|all|NA|log_score	T	B	default	N-flat	lit3	tp7	log_score	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit3|tp8|all|NA|log_score	T	B	default	N-flat	lit3	tp8	log_score	               5	               3	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit4|tp5|all|NA|log_score	T	B	default	N-flat	lit4	tp5	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit4|tp6|all|NA|log_score	T	B	default	N-flat	lit4	tp6	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit4|tp7|all|NA|log_score	T	B	default	N-flat	lit4	tp7	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|lit4|tp8|all|NA|log_score	T	B	default	N-flat	lit4	tp8	log_score	               5	               4	NA	NA	NA
+trj_levels_tp.tsv	1|T|B|default|N-flat|r1|tp5|all|NA|log_score	T	B	default	N-flat	r1	tp5	log_score	              20	              15	  -1.72755869265	  -1.94497216961	  -1.62048196719
+trj_levels_tp.tsv	1|T|B|default|N-flat|r1|tp6|all|NA|log_score	T	B	default	N-flat	r1	tp6	log_score	              20	              15	   -1.9527717692	  -2.22285570067	   -1.8577433571
+trj_levels_tp.tsv	1|T|B|default|N-flat|r1|tp7|all|NA|log_score	T	B	default	N-flat	r1	tp7	log_score	              20	              15	    -2.139571973	  -2.41022038524	  -2.09790269995
+trj_levels_tp.tsv	1|T|B|default|N-flat|r1|tp8|all|NA|log_score	T	B	default	N-flat	r1	tp8	log_score	              20	              15	  -2.37581543737	  -2.56386912528	   -2.3379689912
