@@ -1,112 +1,112 @@
-# 预测为什么太集中：方案与事先定的判定
+# Why the prediction is too concentrated: the plan and the predetermined judgment
 
-用户 2026-11-20（08:38 之后）回复"3"，即 `../decomp/report.md` 第 5 节的第 3 项："查清预测为什么太集中"。本文件写于 2026-11-20 08:52 EST，在任何新预测之前。之后不改；需要更正的写进文末"更正"一节，注明时间和原因。
+User 2026-11-20 (after 08:38) replied "3", that is, 3 item of `../decomp/report.md` section 5: "Clate why the prediction is too concentrated". This document was written in 2026-11-20 08:52 EST, before any new forecast. It will not be changed after that; if it needs to be corrected, write it in the "Correction" section at the end of the article, indicating the time and reason.
 
-## 背景
+## background
 
-拆分 E4 的结论：
-- 拟合用的 β 保持 5e-5，预测用的错配率调到 ×16–×128，后续传代的 log score 在每个细胞系上都变好（确认组 +0.45 每细胞）。
-- 也就是说，从 5e-5 的 landscape 出发、用 5e-5 预测，对后续传代太集中：实际出现的核型，预测给的概率太低。
+The conclusion of splitting E4:
+- The β used for fitting maintains 5e-5, the missegregation rate used for prediction is adjusted to ×16–×128, and the log score of subsequent transmission is better in each cell line (confirmation group +0.45 per cell).
+- That is to say, starting from landscape of 5e-5 and using 5e-5 to predict, the subsequent transmission is too concentrated: the probability of predicting the actual karyotype is too low.
 
-**预测是怎么做的（`forecast_score.R`，与论文基准相同）：**
-- 用 alfakR 的 ABM：初始 1e5 个细胞，按亲代传代样本的原始频率分配；
-- 细胞数到 1e7 时随机保留 1%；
-- 每次分裂中，每个染色体拷贝以概率 p 错分，所以一次分裂可以同时改变多个染色体；
-- 子细胞的核型不在 landscape 里就被丢掉；
-- 5 次重复取平均。
-- 打分只在 landscape（即共同支撑）上做，landscape 之外的细胞不计分。
+**How to make the prediction (`forecast_score.R`, the same as the thesis benchmark):**
+- ABM with alfakR: the initial 1e5 cells are distributed according to the original frequency of the parents' transmission sample;
+- 1% is randomly retained when the number of cells is 1e7;
+- In each split, each chromosome copy is misdivided with the probability p, so a split can change multiple chromosomes at the same time;
+- The karyotype of the subcell is not thrown away in the landscape;
+- 5 repeat the average.
+- The score is only done on landscape (i.e. common support), and cells outside the landscape are not scored.
 
-## 四个候选原因
+## Four candidate reasons
 
-| 编号 | 原因 | 机制 |
+| Number | Reason | Machine-made |
 |---|---|---|
-| H1 | 亲代抽样不全 | 亲代传代只测了 49–400 个细胞，群体中存在但没被测到的稀有核型，在预测里从 0 开始 |
-| H2 | 传代瓶颈（漂移） | ABM 的瓶颈是 1e5 个细胞，几乎没有漂移；真实的 PDX 传代可能小得多 |
-| H3 | 多染色体变化 | 后续传代里的新核型离亲代很远，按 5e-5 的错配率在 15–60 天内到不了 |
-| H4 | landscape 之外的核型 | 后续传代的细胞落在 landscape 之外，无法预测，也不计分；ABM 中走出 landscape 的子细胞被丢掉 |
+| H1 | The sample of the parent generation is incomplete. | Only 49–400 cells were tested in the parent generation. The rare karyotype that exists in the group but has not been measured starts from 0Z in the prediction. |
+| H2 | Inheritance bottleneck (drift) | The bottleneck of ABM is 1e5 cells with almost no drift; the real PDX transmission may be much smaller. |
+| H3 | Multi-chromosomal changes | The new karyotype in the subsequent generation is far from the parent generation. According to the missegregation rate of 5e-5, it will not reach within 15–60 days. |
+| H4 | The karyotype other than landscape | The subsequent cells fall outside the landscape, which is unpredictable and not scored; the subcells that come out of the landscape in ABM are thrown away. |
 
-## 做法
+## Method of work
 
-**对象：**
-- 155 条有后续传代的 Salehi 轨迹（实际可用 137 条），只看 ≤ 60 天的后续传代。
-- 拟合固定用 ×1（5e-5）的 alfak 结果（minobs 10），与拆分研究相同。
+**Object:**
+- 155 bar has a Salehi track of subsequent transmission (actually, 137 bar can be used), only to see the follow-up transmission of ≤ 60 days.
+- The alfak results (minobs 10) of ×1 (5e-5) are the same as the split study.
 
-**脚本：** 新写 `disp_forecast.R`，预测和打分的代码照搬 `forecast_score.R`，只多出三样：
-- 可换初始频率（I1）；
-- 可换 ABM 的瓶颈（I2）；
-- 多保存每个后续传代上已观测核型的预测概率、核型类别和距离。
+**Script:** Newly written `disp_forecast.R`, copy the code of prediction and scoring `forecast_score.R`, only three more:
+- The initial frequency can be changed (I1);
+- Replace the bottleneck of ABM (I2);
+- Save more of the predicted probability, type category and distance of the observed karyotype in each subsequent generation.
 
-**核对：** 不加改动时（下表的 base），F = ×1 和 ×16 的 `ll_fc_s_e2` 必须与拆分研究的结果相同（种子相同）。不同则停下。
+**Check:** Without modification (the base in the table below), F = ×1 and `ll_fc_s_e2` of ×16 must be the same as the results of the split study (the same seed). If it's different, stop.
 
-**每条轨迹 9 个预测：**
+**Each trajectory 9 predictions:**
 
-| 变体 | 预测错配率 F | 内容 |
+| Variation | Predict the missegregation rate F | Content |
 |---|---|---|
-| base | ×1、×16 | 与原来相同 |
-| I1 smooth | ×1、×4、×16 | 亲代频率加上未测到的部分（见下） |
-| I2 drift1e3 | ×1、×16 | ABM 初始 1e3 个细胞，到 1e4 时保留 10%（瓶颈约 1e3） |
-| I2 drift1e4 | ×1、×16 | ABM 初始 1e4 个细胞，到 1e5 时保留 10%（瓶颈约 1e4） |
+| base | ×1, ×16 | Same as the original |
+| I1 smooth | ×1, ×4, ×16 | The frequency of parents plus the unmeasured part (see below) |
+| I2 drift1e3 | ×1, ×16 | ABM Initial 1e3 cells, keep 10% at 1e4 (the bottleneck is about 1e3) |
+| I2 drift1e4 | ×1, ×16 | ABM Initial 1e4 cells, keep 10% at 1e5 (the bottleneck is about 1e4) |
 
-**I1 的初始频率：** x0 = (1 − u) × 亲代频率 + u × g。
-- **u：** 亲代样本未见部分的 Good–Turing 估计，即只出现一次的核型数 ÷ 亲代细胞数，上限 0.5。
-- **g：** 分布在 landscape 中亲代样本没有的核型上。
-  - 按它们在同一谱系更早各传代中的合计计数分配。
-  - 没有这样的核型时，均分给亲代样本核型在 landscape 中的一步邻居。
+**The initial frequency of I1:** x0 = (1 − u) × parent frequency + u × g.
+- **u: ** Good – Turing estimated in the unseen part of the parent sample, that is, the number of karyotypes that only appear once ÷ the number of pro-cells, the upper limit is 0.5.
+- **g: ** is distributed on the karyotype that the parent sample does not have in landscape.
+  - It is distributed according to their total count in the earlier generations of the same lineage.
+  - When there is no such karyotype, it is equally divided into the one-step neighbor of the pro-generation sample karyotype in landscape.
 
-## 诊断（只描述，不判定）
+## Diagnosis (only describe, not determine)
 
-**D1 增益来自哪类细胞。** 后续传代在 landscape 中的细胞分四类：
+**What kind of cells does the D1 gain come from?** There are four types of cells in landscape:
 
-| 类 | 定义 |
+| Type | Definition |
 |---|---|
-| A | 亲代样本中有的核型 |
-| B | 亲代样本中没有，但同谱系更早的传代中出现过 |
-| C | 以前从未出现，离某个亲代样本核型一步（拷贝数 L1 距离 = 1） |
-| D | 以前从未出现，离所有亲代样本核型 ≥ 2 步 |
+| A | The karyotype in the parent sample |
+| B | It is not in the pro-generation sample, but it has appeared in earlier generations of the same lineage. |
+| C | It has never appeared before, one step away from the karyotype of a parent sample (copy number L1 distance = 1) |
+| D | It has never appeared before, and the karyotype of all parent samples is ≥ 2. |
 
-每类报告：细胞占比、F = ×1 与 ×16 时的每细胞 log score，以及对总增益的贡献（占比 × 差）。
+Each type of report: cell ratio, log score per cell at F = ×1 and ×16, and contribution to total gain (proportion × difference).
 
-**D2 亲代抽样（H1）：**
-- 比较两样东西，按后续传代的天数分组：
-  - 后续传代中亲代样本没有的核型所占的细胞比例（含 landscape 外的细胞）；
-  - 亲代样本的 Good–Turing 未见部分 u。
-- 如果在 15 天时两者相近，说明新核型主要是亲代没测到的；比例随时间的增长部分，才是新产生或扩增的。
+**D2 Pro-sampling (H1):**
+- Compare the two things and group them according to the days of subsequent transmission:
+  - The proportion of cells (including cells outside of landscape) that are not present in the parent sample in the subsequent transmission;
+  - The Good–Turing of the parent sample does not see the part u.
+- If the two are similar in 15 days, it means that the new karyotype is mainly not detected by the parent generation; the growth part of the ratio over time is the new or amplified.
 
-**D3 距离谱（H3、H4）：**
-- 后续传代细胞离最近的亲代样本核型的距离，分 0、1、2、≥ 3 四档，给出比例，含 landscape 外的细胞。
-- 与预测在各档上的概率比较（F = ×1、×16，landscape 内）。
-- 同时报告 landscape 外细胞的比例。
+**D3 distance spectrum (H3, H4):**
+- The distance between the subsequent transmitted cells and the nearest parent sample karyotype is divided into four gears: 0, 1, 2, ≥ 3, and the ratio is given, including cells outside the landscape.
+- Compare with the probability predicted in each gear (F = ×1, ×16, in landscape).
+- At the same time, report the proportion of cells outside the landscape.
 
-**D4 漂移（H2）：**
-- 取 A 类中预测期望 ≥ 5 个细胞的核型，算 Pearson 离散度 φ = Σ(y − nq)²/(nq) ÷ (项数 − 1)。
-- 按天数报告；只有抽样噪声时 φ ≈ 1。
-- 由 φ − 1 ≈ n × 传代数 / N_e 粗估每次传代的有效瓶颈 N_e。选择估计的误差也会抬高 φ，所以这只是下限。
+**D4 Drift (H2):**
+- Take the karyotype of predicted expected ≥ 5 cells in class A, and calculate Pearson dispersion φ = Σ(y − nq)²/(nq) ÷ (number of terms − 1).
+- Report by number of days; only φ ≈ 1 when sampling noise.
+- By φ − 1 ≈ n × algebra / N_e Roughly estimate the effective bottleneck of each transmission N_e. The error of the selection estimate will also raise φ, so this is only the lower limit.
 
-## 干预的判定（事先定）
+## The judgment of intervention (predetermined)
 
-**增益：** 相对 base F = ×1 的 `ll_fc_s_e2` 差，后续传代上取均值；95% 区间按轨迹做聚类 bootstrap，2000 次。分组同前：开发组 SA609、SA039，确认组 SA906、SA532、SA535、SA1035。
+**Gain:** The difference of `ll_fc_s_e2` relative to base F = ×1, take the average value on the subsequent transmission; 95% interval is clustered according to the trajectory bootstrap, 2000 times. The grouping is the same as before: development group SA609, SA039, confirmation group SA906, SA532, SA535, SA1035.
 
-**一个干预"解释了相当一部分"，须同时满足：**
-- 在 F = ×1 时，确认组增益 ≥ 0.5 × 0.45（拆分研究中只改 F 的留一增益），且区间不含 0；
-- 开发组增益 ≥ 0。
+**An intervention "explains a considerable part" and must be satisfied at the same time:**
+- When F = ×1, it is confirmed that the group gain ≥ 0.5 × 0.45 (only the left gain of F is changed in the split study), and the interval does not include 0;
+- Development group gain ≥ 0.
 
-I2 两个瓶颈分开判定。
+I2 Two bottlenecks are determined separately.
 
-**只报告：**
-- 干预加上 F = ×4、×16 后增益是否还在上升，即 F 的最优是否向 ×1 移动；
-- base F = ×16 的增益分解（D1）。
+**Report only:**
+- Whether the gain is still rising after the intervention plus F = ×4 and ×16, that is, whether the optimal of F moves to ×1;
+- Gain decomposition of base F = ×16 (D1).
 
-## 规则
+## rules
 
-- 代码在 `dev/realdata/beta/disp/`，不 commit；包不改，用 cd342db。
-- HPC：xxlarge，一个任务一个预测；加时监控用 small QOS、3 天；额外参数用冒号分隔。
-- 跑完、写好 `report.md` 后停下，等用户决定。
+- The code is in `dev/realdata/beta/disp/`, no commit; the package is not changed, use cd342db.
+- HPC: xxlarge, one task and one prediction; overtime monitoring uses small QOS, 3 days; additional parameters are separated by colons.
+- After running and writing `report.md`, stop and wait for the user to decide.
 
-## 停止规则
+## Stop rules
 
-- base 的核对不一致；
-- 构建或脚本失败且原因不明；
-- 某个数组 > 5% 的任务失败，且不是资源问题，也不是包本身的错误；
-- 规则没有覆盖的情况。
+- The check of base is inconsistent;
+- Construction or script failure and the reason is unknown;
+- The task of an array > 5% failed, and it is neither a resource problem nor an error in the package itself;
+- The rules do not cover the situation.
 
-## 更正
+## Correct

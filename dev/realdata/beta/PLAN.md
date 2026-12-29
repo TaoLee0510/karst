@@ -1,108 +1,108 @@
-# 在真实数据上确定 β：方案与事先写定的标准
+# Determine β on real data: scheme and pre-written standards
 
-用户 2026-11-20 01:28 EST 后确认："确认，按方案自动执行，β2 后停下"。本文件写于 2026-11-20 01:34 EST，在任何 β 拟合之前。之后不改；需要更正的写进文末"更正"一节，注明时间和原因。
+User 2026-11-20 01:28 EST after confirmation: "Confirm, automatically execute according to the plan, stop after β2". This document was written in 2026-11-20 01:34 EST, before any β fitting. It will not be changed after that; if it needs to be corrected, write it in the "Correction" section at the end of the article, indicating the time and reason.
 
-β 是每次分裂、每个染色体拷贝的错配率。包的默认值是 5e-5。
+β is the missegregation rate of each split and each chromosome copy. The default value of the package is 5e-5.
 
-## 规则
+## rules
 
-- **代码与库：** 一切放在 `dev/realdata/beta/`，不 commit。包不改，用 cd342db（`lib/karst_cd342db`）。
-- **HPC：** xxlarge，不设上限，一个任务一个数据集；加时监控用 small QOS、3 天。
-- **模拟：** 只用 GRF，不用 RMF（用户决定 2）。
-- **病人数据：** 报告里只出汇总数字。
-- **停下：** 跑完 β2 停下，给用户看结果。进不进包由用户决定。
+- **Code and library:** Everything is placed in `dev/realdata/beta/`, no commit. Don't change the package, use cd342db (`lib/karst_cd342db`).
+- **HPC: ** xxlarge, no upper limit, one task one dataset; extra time monitoring for small QOS, 3 days.
+- **Simulation:** Only use GRF, not RMF (user-determined 2).
+- **Patient data:** Only the summary figures are in the report.
+- **Stop:** After running β2, stop and show the result to the user. It is up to the user to decide whether to enter the package or not.
 
-## β0 测试床
+## β0 test bed
 
-**β 网格：** 5e-5 × m，m ∈ {1/4, 1/2, 1, 2, 4, 8, 16, 32, 64}，共 9 个值，相邻两档相差 2 倍。
+**β Grid:** 5e-5 × m, m ∈ { 1/4, 1/2, 1, 2, 4, 8, 16, 32Z, 64 }, a total of 9Z values, the difference between the two adjacent gears is 2 times.
 
-| 集 | 真值 | 内容 |
+| Collect | ground truth | Content |
 |---|---|---|
-| e1 | ×1 | 传代培养，瓶颈 200 / 2000 / 20000，每 6 或 60 天一个时间点，200 或 1000 个细胞，4 或 8 个时间点（24 格 × 12 个 landscape） |
-| e2 | ×1 | 克隆替换 |
-| e3 | ×1 | 中性培养（所有核型的真实适应度相同） |
-| e4 | 奇数 landscape ×4，偶数 ×16 | e1 的设计 |
-| C2 网格 | ×3、×10、×30 | C2 第 1 轮的 6 个设置：β_sim ∈ {1.5e-4, 5e-4, 1.5e-3} × 瓶颈 {300, 3000}，各 48 个数据集。另在 β_sim 上各拟合一次，只作参考 |
+| e1 | ×1 | Generational culture, bottleneck 200 / 2000 / 20000, every 6 or 60 days, 200 or 1000 cells, 4 or 8 time points (24 grid × 12 landscape) |
+| e2 | ×1 | Clone replacement |
+| e3 | ×1 | Neutral culture (the true fitness of all karyotypes is the same) |
+| e4 | Odd landscape ×4, even ×16 | The design of e1 |
+| C2 Grid | ×3, ×10, ×30 | C2 6 settings of the 1 round: β_sim ∈ { 1.5e-4, 5e-4, 1.5e-3 } × bottleneck { 300, 3000 }, each 48 dataset. It is also fitted once on β_sim, for reference only. |
 
-- **拟合方式：**
-  - e 组：取首末两个时间点，同 `dev/R/eset.R`。
-  - C2：同 `CE/c2_fit.R`。
-- **打分：** 真值为各集在真实错配率下的净增长率，打分同原来的评估。
-- **真实数据：**
-  - Salehi 277 条轨迹（首末两个传代，论文基准的设置），每个 β 都写出 alfak 格式的结果（minobs 5、10、20）；
-  - NUMBAT 43 个补回二倍体的输入，用中心分裂速率 0.141。
+- **SIT METHOD:**
+  - e group: take the first and last two time points, the same as `dev/R/eset.R`.
+  - C2: Same as `CE/c2_fit.R`.
+- **Score:** The ground truth is the net growth rate of each set under the true missegregation rate, and the score is the same as the original evaluation.
+- **Real data:**
+  - Salehi 277 trajectory (the first and last two transmissions, the setting of the thesis benchmark), each β writes the results of alfak format (minobs 5, 10, 20);
+  - NUMBAT 43 replenish the input of the diploid, with the central split rate 0.141.
 
-## β1 候选估计
+## β1 Candidate Estimate
 
-每个拟合都记录三样东西：
-- **边际似然：** `diagnostics$objective`。
-- **数据项：** 后验众数处、模型域状态上两个时间点的 Poisson 负对数似然，即 −Σ log Pois(y | 期望)。
-- **留出预测：**
-  - 模型域中非 major 的状态按数据集的种子随机分成 5 折；
-  - 每折把它的计数权重设为 0，用 `sparse_joint_rebuild`（超参数固定在该拟合处）求后验众数；
-  - 取这一折状态在两个时间点的期望计数，算它们实际计数的 Poisson 负对数似然；
-  - 5 折相加。major 始终保留。
+Each fitting records three things:
+- **Marginal likelihood:** `diagnostics$objective`.
+- **Data items:** Poisson negative logarithm likelihood of two time points on the post-versor number and model domain state, that is, −Σ log Pois (y | Expectation).
+- **Leave a prediction:**
+  - The state of non-major in the model domain is randomly divided into 5 according to the seeds of the dataset;
+  - Set its counting weight to 0 for each fold, and use `sparse_joint_rebuild` (the super parameter is fixed at the fit) to find the post-test number;
+  - Take the expected count of this folding state at two time points, and calculate the Poisson negative logarithm of their actual count;
+  - 5 fold and add. major always keep.
 
-| 估计 | 取哪个 β |
+| Reckon | Which one to take β |
 |---|---|
-| E1 | 边际似然最小 |
-| E2 | 数据项最小 |
-| E3 | 留出预测的负对数似然最小 |
-| E4（只用于 Salehi） | 后续传代预测的每细胞 log score 最高（见下） |
+| E1 | Marginal likelihood is the smallest. |
+| E2 | The data item is the smallest |
+| E3 | Leave the predicted negative logarithm likely to be the smallest. |
+| E4 (only for Salehi) | The highest log score per cell predicted by subsequent transmission (see below) |
 
-**两个版本：**
-- **单个：** 每个数据集各选一个 β。
-- **合并：** 同一组的数据集把准则加起来，共选一个 β。各集怎么分组：
+**Two versions:**
+- **Single:** Choose one β for each dataset.
+- **Merge:** Add the criteria of the same set of data, and select a β. How to group each episode:
 
-  | 集 | 合并的组 |
+  | Collect | The merged group |
   |---|---|
-  | e 组 | 同一集、同一设计格、同一真值 |
-  | C2 | 同一设置 |
-  | Salehi | 同一细胞系 |
-  | NUMBAT | 同一癌型 |
+  | e Group | The same episode, the same design grid, the same ground truth |
+  | C2 | The same setting |
+  | Salehi | The same cell line |
+  | NUMBAT | The same type of cancer |
 
 **E4：**
-- 每个 β 的 alfak 结果，用 `validation/sparse_joint/salehi_horizon/forecast_score.R` 原样预测后续传代。预测的错配率取同一个 β。
-- 用共同支撑上的每细胞 log score `ll_fc_s_e2`。共同支撑取同一轨迹所有 β 的 landscape 的并集，在 ≤ 60 天的后续传代上计算。
-- E4 只有合并版本，并且是留一的：每条轨迹的 β 由同一细胞系的其他轨迹选出，这条轨迹自己的后续传代不参与。
+- The alfak result of each β is used to predict the subsequent transmission as it is with `validation/sparse_joint/salehi_horizon/forecast_score.R`. The predicted missegregation rate is the same β.
+- Use the log score `ll_fc_s_e2` of each cell on the common support. The joint support of all β landscapes of the same trajectory is calculated on the subsequent transmission of ≤ 60 days.
+- E4 has only a combined version, and it is left one: the β of each trajectory is selected by other trajectories of the same cell line, and the subsequent transmission of this trajectory is not involved.
 
-## β2 判定
+## β2 Judge
 
-**划分：**
-- **开发：** e 组和 C2 的 landscape L01–L06，Salehi 开发组（SA609、SA039）。
-- **判定：** e 组和 C2 的 L07–L12，Salehi 确认组（SA906、SA532、SA535、SA1035）。
-- GBM 和其他 NUMBAT 只报告。
+**Division:**
+- **Development:** e group and C2's landscape L01–L06, Salehi development group (SA609, SA039).
+- **Judge:** e group and L07–L12 of C2, Salehi confirmation group (SA906, SA532, SA535, SA1035).
+- GBM and other NUMBAT only report.
 
-**流程：**
-- 每个估计 × 版本先在开发集上检查全部标准，满足的才进入判定集，在判定集上再检查一次。
-- 两次都满足，才算通过。
-- E4 没有模拟，只看 Salehi 的标准。
+**Process:**
+- Each estimated × version first checks all the standards on the development set, and only if it meets the requirements will enter the judgment set, and then check again on the judgment set.
+- Only if you are satisfied twice can you pass.
+- E4 There is no simulation, only the standard of Salehi.
 
-**标准（全部满足）：**
-- **N 零假设**（e1–e3，真值 ×1；RMSE 比 = 选出的 β 下的 RMSE ÷ 真值 β 下的 RMSE）：
-  - e1：每格取数据集中位数，24 格中 ≥ 18 格在 d0、d1、d2 都 ≤ 1.03，并且每个距离的格中位数的中位数 ≤ 1.02；
-  - e2、e3：每个距离的中位数 ≤ 1.03。
-  - 开发集和判定集各只有每格 6 个 landscape，算法同上。
-- **A1 选得准（e4、C2）：**
-  - 单个版本：≥ 70% 的选择在真值的 2 倍以内；
-  - 合并版本：≥ 80% 的组在真值的 2 倍以内。
-  - "2 倍以内"即 |log₂(选择 / 真值)| ≤ 1。C2 的真值是实际的 β_sim（约 ×3、×10、×30）。
-- **A2 更准（e4、C2）：** 每个真值，d0、d1、d2 的 RMSE 比（选出的 β ÷ 固定 5e-5）的数据集中位数，真值 ≥ 4 倍时 < 1，C2 的 ×3 ≤ 1.02。
-- **S1 Salehi 后续传代：** ≤ 60 天的后续传代上，`ll_fc_s_e2` 在选出的 β 与 5e-5 之间的配对差，均值 ≥ 0。
-- **S2 Salehi 平行谱系（只用于单个版本）：** 同一细胞系、同一处理状态、输入传代不重叠的轨迹对（同 B），≥ 70% 的对选出的 β 相差不超过 2 倍。
+**Standards (all satisfied):**
+- **N Zero hypothesis** (e1–e3, ground truth ×1; RMSE ratio = RMSE under the selected β ÷ RMSE under the ground truth β):
+  - e1: Take the number of digits in the dataset for each grid. ≥ 18 in the 24 grid is ≤ 1.03 in d0, d1 and d2, and the medion of each distance is ≤ 1.02;
+  - e2, e3: The median of each distance ≤ 1.03.
+  - The development set and the judgment set each have only 6 landscape per grid, and the algorithm is the same as above.
+- **A1 selected accurately (e4, C2):**
+  - Single version: ≥ 70%'s selection is within the 2 times of the ground truth;
+  - Consolidated version: The group of ≥ 80% is within 2 times the ground truth.
+  - "Within 2 times" is |log₂(Select / Ground truth)| ≤ 1. The ground truth of C2 is the actual β_sim (about ×3, ×10, ×30).
+- **A2 is more accurate (e4, C2): ** Each ground truth, the bit of the RMSE ratio of d0, d1, d2 (selected β ÷ fixed 5e-5) in the dataset, when the ground truth ≥ 4 times < 1, ×3 ≤ 1.02 of C2.
+- **S1 Salehi Follow-up transmission:** In the follow-up transmission of ≤ 60 days, the mean value of `ll_fc_s_e2` between the selected β and 5e-5 is ≥ 0.
+- **S2 Salehi parallel spectrum (only for a single version):** The difference between the selected β pairs of the same cell line, the same processing state, and non-overlapping track pairs of input transmission (the same B), ≥ 70% does not exceed 2 times.
 
-**只报告：**
-- 每个估计在 Salehi 各细胞系、NUMBAT 各癌型上选出的 β；
-- C2 在真实 β_sim 上的 RMSE；
-- 各准则随 β 变化的曲线。
+**Report only:**
+- Each estimated β selected in each cell line of Salehi and NUMBAT cancer type;
+- C2 RMSE on the real β_sim;
+- The curve of each criterion changing with β.
 
-## 停止规则
+## Stop rules
 
-- 构建或脚本失败且原因不明；
-- 某个数组 > 5% 的任务失败，且不是资源问题，也不是包本身的模型域错误；
-- 规则没有覆盖的情况。
+- Construction or script failure and the reason is unknown;
+- The task of an array > 5% failed, and it is not a resource problem, nor is it a model domain error of the package itself;
+- The rules do not cover the situation.
 
-全部判定完后写 `report.md`，停下。
+After all the judgments are completed, write `report.md` and stop.
 
-## 更正
-- **2026-11-20 01:34 EST（澄清，在任何拟合之前）：** E4 和 S1 用 minobs 10 的 alfak 结果，与 D3 的 W3 相同。预测用的 nb、n0 等设置与 B 相同。
+## Correct
+- **2026-11-20 01:34 EST (clarification, before any fitting):** The alfak results of E4 and S1 of minobs 10 are the same as the W3 of D3. The settings of nb, n0, etc. for prediction are the same as those of B.

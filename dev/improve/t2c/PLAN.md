@@ -1,76 +1,76 @@
-# 第 2 项第三次：只在 ×1–×4 范围内做稳健判定，在 v8 上检验
+# The third time of the 2 item: only make a robust judgment within the scope of ×1–×4, and test on v8
 
-**写定：** 2026-11-21，在按新规则汇总任何数据之前。
+**Write down:** 2026-11-21, before summarizing any data according to the new rules.
 
-**用户确认：** 2026-11-21 约 01:25，"确认，全部按你的建议推进"。确认的内容：
-1. v8 加上真实 ×2，共 8000 个数据集；
-2. A′ 按 e1、e2、C2 分别判，e3 只由 C 管；
-3. C 只合计 ×1、×2、×4，×16 只报告；
-4. 自动执行：v7 上选候选 → 有通过的就生成 v8、拟合、判定 → 写报告停下；v7 上都不通过就直接停下报告。
+**User confirmation:** 2026-11-21 about 01:25, "Confirm, all according to your suggestions". The content of confirmation:
+1. v8 plus real ×2, a total of 8000 datasets;
+2. A ′ Judged According To e1, e2 And C2 Respectively, e3 Is Only Controlled By C;
+3. C only total ×1, ×2, ×4, ×16 only report;
+4. Automatic execution: v7 select candidates → generate v8 if passed, fit, judge → stop writing reports; stop report directly if v7 passes.
 
-**来由：** t2b（`../t2b/report.md`）的事后检查显示，β 差 4 倍时稳健判定接近"已知 β"，差 16 倍时无效。
+**Reason:** The after-the-fact inspection of t2b (`../t2b/report.md`) shows that β is stable when the difference of 4 is close to "known β", and the difference is invalid when the difference is 16.
 
-**规则：** 不改包，不 commit，库 karst_6ae2a24（1.1.3）。每个任务一次拟合，xxlarge，每个数组配加时监控。
+**Rules:** Do not change the package, do not commit, library karst_6ae2a24 (1.1.3). Each task is fit once, xxlarge, and each array is equipped with extra-time monitoring.
 
-## 判定
+## Decide
 
-- **门槛：** 沿用 t2b 冻结的 `results/improve/t2b/thresholds.rds`，不重算。
-  - P′：δ 按 距离 × 细胞数档 × 间隔档 分 24 层；
-  - Z′：c 按距离分 3 层。
-  - 细胞数档、间隔档的定义同 t2b。
-- **基准：** 只看 ×1（β = 5e-5）拟合，超过门槛的节点按估计值的符号判定。
-- **稳健：** ×1 与 ×4（β = 2e-4）两次拟合都超过门槛，且符号相同。×4 拟合失败的数据集没有稳健判定。
-- **对错：** 方向与真值相同且 \|真值\| ≥ 0.005/天，算对；否则算错。e3 的判定都算错。
-- **指标：**
-  - 错判比例 = 错判数 ÷ 判定数（判定数为 0 时记为 0）；
-  - 检出力 = 在 \|真值\| ≥ 0.02/天的节点中判对的比例；
-  - e3 判定比例 = 判定数 ÷ 节点数。
-  - 都是把节点合计后再算。
+- **Threshold:** Follow the t2b frozen `results/improve/t2b/thresholds.rds`, and do not recalculate.
+  - P ′: δ is divided into 24 layers according to distance × cell number file × interval file;
+  - Z ′: c is divided into 3 layers according to distance.
+  - The definition of cell number and interval is the same as t2b.
+- **Benchmark:** Only look at ×1 (β = 5e-5) fit, and the node that exceeds the threshold is judged according to the symbol of the estimated value.
+- **Steady:** ×1 and ×4 (β = 2e-4) both fits above the threshold, and the symbol is the same. ×4 The dataset that failed to fit has not been determined robustly.
+- **Right or wrong:** The direction is the same as the ground truth and \|Ground truth\| ≥ 0.005/ days, the calculation is correct; otherwise the calculation is wrong. The judgment of e3 is wrong.
+- **Indicators:**
+  - Misclassification ratio = misclassification ÷ judgment number (when the judgment number is 0, it is written as 0);
+  - Check power = in \|Ground truth\| ≥ 0.02/ The ratio of the right in the nodes of the day;
+  - e3 judgment ratio = number of judgments ÷ number of nodes.
+  - It is calculated after adding up the nodes.
 
-## 标准（只在 ×1–×4 范围内判）
+## Standard (only within the scope of ×1–×4)
 
-| 标准 | 要求 |
+| Standard | Demand |
 |---|---|
-| A′ | e1、e2、C2 各自：真实 ×4（v8 上还有 ×2）时，稳健判定的错判比例 ≤ 同一设计 ×1 时基准的错判比例 + 0.05 |
-| B | e、C2 各自：真实 ×1 时，稳健判定的检出力 ≥ 0.8 × 基准 |
-| C | e3：真实 ×1、×2、×4 合计（v7 上只有 ×1、×4），稳健判定的比例 ≤ 5% |
+| A′ | e1, e2, C2 respectively: real ×4 (v8 also has ×2), the misclassification ratio of robust judgment ≤ the misclassification ratio of the benchmark when the same design ×1 + 0.05 |
+| B | e and C2 respectively: when real ×1, the detection power of stable judgment ≥ 0.8 × benchmark |
+| C | e3: Real ×1, ×2, ×4 total (only ×1 and ×4 on v7), the ratio of robust judgment ≤ 5% |
 
-真实 ×16 不进标准，只报告。
+Real ×16 does not enter the standard, only report.
 
-## v7（开发）：选候选
+## v7 (Development): Select Candidate
 
-- 用已有的 ×1、×4 拟合（`results/improve/fits/sim/`），两半都用，按两档重新汇总 P′、Z′ 的判定。
-- 两个都通过时，取 ×1 检出力高的（两类合计）；相同时取 P′。
-- 都不通过，停下报告，不做 v8。
+- Use the existing ×1 and ×4 to fit (`results/improve/fits/sim/`), use both halves, and summarize the judgment of P ′ and Z ′ according to the two gears.
+- When both pass, take ×1 with high detection power (the total of the two categories); take P ′ when it is the same.
+- Don't pass, stop and report, don't do v8.
 
-## v8（检验）
+## v8 (inspection)
 
-**数据：**
-- 生成器、结构同 v7；脚本在 `../v8/`。
-- 10 个 landscape：λ 0.2、0.4、0.8、1.2、1.6 各 2 个，种子 141001–141010。
-- 真实错配率 **×1、×2、×4、×16**，与 e1、e2、e3、C2 全部交叉，5 种细胞数组合。
-- e 集 6400、C2 1600，共 8000 个数据集。
-- 隔离检查：把 v7 也算作既往数据；本轮应有 120 个 truth 文件（e 集 40、C2 80）。
+**Data:**
+- The generator and structure are the same as v7; the script is in `../v8/`.
+- 10 landscape: λ 0.2, 0.4, 0.8, 1.2, 1.6 each 2, seed 141001–141010.
+- True missegregation rate **×1, ×2, ×4, ×16**, with e1, e2, e3, C2 all crossed, 5 kinds of cell number combination.
+- e set 6400, C2 1600, a total of 8000 datasets.
+- Isolation inspection: v7 is also counted as past data; there should be 120 truth files in this round (e set 40, C2 80).
 
-**拟合：**
-- 全部数据集在 ×1、×4 各一次，共 16000 次。
-- 真实 ×2 的数据集再在 ×2 拟合一次，共 2000 次，作为"已知 β"的参照，只报告。
-- 设置同第 1 次。
+**SIT:**
+- All datasets are ×1 and ×4, a total of 16000 times.
+- The dataset of real ×2 is fitted again in ×2, a total of 2000 times, as a reference to "known β", only reported.
+- Set the same as the 1 time.
 
-**判定：**
-- 选中的形式、门槛都冻结。
-- e1、e2、C2 都要通过 A′（真实 ×2、×4），e、C2 都要通过 B，e3 要通过 C。
+**Judge:**
+- The selected form and threshold are frozen.
+- e1, e2, C2 all have to go through A ′ (real ×2, ×4), e, C2 all have to go through B, and e3 need to go through C.
 
-## 只报告
+## Only report
 
-- 真实 ×16（范围外）的格；
-- 真实 ×2 时与"已知 β"（×2 拟合）的对比；
-- 按波长、细胞数的格；
-- landscape 整群 bootstrap 区间，2000 次；
-- Salehi 平行谱系（已有的 ×1、×4 拟合）的方向一致率和判定数。
+- Real ×16 (out of scope) grid;
+- Comparison between real ×2 and "known β" (×2 fit);
+- Grid by wavelength and number of cells;
+- Landscape whole group bootstrap interval, 2000 times;
+- The directional consistency rate and judgment of Salehi parallel spectrum (existing ×1, ×4 fitting).
 
-## 产出
+## Output
 
-- 代码：`dev/improve/t2c/`，v8 的生成和拟合用 `../v8/`。
-- 进度：`dev/improve/t2c/README.md`。
-- 报告：`dev/improve/t2c/report.md`。
+- Code: `dev/improve/t2c/`, v8 for generation and fitting `../v8/`.
+- Progress: `dev/improve/t2c/README.md`.
+- Report: `dev/improve/t2c/report.md`.

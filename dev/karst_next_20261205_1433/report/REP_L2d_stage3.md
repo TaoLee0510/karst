@@ -48,7 +48,7 @@ How each row was reached, rows tested from the top (note 8.2):
 
 **The asymmetry of `none`, named as the rule asks.** `cost` and `help` each need one resolved ratio. `none`
 needed both ratios inside their bands in the approved rule; at stop S-3 Tao ruled that "no material difference"
-is judged on the sides without data only ("按上限跑，无实质差别只看无数据侧": run at the upper bound, n = 16; judge
+is judged on the sides without data only ("Run up to the limit. Assess the absence of a material difference only on the side without data": run at the upper bound, n = 16; judge
 "no material difference" on the sides without data only). The sizing had predicted that at sides with data the
 interval would be too wide for the 0.02 band at any size up to 16 data sets per base (predicted half-width
 0.0389, section 5.2). The realised intervals at sides with data are narrower than predicted: half-width 0.0054
@@ -373,7 +373,7 @@ on 22 bases). The level of each score under `U0` is the median over data sets of
   three outer parameters fail at the mode (they pass at the start) with "finite difference not stable" (the two
   finite differences disagree by more than the bound, for example parameter 3: g = 0.0358, g_fd = 0.00039 at
   h = 1e-3 and −0.0016 at h = 1e-4). By the note this is a stop of its own (the check, not a form, at fault).
-  Tao accepted it as a limit of the finite-difference check ("两项按建议": both items as recommended). The
+  Tao accepted it as a limit of the finite-difference check ("Follow both recommendations": both items as recommended). The
   code's gate job 25491167 prints "not PASS" for this one count only; the main session wrote the gate file
   `PASS` with this limit named (`log/gate_l2d_s3_checks.txt`).
 - **Laplace** (`l2d_s3_chk_laplace.tsv`): every judged fit passes all three items (`U0` 30, `U1` 28, `U2` 30); the
@@ -433,7 +433,7 @@ stand-in for Ci was three (`U2`) to seven (`U1`) times too wide; the one for Cu 
 | after the review of the note | (a) checks drawn only from stored fits with `convergence == 0` and judged only on converged fits; (b) `evt` read with stage 1's per-base rule (at least 20 units from at least 3 data sets), 10 units beside |
 | stop S-3 | run at the upper bound (n = 16); "no material difference" on sides without data only |
 | identity, first run | complete the node-kinds table (70 nodes) and re-run the comparison without new fits |
-| gradient, one `U0` control | accept it as a limit of the finite-difference check ("两项按建议") |
+| gradient, one `U0` control | accept it as a limit of the finite-difference check ("Follow both recommendations") |
 
 ### 4.5 Compute used
 

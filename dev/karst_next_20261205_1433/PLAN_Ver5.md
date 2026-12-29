@@ -6,7 +6,7 @@ Draft 1 was written 2026-12-05 and confirmed by Tao the same day; it is kept unc
 
 **(v5) Status of version 5: written 2026-12-11 after gate G-A. Not yet in force.**
 - Gate G-A ended stage 1 with the verdict PASS WITH CONDITIONS (`log/G-A.md`, Opus 5.5 xhigh).
-- Tao decided its open points on 2026-12-11 21:52 ("按照你的建议，开始"; Q1 to Q11, section 16).
+- Tao decided its open points on 2026-12-11 21:52 ("Start as recommended"; Q1 to Q11, section 16).
 - **Version 5 is version 4 with those decisions, with what G-A requires, and with the plan of stage 2.**
   Nothing else changed.
 - It was reviewed by another model (Opus 5.5 high, `log/A9_plan_review.md`): PASS WITH CHANGES. This
@@ -43,7 +43,7 @@ How to read it:
 
 | When (2026-12-05) | Instruction | Where it is in this plan |
 |---|---|---|
-| about 14:20 | Six goals (section 1), after reading the sessions "Karst 多峰 dev", "Karst dosage dev" and "KARST 下一轮验证计划" | sections 1, 5–10 |
+| about 14:20 | Six goals (section 1), after reading the sessions "Karst multimodal dev", "Karst dosage dev" and "KARST next verification plan" | sections 1, 5–10 |
 | after 14:33 | "Write PLAN.md first. Assign a model and a reasoning effort to every step. No CPU-hour limit or similar on the HPC. Then wait for my confirmation." | section 11 (who does what), section 12 (HPC), status line above |
 
 The decisions D1–D10 of section 14 are confirmed as recommended (Tao, 2026-12-05, after 14:51: the
@@ -54,13 +54,13 @@ plan confirmed, D2 explicitly as recommended).
 | When | Instruction | Where it is in this plan |
 |---|---|---|
 | 2026-12-06 14:3x | Literature-rate pilot (option b), rates lit1–lit4 | sections 7.3, 12; `design/DESIGN.md` 4 |
-| 2026-12-06 20:12 | "选1，按你的建议": all four literature rates, one per base landscape; 5e-5 as a control on 23 conditions; start days 30 and 60; 3,560 populations. An exception to pilot outcome C, adopted after seeing the tables | sections 7.3, 12, 18 |
+| 2026-12-06 20:12 | "Choose 1 as recommended": all four literature rates, one per base landscape; 5e-5 as a control on 23 conditions; start days 30 and 60; 3,560 populations. An exception to pilot outcome C, adopted after seeing the tables | sections 7.3, 12, 18 |
 | 2026-12-06 22:01 | The original ABM-alfak lit4 tasks keep running, for the identity comparison only | section 18 |
 | 2026-12-07 ~13:05 | The HPC holds new jobs; wait until the maintenance ends (2026-12-11 18:00). **(v5)** Void since 2026-12-11 (rows below) | sections 12, 18, 19 |
-| 2026-12-07 ~16:25 | The back-projection idea for karyotypes unseen at the first time point; "制定一个方案" | sections 1 (goal 7), 17 |
-| 2026-12-07 ~16:50 | "按照你的建议，整合": the idea becomes part of this study. Read as accepting the four recommendations put to Tao: integrate; flag rule by detection probability with the 50% ratio shown beside; biased sampling as clone-level capture weights at three strengths plus one clone missed; four configurations at confirmation. Write the full plan first; run no job | sections 4, 9.3, 9.4, 11, 17–19 |
-| 2026-12-07 ~17:00 | "fable可以用xhigh。更新方案，等我确认": Fable 5.2 may run at xhigh. Update the plan and wait for confirmation | section 11.1 (point 9), 11.2, 14 |
-| 2026-12-07 ~17:15 | "确认开始": version 3 confirmed; start | section 18.3 |
+| 2026-12-07 ~16:25 | The back-projection idea for karyotypes unseen at the first time point; "Prepare a plan" | sections 1 (goal 7), 17 |
+| 2026-12-07 ~16:50 | "Integrate your recommendations": the idea becomes part of this study. Read as accepting the four recommendations put to Tao: integrate; flag rule by detection probability with the 50% ratio shown beside; biased sampling as clone-level capture weights at three strengths plus one clone missed; four configurations at confirmation. Write the full plan first; run no job | sections 4, 9.3, 9.4, 11, 17–19 |
+| 2026-12-07 ~17:00 | "Fable may use xhigh. Update the plan and wait for my confirmation": Fable 5.2 may run at xhigh. Update the plan and wait for confirmation | section 11.1 (point 9), 11.2, 14 |
+| 2026-12-07 ~17:15 | "Confirmed. Start": version 3 confirmed; start | section 18.3 |
 | 2026-12-07 ~18:10 | "B": before anything starts, a reviewer who has not seen the forbidden content reviews the plan files | status above; section 16; `log/REVIEW_V3.md` |
 | 2026-12-07 ~18:35 | **(v5)** Written permission for the reads of step S5a (P8) | section 17 (record); `isolation/RULES_Ver3.md` |
 | 2026-12-07 ~18:40 | **(v5)** The work log is released (P10); alfak's start is verified on the HPC later (P9) | section 2 |
@@ -68,11 +68,11 @@ plan confirmed, D2 explicitly as recommended).
 | 2026-12-07 21:4x | **(v5)** Pause: nothing new starts until Tao says so | section 16 |
 | 2026-12-08 12:44 | **(v5)** A check of the HPC reads job states only; no computation there unless asked | section 12 |
 | 2026-12-11 09:25 to 09:30 | **(v5)** Pause lifted; the HPC is back; submit now, without waiting for 18:00; the identity check of the original lit4 tasks is closed at 8 of 8 | sections 12, 18 |
-| 2026-12-11 10:42 | **(v5)** "之后都把今天18点后提交的规则删掉，目前hpc已经完成维护，可以随时使用。" Every maintenance rule is void | section 12 |
+| 2026-12-11 10:42 | **(v5)** "Remove the rule requiring submissions after 18:00 today. HPC maintenance is complete and the cluster is available at any time." Every maintenance rule is void | section 12 |
 | 2026-12-11 11:43 | **(v5)** The data path of S5a is confirmed | section 17 (record) |
 | 2026-12-11 17:58 to 17:59 | **(v5)** Arrays are bundled when they are large (the admins' rule: 20 to 60 minutes per task, fewer than 100 pending) | section 12 |
 | 2026-12-11 18:01 | **(v5)** The seal of the sealed half is choice A: guard, rules and a sha256 manifest | section 5 |
-| 2026-12-11 21:52 | **(v5)** On the G-A report: "按照你的建议，开始". Q1 to Q11 as recommended (section 16) | sections 3, 5, 8, 9, 11, 12, 17 |
+| 2026-12-11 21:52 | **(v5)** On the G-A report: "Start as recommended". Q1 to Q11 as recommended (section 16) | sections 3, 5, 8, 9, 11, 12, 17 |
 
 ## 1. Tao's request, restated
 
@@ -84,7 +84,7 @@ plan confirmed, D2 explicitly as recommended).
    three, four or more wavelengths, and with peaks of different heights. The single-wavelength
    landscapes stay as controls.
 3. **Extension.** Carry goal 2 over to the GRF-derived and the non-GRF landscape families designed in
-   the session "KARST 下一轮验证计划".
+   the session "KARST next verification plan".
 4. **Real data.** Start again, so that KARST from its design onward only guesses what real data look
    like. Development may see only a highly summarised sheet: the usual interval between two time
    points, the cells per time point by technology, and an assumed karyotype distribution. Only Salehi
@@ -1350,14 +1350,14 @@ and level L2 is an ordinary level (P2).
 | 2026-12-06 | Literature-rate pilot; the fast ABM-alfak patch in the main line once its output was shown identical; option 1 for the rates (an exception to pilot outcome C); the original lit4 tasks keep running for the identity comparison. |
 | 2026-12-07 | Wait for the maintenance to end before any submission. |
 | 2026-12-07 | **Package S is part of this study.** Flag rule: the probability that the first sample would have shown the karyotype, with the ratio to the later frequency (Tao's 50%) shown beside. Biased sampling in simulation: capture weights per clone at three strengths, plus one clone missed. Up to four configurations at confirmation. |
-| 2026-12-07 | **(v3) Fable 5.2 may run at xhigh** (Tao: "fable可以用xhigh"). D2, D5 and E5 keep draft 1's xhigh; S1 and S9 get it (section 11.1, point 9). |
-| 2026-12-07 | **(v4)** Tao confirmed version 3 and the start ("确认开始"). After the main session's report of its forbidden reads he chose "B": a review by a reviewer who had not seen the content. Verdict (`log/REVIEW_V3.md`): `PLAN_Ver3.md` released after corrections C1–C14, which are this version; `PLAN_Ver2.md` released as a superseded record; `log/interval_look/` released, the alfak example as a record only. |
+| 2026-12-07 | **(v3) Fable 5.2 may run at xhigh** (Tao: "Fable may use xhigh"). D2, D5 and E5 keep draft 1's xhigh; S1 and S9 get it (section 11.1, point 9). |
+| 2026-12-07 | **(v4)** Tao confirmed version 3 and the start ("Confirmed. Start"). After the main session's report of its forbidden reads he chose "B": a review by a reviewer who had not seen the content. Verdict (`log/REVIEW_V3.md`): `PLAN_Ver3.md` released after corrections C1–C14, which are this version; `PLAN_Ver2.md` released as a superseded record; `log/interval_look/` released, the alfak example as a record only. |
 | 2026-12-07 | **(v5)** P8 given in writing (`isolation/RULES_Ver3.md`); P9 and P10 closed. P6: only the first time point is biased. S-G3 is judged on "one clone missed". The back-projection continues and may use recorded divisions. Pause from 21:4x. |
 | 2026-12-08 | **(v5)** A check of the HPC reads job states only. The 10 timed-out original lit4 tasks are not rerun. |
 | 2026-12-11 | **(v5)** Pause lifted. The identity check of the original lit4 tasks is closed at 8 of 8. The HPC is usable at any time; every "after 18:00" rule is void. The data path of S5a is confirmed. Large arrays are bundled. The seal is choice A. One NODE_FAIL task (25001843_1) was replaced with Tao's approval; the rule is unchanged. |
 | 2026-12-11 21:52 | **(v5) After G-A, all as recommended.** Q1: package S closes; B7b stays only as a crossing control. Q2: S8 is not run. Q3: P1 = B5 (5e-5 by default and a true-rate oracle arm; D's levels judged in the oracle arm, E's deficit map in the default arm). Q4: P2 as proposed. Q5: P3 = the main populations are judged, r1 beside; E4 groups {r1, lit1–2, lit3–4} × 4 sets; lit4 out of the gain criteria, kept in no-loss and fit health. Q6: P4 = the RMSE route at distance 1. Q7: large fit arrays bundled. Q8: the memory-index lines moved. Q9: a shared development-only split guard. Q10: appended "superseded" ledger rows. Q11: the dry leftovers of S5b deleted. |
 
-If Tao's "按照你的建议" was meant for the integration only, the flag rule returns to him before S1,
+If Tao's "As you recommend" was meant for the integration only, the flag rule returns to him before S1,
 the bias model before S6, and the number of configurations before DE9.
 **(v5)** That sentence is moot: package S is closed.
 
@@ -1419,7 +1419,7 @@ What waits now:
 - 2026-12-05. Tao: write PLAN.md first, with a model and a reasoning effort for every step; no
   CPU-hour limit or similar on the HPC; then wait for confirmation. This file written as draft 1.
   D9 and D10 added. Nothing has run.
-- 2026-12-05 14:55. Tao: "确认方案，D2按照你的建议". Plan confirmed; D2 as recommended; D1, D3–D10 as
+- 2026-12-05 14:55. Tao: "Plan confirmed. Follow your recommendation for D2". Plan confirmed; D2 as recommended; D1, D3–D10 as
   recommended. Main session now Opus 5.5 (high). Stage 1 starts: A1, A2, A3 (script only; it runs
   after A5 audits it), A4, B1, C1 as subagents, with the models and efforts of section 11.
 - 2026-12-05 (after 16:10). Tao: Q1 uses V_B as proposed in DEFINITION.md 13.1. Q1 now reads: in the main
@@ -1428,23 +1428,23 @@ What waits now:
   landscapes. The plan's share is still reported. Rulings 2–6 of DEFINITION.md 13 taken by the main
   session (log/MAIN.md).
 - 2026-12-05 ~18:15. Tao, on SA501 and SA604 (the steward had counted rows per passage in Funnell 2022
-  Supplementary Table 2, sample-id columns only): "SA501、SA604只看了时间点的细胞数？那么选C。因为这可以算作是不同
-  实验设计的工程指标探索。没有看到具体的核型分布就不算Karst看过。" Option C: both stay unseen and become V1;
+  Supplementary Table 2, sample-id columns only): "Did you only look at cell counts by time point for SA501 and SA604? Then choose C. That qualifies as exploring
+  engineering metrics for experimental designs. Without seeing the actual karyotype distributions, Karst has not seen the data." Option C: both stay unseen and become V1;
   reading cells per time point without any karyotype distribution does not make a data set seen.
   Written into isolation/RULES_Ver2.md section 5.1 (RULES.md kept as version 1); SCHEMA 2.4.
 - 2026-12-05. Main-session rulings during stage 1 are logged in log/MAIN.md; violations and exposures in
   log/VIOLATIONS.md.
-- 2026-12-05 23:4x. Fable 5.2 usage limit reached (resets 2026-12-09 01:00). Tao: "在 Fable 恢复之前，原定给 Fable 5.2
-  的步骤改用 Opus 5.5，强度不变". Until then every step assigned to Fable 5.2 in section 11 runs on Opus 5.5 at the
+- 2026-12-05 23:4x. Fable 5.2 usage limit reached (resets 2026-12-09 01:00). Tao: "Until Fable is available again, use Opus 5.5 for the steps
+  originally assigned to Fable 5.2, keeping the same effort". Until then every step assigned to Fable 5.2 in section 11 runs on Opus 5.5 at the
   same effort; author and auditor stay different models (where the author is Opus, the audit goes to Sonnet 5.5
   high). Each substituted run is noted in its log.
 
 - 2026-12-06 14:3x. Tao confirmed: the 42 running ABM-alfak lit4 populations stay, but everything that depends on them
   becomes a side line (`sideline_alfak_lit4/`) with its own analysis; the main line does not wait; the two are combined
   at the end only if needed. ABM-alfak gets no upper copy-number limit. Rules: `design/RATE_PILOT_AMENDMENT_1.md`.
-- 2026-12-06 16:3x. Tao: "用加速版修改，然后在hpc上运行。如果速度和lit3类似，那么之前abm-alfak lit4的分支就不用了，合并进主分析".
+- 2026-12-06 16:3x. Tao: "Apply the accelerated version and run it on HPC. If its speed is comparable to lit3, merge abm-alfak lit4 into the main analysis and retire its separate branch".
   Condition and order in `design/RATE_PILOT_AMENDMENT_2.md`; if it holds, the side line ends and the frozen rule applies in full.
-- 2026-12-06 20:12. Rate pilot outcome C (RATE_PILOT.md 4.4; 9 of 10 columns spanned). Tao: "选1，按你的建议". Option 1 as put to Tao:
+- 2026-12-06 20:12. Rate pilot outcome C (RATE_PILOT.md 4.4; 9 of 10 columns spanned). Tao: "Choose 1 as recommended". Option 1 as put to Tao:
   production uses all four literature rates (lit1-lit4), one per base landscape, results also shown by rate; 5e-5 stays as a
   control on the 23 extra-rate conditions and replaces x4 and x16; start days 30 and 60; 3,560 populations instead of 4,400.
   Recorded as an exception: the frozen rule gave C; adoption is Tao's decision, made after seeing the span tables. The β the
@@ -1461,31 +1461,31 @@ What waits now:
 - 2026-12-07 13:01. A 1-hour launch test asked for by Tao was refused at submission. Tao: wait until the maintenance
   ends.
 - 2026-12-07 13:06. Original lit4 results: 8 of 8 finished tasks identical to their fast copies; 34 still running.
-- 2026-12-07 ~16:25. Tao's back-projection idea; a plan given in chat. ~16:50: "按照你的建议，整合。先把整合的后的方案完整写出来，
-  包含目前已经完成了什么，下一步做什么，那些在本地完成，那些要hpc。每一步用什么模型，什么推理强度等等细节都要写清楚。先不运行任何作业".
+- 2026-12-07 ~16:25. Tao's back-projection idea; a plan given in chat. ~16:50: "Integrate your recommendations. Write out the full combined plan first,
+  including completed work, next steps, and which tasks run locally or on HPC. Specify the model and reasoning effort for each step. Do not run any jobs yet".
   Version 2 written (`PLAN_Ver2.md`). Nothing run.
-- 2026-12-07 ~17:00. Tao: "fable可以用xhigh。更新方案，等我确认". Version 3 written (this file): D2, D5 and E5 keep xhigh,
+- 2026-12-07 ~17:00. Tao: "Fable may use xhigh. Update the plan and wait for my confirmation". Version 3 written (this file): D2, D5 and E5 keep xhigh,
   S1 and S9 raised to xhigh, P5 closed. Nothing run; waits for Tao's confirmation.
-- 2026-12-07 ~17:15. Tao: "确认开始". Version 3 confirmed.
+- 2026-12-07 ~17:15. Tao: "Confirmed. Start". Version 3 confirmed.
 - 2026-12-07 18:06. Before any dispatch the main session noticed its own forbidden reads of the afternoon and
   reported them (`log/VIOLATIONS.md`). Versions 2 and 3 and `log/interval_look/` quarantined. ~18:10 Tao: "B".
 - 2026-12-07 18:22. Review REVIEW-V3 (Opus 5.5 high, `log/REVIEW_V3.md`): released after corrections C1–C14.
   Version 4 written (this file) with them. S1, S3 and the note of S6 dispatched; S5a waits for P8.
-- 2026-12-07 ~18:35. Tao, in writing: "允许读取 driver_landscape 和 beyond_prior 两项模拟研究的报告、开发用结果表和带真值的开发数据集；
-  它们留作确认用的数据（TB-D2、TB-O 保留的一半）和任何混有真实数据的表不许读。" P8 of section 14.2 is closed: the row is in
+- 2026-12-07 ~18:35. Tao, in writing: "You may read the reports, development results and development datasets with ground truth from the driver_landscape and beyond_prior simulation studies.
+  Do not read their confirmation data (TB-D2 and the reserved half of TB-O) or any tables containing real data." P8 of section 14.2 is closed: the row is in
   `isolation/RULES_Ver3.md` 3.1 (in force). S5a may start after S4. P9 and P10 stay open.
-- 2026-12-07 ~18:40. Tao: "工作日志放行，alfak起点也用你的建议". P10 closed: the `log/MAIN.md` entries of 2026-12-07 from 16:0x on
+- 2026-12-07 ~18:40. Tao: "Proceed with the work log and use your recommended starting point for alfak". P10 closed: the `log/MAIN.md` entries of 2026-12-07 from 16:0x on
   are released. P9 closed: the description of alfak's start in section 2 is verified with the alfak library of
   benchmark_rc on the HPC once the HPC is back (step V-alfak: Sonnet 5.5 medium; it prints the library's functions
   and reruns the two-karyotype example there; checked by the main session; before REP-2). Until then the bullets
   keep their label "not verifiable inside the allowed roots".
-- 2026-12-07 ~18:55. S6 part 1 done (`start/BIAS_ARM.md`; audit running). Tao on P6: "按照建议先做A，如果标记在 A 上有效，再考虑
-  加 B 作为更接近真实情况的检验。" P6 closed: only the first time point is biased. The variant with both time points biased
+- 2026-12-07 ~18:55. S6 part 1 done (`start/BIAS_ARM.md`; audit running). Tao on P6: "Start with A as recommended. If the marker works on A, consider
+  adding B as a more realistic test." P6 closed: only the first time point is biased. The variant with both time points biased
   and new weights at the second (Appendix A2 of the note) is considered later, if the flag works on the first arm; it is
   not built now.
 - 2026-12-07 ~19:05. Audit S6-A1 (Opus 5.5 high): pass with changes; it found that rule S-G3 of 17.4 may not be evaluable at
-  the strongest capture level, because only about 4 to 6% of eligible karyotypes become hidden there. Tao: "A（建议）：这条规则只在
-  “漏掉一个克隆”这一档上判定". **S-G3 now reads:** on the level "one clone missed", at least half of the affected karyotypes
+  the strongest capture level, because only about 4 to 6% of eligible karyotypes become hidden there. Tao: "A (recommended). Apply this rule only when
+  the “one clone missed” level". **S-G3 now reads:** on the level "one clone missed", at least half of the affected karyotypes
   are flagged (the smallest evaluable numbers are fixed in S1's note). The capture-weight levels (σ = 0.5, 1, 2) are used
   for the share of false flags and for whether a fit gets worse under unfair sampling; where enough karyotypes are
   affected, the share flagged is shown beside and decides nothing. No level is added. Decided before any result.
@@ -1494,7 +1494,7 @@ What waits now:
   grid. Audit S2 (Opus 5.5 high, `log/S2.md`): validity confirmed; the verdict not confirmed as stated. A tighter valid
   bound is informative at 11 days (caps 1.1 and 1.3) and at 26 days (cap 1.1); nothing can be inferred at the caps 2 and 4,
   at the cap 1.3 from 26 days, or at 70 days. What decides is how well the divisions are known, not the rate range.
-  Tao: "1、继续。2、允许". **The back-projection continues, and a method may use recorded divisions** (the population's own
+  Tao: "1. Proceed. 2. Permitted". **The back-projection continues, and a method may use recorded divisions** (the population's own
   cell counts at passage, with a 10% margin; never a landscape's truth). The gate rule of 17.4 is judged on the scenario
   "divisions recorded" for the simulated systems, which are passaged cultures; "divisions unknown" (the factor 2 of
   S1's first rule) is shown beside. A flag means "the first sample was not fair, or the growth exceeds the cap"; the
@@ -1504,18 +1504,18 @@ What waits now:
 appended to the end of `PLAN_Ver4.md` and are copied word for word. Rulings of the main session are in `log/MAIN.md`.
 
 - 2026-12-07 20:4x. S1 revision 2: `start/DEFINITION_START.md` `b3d7c206…`; the gate rules of package S are frozen from
-  here, before any result. 21:4x: Tao pauses the study ("不要再继续运行新的任务，当前在运行结束后就暂停").
+  here, before any result. 21:4x: Tao pauses the study ("Start no new tasks. Pause after the current tasks finish").
 - 2026-12-08 12:44. Tao: a check of the HPC reads job states only. 15:57: the 10 timed-out original lit4 tasks are not
   rerun.
-- 2026-12-11 09:25. Tao: "HPC已经上线，确认hpc状态，继续。之前提交的任务现在已经没有了，重新提交". Pause lifted. Launch test 24878511
+- 2026-12-11 09:25. Tao: "HPC is back online. Check its status and continue. The previously submitted tasks are gone, so resubmit them". Pause lifted. Launch test 24878511
   passed. 09:29: the identity check of the original lit4 tasks is closed at 8 of 8. 09:30: submit now, without waiting for
   18:00 (post-maintenance copies of two frozen files; the originals are not edited).
 - 2026-12-11 09:37 to 10:17. Data sets: probe 24878539, then array 24878569: 39,160 of 39,160, 470.5 CPU-hours, 0 failed.
   10:36: C8 phase 2 done. 10:42 to 10:47: `report/QUALIFICATION.md` written, its numbers checked, four items corrected.
 - 2026-12-11 10:39. V-alfak (Sonnet 5.5 medium, log/V_alfak.md; jobs 24939110, 24939114, 24939120, 24939127, 3 s each): the five bullets of section 2 on alfak's start are CONFIRMED with benchmark_rc's alfakR 0.0.1.0 (rc image, read only); their label "not verifiable inside the allowed roots" is replaced by "verified 2026-12-11 (V-alfak)". Wording corrections that hold from now on: bullet 2, fits run on bootstrap resamples of the counts; bullet 4, "one cell" means frequency 1/n0 (default n0 = 1e5), not one cell of the sample. Checked by the main session (source lines in log/V_alfak_work/).
-- 2026-12-11 10:42. Tao: "之后都把今天18点后提交的规则删掉，目前hpc已经完成维护，可以随时使用。" Every maintenance rule is void.
+- 2026-12-11 10:42. Tao: "Remove the rule requiring submissions after 18:00 today. HPC maintenance is complete and the cluster is available at any time." Every maintenance rule is void.
 - 2026-12-11 10:46. S5a done (780 stored data sets, scenario "unknown" only); its number check at 10:51.
-- 2026-12-11 11:43. Tao: "可以，继续" on S5a's data path: the TB-D development data sets under dev/driver_landscape_20261204_1610/results/step1/datasets/ and the TB-O development data sets under dev/beyond_prior_20261205_0433/results/step1/frame/tbo/ (the 780 files named by the development task table) are allowed reads for S5a and its checks, within RULES_Ver3 3.1. The never-read list is unchanged.
+- 2026-12-11 11:43. Tao: "Yes, continue" on S5a's data path: the TB-D development data sets under dev/driver_landscape_20261204_1610/results/step1/datasets/ and the TB-O development data sets under dev/beyond_prior_20261205_0433/results/step1/frame/tbo/ (the 780 files named by the development task table) are allowed reads for S5a and its checks, within RULES_Ver3 3.1. The never-read list is unchanged.
 - 2026-12-11 13:47 to 14:33. Bias arm: 28,480 of 28,480, 344.1 CPU-hours, 0 failed. Pairing, replay (C12) and C14 passed
   later the same day.
 - 2026-12-11 17:11. The admins: the backfill scheduler looks at no more than 500 jobs per cycle; bundle. 17:58 to 17:59, Tao:
@@ -1525,7 +1525,7 @@ appended to the end of `PLAN_Ver4.md` and are copied word for word. Rulings of t
 - 2026-12-11 21:14 to 21:23. S5b done (55.7 CPU-hours). `report/S5.md` written and its numbers checked (0 wrong): under the
   frozen rule package S closes. A4b: 106 ledger rows. MAP: `ANALYSIS_MAP_Ver2.xlsx`.
 - 2026-12-11 21:34. Gate review G-A (Opus 5.5 xhigh, `log/G-A.md`): PASS WITH CONDITIONS C1 to C4.
-- 2026-12-11 21:52. Tao, on the G-A report (log/G-A.md, verdict PASS WITH CONDITIONS): "按照你的建议，开始". Decisions, all as the main session recommended: Q1 package S closes (B7b kept only as a crossing control); Q2 S8 is not run; Q3 P1 = B5 (beta 5e-5 by default plus a true-beta oracle arm; D's levels judged in the oracle arm, E's deficit map in the default arm); Q4 P2 as proposed; Q5 P3 = main populations judged, r1 shown beside, E4 groups {r1, lit1-2, lit3-4} x 4 sets, lit4 out of the gain criteria but kept in no-loss and fit-health; Q6 P4 = RMSE route at distance 1; Q7 large fit arrays bundled (20-60 min per task, one record per fit), amending section 12; Q8 the 16 auto-memory index lines holding real-data findings moved to a file that is not auto-loaded (memory/realdata-findings-index.md; memory notes not opened); Q9 a shared development-only split guard for every stage-2 runner; Q10 the 9 superseded ledger rows get appended "superseded" rows, originals unchanged; Q11 the S5b dry leftovers on _main are deleted. Stage A of the close-out starts (log/MAIN.md); stage 2 starts only after Tao confirms PLAN_Ver5.
+- 2026-12-11 21:52. Tao, on the G-A report (log/G-A.md, verdict PASS WITH CONDITIONS): "Start as recommended". Decisions, all as the main session recommended: Q1 package S closes (B7b kept only as a crossing control); Q2 S8 is not run; Q3 P1 = B5 (beta 5e-5 by default plus a true-beta oracle arm; D's levels judged in the oracle arm, E's deficit map in the default arm); Q4 P2 as proposed; Q5 P3 = main populations judged, r1 shown beside, E4 groups {r1, lit1-2, lit3-4} x 4 sets, lit4 out of the gain criteria but kept in no-loss and fit-health; Q6 P4 = RMSE route at distance 1; Q7 large fit arrays bundled (20-60 min per task, one record per fit), amending section 12; Q8 the 16 auto-memory index lines holding real-data findings moved to a file that is not auto-loaded (memory/realdata-findings-index.md; memory notes not opened); Q9 a shared development-only split guard for every stage-2 runner; Q10 the 9 superseded ledger rows get appended "superseded" rows, originals unchanged; Q11 the S5b dry leftovers on _main are deleted. Stage A of the close-out starts (log/MAIN.md); stage 2 starts only after Tao confirms PLAN_Ver5.
 - 2026-12-11 21:53 to 21:57. Close-out: A6 (ledger rows 225 to 233; the card label), A7 (`start/CLOSED.md`, erratum N1), A10
   (dry leftovers removed on `_main`), A4-G (split guard written). 22:06: its audit (Opus 5.5 high,
   `log/A5_guard_audit.md`): PASS WITH CHANGES; the code is being fixed, and the rules the audit asks for are in section 5.
@@ -1756,12 +1756,12 @@ Stages 3 and 4 keep the order of section 11.2. Their fit counts are set after G-
 | 19 | No S8; the HPC usable at any time; the split guard and static checks | Q2, Q9; Tao 2026-12-11 |
 | 20 | One row for version 5; this table | this version |
 | Unchanged | Sections 6, 7.1, 7.2, 7.4, 10, and the decisions D1 to D10 of section 14 | — |
-- 2026-12-11 23:04. Tao: "全部按建议" on V1-V17 (section 14.2): every V-point as the recommendation column says. V1: this version (sha256 5c4dfe53 before this entry) is confirmed and is the plan in force from now on; PLAN_Ver4.md is superseded. Stage 2 starts in a new main session (V8).
-- 2026-12-11 23:14. Tao: "目前hpc loade很低，我想用原来的投递方式。修改。注意保留一个这个版本的备份". Section 12 changed: one fit per task as in stage 1 (no throttle, one monitor per array, arrays cut below 100,000 elements and the --array length limit); bundling is kept only as a fallback that needs Tao's word. RUN-2, P-fit, phase 2.3 and section 11 rows adjusted. The bundled version is kept: log/bundling_version/PLAN_Ver5_bundled.md (0d3a5a26), with COMMON and HANDOFF copies.
-- 2026-12-12 00:27 EST. Tao: "你来做，按方案". The main session of 2026-12-11 carries stage 2 by this plan; this replaces V8's new main session.
+- 2026-12-11 23:04. Tao: "Follow all recommendations" on V1-V17 (section 14.2): every V-point as the recommendation column says. V1: this version (sha256 5c4dfe53 before this entry) is confirmed and is the plan in force from now on; PLAN_Ver4.md is superseded. Stage 2 starts in a new main session (V8).
+- 2026-12-11 23:14. Tao: "The current HPC load is low. Restore the original submission method and keep a backup of this version". Section 12 changed: one fit per task as in stage 1 (no throttle, one monitor per array, arrays cut below 100,000 elements and the --array length limit); bundling is kept only as a fallback that needs Tao's word. RUN-2, P-fit, phase 2.3 and section 11 rows adjusted. The bundled version is kept: log/bundling_version/PLAN_Ver5_bundled.md (0d3a5a26), with COMMON and HANDOFF copies.
+- 2026-12-12 00:27 EST. Tao: "Proceed according to the plan". The main session of 2026-12-11 carries stage 2 by this plan; this replaces V8's new main session.
   Its start check reads "no" after the context summary (`log/MAIN.md`). Every developer subagent still logs its own check
   before any work. Phase 2.1 starts.
-- 2026-12-12 01:26 EST. Tao: "都按建议" on two points of the D3 audit of D1 (`log/D3_D1.md`). F3: in package E the smallest number of base
+- 2026-12-12 01:26 EST. Tao: "Follow all recommendations" on two points of the D3 audit of D1 (`log/D3_D1.md`). F3: in package E the smallest number of base
   landscapes for a group's verdict is 6 (E1's note), so `driver|lit34` can be judged; package D keeps 10 base landscapes
   and 20 data sets. F12: L1 is judged in the groups patchy, chr, ctx and iso; the other five groups are computed and shown
   beside (pooled lit1 to lit3 cell).
@@ -1777,4 +1777,4 @@ Stages 3 and 4 keep the order of section 11.2. Their fit counts are set after G-
   (its own kriging included), as the plan's text says; what is kept out is alfak-dev's separate kriging object and the
   alfak-main reconstruction. Both alfak builds are built from GitHub (f93b2d2, 4ad82b0) on the HPC into this study's
   own libraries.
-- 2026-12-12 11:5x Tao ("按建议"): SYNC-2 runner model changed from Haiku 5.5 low to Sonnet 5.5 medium after the Haiku start check answered "yes" (judged a misreading; five other agents "no").
+- 2026-12-12 11:5x Tao ("As recommended"): SYNC-2 runner model changed from Haiku 5.5 low to Sonnet 5.5 medium after the Haiku start check answered "yes" (judged a misreading; five other agents "no").

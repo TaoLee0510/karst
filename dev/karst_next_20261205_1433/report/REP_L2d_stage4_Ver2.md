@@ -600,7 +600,7 @@ unit and pair tables, with the bootstrap seed rule given.
   cross, wrong-way shares), `m6`, `m7`, fit health, `later`, stage F's label, the map facts. These numbers rest on the
   scorer alone.
 - No stored table and no conclusion row changes; the stored tables stand.
-- **Tao's choice after the targeted check** (2026-12-19 20:00 EST, "三处都按默认不改，继续": all three as default,
+- **Tao's choice after the targeted check** (2026-12-19 20:00 EST, "Keep all three defaults and proceed": all three as default,
   unchanged; go on): the three optional items of step 4.15d stay as they are: the re-computation's `D_wide` key line,
   the note's "Key:" line, and the reading of the Fig. 2d interval. No note or table was changed.
 

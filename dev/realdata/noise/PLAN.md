@@ -1,111 +1,111 @@
-# 拟合前的噪声评估：表观多样化速度与可加的噪声速率
+# Noise evaluation before fitting: appearance diversification speed and addable noise rate
 
-用户 2026-11-20（10:41 之后）确认，两个方案同时做。具体决定：生理上限 β_hi 没有现成文献，由 N0 查文献定下来，先给用户看，确认后才继续 N1–N3。
+User 2026-11-20 (after 10:41) confirmed that the two plans were done at the same time. Specific decision: The physiological upper limit β_hi has no ready-made literature, which is determined by N0 to check the literature, show it to the user first, and continue N1–N3 after confirmation.
 
-本文件写于 2026-11-20 10:52 EST，在任何分析之前。之后不改；需要更正的写进文末"更正"一节，注明时间和原因。
+This document was written in 2026-11-20 10:52 EST, before any analysis. It will not be changed after that; if it needs to be corrected, write it in the "Correction" section at the end of the article, indicating the time and reason.
 
-## 用户的想法（原意）
+## User's idea (original meaning)
 
-在 KARST 处理数据前加一个预处理：从给定数据判断离散程度，综合时间点间隔和核型之间的变化程度，衡量漂变和选择。
+Add a pre-processing before KARST processing data: judge the degree of discreteness from the given data, integrate the degree of change between the time point interval and the karyotype, and measure the drift and selection.
 
-- 错配率有生理上限：染色体数量固定，细胞不可能有很高的错配率。
-- 用接近生理上限的错配率评估数据的离散度。
-- 如果在这么高的错配率下，仍然解释不了有限时间点之间核型的离散度差异，数据就很可能受很大的噪声影响。噪声有两个方面：漂变和采样。
-- 此时加一个参数，和错配率可加，联合起来影响核型的轨迹。
+- There is a physiological limit to the missegregation rate: the number of chromosomes is fixed, and cells cannot have a high missegregation rate.
+- Evaluate the dispersion of data with a missegregation rate close to the physiological upper limit.
+- If the dispersion difference of karyotypes between finite points in time still cannot be explained under such a high missegregation rate, the data is likely to be affected by a lot of noise. There are two aspects of noise: drifting and sampling.
+- At this time, a parameter can be added, and the missegregation rate can be added, which together affect the trajectory of the karyotype.
 
-## 做法的选择
+## The choice of practice
 
-不用似然去估。β 研究已经表明，两个时间点的似然在 β 上几乎是平的，定不出 β。
+You don't have to estimate it. The β study has shown that the likelihood of the two time points is almost flat on β, and β cannot be determined.
 
-改为从数据直接量出"表观多样化速度" r̂（每个染色体拷贝每次分裂），与生理上限 β_hi 比较：
-- r̂ ≤ β_hi：可以由生理范围内的错配解释；
-- r̂ > β_hi：标记为"噪声主导"。
+Instead, the "optorative diversification speed" r ̂ (each chromosome copies each split) directly from the data, compared with the physiological upper limit β_hi:
+- r ̂ ≤ β_hi: It can be explained by the mismatch within the physiological range;
+- r ̂ > β_hi: Marked as "noise-dominated".
 
-可加的噪声速率 ν̂ = r̂ − β，其中 β 是模型用的错配率，默认 5e-5。
+The addable noise rate ν ̂ = r ̂ − β, where β is the missegregation rate for the model, and the default is 5e-5.
 
-## N0 定常数（本步完成后停下，给用户确认）
+## N0 constant number (stop after this step is completed and confirm with the user)
 
-- **β_hi：** 查文献中人类细胞实测的错配率，包括：
-  - 近二倍体稳定细胞系、CIN 癌细胞系、类器官；
-  - 由单细胞核型多样性推断的肿瘤和 PDX；
-  - 能维持增殖的上限。
-- 单位统一为"每个染色体拷贝每次分裂"，写明每个数的原始含义、换算和出处。
-- **模型内部上限（作参照）：** ln2 ÷ 染色体拷贝数。超过它，一个核型靠忠实分裂已不能维持自己。60 个拷贝时约 1.2e-2；×256 时 alfak 格式转换失败的位置与此相近。
-- **结果：** 写进 `n0_beta_hi.md`，停下，等用户确认 β_hi。
+- **β_hi: ** Check the missegregation rate measured by human cells in the literature, including:
+  - Near-diploid stabilized cell line, CIN cancer cell line, organ-like;
+  - Tumors inferred from the diversity of single-cell karyotypes and PDX;
+  - The upper limit of proliferation can be maintained.
+- The unit is unified as "each chromosome copies each time split", and the original meaning, conversion and source of each number are written.
+- **The upper limit inside the model (for reference):** ln2 ÷ Number of chromosome copies. Beyond it, a karyotype can no longer sustain itself by faithful division. When 60 copies, it is about 1.2e-2; when ×256, the position of alfak format conversion failure is similar to this.
+- **Result:** Write into `n0_beta_hi.md`, stop, and wait for the user to confirm β_hi.
 
-## N1 评估量（只用输入数据，不需要拟合）
+## N1 evaluation amount (only input data, no fitting required)
 
-对每一段相邻时间点的间隔 (t0, t1)：
+The interval for each adjacent time point (t0, t1):
 
-- **采样：** t0 样本的 Good–Turing 未见部分 u = 只出现一次的核型数 ÷ t0 细胞数，上限 0.5。
-- **多样化：**
-  - n_new = t1 的细胞中，核型不在 t0 样本里的占比；
-  - 按离 t0 样本最近核型的距离 1、2、≥ 3 分开报告。
-- **分裂次数：** D = 间隔 × 分裂速率。
-  - 模拟用真实值（e 组、C2 为 1）；
-  - Salehi 用论文基准里 KARST 的设置（1/天），另报告 0.141/天下的敏感性；
-  - NUMBAT 用 0.141/天。
-- **表观速度：** 中性错配模型下，一个谱系在 D 次分裂中核型不变的概率约为 exp(−C̄ r D)，C̄ 是 t0 细胞的平均总拷贝数。扣掉采样部分后：
+- **Sampling:** t0 sample Good–Turing unseen part u = number of karyotypes that only appear once ÷ t0 number of cells, upper limit 0.5.
+- **Diversification:**
+  - In the cells of n_new = t1, the proportion of karyotypes is not in the t0 sample;
+  - Report separately according to the distance from the nearest karyotype of the t0 sample 1, 2, ≥ 3.
+- **Number of splits:** D = interval × splitting rate.
+  - Simulate the real value (e group, C2 is 1);
+  - Salehi uses the setting of KARST in the thesis benchmark (1/ days), and reports the sensitivity of 0.141/ world;
+  - NUMBAT use 0.141/ days.
+- **Epitable velocity:** Under the neutral mismatch model, the probability that the karyotype of a lineage remains unchanged in D division is about exp(−C ̄ r D), and C̄ is the average total number of copies of t0 cells. After deducting the sampling part:
 
   r̂ = −ln[(1 − n_new) / (1 − u)] / (C̄ · D)
 
-  n_new ≤ u 时 r̂ = 0。
-- **噪声标记：** r̂ > β_hi 时记为噪声主导，ν̂ = r̂ − β。
-- **漂变下限：** 用经典时间法（temporal method，Waples 1989 的 F_c）：
-  - 取两个时间点都有的核型，F_c 扣掉两次采样的方差后，得到每次传代的有效瓶颈 N̂_e = 传代数 ÷ F_c；
-  - 两个时间点下分不出漂变和选择，所以这只是下限。
+  n_new ≤ u r ̂ = 0.
+- **Noise mark:** r ̂ > β_hi is noise-led, ν ̂ = r ̂ − β.
+- **The lower limit of drift:** Use the temporal method (Waples 1989's F_c):
+  - Take the karyotype at both time points. After deducting the variance of two samples from F_c, the effective bottleneck of each inheritance N ̂ _e = algebra ÷ F_c is obtained;
+  - There is no difference between drift and choice at two time points, so this is only the lower limit.
 
-## N2 在模拟上验证（已有的 e1–e4、C2，不做新模拟）
+## N2 is verified on the simulation (existing e1–e4, C2, no new simulation)
 
-全部满足才算通过：
-- **准：** r̂ 落在真实错配率 2 倍以内的数据集 ≥ 70%。e 组每格、C2 每个设置分开报告，判定用全部合并。
-- **单调：** r̂ 的中位数随真实错配率单调上升（e1 ×1 < e4 ×4 < e4 ×16；C2 ×3 < ×10 < ×30）。
-- **不误标：** 模拟的真值都低于 β_hi，被标为噪声主导的数据集 ≤ 10%。
-- **漂变：** 中性集 e3 上，N̂_e 落在真实瓶颈 3 倍以内的 ≥ 70%。
+Only when you are satisfied can you pass:
+- **Accurate:** r ̂ The dataset within the true missegregation rate 2 times ≥ 70%. e group each grid, C2 each setting is reported separately, and it is determined to merge all.
+- **Monotonous:** THE Median OF r ̂ INCREASES WITH THE REAL MISALISE RATE (e1 ×1 < e4 ×4 < e4 ×16; C2 ×3 < ×10 < ×30).
+- **Don't mark by mistake:** The ground truth of the simulation is lower than β_hi, and the noise-dominated dataset ≤ 10%.
+- **Drifting:** On the neutral set e3, N ̂ _e falls within the real bottleneck 3 times ≥ 70%.
 
-单独报告：亲代细胞数 200 和 1000 的差别。
+Separate report: The difference between the number of parent cells 200 and 1000.
 
-## N3 在 Salehi 上检验（不需要新拟合，也不需要新预测）
+## N3 Test on Salehi (no new fitting or new prediction required)
 
-- 每条轨迹用自己两个输入时间点算出的 r̂ 作为预测错配率，在拆分研究已有的预测网格（拟合 ×1，预测 ×1/4–×256）上取对数距离最近的一档。
-- **通过须同时满足：**
-  - 确认组相对 ×1 的增益 ≥ 0.23（只改预测错配率时留一增益 0.45 的一半），且区间不含 0（按轨迹聚类 bootstrap，2000 次）；
-  - 开发组增益 ≥ 0；
-  - 平行谱系（同 B 的定义）的 r̂ 相差不超过 2 倍的 ≥ 70%。
-- 这一步不用后续传代调参。通过才说明 r̂ 量到了真东西。
-- NUMBAT、GBM 只报告 r̂、u 和 N̂_e。
+- Each trajectory uses r ̂ calculated by its own two input time points as the predicted missegregation rate, and the nearest logarithm is taken on the existing prediction grid (fitting ×1, predicting ×1/4–×256) in the split study.
+- **By must meet at the same time:**
+  - Confirm that the gain of the group relative to ×1 ≥ 0.23 (only half of the gain 0.45 is left when predicting the missegregation rate), and the interval does not include 0 (clustering bootstrap by trajectory, 2000 times);
+  - Development group gain ≥ 0;
+  - r ̂ of parallel spectrum (defined as B) ≥ 70% with a difference of no more than 2 times.
+- There is no need to follow up the transfer of reference in this step. Only through can r ̂ measure the real thing.
+- NUMBAT, GBM only report r ̂, u and N ̂ _e.
 
-## N4（只在 N2、N3 都通过后，另写方案给用户确认）
+## N4 (Only after N2 and N3 are approved, write a separate plan for the user to confirm)
 
-把 ν 放进模型，两种放法：
-- **对照：** ν 与 β 完全相加，处处一起用。这等于调高 β，已有结果预示它不行。
-- **候选：** ν 只加在向邻居扩散的一侧（包括预测），不进入会反过来改变适应度估计的流出项。依据是拆分研究：调高预测的扩散有好处，调高拟合的 β 没有。
+Put ν into the model, there are two ways to put it:
+- **Contrast:** ν and β are completely added and used together everywhere. This is equivalent to increasing β, and the results have indicated that it will not work.
+- **Candidate:** ν is only added to the side of the diffusion to the neighbor (including the forecast), and does not enter the outflow term that will in turn change the adaptation estimate. Based on the split study: the diffusion of the height prediction is beneficial, but the height-fitting β is not.
 
-## 规则
+## rules
 
-- 代码在 `dev/realdata/noise/`，不 commit；包不改。N1–N3 只读已有数据和结果。
-- N0 后停下等用户；N3 后停下写报告，等用户。
+- The code is in `dev/realdata/noise/`, do not commit; do not change the package. N1–N3 only reads existing data and results.
+- N0 then stop and wait for users; N3 then stop to write a report and wait for users.
 
-## 事先说明的限制
+## Pre-explained restrictions
 
-- **β 与 ν 在转移项里是同一个东西。** 把它们分开，完全靠"β 不超过生理上限"这个假设。所以 ν̂ 的含义是"超出上限的表观多样化"，不是对漂变的直接测量。
-- **选择会让 r̂ 偏离真实错配率：** 负选择让新核型消失，使 r̂ 偏低；正选择让新克隆扩增，使 r̂ 偏高。N2 在有选择的模拟上检验这一点。
-- **D 依赖分裂速率：** Salehi 的分裂速率未知，r̂ 与它成反比，所以报告 1/天和 0.141/天两种。
-- **采样校正影响大：** Salehi 亲代样本的未见部分中位数 0.37，采样校正对 r̂ 影响很大。
+- **β and ν are the same thing in the transfer term.** Separate them, completely relying on the assumption that "β does not exceed the physiological upper limit". Therefore, the meaning of ν ̂ is "apfront diversification beyond the upper limit", which is not a direct measurement of drift.
+- ** The selection will make r̂ deviate from the true missegregation rate: ** Negative selection makes the new karyotype disappear, making r̂ low; positive selection makes the new clone amplification, making r̂ high. N2 Check this on the selective simulation.
+- **D depends on the splitting rate:** The splitting rate of Salehi is unknown, and r ̂ is inversely proportional to it, so 1/ days and 0.141/ days are reported.
+- **Sampling correction has a great impact:** Salehi The unseen partial medion of the parent sample 0.37, and the sampling correction has a great impact on r ̂.
 
-## 更正
-- **2026-11-20 11:40 EST：** 用户确认 β_hi = 1×10⁻²（"确认 β_hi = 1×10⁻²，开始 N1–N3"）。依据见 `n0_beta_hi.md`。
-- **2026-11-20 11:40 EST（细化定义，在计算任何 r̂ 之前）：**
-  1. **输入：** N2 用 β 研究同样的两个时间点输入（e 组取首末两个时间点，C2 取其两个时间点），N3 用 Salehi 轨迹的首末两个传代。另报告相邻时间点各段的结果。
-  2. **饱和：** n_new = 1 时 r̂ = ∞，计为噪声主导，也计为不在 2 倍以内。
-  3. **漂变 F_c：**
-     - **类别：** t0 中 ≥ 5 个细胞的核型各为一类，t0 中其余核型合并为一类；t1 只计核型在 t0 中出现过的细胞。
-     - **公式：** F_c = Σ(x − y)² / ((x + y)/2 − xy) ÷ (类别数 − 1)（Nei–Tajima）。
-     - **有效瓶颈：** 细胞为单倍体式抽样，所以 N̂_e（每次传代）= P ÷ (F_c − 1/S0 − 1/S1)；分母 ≤ 0 时 N̂_e = ∞。
-     - **P、S0、S1：** P 是两个时间点之间的传代次数；S0、S1 是参与计算的细胞数。
-  4. **传代次数与真实瓶颈：**
-     - e 组：用 phase 0 的传代重放（`phase0/process_noise/replay`）取区间内的传代次数，真实瓶颈取各次传代后存活细胞数的调和平均。
-     - C2：每 15 天一次，瓶颈为设置值 B。
-     - Salehi：传代次数取两个时间点标签之差。
-  5. **平行谱系一致：** 两条都是 r̂ = 0 计为一致，只有一条为 0 计为不一致。
-  6. **N3 网格：** N3 的网格含 ×256。拟合 ×1 时，所有轨迹都有 ×256 的预测。
+## Correct
+- **2026-11-20 11:40 EST: ** User confirmation β_hi = 1×10 −² ("Confirm β_hi = 1×10 −², start N1 – N3 "). See `n0_beta_hi.md` according to it.
+- **2026-11-20 11:40 EST (refine definition, before calculating any r ̂):**
+  1. **Input:** N2 uses β to study the input of the same two time points (e group takes the first and last two time points, C2 takes its two time points), and N3 uses the first and last two transmissions of the Salehi track. Report the results of each segment at adjacent time points in addition.
+  2. **Saturation:** When n_new = 1, r ̂ = ∞ is counted as noise-dominated, and it is also counted as not within 2 times.
+  3. **Drift F_c:**
+     - **Category: ** The karyotypes of ≥ 5 cells in t0 are each of the same category, and the remaining karyotypes in t0 are combined into one category; t1 only the cells that have appeared in t0 are counted.
+     - **Formula:** F_c = Σ (x − y)² / ((x + y) /2 − xy) ÷ (Number of categories − 1) (Nei–Tajima).
+     - **Effective bottleneck:** The cells are haploid sampling, so N ̂ _e (each generation) = P ÷ (F_c − 1/S0 − 1/S1); when the denominator ≤ 0, N ̂ _e = ∞.
+     - **P, S0, S1: ** P is the number of generations between two time points; S0 and S1 are the number of cells participating in the calculation.
+  4. **The number of generations and the real bottleneck:**
+     - e group: Use the transmission replay (`phase0/process_noise/replay`) of phase 0 to take the number of transmissions in the interval, and the real bottleneck takes the harmonization average of the number of surviving cells after each transmission.
+     - C2: Once every 15 day, the bottleneck is the set value B.
+     - Salehi: Take the difference between the two time-point labels for the number of generations.
+  5. **The parallel genealogy is consistent:** Both are r ̂ = 0 as consistent, and only one is 0 as inconsistent.
+  6. **N3 Grid:** The grid of N3 contains ×256. When fitting ×1, all trajectories have the prediction of ×256.

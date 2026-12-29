@@ -1,280 +1,280 @@
-# 真实数据方案：从真实数据的特点看 KARST 的局限能否突破
+# Real data scheme: From the characteristics of real data, can the limitations of KARST be broken through?
 
-用户 2026-11-19 14:25 EST 确认（"确认，A–B自动执行，B后停下"）。阶段 A、B 自动执行，B 结束后停下，由用户选方向；C–E 另行确认。
+User 2026-11-19 14:25 EST confirm ("Confirmation, A–B automatic execution, B then stop"). Stage A and B are automatically executed. After B is over, the user chooses the direction; C–E will be confirmed separately.
 
-## 用户的规则
+## User's rules
 
-- **二倍体补回来。** NUMBAT 四个癌型（GBM、HNSC、Ovarian、Melanoma）的输入，在交给 KARST 之前把全二倍体核型的计数补回。PANcanKFLs 的 `ALFAK_input_preparation.R` 删掉了它，计数从同一癌型 `karyotype_count/<样本>.RObj` 的 `karyo_in` 取。
-- **不改 PANcanKFLs 的任何文件。** PANcanKFLs 仍默认接 alfak。需要它的处理逻辑时，在 dev/ 里只读调用或重写。
-- **GBM 的核型**是用 NUMBAT 处理的 scDNA 数据，来源没有问题。
-- **数据分工**按方案：
-  - GBM 和 Salehi 是目标数据，只用于最终评估，不用于调参；
-  - Ovarian 用于开发；
-  - HNSC 和 Melanoma 用于验证。
-- **用 KARST 当前最新版**（cd342db，1.1.2）。单独构建到 HPC `karst_dev/lib/karst_cd342db`，不碰"Karst 错误修复"会话的任何操作，包括 HPC 的 karst 克隆和它的作业。
-- **一切放在 `dev/realdata/`**，过程中不 commit。
-- **HPC**：用 xxlarge，不设任务上限，每个数组带 add-hours 监控，一个任务一个拟合。
-- **病人数据**只在 HPC 和本地原位读取，不复制进仓库，报告里只出现汇总数字（每个数据集的细胞数、核型数之类的汇总统计可以出现，不出现核型级的计数）。
+- **Double body to make up for it.** NUMBAT The input of four cancer types (GBM, HNSC, Ovarian, Melanoma), make up the count of the full double karyotype before handing it over to KARST. PANcanKFLs's `ALFAK_input_preparation.R` Delete it and count from the same cancer type. `karyotype_count/<sample>.RObj` of `karyo_in` Take.
+- **Do not change any file of PANcanKFLs.** PANcanKFLs still receives alfak by default. When its processing logic is required, only read calls or rewrites in dev/.
+- **The karyotype of GBM** is scDNA data processed with NUMBAT, and there is no problem with the source.
+- **Data division of labor** According to the plan:
+  - GBM and Salehi are target data, which are only used for final evaluation, not for reference;
+  - Ovarian is used for development;
+  - HNSC and Melanoma are used for verification.
+- **Use the latest version of KARST**(cd342db, 1.1.2). Build it alone to HPC `karst_dev/lib/karst_cd342db`, without touching any operation of the "Karst error repair" session, including the karst clone of HPC and its operation.
+- **Everything is placed in `dev/realdata/`**, do not commit in the process.
+- **HPC**: Use xxlarge, no task upper limit, each array is monitored by add-hours, and one task is fitted.
+- **Patient data** is only read in HPC and local in situ, and is not copied to the repository. Only summary numbers appear in the report (summary statistics such as the number of cells and the number of karyotypes of each dataset can appear, and there are no karyotype-level counts).
 
-## 输入
+## Input
 
-- **NUMBAT 癌型（"补回"输入）。** 取 `processed/ALFA_K/<癌型>/ALFA-K_inputs/<样本>.Rds` 的 `x`，再加上二倍体一行。
-  - 每一列对应 `karyo_in` 里非二倍体计数完全相同的那一列。找不到或不止一列时，该数据集标为"无法补回"，不进入 B。
-  - 时间取列名（天）。多于两个时间点的（Melanoma）取首末两个。
-  - Ovarian 的 EOC153 有三个版本，作为同一个病人：跨病人检验时，留出其中一个，其余两个也不进训练集。
-- **NUMBAT 癌型（"原样"输入）。** 即 PANcanKFLs 交给 alfak 的输入，没有二倍体。只用于 B1 的二倍体敏感性。
-- **Salehi。** 论文基准的输入（`processed/salehi/alfak_inputs`，只读），用 `benchmark/paper` 的 `salehi_input(ends = TRUE)` 取首末两个传代，设置与论文基准相同（beta 5e-5，`min_cn = 0`，n0 1e5，nb 1e7）。
-- **Salehi 的开发/确认划分**：A3 完成后、B 开始前写进本文件。只按 A3 的规模（每个细胞系的轨迹数、处理状态）划分，不看任何拟合结果。
-- **Salehi 的划分（11-19 14:39 写定，B 尚无任何结果）。** A3：277 条轨迹，SA609 135 条（未处理 93、处理 42）、SA906 49、SA535 39（24/15）、SA532 28、SA1035 20（10/10）、SA039 6。
-  - **开发**：SA609 和 SA039，共 141 条。有处理和未处理，有 PDX，也有 p53 野生型的细胞系。
-  - **确认**：SA906、SA532、SA535、SA1035，共 136 条。包括 p53 敲除的细胞系、未处理的 PDX、两个有处理的 PDX。
-  - B 是诊断，所有细胞系都跑，报告里按两组分开列。
+- **NUMBAT cancer type ("replenishment" input).** Take `processed/ALFA_K/<cancer_type>/ALFA-K_inputs/<sample>.Rds` of `x`, plus a line of diploid.
+  - Each column corresponds to the column with exactly the same non-diploid count in `karyo_in`. If no one column is found or more than one column, the dataset is marked as "cannot be made up" and B is not entered.
+  - Time is listed (days). More than two time points (Melanoma) take the first and last two.
+  - There are three versions of EOC153 of Ovarian, as the same patient: in cross-patient testing, one of them is left, and the other two are not in the training set.
+- **NUMBAT cancer type ("as is" input).** That is, the input of PANcanKFLs handed over to alfak, there is no diploid. The diploid sensitivity is only used for B1.
+- **Salehi. ** Input of the thesis benchmark (`processed/salehi/alfak_inputs`, read only), use `salehi_input(ends = TRUE)` of `benchmark/paper` to take the first and last two generations, and the setting is the same as the thesis benchmark (beta 5e-5, `min_cn = 0`, n0 1e5, nb 1e7).
+- **Development/confirmation division of Salehi**: After A3 is completed, write it into this file before B starts. It is only divided according to the scale of A3 (the number of trajectories and processing state of each cell line), without any fitting results.
+- **The division of Salehi (11-19 14:39 is written, B has no results yet).** A3: 277 track, SA609 135 (unprocessed 93, processed 42), SA906 49, SA535 39 (24/15), SA532 28, SA1035 20 (10/10), SA039 6.
+  - **Develop**: SA609 and SA039, a total of 141. There are processed and untreated, PDX, and p53 wild cell lines.
+  - **confirmed**: SA906, SA532, SA535, SA1035, a total of 136. Including p53 knockout cell lines, untreated PDX, and two treated PDX.
+  - B is a diagnosis. All cell lines run, and the report is divided into two groups.
 
-## 拟合设置
+## Sting settings
 
-- **NUMBAT 癌型**，同 `validation/sparse_joint/real_cohort.R`：
-  - 分裂速率未知，取 0.02–1 /天三个速率（中心 0.141），用 `fit_sparse_joint_rates`；
-  - beta 5e-5，`min_cn` = min(1, 观测最小值)，`max_cn` = 观测最大值 + 1；
-  - 其余用包的默认值（balance 先验，history 由边际似然选）。
-- **Salehi**：论文基准的 `fit_karst()`，写出 alfak 格式（minobs 5/10/20）。
-- 构建：cd342db，不加补丁。
+- **NUMBAT cancer type**, with `validation/sparse_joint/real_cohort.R`:
+  - The splitting rate is unknown. Take 0.02–1/day three rates (center 0.141), use `fit_sparse_joint_rates`;
+  - Beta 5e-5, `min_cn` = min(1, observed minimum), `max_cn` = observed maximum value + 1;
+  - The default value of the rest of the package (balance prior, history is selected by marginal likelihood).
+- **Salehi**: `fit_karst()` of the thesis benchmark, write alfak format (minobs 5/10/20).
+- Construction: cd342db, without patching.
 
-## 阶段 A：数据画像（只读）
+## Stage A: Data Portrait (Read-Only)
 
-- **A1 规模与结构。** 每个输入（补回后）报告：
-  - 每个时间点的细胞数和二倍体占比；
-  - 核型数，单细胞核型占细胞的比例；
-  - 会变的染色体数，平均倍性；
-  - KARST 模型域覆盖的细胞比例（cd342db 的 `diagnostics$domain_coverage`，取自 B1 的拟合，在 B 的报告里补上）；
-  - 元数据只出汇总：处理、取样部位、时间间隔。
-- **A2 NUMBAT 测量过程。** 取每个病人 NUMBAT 收敛那一轮的 `joint_post`（与 PANcanKFLs 的 `getCNVmatrix` 相同），报告：
-  - 共识片段数，有共识片段的染色体数（其余染色体一律记为 2，看不到）；有多个片段的染色体数（臂水平变化被合并）。
-  - 细胞 × 片段的 p_cnv 分布：≥ 0.9（判为变化）、0.5–0.9（不确定，记为不变）、< 0.5 各占多少。
-  - **NUMBAT 自身后验给出的漏判率** = Σ_{p<0.9} p_cnv / Σ p_cnv（期望的变化事件里被记为"不变"的比例）；**误判率** = Σ_{p≥0.9}(1 − p_cnv) / 判为变化的个数。
-  - **重现检查**：在 dev/ 里按 `getCNVmatrix` + `NumbatPostProcess` 的规则重算每个细胞的核型，与 `karyo_in` 比较。完全一致时，再报告阈值改成 0.5 后核型改变的细胞比例；不一致时只报告片段水平的数字。
-  - 每个时间点删掉的二倍体细胞数（现在补回）。
-- **A3 Salehi。** 同样的规模指标，再加：
-  - 每个细胞系的轨迹数和处理状态；
-  - 传代间隔；
-  - 疑似 WGD 细胞的比例（平均拷贝数 ≥ 2.8 的细胞）。
-- **产出**：`A/report.md`。
+- **A1 Scale and structure.** Each input (after replenishment) report:
+  - The number of cells and the proportion of diploids at each time point;
+  - The number of karyotypes, the proportion of cells of single cell karyotypes;
+  - The number of chromosomes that can change, the average multiple;
+  - The proportion of cells covered by the KARST model domain (`diagnostics$domain_coverage` of cd342db, taken from the fitting of B1, supplemented in the report of B);
+  - Metadata is only summarized: processing, sampling site, time interval.
+- **A2 NUMBAT measurement process.** Take the `joint_post` of the round of convergence of each patient's NUMBAT (the same as the `getCNVmatrix` of PANcanKFLs), report:
+  - The number of consensus fragments, the number of chromosomes with consensus fragments (the rest of the chromosomes are all written as 2, which cannot be seen); the number of chromosomes with multiple fragments (arm horizontal changes are combined).
+  - p_cnv distribution of cells × fragments: ≥ 0.9 (judged as change), 0.5–0.9 (uncertain, recorded as unchanged), < 0.5 accounted for each.
+  - **NUMBAT The leakage rate given by self-after test** = Σ_ { p<0.9 } p_cnv / Σ p_cnv (the proportion of the desired change event is recorded as "unchanged"); **misclassification rate** = Σ_ { p≥0.9 }(1 − p_cnv) / the number of changes.
+  - **Reproduction check**: Recalculate the karyotype of each cell according to the rules of `getCNVmatrix` + `NumbatPostProcess` in dev/ and compare it with `karyo_in`. When it is exactly the same, then report the threshold to change to 0.5 the cell ratio of karyotype change after; when it is inconsistent, only the number of the fragment level is reported.
+  - The number of diploid cells deleted at each time point (now make up).
+- **A3 Salehi. ** The same scale indicator, plus:
+  - The number of trajectories and processing status of each cell line;
+  - Generation interval;
+  - The proportion of suspected WGD cells (cells with an average number of copies ≥ 2.8).
+- **Output**: `A/report.md`.
 
-## 阶段 B：在真实数据上诊断 KARST（无真值）
+## Stage B: Diagnose KARST on real data (no ground truth)
 
-**B1 现状**，全部输入：
-- 拟合状态（含错误类别）和耗时；
-- 第二时间点的 Pearson 离散度（`real_cohort.R` 的定义，1 = Poisson）；
-- **零计数邻居检查**：模型域里非 major 的核型，在第二时间点观测到的个数，与按 Poisson(期望计数) 预期的个数 Σ(1 − e^{−期望}) 之比；
-- 不同分裂速率之间的排序一致性（NUMBAT 癌型）。
+**B1 Current situation**, all input:
+- Stit status (including error category) and time consumption;
+- Pearson dispersion of the second time point (definition of `real_cohort.R`, 1 = Poisson);
+- **Zero count neighbor check**: The ratio of the number of non-major karyotypes observed at the second time point in the model domain to the expected number of Poisson (expected count) Σ (1 − e ^{−expected});
+- Sequencing consistency between different division rates (NUMBAT cancer type).
 
-**B1 敏感性**，在中心速率下（Salehi 用其默认设置）。每对拟合比较两者都有的、观测到的核型（t0 + t1 计数 > 0），报告：
-- relative_fitness 的 Spearman；
-- |Δ|/√(sd₁² + sd₂²) > 1 的比例（Δ 先减去两者在 ≥10 个细胞的核型上的平均差，因为两次拟合的参照可以不同）；
-- 只看 majors 时的同样两个数。
+**B1 Sensitivity**, at the central rate (Salehi uses its default setting). Each pair of fittings compares the observed karyotypes (t0 + t1 count > 0), and reports:
+- Spearman of relative_fitness;
+- |Δ|The ratio of /√(sd₁² + sd₂²) > 1 (Δ first subtract the average difference between the two on the karyotype of ≥10 cells, because the reference of the two fittings can be different);
+- Only look at the same two numbers when majors.
 
-比较的拟合对：
-- beta ×1/4、×4 与 ×1；
-- `initial_state = "free"` 与默认的 balance；
-- 二倍体"原样"（删掉）与"补回"，仅 NUMBAT 癌型。
+Compare the fitting pair:
+- Beta ×1/4, ×4 and ×1;
+- `initial_state = "free"` and the default balance;
+- Diploid "as is" (deleted) and "replenishment", only NUMBAT cancer type.
 
 **B2 Salehi：**
-- **(a) 后续传代的 log score。** 按 `validation/sparse_joint/salehi_horizon/forecast_score.R` 的流程，原样调用，只把拟合换成本轮的 cd342db 拟合：
-  - 预测相对"不变"（persistence）的每细胞 log score 增益，按天数分层（≤15、16–30、31–60、>60）；
-  - 后续传代的细胞落在 landscape 里的比例（coverage）。
-- **(b) 预测区间的覆盖。** 只用 minobs 5、≤60 天的后续传代：
-  - 从 landscape 的 mean ± sd 独立抽 20 组适应度，用 `alfakR::predict_evo` 的 ODE 预测，再按该传代的细胞数做多项抽样，得到每个核型频率的 95% 预测区间；
-  - 对 landscape 里在该传代观测到、或预测频率 ≥ 1/细胞数的核型，统计观测频率落在区间里的比例。
-  - 这一项忽略了适应度之间的相关，只作参考。
-- **(c) 平行谱系的一致性。** 同一细胞系、处理状态相同、输入传代不重叠的轨迹两两比较。在两者 summary 里都观测到的核型上，算 z = (Δ − 平均 Δ)/√(sd₁² + sd₂²)，报告 |z| > 1.96 的比例。
+- **(a) The log score of subsequent transmission.** According to the process of `validation/sparse_joint/salehi_horizon/forecast_score.R`, call it as it is, and only fit the cd342db of the replacement wheel:
+  - Predict the relative "persistence" log score gain per cell, stratified by the number of days (≤15, 16–30, 31–60, >60);
+  - The proportion of subsequent cells falling in the landscape (coverage).
+- **(b) Predict the coverage of the interval.** Only use minobs 5, ≤60 days of follow-up transmission:
+  - Independently draw the 20 group fitness from mean ± sd of landscape, predict with ODE of `alfakR::predict_evo`, and then make multiple samples according to the number of cells transmitted to obtain the 95% prediction interval of each karyotype frequency;
+  - For the karyotype of the observed or predicted frequency ≥ 1/ cell number in the landscape, the proportion of the observed frequency in the interval is statistical.
+  - This item ignores the correlation between fitness and is for reference only.
+- **(c) The consistency of the parallel spectrum. ** The same cell line, the same processing state, and the trajectory of input transmission does not overlap are compared. On the karyotype observed in both summary, calculate z = (Δ − average Δ)/√(sd₁² + sd₂²), report |z| > The ratio of 1.96.
 
-**B3 NUMBAT 癌型：**
-- **(a) 跨病人预测（留一）。** 癌型内（GBM、Ovarian、HNSC；Melanoma 合格的只有一个病人，不做）：
-  - 用其他病人的补回输入拟合 cohort（`fit_sparse_joint_cohort`，sharing = "partial"，其余默认，中心速率）；
-  - 用共享 landscape（`predict(..., sample = NULL)`）给留出病人的核型打分；
-  - 在留出病人总计数 ≥ 3 的核型上，算与观测对数比 r = log((y₁+0.5)/N₁) − log((y₀+0.5)/N₀) 的 Spearman；
-  - 参照：同一病人自己拟合的 relative_fitness 与 r 的 Spearman（样本内，上限）；
-  - 跨病人的均值和自助法 95% 区间（对病人重抽）。
-- **(b) 两半一致性。** 两个时间点都有 ≥200 个细胞的数据集（NUMBAT 和 Salehi），按 `real_cohort.R` 的做法，把细胞随机分成两半，分别拟合，报告：
+**B3 NUMBAT Cancer type:**
+- **(a) Cross-patient prediction (leave one).** Within the cancer type (GBM, Ovarian, HNSC; Melanoma Only one qualified patient, no one):
+  - Use the supplementary input of other patients to fit the cohort (`fit_sparse_joint_cohort`, sharing = "partial", the rest default, center rate);
+  - Share landscape (`predict(..., sample = NULL)`) to score the karyotype of the patient;
+  - On the karyotype with the total number of patients ≥ 3, calculate the Spearman of the observed logarithm ratio r = log((y₁+0.5)/N₁) − log((y₀+0.5)/N₀);
+  - Reference: relative_fitness and r of the same patient's self-fitting Spearman (in the sample, upper limit);
+  - Cross-patient mean and self-help method 95% interval (re-draw for patients).
+- **(b) The two halves are consistent.** There are datasets of ≥200 cells at both time points (NUMBAT and Salehi). According to the practice of `real_cohort.R`, the cells are randomly divided into two halves, which are fitted respectively, and reported:
   - Spearman；
-  - 差值落在报告的 95% 区间内的比例（"within_reported"）；
-  - 分 10+、2–9、1 个细胞三组。
+  - The ratio of the difference in the reported 95% range ("within_reported");
+  - 10+, 2–9 and 1 cells are divided into three groups.
 
-## B 的读法（事先写定）
+## The reading of B (written in advance)
 
-B 只做诊断，不判通过与否。下面每一条若满足，就标记为"在真实数据上起作用"：
+B only makes a diagnosis and does not judge whether to pass or not. If each of the following is satisfied, it will be marked as "working on real data":
 
-| 编号 | 局限 | 标记条件 |
+| Number | Limit | Mark the conditions |
 |---|---|---|
-| L1 | 拟合失败 | 任一数据组的失败率 > 5% |
-| L2 | 观测模型（NUMBAT） | 满足任一项：二倍体敏感性 Spearman 中位数 < 0.9；|Δ|/sd > 1 的比例中位数 > 0.2；零计数邻居之比的中位数在 [0.5, 2] 之外；A2 漏判率中位数 > 0.1 |
-| L3 | 区间在真实数据上不够 | 满足任一项：两半一致性 10+ 组 within_reported 中位数 < 0.90；Salehi 平行谱系 |z| > 1.96 的比例 > 0.10；B2(b) 覆盖 < 0.85 |
-| L4 | β 或 history 敏感 | β ×1/4 与 ×4 之间，或 free 与 balance 之间，Spearman 中位数 < 0.9 |
-| L5 | 远处预测 | Salehi 在 >15 天的分层里，相对 persistence 的增益不大于 0（区间含 0 或为负）；或后续传代 coverage 中位数 < 0.7 |
-| L6 | 过度离散（漂移或建群） | 第二时间点 Pearson 离散度中位数 > 2（Salehi 或 NUMBAT 任一组）。这是"漂移证据"的检查：只有这里标记，才重新考虑漂移项 |
-| L7 | 跨病人信息 | 留一 Spearman 的均值 > 0 且区间不含 0：支持 D2；否则 D2 没有依据 |
-| L8 | WGD | 任一 Salehi 细胞系疑似 WGD 细胞比例 > 0.1 |
-| L9 | 数据太少 | 只报告：有时间点 < 30 个细胞的数据集 |
+| L1 | Failed to fit | Failure rate of any data group > 5% |
+| L2 | Observation model (NUMBAT) | Satisfy any item: diploid sensitivity Spearman median < 0.9;|Δ|/sd > 1's ratio medion > 0.2; the medon of the ratio of zero-counted neighbors is outside [0.5, 2]; A2's median leakage rate > 0.1 |
+| L3 | The interval is not enough in real data. | Satisfy one of the items: two half-consistent 10+ group within_reported median < 0.90; Salehi parallel spectrum |z| > The ratio of 1.96 > 0.10; B2 (b) covers < 0.85 |
+| L4 | β or history Sensitive | Between β ×1/4 and ×4, or between free and balance, Spearman medion < 0.9 |
+| L5 | Far-distance prediction | Salehi In the stratification of >15 day, the gain of relative persistence is not greater than 0 (the interval includes 0 or negative); or the median of subsequent coverage < 0.7 |
+| L6 | Excessive discrete (drifting or building groups) | The second time point Pearson median dispersion > 2 (Salehi or NUMBAT). This is the examination of "drift evidence": only by marking here can the drift item be reconsidered. |
+| L7 | Cross-patient information | Leave the mean value of Spearman > 0 and the interval does not include 0: support D2; otherwise D2 has no basis |
+| L8 | WGD | Any Salehi cell line suspected WGD cell ratio > 0.1 |
+| L9 | The data is too little. | Report only: dataset of cells with time point < 30 |
 
-B 的报告（`B/report.md`）列出每条的证据和标记，按影响排序，**然后停下**。
+B's report (`B/report.md`) lists each piece of evidence and mark, sorted by impact, **then stop**.
 
-## 停止规则
+## Stop rules
 
-- 构建失败且原因不明，或某个数组 > 5% 的任务失败且不是方法本身的代价（例如内存可以补跑）时，停下报告。
-- 补回二倍体失败的数据集超过 2 个时，停下报告。
-- 本文件写定后不改读法；需要更正的写在文末的"更正"一节，注明时间和原因。
+- Stop and report when the construction fails and the reason is unknown, or the task of an array > 5% fails and is not the cost of the method itself (for example, the memory can be made up).
+- When the dataset of double failure exceeds 2, the report will be stopped.
+- The reading method will not be changed after this document is written; if it needs to be corrected, write it in the "Correction" section at the end of the article, indicating the time and reason.
 
-# 阶段 C–E（用户 2026-11-20 00:29 EST 后确认："按照你的建议推进"）
+# Stage C–E (User 2026-11-20 00:29 EST after confirmation: "Proceed according to your suggestions")
 
-本节写于 2026-11-20 00:35 EST，在 C–E 的任何拟合和评分之前。之后不改；需要更正的写进文末"更正"。
+This section is written by 2026-11-20 00:35 EST, before any fitting and scoring of C–E. Don't change it after that; write "correct" at the end of the text if it needs to be corrected.
 
-## 范围
+## Scope
 
-- **做：** D4（区间）、O（过度离散的似然）、D3（WGD）。
-- **不做：**
-  - D1：用户 2026-11-20 决定，KARST 默认输入的核型正确，不针对某个拷贝数软件建模。
-  - D2：L7 没有标记。
-- **D5 暂不做，交用户决定。** 写方案前核对了 B 的拟合：
-  - SA609 的 24 个失败，两个传代之间没有共享的核型，离最近的 major 中位 11–13 步；
-  - 拟合成功的数据集里，域外细胞离最近的 major 中位 3–5 步（SA609 的 10%–90% 分位为 3–5）。
-  - 只扩大一层邻居（距离 2）基本救不回这些细胞，所以没有局部的模型域改法可试。
-- **版本：** 补丁基于 cd342db，放在 `dev/patches/`，构建到 HPC `karst_dev/lib/` 下单独的库。包本身不改。
-- **其余规则同前：**
-  - 不 commit；
-  - HPC 用 xxlarge，不设上限；
-  - 加时监控用 small QOS、3 天；
-  - 病人数据只出汇总；
-  - 已提交的任务在运行时，不改它们用的脚本。
+- **Do:** D4 (interval), O (excessive discrete likelihood), D3 (WGD).
+- **Don't do:**
+  - D1: User 2026-11-20 decides that the karyotype of KARST default input is correct and does not model for a certain copy number software.
+  - D2: L7 is not marked.
+- **D5 will not do it for the time being, it is up to the user to decide.** The fit of B was checked before writing the scheme:
+  - 24 of SA609, there is no shared karyotype between the two generations, the nearest major median 11 – 13 step;
+  - In the successfully fitting dataset, the nearest major median 3–5 step of extraterritorial cells (the 10%–90% cent of SA609 is 3–5).
+  - Expanding only one layer of neighbors (distance from 2) basically cannot save these cells, so there is no local model domain modification method to try.
+- **Version:** The patch is based on cd342db, placed in `dev/patches/`, and built into a separate library under HPC `karst_dev/lib/`. The bag itself is not changed.
+- **The rest of the rules are the same as before:**
+  - Don't commit;
+  - HPC uses xxlarge, with no upper limit;
+  - Small QOS, 3 days for extra time monitoring;
+  - Patient data is only summarized;
+  - When the submitted tasks are running, do not change the scripts they use.
 
-## 数据分工（沿用 A–B）
+## Data division of labor (follow A–B)
 
-- **用于开发：** Salehi 开发组（SA609、SA039）、Ovarian。
-- **只用于最终判定：** Salehi 确认组（SA906、SA532、SA535、SA1035）、GBM。
-- **验证：** HNSC、Melanoma PatientB。
-- **模拟：** 开发 GRF 的 dev 划分用于开发；留出 GRF、RMF、NK、e1–e3 只用于判定。
+- **Used for development:** Salehi development team (SA609, SA039), Ovarian.
+- **Only for final judgment:** Salehi confirmation group (SA906, SA532, SA535, SA1035), GBM.
+- **Verification:** HNSC, Melanoma PatientB.
+- **Simulation:** The dev division of developing GRF is for development; GRF, RMF, NK, e1–e3 are reserved for judgment only.
 
-## C：与 Salehi 匹配的模拟（C2）
+## C: Simulation matching with Salehi (C2)
 
-- **目的：** 在 Salehi 那样的情形下提供真值，用于 O、D3、D4。
-- **模拟器：** dev ABM（`dev/abm/abm_dev.cpp`）；WGD 情形用 `abm_wgd.cpp`。GRF landscape，波长 0.8 和 1.2，各 6 个 landscape。
-- **设计：**
-  1. 由二倍体出发，经一段预演化得到多样的种群；
-  2. 之后每 15 天传代一次，稀释到瓶颈 B；
-  3. 在两个传代各取样 n₀、n₁ 个细胞，间隔 15、30、45、60 天；
-  4. 后续传代的真实频率保留下来，供远处检验。
-- **可以调的：** ABM 的错配率、瓶颈 B、预演化时长，以及 WGD 情形的增益 g。每个情形最多两轮网格。
-- **三个情形的验收**（模拟数据集的中位数要落在区间内）：
+- **Purpose:** Provide the ground truth in the case of Salehi, which is used for O, D3, D4.
+- ** Simulator: ** dev ABM (`dev/abm/abm_dev.cpp`); WGD use `abm_wgd.cpp` in the case. GRF landscape, wavelength 0.8 and 1.2, 6 landscape each.
+- **Design:**
+  1. Starting from the diploid, a variety of populations have been obtained through a period of pre-emollation;
+  2. After that, every 15 is passed on once every day, and it is diluted to the bottleneck B;
+  3. Sample n₀, n₁ cells in two generations, with intervals of 15, 30, 45, 60 days;
+  4. The real frequency of the subsequent transmission is kept for remote testing.
+- **Can be adjusted:** ABM's missegregation rate, bottleneck B, pre-evolmentation duration, and WGD's gain g. Up to two rounds of grids for each situation.
+- **Acceptance of three situations** (The medion of the simulated dataset should fall within the interval):
 
-  | 情形 | 对应 | 最后传代单细胞核型占比 | 模型域覆盖（最差时间点，cd342db base 拟合） | 第二时间点 Pearson 离散度 |
+  | Circumstances | Match | The proportion of the final generation of single cell karyotype | Model domain coverage (worst time point, cd342db base fitting) | Second time point Pearson dispersion |
   |---|---|---|---|---|
   | H | SA609 | [0.34, 1.0] | [0.10, 0.40] | [0.86, 2.5] |
-  | M | 确认组 | [0.10, 0.50] | [0.55, 0.92] | [2.0, 6.0] |
+  | M | Confirmation group | [0.10, 0.50] | [0.55, 0.92] | [2.0, 6.0] |
 
-  - **W（WGD，对应 SA906a）：** 第一个时间点倍性 4 细胞比例的中位数在 [0.02, 0.5]，并且 ≥ 25% 的数据集在两个时间点之间倍性 4 的比例上升 ≥ 0.1。
-  - **W 的调整顺序事先定好**（R10 的教训）：先 g = 0.005，再 g = 0；ω = 1e-4 不变。
-- **两轮之后仍不合格：** 停下报告。依赖该情形的标准不自动判为未通过。
+  - **W (WGD, corresponding to SA906a):** The median of the cell ratio of the first time point 4 cell is [0.02, 0.5], and the dataset of ≥ 25% increases the proportion of 4 between the two time points ≥ 0.1.
+  - **The adjustment order of W is set in advance.** (The lesson of R10): First g = 0.005, then g = 0; ω = 1e-4 unchanged.
+- **Still unqualified after two rounds:** Stop and report. The criteria that depend on the situation are not automatically judged as failed.
 
-## D 与 E：候选和判定
+## D and E: Candidate and Determination
 
-### O：过度离散的似然（补丁 `O_nb1_est.patch`，只用于两个时间点）
+### O: Overly discrete likelihood (patch `O_nb1_est.patch`, only used for two time points)
 
-**做法：** 两步。
-1. 先做 base 拟合。在期望计数 ≥ 5 的模型域状态上，计算第二时间点的 Pearson 离散度 D₅。
-2. 取 φ̂ = max(0, D₅ − 1)；可用的状态少于 3 个时，φ̂ = 0。
-3. 用 NB1（方差 μ(1 + φ̂)）重拟第二时间点的计数，后验信息乘以 1/(1 + φ̂)，与 R1 相同。
+**Method:** Two steps.
+1. Do base fitting first. Calculate the Pearson dispersion D₅ of the second time point on the model domain state with the expected count ≥ 5.
+2. Take φ̂ = max(0, D₅ − 1); when there are less than 3 available states, φ̂ = 0.
+3. Use NB1 (variance μ (1 + φ ̂)) to reimplie the count of the second time point, and multiply the post-test information by 1/ (1 + φ ̂), which is the same as R1.
 
-φ̂ = 0 时与 base 逐位相同。没有可调参数。
+φ ̂ = 0 is the same as base bit by bit. There are no adjustable parameters.
 
-**与 R1 的区别：** φ 由数据估出，而不是由传代记录算出。所以在瓶颈大、接近 Poisson 的数据上，它会自动退回 base。
+**Differences from R1:** φ is estimated by data, not by passage records. Therefore, on the data with a large bottleneck and close to Poisson, it will automatically return to the base.
 
-**通过需全部满足：**
-- **O-1 不变差（e 组）：**
-  - e1 24 格中 ≥ 18 格在 d0–d2 的 RMSE 比（O/base）≤ 1.03；
-  - 每个距离的格中位数 ≤ 1.02；
-  - e2、e3 每个距离的中位数 ≤ 1.03；
-  - 开发 GRF 的留出部分和 RMF，每个距离的中位数 ≤ 1.02。
-- **O-2 假阳性与功效（e3、e1，算法同澄清 2）：**
-  - 瓶颈 200 合并后，|ρ|/s > 4.5 的比例不高于 base；
-  - 5% 假阳性阈值下的功效 ≥ base − 0.02。
-- **O-3 C2 真值：** 情形 H 和 M，d0–d1 的 RMSE 比中位数 ≤ 1.00。
-- **O-4 真实数据，平行谱系（Salehi 确认组）：**
-  - 合并 Spearman 的提升 ≥ 0.03，对谱系对做自助法，区间不含 0；
-  - 用模型 sd 的 |z| > 1.96 比例下降 ≥ 0.05。
-- **O-5 真实数据，后续传代（Salehi 确认组，≤ 60 天）：** 每细胞增益相对 base 的配对差 ≥ −0.05。
-- **O-6 GBM 两半：** 用模型 sd、10+ 个细胞那一组的一致比例，不比 base 低 0.02 以上。
+**All need to be satisfied to pass:**
+- **O-1 invariant difference (e group):**
+  - e1 24 grid ≥ 18 RMSE ratio of d0–d2 (O/base) ≤ 1.03;
+  - The medion of each distance ≤ 1.02;
+  - e2, e3 The median of each distance ≤ 1.03;
+  - Develop the reserved part of GRF and RMF, and the median of each distance is ≤ 1.02.
+- **O-2 false positive and efficacy (e3, e1, algorithm and clarification 2):**
+  - After the merger of bottleneck 200,|ρ|The ratio of /s > 4.5 is not higher than base;
+  - 5% efficacy under false positive threshold ≥ base − 0.02.
+- **O-3 C2 ground truth:** Case H and M, RMSE of d0 – d1 is the median ≤ 1.00.
+- **O-4 real data, parallel spectrum (Salehi confirmation group):**
+  - The upgrade of Spearman is ≥ 0.03, and the self-service method is used for the lineage, and the interval does not include 0;
+  - Use the model sd's |z| > The proportion of 1.96 decreased ≥ 0.05.
+- **O-5 real data, follow-up transmission (Salehi confirmation group, ≤ 60 days):** The pairing difference of each cell gain relative to base is ≥ −0.05.
+- **O-6 GBM two halves:** The consistent proportion of the group of cells using the model sd and 10+ is not lower than that of base 0.02.
 
-### D3：WGD（补丁 `D3_wgd.patch`，即 R10_wgd 改到 cd342db 上，内容不变）
+### D3: WGD (patch `D3_wgd.patch`, that is, R10_wgd is changed to cd342db, the content remains unchanged)
 
-通过需全部满足，W1–W3 的定义同 `dev/phase3/r10_spec.md`，ω ∈ {1e-4, 1e-3} 两个都要满足：
-- **W1：** C2 情形 W 上，平均拷贝数 ≥ 3 的评分核型，RMSE 比的中位数 ≤ 0.85。
-- **W2：** 无 WGD 的开发 GRF（dev 划分），d0–d2 的 RMSE 比中位数 ≤ 1.01；C2 的 H 和 M 情形 ≤ 1.01。
-- **W3：** SA906a 符合条件的 ends 轨迹，每细胞对数得分（`ll_fc_e2`）的配对均值 ≥ base。base 用 cd342db。
+By all need to be satisfied, the definition of W1–W3 is the same as `dev/phase3/r10_spec.md`, ω ∈ { 1e-4, 1e-3 } must be satisfied:
+- **W1: ** C2 On the case W, the score type of the average number of copies ≥ 3, and the median of the RMSE ratio is ≤ 0.85.
+- **W2:** Development GRF (dev division) without WGD, the RMSE ratio median of d0–d2 ≤ 1.01; the H and M situations of C2 ≤ 1.01.
+- **W3: ** SA906a eligible ends trajectory, the paired average of the logarithm score per cell (`ll_fc_e2`) ≥ base. Use cd342db for base.
 
-### D4：区间（只在拟合之后计算，不改似然）
+### D4: Interval (only calculated after fitting, do not change the likelihood)
 
-**问题：** 现在的形式里 deficit 0.6 > 1/1.96，95% 区间在构造上必然包含 0，所以没有信息。
+**Question:** In the current form, deficit 0.6 > 1/1.96, 95% interval must contain 0 in construction, so there is no information.
 
-**开发**（只用开发 GRF 的 dev 划分和 Salehi 开发组）：
-1. 先描述误差结构：符号的准确率随 |估计| / 模型 sd 怎样变化，真值与估计之比的分布。
-2. 在下面三种形式中选一种：
-   - F1：现有形式，重拟常数；
-   - F2：保留符号的乘法形式，即 |rel| 那一项只向远离 0 的方向加宽，上下两侧各自校准；
-   - F3：按类别的 conformal，即 q_c × √(模型 sd² + floor²(1 + shell)²)，类别同澄清 5。
-3. **选择规则：** 在满足"开发 GRF 每类合并覆盖 ≥ 0.95，且 Salehi 开发组平行谱系 |z| > 1.96 的比例 ≤ 0.07"的形式里，取 Salehi 开发组"≥ 10 个细胞的核型中区间不含 0 的比例"最高的那个。
+**Develop** (Only develop the dev division of GRF and Salehi development group):
+1. First, describe the error structure: the accuracy of the symbol follows |Reckon| / How does the model sd change, and the distribution of the ratio between the ground truth and the estimate.
+2. Choose one of the following three forms:
+   - F1: existing form, re-imposed constant;
+   - F2: Retain the multiplication form of symbols, that is |rel| That item is only widened in the direction away from 0, and the upper and lower sides are calibrated separately;
+   - F3: conformal by category, that is, q_c × √(model sd² + floor²(1 + shell)²), the category is the same as clarification 5.
+3. **Selection rules:** In meeting the "development GRF each type of combined coverage ≥ 0.95, and Salehi development group parallel spectrum |z| > In the form of the ratio of 1.96 ≤ 0.07, take the one with the highest proportion of 0 in the karyotype of the Salehi development group "≥ 10 cells.
 
-**判定**（只评一次）：
-- **D4-1 模拟覆盖：** 留出 GRF 和 RMF 上，观测类每类合并覆盖 ≥ 0.93，未观测 d1、d2 ≥ 0.90。e1–e3 同样成立。NK 只报告，并要求不比现有常数低 0.02 以上。
-- **D4-2 平行谱系：** Salehi 确认组 |z| > 1.96 的比例 ≤ 0.10。
-- **D4-3 两半：** GBM 和 Ovarian 10+ 个细胞那一组，落在区间里的比例 ≥ 0.90。
-- **D4-4 有信息：**
-  - Salehi 确认组和 GBM 中，≥ 10 个细胞的核型里区间不含 0 的比例，中位数 ≥ 0.20；
-  - 留出模拟上，区间不含 0 的核型中，符号正确的比例 ≥ 0.95。
-- **只报告：** 频率预测区间（把起点传代的抽样误差也传下去）。它是 alfakR 的预测，不是 KARST 的输出。
+**Decide** (Comment only once):
+- **D4-1 simulation coverage:** Leave GRF and RMF, each category of observation class combined coverage ≥ 0.93, unobserved d1, d2 ≥ 0.90. e1–e3 is also established. NK only reports, and it is required not to be lower than the existing constant 0.02 or more.
+- **D4-2 Parallel Spectrum:** Salehi Confirmation Group |z| > The ratio of 1.96 is ≤ 0.10.
+- **D4-3 two halves:** The group of GBM and Ovarian 10+ cells, the proportion of falling into the interval is ≥ 0.90.
+- **D4-4 has information:**
+  - Salehi In the confirmation group and GBM, the ratio of ≥ 10 cells in the karyotype interval does not contain 0, and the median is ≥ 0.20;
+  - In the simulation, the interval does not include the karyotype of 0, and the correct proportion of the symbol is ≥ 0.95.
+- **Report only:** Frequency prediction interval (the sampling error of the starting point is also passed down). It is the prediction of alfakR, not the output of KARST.
 
-**组合：** O 若通过，D4 选中的形式在 O 的拟合上按同样步骤重拟常数，再用同样的标准判一次。
+**Combination:** If O is passed, the selected form of D4 re-re-represents the constant in the same step on the fitting of O, and then judge again with the same standard.
 
-### 停止规则
+### Stop rules
 
-- 构建失败且原因不明；
-- 某个数组 > 5% 的任务失败，且不是资源问题；
-- C2 两轮验收不合格；
-- 规则没有覆盖的情况。
+- The construction failed and the reason is unknown;
+- The task of an array > 5% failed, and it is not a resource problem;
+- C2 failed the two rounds of acceptance;
+- The rules do not cover the situation.
 
-遇到以上情况停下报告。全部判定完后写 `CE/report.md`，停下等用户决定是否进包。
+Stop and report when you encounter the above situation. After all the judgments, write `CE/report.md`, stop and wait for the user to decide whether to enter the package.
 
-## 澄清 C1：D4 三种形式的具体定义
+## Clarify C1: The specific definition of the three forms of D4
 
-写于 2026-11-20 00:43 EST。在任何留出数据（留出 GRF、RMF、NK、e1–e3、Salehi 确认组、GBM）的 D4 计算之前。此前只在开发 GRF 的 dev 划分上看过误差结构：以模型 sd 衡量，|估计| / 模型 sd 在 2–4 时符号正确率 0.93–0.97，4–8 时 0.98–0.99；在 |z| > 2 的核型上，真值与估计之比的中位数为 1.05–1.27。
+Written in 2026-11-20 00:43 EST. Before any D4 calculation of any reserved data (remining GRF, RMF, NK, e1–e3, Salehi confirmation group, GBM). Previously, the error structure was only seen in the dev division of the development of GRF: measured by the model sd,|Reckon| / Model sd symbol correctness rate 0.93–0.97 when 2–4, 0.98–0.99 when 4–8; in |z| > On the karyotype of 2, the median ratio of the ground truth to the estimate is 1.05–1.27.
 
-**记号**
-- z = 估计 / 模型 sd。
-- u = √(模型 sd² + (0.009 · 分裂速率 · (1 + shell))²)。
-- **类别 c：** 观测到、总计数 < 5；观测到、≥ 5；未观测、距离 1；未观测、距离 2。真实数据的检查只用观测到的核型。
-- **|z| 分档 b：** [0, 1]、(1, 2]、(2, 4]、(4, 8]、> 8。在开发数据中少于 200 个核型的档，并入下一档。
-- 所有分位数在类别内（F2 是在类别 × 分档内）加权计算，每个数据集的权重相同。
+**Sign**
+- z = Estimate / Model sd.
+- u = √(model sd² + (0.009 · splitting rate · (1 + shell))²).
+- **Category c:** Observed, total count < 5; Observed, ≥ 5; Unobserved, distance 1; Unobserved, distance 2. The inspection of real data only uses the observed karyotype.
+- **|z| b: ** [0, 1], (1, 2], (2, 4], (4, 8 ], > 8. Files with less than 200 karyotypes in the development data are included in the next file.
+- All quantials are weighted in the category (F2 is in the category × file), and the weight of each dataset is the same.
 
-**三种形式**
-- **F1：** 现有形式。用 `dev_calib_fit`（`dev/R/calibration.R`）在开发核型上重拟 (floor, deficit)，未观测的 deficit 乘以 1.1/0.6。区间为 ±1.96 sd。
-- **F2：** 按类别 × |z| 分档，朝 0 与背离 0 两侧分别校准。
-  - 朝 0 一侧的半宽 = q_t · u，q_t = max(0, −误差 · sign(估计)) / u 的 97.5% 分位；
-  - 背离 0 一侧的半宽 = q_a · u，q_a = max(0, 误差 · sign(估计)) / u 的 97.5% 分位。
-- **F3：** 按类别的对称 conformal，半宽 = q_c · u，q_c = |误差| / u 的 95% 分位。
+**Three forms**
+- **F1: ** Existing form. Use `dev_calib_fit` (`dev/R/calibration.R`) to re-retype (floor, deficit) on the development of the karyotype, and multiply the unobserved deficit by 1.1/0.6. The interval is ± 1.96 sd.
+- **F2: ** By category × |z| It is divided into gears and calibrates to both sides of 0 and deviation 0 respectively.
+  - Half width on the side of 0 = q_t · u, q_t = max(0, − error · sign (estimated)) / 97.5% part of u;
+  - The half-width of the side deviating from 0 = q_a · u, q_a = max(0, error · sign (estimated)) / 97.5% digit of u.
+- **F3: ** Symmetry by category conformal, half width = q_c · u, q_c = |Error| The 95% decile of / u.
 
-**平行谱系的 z：** F2 不对称时，每个估计取朝向另一个估计那一侧的半宽，再除以 1.96 当作 sd，代入 L3 的 z 公式。
+**z of parallel spectrum:** When F2 is asymmetrical, each estimate takes the half-width of the side of the other estimate, and then divides it by 1.96 as sd, and substitutes the z formula of L3.
 
-**选择：** 按 PLAN 的规则选。门槛"开发 GRF 每类合并覆盖 ≥ 0.95"就是在开发数据上算的覆盖。允许把 F2、F3 的分位数从 0.975、0.95 提高到最多 0.98、0.96 以达到这个门槛，取能达到的最小值。
+**Choice:** Choose according to the rules of PLAN. The threshold "development GRF each type of combined coverage ≥ 0.95" is the coverage calculated on the development data. It is allowed to increase the qualibits of F2 and F3 from 0.975 and 0.95 to the maximum 0.98 and 0.96 to reach this threshold and take the minimum value that can be achieved.
 
-**O 已暂停**（见 `CE/o_stop.md`），所以"组合"一项暂不适用。
+**O has been suspended** (See `CE/o_stop.md`), so the "combination" item is not applicable for the time being.
 
-## 用户决定 1（写于 2026-11-20 01:15 EST，在 D4 选择结果之后、任何留出评估之前）
+## User decision 1 (written in 2026-11-20 01:15 EST, after D4 selection result, before any reserve evaluation)
 
-用户确认（"按你的建议推进"），内容如下：
-- **D4 放宽选择门槛：** 开发 GRF 每类覆盖从 ≥ 0.95 改为 ≥ 0.945。分位数搜索按同一门槛取能达到的最小值。平行谱系 ≤ 0.07 不变，留出数据的判定标准 D4-1 至 D4-4 不变，只评一次。
-  - 按新门槛，F1（d2 0.939）和 F3（谱系 0.081）仍不合格，所以只评 F2。
-  - 这是看过开发结果之后的改动，由用户决定，报告里照实写明。
-- **O′ 先不定：** 先用模拟的错配率 β_sim 重拟 C2 的 H（5e-4）和 M（1.5e-4），看 base 在 H 上"比预测为 0 还差"是不是 β 设错造成的，再决定是否做 O′。
+User confirmation ("Proceed according to your suggestions"), the content is as follows:
+- **D4 Relax the selection threshold:** Develop GRF and change each type of coverage from ≥ 0.95 to ≥ 0.945. The quinquine search takes the minimum value that can be reached according to the same threshold. The parallel spectrum ≤ 0.07 remains unchanged, and the criteria for determining the data D4-1 to D4-4 remain unchanged, and only one evaluation is made.
+  - According to the new threshold, F1 (d2 0.939) and F3 (spectrum 0.081) are still not qualified, so only F2 is evaluated.
+  - This is a change after seeing the development results. It is up to the user to decide, and the report is true.
+- **O' is not fixed first: ** First, use the simulated missegregation rate β_sim to reimulate H (5e-4) and M (1.5e-4) of C2, and see whether base is "worse than the predicted 0" on H because of β setting error, and then decide whether to do O′.
 
-## 用户决定 2（写于 2026-11-20 01:25 EST）
+## User-determined 2 (written in 2026-11-20 01:25 EST)
 
-用户："核型适应度景观肯定不是 RMF 这样的。所以不用做 RMF。"
-- 之后所有的评估都不再使用 RMF。凡是写了"留出 GRF 和 RMF"的标准，都只看 GRF。NK 不受影响。
-- 已有的判定只用 GRF 复核过一遍：阶段 2 的 R3、R9，阶段 3 的 R8(a)、R8(b)，以及 D4 的 F2，各自在 GRF（或 GRF 与 e 组）上都有不满足的标准，所以去掉 RMF 后判定不变。
+User: "The karyotype fitness landscape is definitely not like RMF. So you don't have to do RMF. "
+- After that, all evaluations will no longer use RMF. All standards that are written "leave GRF and RMF" only look at GRF. NK will not be affected.
+- The existing judgments have only been reviewed by GRF: R3, R9 in stage 2, R8(a), R8(b) in stage 3, and F2 in D4, each of which has unsatisfied standards on GRF (or GRF and group e), so the judgment remains unchanged after removing RMF.

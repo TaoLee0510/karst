@@ -67,7 +67,7 @@ the memory index holds a finding from real data.
 (r3, review S1) r2 said here that every change follows a ruling of Tao or one of the ten defaults he
 approved. That was too wide. The changes are of three kinds, and the last column says which. **Ruling**:
 Tao's words of 23:10 EST (section 1, third table). **Default**: one of the ten defaults that Tao accepted at
-23:15 EST with "写吧，按以上默认". **Proposal**: the reviser's own, not ruled by Tao; it becomes part of the plan
+23:15 EST with "Write it using the defaults above". **Proposal**: the reviser's own, not ruled by Tao; it becomes part of the plan
 only if Tao approves this file, and section 1's fourth table lists every such item again. Section numbers
 are this file's.
 
@@ -241,15 +241,15 @@ From Tao in chat, as the main session gave them to the author in two additions t
 
 | When | Decision |
 |---|---|
-| 2026-12-19 22:07 EST | "看起来我需要一个新景观，一个解耦的景观": a new landscape is wanted in which gain and loss are uncoupled, so that a form like `U3` is tested where uncoupling can matter |
-| 2026-12-19 22:11 EST | "同意，做成可调相关性的曲线": the landscape's coupling is a **set parameter with several levels**, and the result is read as a **curve**. This is fixed. The exact levels, the number of landscapes per level and the use of driver events are proposed here with defaults (section 12) |
+| 2026-12-19 22:07 EST | "It looks like I need a new landscape with decoupled effects": a new landscape is wanted in which gain and loss are uncoupled, so that a form like `U3` is tested where uncoupling can matter |
+| 2026-12-19 22:11 EST | "Agreed. Make the correlation adjustable along a curve": the landscape's coupling is a **set parameter with several levels**, and the result is read as a **curve**. This is fixed. The exact levels, the number of landscapes per level and the use of driver events are proposed here with defaults (section 12) |
 
 From Tao in the discussion of the draft with the discussion partner (log `log/L2D_A3_discuss.md`):
 
 | When | Decision |
 |---|---|
-| 2026-12-19 23:10 EST | "加U4，U3按(i)确认，新景观接受GRF背景加相加层". Three rulings. **(1) `U4` is added**: a form in which the data set how strongly a step continues the step before it (section 3.6). **(2) `U3` is confirmed in reading (i)**: gain and loss are meant relative to each major karyotype, so that where a major has 3 copies of a chromosome the step from 2 to 3 copies says nothing about the step from 3 to 4 (section 3.1b). Reading (ii), gain and loss relative to one baseline karyotype with dosage continuation kept inside a direction, would have been `U2` and is not what Tao means. **(3) The new landscape may be a GRF background plus an additive layer** (section 8.2). Tao accepted this after the discussion partner said that the layer is not a GRF, and that with a large share of the layer the landscape comes near an "additive part plus random part" construction |
-| 2026-12-19 23:15 EST | "写吧，按以上默认": this revision is written, with the ten defaults the discussion partner had listed: (1) D1 ruled in principle as (a), confirmed at S-6a; (2) p of `U4`: 0.5 and 0.1 proposed, confirmed or changed at S-6a; (3) the layer's share fixed across levels and reported, with the additive share; (4) a hinge-layer condition weighed by the definition note and decided at S-C0, with the caution; (5) the pure-GRF cross-check firm; (6) sign words beside every level, tolerances unchanged; (7) stage M1's measured costs and the fits of `U4` in section 11.3; (8) the gloss of `iso` marked for the review; (9) D4 decided at S-6a as drafted, the note says whether one fit serves both rules; (10) the draft's three unverified statements noted as derived again and left for the review |
+| 2026-12-19 23:10 EST | "Add U4 and confirm option (i) for U3. Use a GRF background plus an additive layer for the new landscape". Three rulings. **(1) `U4` is added**: a form in which the data set how strongly a step continues the step before it (section 3.6). **(2) `U3` is confirmed in reading (i)**: gain and loss are meant relative to each major karyotype, so that where a major has 3 copies of a chromosome the step from 2 to 3 copies says nothing about the step from 3 to 4 (section 3.1b). Reading (ii), gain and loss relative to one baseline karyotype with dosage continuation kept inside a direction, would have been `U2` and is not what Tao means. **(3) The new landscape may be a GRF background plus an additive layer** (section 8.2). Tao accepted this after the discussion partner said that the layer is not a GRF, and that with a large share of the layer the landscape comes near an "additive part plus random part" construction |
+| 2026-12-19 23:15 EST | "Write it using the defaults above": this revision is written, with the ten defaults the discussion partner had listed: (1) D1 ruled in principle as (a), confirmed at S-6a; (2) p of `U4`: 0.5 and 0.1 proposed, confirmed or changed at S-6a; (3) the layer's share fixed across levels and reported, with the additive share; (4) a hinge-layer condition weighed by the definition note and decided at S-C0, with the caution; (5) the pure-GRF cross-check firm; (6) sign words beside every level, tolerances unchanged; (7) stage M1's measured costs and the fits of `U4` in section 11.3; (8) the gloss of `iso` marked for the review; (9) D4 decided at S-6a as drafted, the note says whether one fit serves both rules; (10) the draft's three unverified statements noted as derived again and left for the review |
 
 **Proposals that Tao has not ruled on (r3, review S1).** From `log/L2D_A3_discuss.md` ("Not ruled by Tao")
 and from this fix round. Each becomes part of the plan only by Tao's approval of this file by its sha256;

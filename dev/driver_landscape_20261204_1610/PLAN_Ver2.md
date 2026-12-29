@@ -712,7 +712,7 @@ after Tao has read the step 1 report and before any step 2 run.
 - 2026-12-04 16:12: Tao's decisions on draft 2 (section 0).
 - 2026-12-04 16:17: this plan (version 2) written; waits for Tao's
   confirmation.
-- 2026-12-04 17:17: Tao confirmed version 2 ("确认，开始执行"). The study
+- 2026-12-04 17:17: Tao confirmed version 2 ("Confirmed. Begin execution"). The study
   follows this plan from now on. Step 0 started: W0.1 and W0.2 briefed.
 - 2026-12-04 17:17, reading of section 5.4 (not a change): in timing (b)
   the driver arm and its control have different populations at t0, so "the
@@ -782,7 +782,7 @@ after Tao has read the step 1 report and before any step 2 run.
   exactly 10 landscapes.
 - 2026-12-04 18:30: W1.1 (Fable 5.2 xhigh) started; it depends on none of
   Q1–Q4. W1.2 and W1.3 wait for Tao's answers.
-- 2026-12-04 18:40: **Tao's decisions on G0** ("按推荐，只有Q2选C").
+- 2026-12-04 18:40: **Tao's decisions on G0** ("Follow the recommendations except for Q2, where I choose C").
   These amend sections 5, 7 and 8 before any step-1 data set exists:
   - **Q1 = B** (changes the stop rule of section 8). A KARST fit counts as
     failed only with no usable prediction: an error, convergence code 99, or
@@ -861,7 +861,7 @@ after Tao has read the step 1 report and before any step 2 run.
   stays at the three landscapes Tao approved (L06 and L12 change only c2/c3,
   i.e. only the three-driver arms). W1.4b audit (Fable 5.2 high) started.
 - 2026-12-04 21:44: W1.4b had stopped on the API usage limit (reset 21:40);
-  resumed from where it stopped on Tao's "继续".
+  resumed from where it stopped on Tao's "Continue".
 - 2026-12-04 22:14: W1.4b audit (Fable 5.2 high, `log/audit_step1.md`): 0
   blocker, 3 major, 10 minor, 12 notes; data sets, runner fits and M1–M5
   formulas recomputed and correct. Majors: S1 missing fits not counted as
@@ -912,7 +912,7 @@ after Tao has read the step 1 report and before any step 2 run.
   `scripts/g1a_replay_compare.R` (positive control 5/5 band A, negative
   control band C, max diff 0.377). Code hash unchanged (55970575…).
   Ready for the HPC sequence; waiting for Tao's go-ahead.
-- 2026-12-05 00:09: Tao agreed to the HPC submission ("同意提交"). W1.5a
+- 2026-12-05 00:09: Tao agreed to the HPC submission ("Submission approved"). W1.5a
   (Sonnet 5.5 medium) started on G1a section 4, steps 1–4 (sync, build,
   pre-array replay, six arrays with monitors); it stops and returns at any
   stop rule of step 3 before an array is sent.
@@ -931,7 +931,7 @@ after Tao has read the step 1 report and before any step 2 run.
   Δ 0.012, ΔM1_all 0.023, Spearman 0.972 = case (iii). Recommendation to
   Tao: send all six arrays, HPC as the platform of record. Waiting for
   Tao.
-- 2026-12-05 01:39: Tao: "继续", read as option A (send all six arrays; HPC is the
+- 2026-12-05 01:39: Tao: "Continue", read as option A (send all six arrays; HPC is the
   platform of record; replay differences go into the report). W1.5a
   resumed for G1a step 4.
 - 2026-12-05 01:44: six arrays and six monitors sent 01:40 (W1.5a, `log/hpc.md`):
@@ -986,7 +986,7 @@ after Tao has read the step 1 report and before any step 2 run.
   tests not enough data). Known − default paired diff 0.04–0.27, interval
   above 0 in 11/12. Residual part of M3 ≈ 0 (trend carries the step).
   Raw-count ratio ≈ 1 in every cell (exploratory).
-- 2026-12-05 03:51: Tao: "继续". W1.6 (Sonnet 5.5 medium, `briefs/W1.6.md`) started: analysis tasks with M5 (at most 2 at a time), collect main and sens1pct, figures.
+- 2026-12-05 03:51: Tao: "Continue". W1.6 (Sonnet 5.5 medium, `briefs/W1.6.md`) started: analysis tasks with M5 (at most 2 at a time), collect main and sens1pct, figures.
 - 2026-12-05 04:01: Tao asked why the analysis is not on the HPC; main session: about 2 h locally (4–6 s per data set, 2 at a time) against about 1 h of new HPC setup and checks; Tao agreed to keep it local.
 - 2026-12-05 04:44: Tao asked (04:05) for a survey and plan on where KARST can gain beyond the prior. Written in `../beyond_prior_20261205_0433/` (SURVEY.md, PLAN.md draft 1, pilot/); it reads this study's step-1 fits and the preliminary scratch tables only, and changes nothing here. Waiting for Tao. W1.6 still running.
 - 2026-12-05 08:22: W1.6 (Sonnet 5.5 medium) handed back PARTIAL: main set complete (1,414 tasks with M5, 0 failed; 03:52–08:16, slower than projected because the Mac was shared), collect main 08:17: verdict "propose step 2" (timing b; test b/×2/P-A "shrinkage deficit", default 0.581, driver known 0.876, paired gain 0.266), stop rule FALSE; code-0 sensitivity "report without a proposal" (8 of 12 tests not enough data). Same classes as the preliminary table of 03:31. Figures 1–7 drawn. sens1pct tasks still running (33 of 174); the main session will run its collect and figure 8 with W1.6's commands (no code change). Briefs W1.7, W1.8 and G1 written.

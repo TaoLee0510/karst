@@ -92,7 +92,7 @@ The flat landscape has no fitness differences, so the three fitness measures do 
 
 The flat landscape's forecast assumes no fitness differences. KARST beats it on similarity (by +0.008 to +0.22, where 1 is the whole scale), never on the log score or the direction of change. **Why it fails from 2.2e-3 on:** signs at or below chance (slightly above only with drivers), error about 1 or above; or too few populations left to say (section 2). At 1e-2 some signs are right more often than chance, but the error one step away is above 1, and a forecast exists for only 4, 9, 2 of 296 populations (time points 1 and 2, 1 to 4, 1 and 4).
 
-**Tao's judgement** (2026-12-21, on the first report): "这样的结果算“相对正确”" (such a result counts as relatively correct), on three reference points: fitness error below 1 at both distances, right sign above 0.5. Fields that do not pass stand as they are. All six landscapes pass at 1.1e-4, and at 4.9e-4 except with time points 1 and 2. At 5e-5 three pass: random, one length scale\*; random, mixed length scales in patches\*; landscapes with drivers. At 2.2e-3 and 1e-2 none passes.
+**Tao's judgement** (2026-12-21, on the first report): "These results count as relatively correct" (such a result counts as relatively correct), on three reference points: fitness error below 1 at both distances, right sign above 0.5. Fields that do not pass stand as they are. All six landscapes pass at 1.1e-4, and at 4.9e-4 except with time points 1 and 2. At 5e-5 three pass: random, one length scale\*; random, mixed length scales in patches\*; landscapes with drivers. At 2.2e-3 and 1e-2 none passes.
 
 ## 2. Landscape by landscape
 

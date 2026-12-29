@@ -1,6 +1,6 @@
 # How often is a KARST fit reported after "nlminb failed"?
 
-Approved by Tao 2026-12-05 ("确认"). Patch study: nothing in karst is changed.
+Approved by Tao 2026-12-05 ("Confirmed"). Patch study: nothing in karst is changed.
 Follows the side finding of `../multimode_20261204_1520/report/REPORT.md`.
 
 ## Question

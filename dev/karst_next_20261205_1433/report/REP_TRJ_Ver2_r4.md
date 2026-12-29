@@ -98,7 +98,7 @@
 - **At 1e-2** signs above chance in the table do not mean that KARST works again: they are 0.61 to 0.66 beside an error one step away of 1.37 to 2.33, for the 13 to 54 populations with a fit, and a forecast exists for only 4, 9, 2 of 296.
 - **Which input?** At 4.9e-4 KARST passes with 1 to 4 and with 1 and 4, not with 1 and 2. The two middle time points of 1 to 4 also help the forecast (section 4.2).
 
-**Tao's judgement** (2026-12-21, on the first report): "这样的结果算“相对正确”" (such a result counts as relatively correct), on three reference points: fitness error below 1 at both distances, right sign above 0.5. These points concern the fitted landscape, not the forecast. All six landscapes pass at 1.1e-4, and at 4.9e-4 except with time points 1 and 2. At 5e-5 three pass: random, one length scale\*; random, mixed length scales in patches\*; landscapes with drivers. At 2.2e-3 and 1e-2 none passes. Fields that do not pass are still reported as not passing.
+**Tao's judgement** (2026-12-21, on the first report): "These results count as relatively correct" (such a result counts as relatively correct), on three reference points: fitness error below 1 at both distances, right sign above 0.5. These points concern the fitted landscape, not the forecast. All six landscapes pass at 1.1e-4, and at 4.9e-4 except with time points 1 and 2. At 5e-5 three pass: random, one length scale\*; random, mixed length scales in patches\*; landscapes with drivers. At 2.2e-3 and 1e-2 none passes. Fields that do not pass are still reported as not passing.
 
 ## 2. Landscape by landscape
 

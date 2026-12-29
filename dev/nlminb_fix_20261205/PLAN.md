@@ -1,6 +1,6 @@
 # Fix for fits reported after "nlminb failed": patch and evaluation
 
-Approved by Tao 2026-12-05 ("确认", full version, with the HPC submissions listed below). It follows
+Approved by Tao 2026-12-05 ("Confirmed", full version, with the HPC submissions listed below). It follows
 `../nlminb_failed_20261205/report/REPORT.md`.
 
 The karst repository is not changed. The patch is applied to a copy of the 50e5889 source:

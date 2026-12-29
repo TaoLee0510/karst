@@ -1,127 +1,127 @@
-# dev 自动执行：预注册的标准与决策规则
+# Automated development runs — preregistered criteria and decision rules
 
-写入时间：2026-11-19 02:36 EST，在任何诊断或评分之前。用户批准：2026-11-19 ~02:30 EST（阶段 0–3 全部自动执行；过程中不 commit；HPC 不设上限，用 xxlarge；位置为仓库根目录 `dev/`）。
+Written 2026-11-19 at 02:36 EST before any diagnostic or scoring run. The user approved automatic execution of stages 0–3 at about 02:30 EST on 2026-11-19. Keep intermediate work uncommitted, use the xxlarge HPC queue without a cap, and work under `dev/` in the repository root.
 
-来源：`doc/literature/karst_limitations_review.html`（候选 R1–R10、诊断 D1–D6）。
+Source: `doc/literature/karst_limitations_review.html` (candidate R1–R10, diagnosis D1–D6).
 
-**规则**
-- 本文件中的标准在看到对应结果之前写定，之后不修改。若发现某条标准本身不合理，在报告中照实写出，不改标准，按"未通过"处理并停下报告。
-- "不可评估"（数据缺失、基线缺失、无法计算）按"未通过"处理。
-- 包本身（`R/`、`src/`、`tests/`、默认值）不改；模型修改以补丁形式放在 `dev/patches/`，套在基线 b319cfd 上，构建到单独的库。
-- 结论最多是"建议采用（以可选参数，默认不变）"，不移植进包。
-- 澄清（写定于评分前）：自动执行方案中 D4 原写"按真实速率拟合后计算离散度"。由于每个非主要核型有两个潜变量对应两个计数，拟合值几乎饱和，残差离散度会被低估，因此 D4 改用同一窗口重复运行 ABM 得到的真实期望（见下）。门槛数值不变。
+**rules**
+- The standard in this document is written before seeing the corresponding results, and will not be modified afterwards. If it is found that a certain standard itself is unreasonable, write it truthfully in the report, do not change the standard, treat it as "unpassed" and stop and report.
+- "Unevaluable" (missing data, missing baseline, unable to calculate) is treated as "unpassed".
+- The package itself (`R/`, `src/`, `tests/`, default value) is not changed; the model modification is placed in the form of a patch on `dev/patches/`, set on the baseline b319cfd, and built into a separate library.
+- The conclusion is at most "recommended to adopt (with optional parameters, unchanged by default)" and not ported into the package.
+- Clarification (written before scoring): In the automatic execution scheme, D4 was originally written as "calculated discreteness after fitting at the true rate". Because each non-major karyotype has two latent variables corresponding to two counts, the fitting value is almost saturated, and the residual dispersion will be underestimated. Therefore, the real expectation obtained by D4 is changed to the same window to repeat ABM (see below). The threshold value remains unchanged.
 
-## 通用定义
+## General definition
 
-- **基线**：karst b319cfd（包代码与 2c60af1 相同），不加补丁，记为 `base`。
-- **e 组**：e1 传代培养（288 个数据集）、e2 克隆替换、e3 中性培养、e4 真实错配率 4×/16×。拟合取首末两个时间点（`ends`）。输入只读自 HPC 备份目录 `alfak2_results_backup_2026-11-17`。
-- **格**：沿用 `validation/sparse_joint/beta_choice/analyse_series.R` 的定义（e1 为 24 格：瓶颈 × 间隔 × 时间点数 × 细胞数）。
-- **距离**：到主要核型的 L1 距离 0、1、2（远处研究另有 3、4）。
-- **评分**：`stt_score_predictions()`，真值为真实速率下的净增长率（`sm_true_net_rate()`）。
-- **覆盖标准（L4 通用，下称"通用覆盖标准"）**：名义 95% 区间。类别：观测且细胞 <5；观测且细胞 ≥5；未观测距离 1；未观测距离 2。每个非压力格（类别 × 情形 × 波长或家族 × 设计）覆盖 ≥0.90，每类合并覆盖在 0.93–0.97，中位宽度 ≤ 现在的 1.25 倍，至少 90% 的数据集自身覆盖 ≥0.85。压力格指 1080 天以后的情形与 e4。
+- **Baseline**: karst b319cfd (the package code is the same as 2c60af1), without patching, it is recorded as `base`.
+- **e Group**: e1 inheritance culture (288 dataset), e2 clone replacement, e3 neutral culture, e4 true missegregation rate 4×/16×. The fit takes the first and last two time points (`ends`). Enter only read from HPC backup directory `alfak2_results_backup_2026-11-17`.
+- **Square**: Follow the definition of `validation/sparse_joint/beta_choice/analyse_series.R` (e1 is 24 grid: bottleneck × interval × time points × number of cells).
+- **Distance**: L1 distance to the main karyotype is 0, 1, 2 (there are also 3, 4 in the distant study).
+- **Mark**: `stt_score_predictions()`, the ground truth is the net growth rate (`sm_true_net_rate()`) at the true rate.
+- **Coverage standard (L4 general, hereinafter referred to as "general coverage standard")**: nominal 95% interval. Category: observation and cell <5; observation and cell ≥5; unobserved distance 1; unobserved distance 2. Each non-pressure grid (category × situation × wavelength or family × design) covers ≥0.90, and each category of merger covers 0.93–0.97, the median width ≤ the current 1.25 times, at least the dataset of 90% itself covers ≥0.85. The pressure grid refers to the situation after 1080 days and e4.
 
-## 阶段 0：诊断
+## Stage 0: Diagnosis
 
-**D6+D4 过程噪声研究**（复制 e 组的 ABM，加传代记录，`dev/abm/`）
-- 中性部分：恒定 fitness 0.9、β = 0，起始 2e6 个细胞平均分给 10 个不同核型；瓶颈 200 / 2000 / 20000；运行 60 天和 360 天；每种组合 40 个重复。每个核型的 F = Var(p_T)/[p₀(1−p₀)]（跨重复），n 为传代次数，单次传代常数 c_B = B·[1 − (1−F)^(1/n)]。c = 三个瓶颈 c_B 的中位数，固定后供 R1 使用。
-  - **规则 G0**：c 不在 [0.5, 4] 内 → 停下报告。
-- 传代记录：对 e1–e4 每个数据集，用同一种子重放窗口，记录首末时间点之间每次传代的存活数；核对重放得到的时间点种群与数据集的真实频率一致（不一致 → 停下报告）。
-- landscape 部分：e1 的 12 个 landscape × 3 个瓶颈 × 2 个间隔，每个窗口 30 个重复，从同一 t₀ 种群出发，取第 4 和第 8 个时间点。每个核型的过程 F_k = Var_rep(p)/[m(1−m)]，m 为重复均值；n₁ 个细胞时计数离散度 D_k = 1 + (n₁−1)F_k。
-  - **规则 G1**：瓶颈 200、n₁ = 1000 时，稀有核型（m < 1% 且 n₁·m ≥ 0.5）D_k 的中位数 ≥1.5 → R1 进入阶段 1；否则跳过 R1。
-  - **规则 G2**：稀有核型 F_k / F_pred（由 c 和传代记录算出）的中位数 >2 → 标记"jackpot 过量"，允许 R5 作为 R1 的后备。
+**D6+D4 Process Noise Research** (Copy the ABM of the e group, add the passage record, `dev/abm/`)
+- Neutral part: constant fitness 0.9, β = 0, starting 2e6 cells are divided equally to 10 different karyotypes; bottleneck 200 / 2000 / 20000; running 60 days and 360 days; each combination 40 repetitions. F = Var(p_T)/[p₀(1−p₀)] (cross-repetition) of each karyotype, n is the number of generations, and the single generation constant c_B = B·[1 − (1−F)^(1/n)]. C = the median of the three bottlenecks c_B, which is fixed for R1 to use.
+  - **Rules G0**: c is not in [0.5, 4] → Stop and report.
+- Passage record: For each dataset of e1–e4, use the same seed replay window to record the number of survivors of each generation between the first and last time points; check that the time point population obtained from the replay is consistent with the real frequency of the dataset (inconsistent → stop and report).
+- landscape Part: e1 of 12 landscape × 3 A bottleneck × 2 Interval, each window 30 A repetition, from the same t₀ The population starts and takes the first 4 And the first 8 A time point. The process of each karyotype F_k = Var_rep(p)/[m(1−m)], m For the repeated average; n₁ Count the dispersion of cells D_k = 1 + (n₁−1)F_k.
+  - **Rule G1**: When the bottleneck 200, n₁ = 1000, the median ≥1.5 → R1 of the rare karyotype (m < 1% and n₁·m ≥ 0.5) D_k enters stage 1; otherwise, skip R1.
+  - **Rule G2**: The median >2 of the rare karyotype F_k / F_pred (calculated by c and generation records) → marked "jackpot excessive", allowing R5 to be used as a backup for R1.
 
-**D3** e1 中 200 个细胞的数据集，在 ×1 和 ×4 用 base 拟合。数据项 = −Σ log Poisson(y | expected)（两个时间点），其余 = objective − 数据项。按格报告 gain4 中两部分的份额。只报告，不行动。
+**D3** The dataset of 200 cells in e1 is based on ×1 and ×4. Data item = −Σ log Poisson (y | Expected) (two time points), the rest = objective − data item. Report the share of the two parts of gain4 by grid. Only report, don't act.
 
-**D2** 开发 GRF landscape（dev 划分）距离 3–4 的排序上限：在每个 wavelength 下用 Monte Carlo 估计 GRF 家族的协方差函数（按 L2 距离），以 base 拟合域内核型的真实对数 fitness 为条件，GP 后验均值对距离 3–4 核型的 Spearman。
-  - **规则**：KARST 在 λ = 0.4 和 0.8 的距离 3–4 Spearman 都 ≥ 上限的 0.8 → R3 不评排序，只评偏差和 RMSE；否则 R3 的排序标准为距离 3–4 Spearman 合并提升 ≥0.05 且 landscape bootstrap 95% 区间不含 0。
+**D2** Develop the sorting upper limit of GRF landscape (dev division) distance 3–4: use Monte Carlo to estimate the covariance function of the GRF family (according to L2 distance) at each wavelength, with the real logarithm fitness of the base fit domain karyotype as the condition, and the GP austrior mean value of the distance 3–4 to the Spearman karyotype.
+  - **rules**: KARST in λ = 0.4 and 0.8 distance 3–4 Spearman are ≥ the upper limit 0.8 → R3 does not evaluate the sorting, only the deviation and RMSE; otherwise the sorting standard of R3 is distance 3–4 Spearman merge upgrade ≥0.05 and landscape bootstrap 95% interval does not include 0.
 
-**D5** 开发集前 10 个数据集：tmbstan（NUTS，超参数固定在 ψ̂）与 Laplace 的非主要核型潜变量 sd 比。只报告；中位比 <0.8 时注明 Laplace 是覆盖不足的原因之一。
+**D5** 10 datasets before the development set: the non-major karyotype latent variable sd ratio of tmbstan (NUTS, super parameter fixed at ψ ̂) and Laplace. Only report; indicate that Laplace is one of the reasons for insufficient coverage when the median ratio is <0.8.
 
-**D1** 在 dev 中实现 RMF 与整数格点 NK（K = 2）两类 landscape（哈希确定的独立噪声，22 条染色体），各 6 个 landscape × 开发 benchmark 的 8 个情形，并做 base 拟合。
-  - **规则**：每个家族的 n_major 中位数、域内细胞比例中位数、不同核型数中位数都落在 GRF 开发集的 10–90% 分位范围内；否则调一次参数，仍不符 → 停下报告。
+**D1** In dev, RMF and integer grid point NK (K = 2) two types of landscape (hash-determined independent noise, 22 chromosome), each 6 landscape × develop benchmark 8 situation, and do base fitting.
+  - **rules**: The n_major medan of each family, the median of the cell ratio in the domain, and the median of the number of different karyotypes are all within the 10–90% quantial range of the GRF development set; otherwise, the parameters are adjusted once, it still does not match → stop the report.
 
-## 阶段 1：观测模型
+## Stage 1: Observation Model
 
-**R1**（NB1，第二时间点，φ_i = (N₁−1)·F·(1−p̂_i)，F = 1 − Π_k(1 − c/B_k)，B_k 为首末时间点之间各次传代的存活数，p̂_i 为第二时间点观测频率；不给传代记录时与 base 逐位相同，由单元测试确认）
-- 拟合：e1–e3 的 ends 在 ×1 与 ×4；e4 在 ×1 与 ×4；base 在同一构建下的对应拟合。
-- **通过需全部满足**：
-  1. e3：|ρ|/s_model > 4.5 的核型比例在 24 格中任何一格都不升高，瓶颈 200 的格合并后至少减半。
-  2. e1：R1/base 的 RMSE 比在每个距离上 24 格中 ≥18 格 ≤1.03，中位数 ≤1.02；e2 中位数 ≤1.03。
-  3. e1 在效应 0.05 处的检验功效（各方法用自己在 e3 上 5% 假阳性的阈值）下降不超过 0.02。
-  4. 中位 φ ≥ 1 的格中，gain4 > 0 的数据集比例至少减半，且没有一格升高。（事先记录的预测：φ < 0.2 的格不变。）
-  5. 用开发 GRF 重新拟合校准常数后，e1–e3 的 95% 覆盖在每个距离 ≥0.95。
-- **决策**：通过 → 建议以可选参数采用。不通过且 G2 标记 → 运行 R5（标准相同）。不通过且未标记 → R1 线结束。
+**R1** (NB1, second time point, φ_i = (N₁−1)·F·(1−p ̂ _i), F = 1 − Π _k(1 − c/B_k), B_k is the number of survivals of each generation between the first and last time points, p̂ _i is the observation frequency of the second time point; when the transmission is not recorded, it is the same as base bit by bit, confirmed by unit test)
+- Sfitting: The ends of e1–e3 are in ×1 and ×4; e4 is in ×1 and ×4; base corresponds to fit under the same construction.
+- **All need to be satisfied to pass**:
+  1. e3: |ρ|The karyotype ratio of /s_model > 4.5 does not increase in any grid in 24 grid, and the grid of the bottleneck 200 is at least halved after the grid is merged.
+  2. e1: RMSE of R1/base is compared with ≥18 grid ≤1.03 in 24 grid at each distance, medon ≤1.02; e2 median ≤1.03.
+  3. The test efficacy of e1 at the effect 0.05 (the false positive threshold of 5% on e3 by each method) does not exceed 0.02.
+  4. In the grid of the medan φ ≥ 1, the proportion of the dataset of gain4 > 0 is at least halved, and there is no grid increase. (Pre-recorded forecast: φ < 0.2's grid remains unchanged.)
+  5. After refitting the calibration constant with the development of GRF, the 95% of e1–e3 covers each distance ≥0.95.
+- **Make a strategic decision**: Pass → It is recommended to adopt optional parameters. Do not pass and G2 mark → run R5 (the standard is the same). Unpassed and not marked → R1 line ends.
 
 **R2**
-- (i) 超参数不确定度：J·V(ψ̂)·J′，J 由内层众数对 ψ 的有限差分得到，V 为 Laplace objective 对 ψ 的 Hessian 之逆。
-- (iii) 错配率混合：β ∈ 5e-5 × {1, 4, 16}，对数等权；点估计取最低速率（与 `fit_sparse_joint_rates()` 一致），方差取混合方差。
-- 数据：开发与留出 GRF、e1–e4 ends、ALFA-K 错配模拟（w2/w4/w8 ends）、D1 的 RMF。
-- **保留规则**：各项单独加入并按开发 GRF 重新拟合校准常数后，满足通用覆盖标准，且中位宽度比 base（同样重拟常数）下降 ≥5% 或 base 不满足而该项满足。
+- (i) Hyperparameter uncertainty: J · V (ψ ̂) · J ′, J is obtained from the finite difference of the inner number of ψ, and V is the inverse of Laplace objective to Hessian of ψ.
+- (Iii) Missegregation rate mixture: β ∈ 5e-5 × { 1, 4, 16 }, logarithm is equivalent; the point estimate takes the lowest rate (consistent with `fit_sparse_joint_rates()`), and the variance takes the mixed variance.
+- Data: Develop and reserve GRF, e1–e4 ends, ALFA-K mismatch simulation (w2/w4/w8 ends), D1 of RMF.
+- **Retain the rules**: After each item is added separately and refit the calibration constant according to the development of GRF, it meets the general coverage standard, and the median width decreases than base (the same re-re-rescription constant) ≥5% or base is not satisfied but the item is satisfied.
 
-**R4**（误判观测核，ε 已知）
-- 数据：cloud_level 的误判模拟（ε 取模拟值），干净开发模拟（ε = 0.5%），ALFA-K w2 ABM（ε = 0.5%）。
-- **通过需全部满足**：误判模拟上相对 base（balance）的误差比在距离 0–2 ≤0.85，距离 1 的单拷贝方向准确率 ≥0.55；干净开发模拟误差比 ≤1.02；ALFA-K w2 ABM 的 landscape r 中位数 ≥0.73。
+**R4** (observation kernel for misclassification, known ε)
+- Data: cloud_level misclassification simulation (ε takes the simulation value), clean development simulation (ε = 0.5%), ALFA-K w2 ABM (ε = 0.5%).
+- **All need to be satisfied through**: The error ratio of the relative base (balance) on the misclassification simulation is at the distance 0–2 ≤0.85, and the accuracy of the single copy direction at the distance from 1 ≥0.55; the clean development simulation error ratio ≤1.02; ALFA-K w2 ABM landscape r median ≥0.73.
 
-## 阶段 2：远处预测
+## Stage 2: Distant Forecast
 
-**R3**（壳层聚合似然）与 **R9**（回归均值的衰减 + 连接函数，只与 R3 合用）
-- 先在开发 GRF 上调，留出 GRF 与 RMF 只评一次。
-- **通过需全部满足**：λ = 0.4 和 0.8 时距离 3、4 的平均误差（偏差）下降 ≥40%（基线在距离 4 为 0.123、0.071）；距离 0–4 任何 (λ, 距离) 格的 RMSE 比不比 base 差 0.02 以上；每格覆盖 ≥0.90；RMF 上同样成立；排序标准按 D2 规则。
-- R9 另需：距离 3–4 Spearman 合并提升 ≥0.05 且区间不含 0，GRF 和加性家族上 RMSE 不变差。
+**R3** (Shell aggregation likelihood) and **R9** (attenuation of regression mean + connection function, only used with R3)
+- First, adjust the development of GRF, and leave GRF and RMF only once for evaluation.
+- **All need to be satisfied through**: When λ = 0.4 and 0.8, the average error (deviation) of 3 and 4 decreases to ≥40% (the baseline at the distance of 4 is 0.123, 0.071); RMSE of any (λ, distance) grid away from 0–4 is not more than base than 0.02; each grid covers ≥0.90; RMF is also valid; the sorting standard is according to D2 rules.
+- R9 also needs: 3–4 Spearman merged and upgraded ≥0.05 and the interval does not include 0, GRF and RMSE on the plus family.
 
-## 阶段 3
+## Stage 3
 
-**R5**（随机的稀有核型云）：若未作为后备运行，则相对 R1（R1 未通过时相对 base）用 R1 的五条标准，只有在标准 1 或 4 上更好且其他都不失败时才建议。年轻云部分另需：step 0 的 log2(选择/真值) 中位数在 ±0.5 内，4 倍以内比例 ≥0.93，e1–e3 零假设结果不变。
+**R5** (Random rare karyotype cloud): If it is not run as a backup, it is recommended to use the five standards of R1 relative to R1 (R1 is not passed relative base), which is only recommended when the standard 1 or 4 is better and there is no failure. The young cloud part also needs: the log2 (selection/ground truth) medion of step 0 is in ±0.5, the ratio within 4 times ≥0.93, e1–e3 zero assume that the result remains unchanged.
 
 **R6**
-- β 先验（与 R1 合用；R1 未通过则与 base 合用）：e1–e3 以 ×1 为中心、对数 sd = log 4 的先验通过 step 2 标准（24 格中 ≥18 格在 1.03 以内，中位数 ≤1.02，e2/e3 中位数 ≤1.03）；e4 用包含真值的先验，距离 1 的 RMSE 比中位数 <1。
-- 剂量先验：留出 GRF 每格 RMSE 比变化 ≤ +0.01、Spearman 变化 ≥ −0.02，且 ≥90% 数据集的 κ 区间包含 0；在用另一来源构造的分数 landscape 上距离 3–4 Spearman 提升 ≥0.10、bootstrap 区间不含 0、覆盖 ≥0.90。所需的已发表分数表拿不到 → 不可评估。
+- β Prior (and R1 Share; R1 If you don't pass, and base Share): e1–e3 By means of ×1 As the center, logarithm sd = log 4 The prior passes of step 2 Standard (24 In the grid ≥18 Ge is in 1.03 Within, the median ≤1.02, e2/e3 Median ≤1.03); e4 Use the prior that contains the ground truth, the distance 1 of RMSE Than the medion <1.
+- Dose priority: leave GRF each grid RMSE ratio change ≤ +0.01, Spearman change ≥ −0.02, and the κ interval of ≥90% dataset contains 0; distance 3–4 Spearman on the fraction landscape constructed with another source ≥0.10, bootstrap interval does not include 0, cover ≥0.90. The required published score sheet is not available → cannot be evaluated.
 
-**R7**（由传代记录锚定的历史）：ALFA-K ABM 一次传代数据集 landscape r 中位数 ≥0.75 且交叉验证 ≥0.66；patient_regrowth s0020/s0200 告知 N_b 时距离 1–2 的 skill 比 base 高 ≥0.05，观测主要核型损失 ≤0.02；开发情形误差比 ≤1.02。
+**R7** (history anchored by inheritance record): ALFA-K ABM primary inheritance dataset landscape r median ≥0.75 and cross-verification ≥0.66; patient_regrowth s0020/s0200 informs N_b the distance of 1–2 skill is higher than base ≥0.05, and the main karyotype loss ≤0.02 is observed; development situation error ratio ≤1.02.
 
 **R8**
-- 按数据集参数 bootstrap（每个数据集 50 次重拟合，2 轮不动点）：在开发 GRF 与 RMF 各 48 个数据集上满足通用覆盖标准，且中位宽度 ≤ base 的 1.25 倍。
-- 跨家族 conformal（GRF、RMF、NK，留一家族）：在留出的家族上满足通用覆盖标准。
+- According to the dataset parameters bootstrap (refitting of each dataset 50 times, 2 rounds of fixed points): meet the general coverage standard on each 48 dataset of GRF and RMF developed, and the 1.25 times of the median width ≤ base.
+- Cross-family conformal (GRF, RMF, NK, leave one family): meet the general coverage standard on the reserved family.
 
 **R10**
-- WGD：带 WGD 的 ABM 上，加倍核型及其邻居的误差 ≤ base 的 0.85；无 WGD 的 ABM ≤1.01；SA906 WGD 轨迹的每细胞 horizon log score 不低于 base。
-- 分段 fitness：Salehi PDX 停药分支中 ≥2/3 的每细胞 log score 优于不变 landscape；切换 landscape 的 ABM 误差比 ≤0.9。所需的处理时间表拿不到 → 不可评估。
+- WGD: On ABM with WGD, the error of doubling the karyotype and its neighbors ≤ base 0.85; ABM ≤1.01 without WGD; SA906 WGD trajectory of each cell horizon log score is not lower than base.
+- Segment fitness: Salehi PDX The log score per cell of ≥2/3 in the discontinued branch is better than the constant landscape; the ABM error ratio of the switching landscape is ≤0.9. The required processing schedule is not available → cannot be evaluated.
 
-## 停下来问用户的情况
+## When to stop and ask the user
 
-构建失败且原因不明；某个数组超过 5% 的任务失败（NODE_FAIL 由 Slurm 自行重排，不算）；G0 触发；某条标准不合理；规则没覆盖的情况。
+The construction failed and the reason was unknown; the task of an array exceeding 5% failed (NODE_FAIL was rearranged by Slurm itself, not counted); G0 triggered; a certain standard is unreasonable; the rule is not covered.
 
-## 澄清 2（写定于 2026-11-19 02:55 EST，任何 R1 结果出来之前）
+## Clarify 2 (write 2026-11-19 02:55 EST, before any R1 results come out)
 
-计算细节，按最贴近原文的读法写定：
-- **格与比值（标准 2）**：与 step 2 相同（`beta_choice/analyse_series.R`）。e1 的格 = 瓶颈 × 间隔 × 细胞数 × 时间点数（24 格）；每个数据集在 d0、d1、d2 上的 RMSE 比（R1/base）；每格取中位数；一格"在 1.03 以内"指三个距离中最大的那个格中位数 ≤1.03；"中位数 ≤1.02"指每个距离上 24 个格中位数的中位数 ≤1.02。e2 与 e3：每个距离上数据集比值的中位数 ≤1.03。
-- **标准 1**：每格合并该格所有数据集的所有评分核型，计算 |ρ|/s_model > 4.5 的比例；R1 ≤ base 才算"不升高"（不设容差）。瓶颈 200 的 8 个格合并后 R1 ≤ 0.5 × base。
-- **标准 3**：每个方法的阈值 z* = 网格 `sm_z_grid` 上使 e3 合并零假设核型（stratum all，kind null）假阳性比例 ≤0.05 的最小 z；功效 = e1 合并（stratum all，kind effect_0.05）在 z* 处超过阈值且方向正确的比例。R1 ≥ base − 0.02。
-- **标准 4**：gain4 = objective(×1) − objective(×4)（e1 真值为 ×1，gain4 > 0 即偏向过高的 β）。每个数据集的 φ = (N₁−1)·F；格的 φ = 格内数据集 φ 的中位数。
-- **标准 5**：每个方法各自用开发 GRF（dev 划分，scoreboard 数据集）上的拟合按 `calibration_fit.R` 的高斯似然重拟 (floor, deficit)，未观测核型的 deficit = deficit × 1.1/0.6；R1 在开发 GRF 上的拟合用开发 benchmark 的传代记录（重放得到）。把重拟的常数用于 e1、e2、e3 的 ×1 拟合：每个数据集在每个距离的覆盖取平均，e1、e2、e3 各自在 d0、d1、d2 都 ≥0.95 才算通过。
-- **R2 的"中位宽度"**：评分核型 95% 区间宽度的中位数，各数据集合并。
+Calculate the details and write them according to the reading that is closest to the original text:
+- **Grid and ratio (standard 2)**: Same as step 2 (`beta_choice/analyse_series.R`). e1's grid = bottleneck × interval × number of cells × time points (24 grid); RMSE ratio of each dataset on d0, d1, d2 (R1/base); take the median of each grid; a grid" within 1.03Z" refers to the largest grid median the three distances ≤1.03; "median ≤1.02" refers to the median of the 24 grid at each distance distance ≤1.02. e2 and e3: The median ≤1.03 of the ratio of the dataset on each distance.
+- **Standard 1**: Each grid combines all the scoring types of all the datasets in the grid and calculates |ρ|The ratio of /s_model > 4.5; R1 ≤ base is "not elevated" (no tolerance). After the 8 grid of the bottleneck 200 is merged, R1 ≤ 0.5 × base.
+- **Standard 3**: The threshold of each method z* = the grid `sm_z_grid` makes e3 merge zero hypothetical karyotype (stratum all, kind null) the minimum z of the false positive ratio ≤0.05; the effect = e1 merger (stratum all, kind effect_0.05) exceeds the threshold at z* and the ratio of the correct direction. R1 ≥ base − 0.02.
+- **Standard 4**: gain4 = objective(×1) − objective(×4) (e1 ground truth is ×1, gain4 > 0 is too high β). Φ = (N₁−1)·F of each dataset; φ of the grid = the median of the dataset φ in the grid.
+- **Standard 5**: Each method uses the fitting on the development GRF (dev division, scoreboard dataset) according to the Gaussian likelihood of `calibration_fit.R` (floor, deficit), and the deficit of the unobserved karyotype is deficit = deficit × 1.1/0.6; R1 fits on the development GRF with the passage record of the development benchmark (replay). THE RE-SIDATED CONSTANT IS USED FOR ×1 FITING OF e1, e2 AND e3: EACH Dataset COVERAGE OF EACH DISTANCE IS AVERAGE, AND e1, e2 AND e3 ARE PASSED IN d0, d1 AND d2 ARE ALL ≥0.95, RESPECTIVELY.
+- **The "middle width" of R2**: The median of the interval width of the scoring core type 95%, and each dataset is sand.
 
-## 澄清 3（写定于 2026-11-19 03:09 EST，R4、R2 的任何结果出来之前）
+## Clarify 3 (write before any results scheduled for 2026-11-19 03:09 EST, R4, R2)
 
-- **R4 误判模拟**：cloud_level 的 `diverse`、`diverse2`、`paper3` 三组中 `call1`/`call2` 的全部数据集（共 108 个），R4 取各数据集真实的 `call_error`。"误差比 ≤0.85"指每个距离（d0、d1、d2）上 R4/base 的 RMSE 比在数据集上的中位数 ≤0.85；"单拷贝方向准确率"取评分指标 `edge_sign_accuracy` 在 d1 的数据集中位数。
-- **R4 干净开发模拟**：开发 GRF 的 dev 划分核心数据集，ε = 0.005，每个距离 R4/base 的 RMSE 比中位数 ≤1.02。
-- **R2、R8 的通用覆盖标准**用 `dev/R/calibration.R` 计算（每个数据集先在类别内平均，再对数据集平均）；"压力格"为开发 GRF 的 stress 情形和 e4。
+- **R4 misclassification simulation**: All datasets of `call1` / `call2` in the three groups of `diverse`, `diverse2` and `paper3` of cloud_level (a total of 108), R4 takes the real `call_error` of each dataset. "Error ratio ≤0.85" refers to the mean of the RMSE ratio of R4/base on each distance (d0, d1, d2) on the dataset ≤0.85; "single copy directional accuracy rate" takes the number of bits in the dataset of d1 with the scoring index `edge_sign_accuracy`.
+- **R4 Clean Development Simulation**: Develop the dev division core dataset of GRF, ε = 0.005, each RMSE at a distance of R4/base is the median ≤1.02.
+- **General coverage standard of R2 and R8** Use `dev/R/calibration.R` to calculate (each dataset is averaged in the category first, and then averaged to the dataset); "pressure grid" is to develop the stress situation of GRF and e4.
 
-## 澄清 4（写定于 2026-11-19 03:36 EST，R7 的任何拟合之前）
+## Clarify 4 (write before any fitting scheduled for 2026-11-19 03:36 EST, R7)
 
-- **R7 的实现**：第一个时间点的 balance 先验的 history 固定为记录中的种群年龄（从建立到第一个时间点的天数，上限 3000 天），不再由边际似然在候选中选择。理由：无偏瓶颈不改变云的平均比例（Simons 2014），所以平均意义上云从种群建立起一直在累积。各集的年龄：开发 GRF、e1、e3、e4 与 patient_regrowth 为 1440 天，e2 为窗口起点（240 或 480 天），ALFA-K ABM 为第一个时间点的天数（不足一个间隔时取间隔）。
-- **R7 的判定**：ALFA-K ABM 一次传代（w2_ends）各 minobs 行合并的 landscape r 中位数 ≥0.75，交叉验证对真值的 r（`r_heldout_true`）中位数 ≥0.66；patient_regrowth 的 s0020、s0200 场景中距离 1、2 的 skill（数据集中位数）都比 base 高 ≥0.05，距离 0 中 ≥5 个细胞核型的 skill 下降 ≤0.02；开发 GRF 核心情形每个距离的 RMSE 比中位数 ≤1.02。
+- **The realization of R7**: balance prior of the first time point history is fixed as the population age in the record (the number of days from the establishment to the first point in time, the upper limit is 3000 days), and is no longer selected by the marginal likelihood in the candidate. Reason: Unbiased bottleneck does not change the average proportion of clouds (Simons 2014), so in the average sense, clouds have been accumulating since the establishment of the population. The age of each episode: development GRF, e1, e3, e4 and patient_regrowth are 1440 days, e2 is the starting point of the window (240 or 480 days), ALFA-K ABM is the number of days at the first time point (less than one interval).
+- **The judgment of R7**: ALFA-K ABM one-time transmission (w2_ends) middle r median ≥0.75, cross-verification of the ground truth of r (`r_heldout_true`) median ≥0.66; s0020, s0200 scene of patient_regrowth, 1, 2 in the scene are higher than base ≥0.05Z, the skill of ≥5 in the cell karyotype in 0 decreases ≤0.02; GRF core situation of each distance RMSE is compared to the med digit ≤1.02.
 
-## 澄清 5（写定于 2026-11-19 03:37 EST，R8 的任何计算之前）
+## Clarify 5 (write before any calculation scheduled for 2026-11-19 03:37 EST, R8)
 
-- **R8(b) 跨家族 conformal**：家族为 GRF（开发 benchmark 的 dev + heldout scoreboard）、RMF、NK，都用 base 拟合。分数 s = |预测 − 真值| / model_sd（评分核型，距离 0–2）。类别：观测 <5、观测 ≥5、未观测 d1、未观测 d2。留出一个家族时，在另两个家族上按类别取 s 的 95% 分位数（每个数据集在每类中的权重相等），取两个家族中较大的那个作为 q_c；区间为预测 ± q_c·model_sd。三个家族轮流留出，每次都要在留出家族上满足通用覆盖标准（格 = 类别 × 情形，GRF 再 × 波长），且中位宽度 ≤ 该家族用现有常数（0.009、0.6、1.1）时的 1.25 倍。三次都满足才通过。
-- **R8(a) 按数据集参数 bootstrap**：模拟器为 dev ABM，landscape 取拟合结果（域内为后验均值的出生速率，域外为趋势），从第一个时间点的拟合丰度出发（种群规模取开发 benchmark 的 2e6、按记录的传代），按记录的 n0、n1、dt 取样；每个数据集 50 次模拟与重拟合，得到误差 / model_sd 的经验分布，按类别取 95% 分位数作为该数据集的 q_c；第二轮用第一轮校准后的 sd 生成真值离散度（不动点）。在开发 GRF 的 48 个核心数据集（每个 landscape 4 个情形）与 RMF 的 48 个数据集上评估。
+- **R8 (b) cross-family conformal**: The family is GRF (develop benchmark dev + heldout scoreboard), RMF, NK, all of which are fit with base. Fraction s = |Prediction − ground truth| / model_sd (score type, distance 0–2). Category: Observation <5, Observation ≥5, Unobserved d1, Unobserved d2. When leaving a family, take the 95% quantale of s by category on the other two families (the weight of each dataset is equal in each category), and the larger one of the two families is taken as q_c; the interval is predicted ± q_c · model_sd. The three families take turns to reserve, and each time they must meet the general coverage standard (grid = category × situation, GRF then × wavelength) on the reserved family, and the median width ≤ the 1.25 time when the family uses the existing constant (0.009, 0.6, 1.1). You have to be satisfied three times to pass.
+- **R8 (a) by dataset parameters bootstrap**: The simulator is dev ABM, landscape takes the fitting results (the birth rate of the posterior mean in the domain, and the trend is the trend), starting from the fitting abundance of the first time point (take the 2e6 of the development benchmark for the population scale, according to the record, and sample according to the recorded n0, n1, dt; each dataset 50 is simulated and refitted to obtain the experience distribution of error / model_sdZ, and take the 95% quant by category as the q_c of the dataset; the second round uses the sd after the first round of calibration to generate ground truth dispersion (infixed point). Evaluated on the 48 core dataset (each landscape 4 case) of GRF and the 48 dataset of RMF.
 
-## 时间更正（2026-11-19 08:26 EST）
+## Time correction (2026-11-19 08:26 EST)
 
-本文件和澄清 2–5 原先标注的写入时间是估计值，不准确。已按会话记录改为实际写入时间：本文件 02:45 → 02:36，澄清 2 04:05 → 02:55，澄清 3 05:05 → 03:09，澄清 4 06:30 → 03:36，澄清 5 06:45 → 03:37。只改了时间，标准的内容没有改。按 HPC 作业记录（`results/jobs.tsv`）核对，各澄清标注的先后关系仍然成立：
-- 澄清 2 写于任何 R1 结果出来之前：R1 的 e 组拟合 02:51 提交，开发 GRF 的 R1 拟合 03:00 提交。
-- 澄清 3 写于 R4、R2 的任何结果出来之前：R4 03:20 提交；R2(i) 03:05 提交，当时还没有结果。
-- 澄清 4 写于 R7 的任何拟合之前：R7 03:37 提交。
-- 澄清 5 写于 R8 的任何计算之前：R8(a) 03:45 提交；R8(b) 的评分脚本 03:38 写成后才运行。
+This document and clarification 2–5 The writing time originally marked is an estimate and inaccurate. It has been changed to the actual writing time according to the session record: this document 02:45 → 02:36, clarify 2 04:05 → 02:55, clarify 3 05:05 → 03:09, clarify 4 06:30 → 03:36, clarify 5 06:45 → 03:37. Only the time has been changed, and the standard content has not been changed. Checked according to the HPC operation record (`results/jobs.tsv`), the priority relationship of each clarification annotation is still valid:
+- Clarify 2 is written before any R1 results come out: R1's e-group fits 02:51 submission, develops GRF's R1 fits 03:00 submits.
+- Clarify 3 written before any results of R4 and R2 come out: R4 03:20 submitted; R2 (i) 03:05 submitted, there was no result at that time.
+- Clarify 4 before any fit of R7: R7 03:37 submitted.
+- Clarify 5 before any calculation written in R8: R8 (a) 03:45 submitted; R8 (b) scoring script 03:38 is written before running.
 

@@ -1,283 +1,283 @@
-# KARST 稀疏数据精度提升：深度审阅与具体改进建议
+# KARST Sparse Data Accuracy Improvement: In-depth Review and Specific Improvement Suggestions
 
-- **日期**：2026-12-29
-- **审阅范围**：
-  - 生产包核心源码：[sparse_joint_model.h](../src/sparse_joint_model.h)、[sparse_joint_series_model.h](../src/sparse_joint_series_model.h)、[sparse_joint_pairwise_model.h](../src/sparse_joint_pairwise_model.h)、[sparse_joint_state_space_model.h](../src/sparse_joint_state_space_model.h)、[sparse-joint.R](../R/sparse-joint.R)、[alfak-compat.R](../R/alfak-compat.R)、[forward-closed-form.R](../R/forward-closed-form.R)、[karst_method.tex](../doc/karst_method.tex)
-  - 最新执行方案：[PLAN_FORECAST_IMPROVEMENT_CLAUDE_20261225.md](PLAN_FORECAST_IMPROVEMENT_CLAUDE_20261225.md)、[PLAN_UA_EXEC.md](karst_next_20261205_1433/PLAN_UA_EXEC.md)、[PLAN_Ver6.md](karst_next_20261205_1433/PLAN_Ver6.md)
-  - 实验结果与门控报告：`dev/karst_next_20261205_1433/report/` 下 UA（Stage 1 / 2A-1 / 2A-2 / 2B / M2 及门控备忘录）、L2d（GAP / Stage 6 / Coupling / Rate / vs alfak）、OL1d/OL1e 及 TRJ 报告
-- **核心目标**：针对 **稀疏数据**（以**两时间点**为主对象，天然兼容**多时间点**），同步提升 KARST 的三项核心指标：
-  1. **Landscape 数值精度**（RMSE、`R-large`、步长幅度、移动距离）；
-  2. **Landscape 方向精度**（一步符号准确率、大步错号率、跨克隆排序）；
-  3. **预测精度**（log score、选择信号、长时距表现，在真速率和用户默认速率 `5e-5` 下均稳健跑赢中性基线）。
-- **证据与隔离声明**：本文仅基于开发模拟报告、包源码与数学分析，不涉及任何真实数据或封存确认集，未改动任何生产包或实验文件。
+- **Date**: 2026-12-29
+- **Scope of review**:
+  - Production package core source code: [sparse_joint_model.h](../src/sparse_joint_model.h), [sparse_joint_series_model.h](../src/sparse_joint_series_model.h), [sparse_joint_pairwise_model.h](../src/sparse_joint_pairwise_model.h), [sparse_joint_state_space_model.h](../src/sparse_joint_state_space_model.h), [sparse-joint.R](../R/sparse-joint.R), [alfak-compat.R](../R/alfak-compat.R), [forward-closed-form.R](../R/forward-closed-form.R), [karst_method.tex](../doc/karst_method.tex)
+  - The latest implementation plan: [PLAN_FORECAST_IMPROVEMENT_CLAUDE_20261225.md](PLAN_FORECAST_IMPROVEMENT_CLAUDE_20261225.md), [PLAN_UA_EXEC.md](karst_next_20261205_1433/PLAN_UA_EXEC.md), [PLAN_Ver6.md](karst_next_20261205_1433/PLAN_Ver6.md)
+  - Experimental results and gate report: `dev/karst_next_20261205_1433/report/` under UA (Stage 1 / 2A-1 / 2A-2 / 2B / M2 and gate memo), L2d (GAP / Stage 6 / Coupling / Rate / vs alfak), OL1d/OL1e and TRJ report
+- **Core goals**: For **sparse data** (with **two time points** as the main object, naturally compatible with **multiple time points**), the three primary metrics of KARST are synchronously upgraded:
+  1. **Landscape numerical accuracy** (RMSE, `R-large`, step length, moving distance);
+  2. **Landscape Directional accuracy** (One-step sign accuracy, large-step error rate, cross-clone sorting);
+  3. **forecast accuracy** (Log score, selection signal, long-horizon performance, stable and better than the neutral baseline under the true rate and the user's default rate `5e-5`).
+- **Evidence and quarantine statement**: This article is only based on the development of simulation reports, package source code and mathematical analysis. It does not involve any real data or sealed confirmation sets, and does not change any production packages or experimental documents.
 
 ---
 
-## 1. 总判断与现状评分卡
+## 1. General judgment and status quo score card
 
-**核心结论：目前的实验工程非常严谨，但整体方案卡在了“只修外围、不动根因”的局部最优里。**
+**Core conclusion: The current experimental project is very rigorous, but the overall plan is stuck in the local optimization of "only repairing the periphery and not moving the root cause".**
 
-在最新一轮（GAP + Line UA + M2）投入超过 4,000 CPU 小时后，唯一通过开发集验证的产出是 **Route 2**（`F4: mean_model` + `F1b: R_d ∪ P0`）。它的本质只是修补了预测导出接口的两个工程缺陷：
+After the latest round (GAP + Line UA + M2) input exceeds 4,000 CPU hours, the only output verified by the development set is **Route 2** (`F4: mean_model` + `F1b: R_d ∪ P0`). Its essence is only to fix two engineering defects of the predictive export interface:
 
-- 对 **landscape 本身的数值精度与方向精度贡献为 0**；
-- 即使在预测精度上，仍落后真景观约 **2/3 缺口**（自有景观 `−0.801`、耦合景观 `−0.779` nat/细胞，见 [REP_UA_stage2B_Ver2.md](karst_next_20261205_1433/report/REP_UA_stage2B_Ver2.md)）；
-- 在更贴近真实使用场景的 **默认错分离率 `5e-5`** 下，Route 2 **仍跑不赢中性预测**（自有 `−0.074` 未定，耦合 `−0.106 [−0.291, −0.051]` 落后于中性）。
+- The contribution to the numerical accuracy and directional accuracy of **landscape itself is 0**;
+- Even in terms of prediction accuracy, it is still behind the real landscape about **2/3 notch** (own landscape `−0.801`, coupled landscape `−0.779` nat/ cells, see [REP_UA_stage2B_Ver2.md](karst_next_20261205_1433/report/REP_UA_stage2B_Ver2.md));
+- Under the **default missegregation rate `5e-5`**, which is closer to the real use scenario, Route 2 **still can't beat the neutral prediction** (own `−0.074` is undecided, and the coupling `−0.106 [−0.291, −0.051]` lags behind neutral).
 
-### 1.1 当前状态与历史尝试复盘表
+### 1.1 Current Status and Historical Attempt Review Table
 
-| 路线 / 模块 | 来源报告 | 数值精度 | 方向精度 | 预测精度（LS） | 根本原因 / 失败机理 |
+| Route / Module | Source report | numerical accuracy | directional accuracy | Prediction accuracy (LS) | Root cause / failure mechanism |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Route 2** (`mean_model` + `R_d ∪ P0`) | [REP_UA_stage2B_Ver2.md](karst_next_20261205_1433/report/REP_UA_stage2B_Ver2.md) | 无变化（0） | 无变化（0） | 相对默认 KARST +0.381（自有）/ +0.446（耦合）；相对中性：真速率 +0.156 / −0.087，默认速率 −0.074 / −0.106 | 仅修复了生长水平与起点截断；未改模型，也未补齐途中丢失 `N_1(P0)` |
-| **F2**（后处理 z-收缩） | [REP_UA_stage2A2_Ver3.md](karst_next_20261205_1433/report/REP_UA_stage2A2_Ver3.md) | **恶化**（RMSE 升 4%–9%） | 无改善 | 无差异（−0.001 ~ +0.005） | 模型残差 $\hat\sigma_r$ 已严重坍缩（过度收缩），再收缩只伤真信号 |
-| **F3**（20 抽样后验平均） | [REP_UA_stage2A2_Ver3.md](karst_next_20261205_1433/report/REP_UA_stage2A2_Ver3.md) | 无变化 | 无变化 | `draws_model` 无差异；`draws_cal` 暴跌 **−1.39 nat/细胞** | 模型后验 SD 坍缩导致无作用；校准方差按 $\text{deficit}\cdot\lvert\delta\rvert$ 膨胀在指数增长下触发 Jensen 爆炸 $\frac{1}{2}h^2\sigma^2$ |
-| **M2 / U3**（增/失独立趋势） | [REP_UA_M2_Ver2.md](karst_next_20261205_1433/report/REP_UA_M2_Ver2.md)、[NOTE_UA_GM2_Ver2.md](karst_next_20261205_1433/report/NOTE_UA_GM2_Ver2.md) | **恶化**（超阈误差 +1.3~+2.3 pp） | **严重恶化**（默认速率错号率 +6.5 pp 自有 / +12.0 pp 耦合） | 无差异（+0.0038 / +0.0139） | 在未修默认速率正向 `shell` 偏差前解耦，使无细胞对侧彻底裸露在虚假正偏置上 |
-| **M3 / OL1e / OL1d**（Student-t / B1 混合残差） | [REP_OL1e.md](karst_next_20261205_1433/report/REP_OL1e.md)、[REP_OL1e_forecast.md](karst_next_20261205_1433/report/REP_OL1e_forecast.md) | 非对数凹形式严重恶化（+29%–42%） | 不稳定（多峰） | 恶化（P1 −0.0386，P4 −0.166） | 非对数凹（redescending）先验引发多峰与稀疏节点失控；**但对数凹敏感性 `H-κ 1` 零多峰且 `non_major/5-19` 增 +0.115** |
-| **M4**（新升 major 初态） | [REP_UA_stage1_supplement_Ver2.md](karst_next_20261205_1433/report/REP_UA_stage1_supplement_Ver2.md) §6.4 | 跳过 | 跳过 | 跳过 | 新升 major 仅占大步总量的 4.4%（自有）/ 2.4%（耦合），天花板极低 |
-| **M5 / P3**（局部 2D 高斯-埃尔米特积分） | [NOTE_UA_G2B_Ver3.md](karst_next_20261205_1433/report/NOTE_UA_G2B_Ver3.md) | 搁置 | 搁置 | 未通过（12/12 集偏离超自身门槛） | 局部近似误差超过其试图修正的 Laplace 误差 |
-| **L4**（父子空间相关） | [PLAN_Ver6.md](karst_next_20261205_1433/PLAN_Ver6.md#L873) | 历史关闭 | 历史关闭 | 未测 | 仅因 oracle `O-L4` 硬锁 $\rho = 1$ 导致病态而关闭；原文明确注明“不代表 L4 无潜力” |
+| **Route 2** (`mean_model` + `R_d ∪ P0`) | [REP_UA_stage2B_Ver2.md](karst_next_20261205_1433/report/REP_UA_stage2B_Ver2.md) | No change (0) | No change (0) | Relative default KARST +0.381 (own) / +0.446 (coupled); relatively neutral: true rate +0.156 / −0.087, default rate −0.074 / −0.106 | Only the growth level and starting point truncation were repaired; the model was not changed, and the lost `N_1(P0)` was not made up on the way. |
+| **F2** (Aftertreatment z- shrinkage) | [REP_UA_stage2A2_Ver3.md](karst_next_20261205_1433/report/REP_UA_stage2A2_Ver3.md) | **Deteriorate** (RMSE liter 4%–9%) | No improvement | No difference (−0.001 ~ +0.005) | The model residue $\hat\sigma_r$ has seriously collapsed (excessive contraction), and further contraction will only damage the true signal. |
+| **F3** (20 sampling post-sampling average) | [REP_UA_stage2A2_Ver3.md](karst_next_20261205_1433/report/REP_UA_stage2A2_Ver3.md) | No change | No change | `draws_model` No difference; `draws_cal` plummet **−1.39 nat/cell** | Model post-test SD collapse leads to no effect; calibration variance according to $\text{deficit}\cdot\lvert\delta\rvert$ expansion triggers Jensen explosion $\frac{1}{2}h^2\sigma^2$ under exponential growth |
+| **M2 / U3** (increased/losed independence trend) | [REP_UA_M2_Ver2.md](karst_next_20261205_1433/report/REP_UA_M2_Ver2.md), [NOTE_UA_GM2_Ver2.md](karst_next_20261205_1433/report/NOTE_UA_GM2_Ver2.md) | **Deterioration** (over-threshord error +1.3~+2.3 pp) | **Serious deterioration** (default rate error rate +6.5 pp own / +12.0 pp coupling) | No difference (+0.0038 / +0.0139) | Decoupling before the unrepaired default rate forward `shell` deviation, so that the cellless opposite side is completely exposed to the false positive bias. |
+| **M3 / OL1e / OL1d** (Student-t / B1 mixed residual) | [REP_OL1e.md](karst_next_20261205_1433/report/REP_OL1e.md), [REP_OL1e_forecast.md](karst_next_20261205_1433/report/REP_OL1e_forecast.md) | The non-logarithmic concave form has seriously deteriorated (+29% – 42%) | Unstable (multi-peak) | Deterioration (P1 −0.0386, P4 −0.166) | Non-logarithmic concave (redescending) prior cause multi-peak and sparse nodes to run out of control; ** but logarithmic concave sensitivity `H-κ 1` zero multiple peaks and `non_major/5-19` increase +0.115** |
+| **M4** (New rise major initial state) | [REP_UA_stage1_supplement_Ver2.md](karst_next_20261205_1433/report/REP_UA_stage1_supplement_Ver2.md) §6.4 | Skip | Skip | Skip | The new major only accounts for the total amount of 4.4% (own) / 2.4% (coupled), the ceiling is extremely low |
+| **M5 / P3** (Local 2D Gauss-Hermite Integral) | [NOTE_UA_G2B_Ver3.md](karst_next_20261205_1433/report/NOTE_UA_G2B_Ver3.md) | Shelve | Shelve | Failed (12/12 set deviates from the threshold of surpassing itself) | The local approximate error exceeds the Laplace error it tries to correct. |
+| **L4** (Related to father-son space) | [PLAN_Ver6.md](karst_next_20261205_1433/PLAN_Ver6.md#L873) | History closed | History closed | Untested | It was closed only because oracle `O-L4` hard lock $\rho = 1$ caused by illness; the original text clearly indicates that "it does not mean that L4 has no potential" |
 
 ---
 
-## 2. 深度根因诊断：为什么此前所有尝试全部“撞墙”？
+## 2. Deep root cause diagnosis: Why did all previous attempts "hit the wall"?
 
-将各阶段报告的数据与源码方程对齐，可以定位到 **5 个结构性根因**。过去失败或停滞的几乎所有尝试，本质上都撞在了这 5 堵墙上。
+Align the data reported at each stage with the source code equation, which can be located to **5 structural root causes**. Almost all attempts that failed or stagnated in the past essentially hit this 5 wall.
 
-### 2.1 根因一：默认速率下的“灾难性符号反转”——无约束 `shell` 项 + 固定 `balance_level` 将 $\beta$ 失配直接翻译为虚假正适应度
+### 2.1 Root Cause I: "catastrophic symbol reversal" under the default rate - unconstrained `shell` item + fixed `balance_level` directly translates $\beta$ mismatch as false positive adaptation
 
-这是当前 **方向精度与数值精度的头号杀手**。
+This is the number one killer of **directional accuracy and numerical accuracy** at present.
 
-- **实证数据**（[REP_UA_stage1_supplement_Ver2.md](karst_next_20261205_1433/report/REP_UA_stage1_supplement_Ver2.md) 表 6.3/6.6、[REP_UA_stage2A2_Ver3.md](karst_next_20261205_1433/report/REP_UA_stage2A2_Ver3.md) §7、[REP_UA_M2_Ver2.md](karst_next_20261205_1433/report/REP_UA_M2_Ver2.md) §2、[REP_TRJ_Ver2.md](karst_next_20261205_1433/report/REP_TRJ_Ver2.md) 表 4.11）：
-  - 当真实 $\beta \in \{4.9\times 10^{-4},\ 2.2\times 10^{-3}\}$ 而拟合输入默认速率 `5e-5`（低估 10–44 倍）时：
-    - 大步**错号率**从真速率下的 0.4%–3.1%（自有）/ 16.8%（耦合）飙升至 **27.8%–59.1%**（自有）和 **57.8%–62.0%**（耦合）；
-    - 两时间点整体一步符号准确率在 `2.2e-3` 跌至 **0.25–0.38**（**比随机抛硬币 0.50 还差**），在 `4.9e-4` 仅 **0.48–0.58**；
-    - `R-large` 跌为**负数**（自有 `−0.022`，耦合 `−0.029`）；
-    - 一步邻居（包括完全没有观测到细胞的邻居）相对 major 的步长误差系统性 **偏高 +0.058 至 +0.271 / 天**。
+- **Empirical data** ([REP_UA_stage1_supplement_Ver2.md](karst_next_20261205_1433/report/REP_UA_stage1_supplement_Ver2.md) Table 6.3/6.6, [REP_UA_stage2A2_Ver3.md](karst_next_20261205_1433/report/REP_UA_stage2A2_Ver3.md) §7, [REP_UA_M2_Ver2.md](karst_next_20261205_1433/report/REP_UA_M2_Ver2.md) §2, [REP_TRJ_Ver2.md](karst_next_20261205_1433/report/REP_TRJ_Ver2.md) Table 4.11):
+  - When the real $\beta \in \{4.9\times 10^{-4},\ 2.2\times 10^{-3}\}$ is fit the default input rate `5e-5` (underestimate 10–44 times):
+    - Large step ** error rate ** soars from 0.4%–3.1% (own)/16.8% (coupled) under the true rate to **27.8%–59.1%** (own) and **57.8%–62.0%** (coupled);
+    - The accuracy rate of the overall one-step symbol at two time points fell to **0.25–0.38** in `2.2e-3` (**worse than random coin toss 0.50**), and only **0.48–0.58** in `4.9e-4`;
+    - `R-large` fell to **negative** (own `−0.022`, coupled `−0.029`);
+    - The step length error of one-step neighbor (including neighbors who have not observed cells at all) relative to major is **high +0.058 to +0.271 / day**.
 
-- **源码中的精确机理**（[sparse_joint_model.h](../src/sparse_joint_model.h#L71-L137)、[sparse-joint.R](../R/sparse-joint.R#L167-L172)）：
-  1. 在拟合域 $\mathcal{D} = \mathcal{M} \cup N_1(\mathcal{M})$ 中，所有 major 核型的 `dist = 0`，所有非 major 核型的 `dist = 1`。因此 `shell` 项 $\gamma_{\text{dist}} \cdot \text{dist}^{0.85}$（先验 `shell_sd = 0.5`，比其他趋势项先验宽约 50 倍且**不限制符号**）在拟合域内本质上就是一个**无约束的全体非 major 自由截距偏移**。
-  2. 当真实 $\beta$ 比 `5e-5` 高 10–44 倍时，观测到的突变云比固定平衡先验（`balance_level = 0`）预期大 10–44 倍。由于 `balance_level` 被锁死，模型解释庞大突变云的唯一出口，就是把 $\gamma_{\text{dist}}$ 推向**强正值**——从而向全图宣告“所有一步邻居平均比 major 更适应”！这直接把成百上千个零计数的有害邻居全部抬成正值。
-  3. **这也直接解释了 `M2 (U3)` 的惨败**：在默认 `U0` 趋势下，有细胞一侧的剂量项无意中把无细胞对侧向下拉了一把，局部掩盖了一部分正向 `shell` 偏差；`U3` 解耦增/失后，无细胞对侧直接裸露在正向 `shell` 偏差下，导致错号率反而暴涨 **+6.5 pp（自有：32.0% → 38.6%）** 与 **+12.0 pp（耦合：62.0% → 74.0%）**，且新增错误几乎 100% 是“偏高”。
-  4. **为什么现有选项 `balance_level = "free"` 和 `initial_state = "auto"` 不能根治？**
-     - 在 [sparse_joint_model.h](../src/sparse_joint_model.h#L117-L136) 中，`balance_level` **仅平移了 $t_0$ 的平衡先验 `balance_residual`，并未进入 $t_0 \to t_1$ 的前向通量 `log_n1`**；且双向自由的 `balance_level` 与双向自由的 $\gamma_{\text{dist}}$ 完全共线，在 $\beta$ 给对时会吃掉真实的非整倍体平均代价，使开发集 RMSE 恶化约 20%。
-     - 在 [sparse-joint.R](../R/sparse-joint.R#L1038-L1045) 中，`initial_state = "auto"` 在短间隔 `history = data$dt` 下检验云大小，导致即使 $\beta$ 完全准确，短间隔下也约有 95% 误触发切换。
+- **The precise mechanism in the source code** ([sparse_joint_model.h](../src/sparse_joint_model.h#L71-L137), [sparse-joint.R](../R/sparse-joint.R#L167-L172)):
+  1. In the fit domain $\mathcal{D} = \mathcal{M} \cup N_1(\mathcal{M})$, all major karyotypes are `dist = 0`, and all non-major karyotypes are `dist = 1`. Therefore, the `shell` item $\gamma_{\text{dist}} \cdot \text{dist}^{0.85}$ (prior `shell_sd = 0.5`, which is about 50 wider than other trend items prior and **unrestricted symbols**) is essentially a **unconstrained all non-major free intercept offset** in the fit domain.
+  2. When the real $\beta$ is 10–44 times higher than `5e-5`, the observed mutation cloud is 10–44 times higher than the fixed equilibrium prior (`balance_level = 0`). Since `balance_level` is locked, the only way out of the model to explain the huge mutation cloud is to push $\gamma_{\text{dist}}$ to **strong positive value** - thus declaring to the whole picture that "all steps of neighbors are more adapted than major on average"! This directly raises hundreds of harmful neighbors with zero counts to positive values.
+  3. **This also directly explains the failure of `M2 (U3)`.**: Under the default `U0` trend, the dosage term on the cell side inadvertently pulled down the cellless opposite side, partially covering part of the positive `shell` deviation; after `U3` decoupling increase/loss, the cellless opposite side was directly exposed under the positive `shell` deviation, resulting in a surge in the error rate of **+6.5 pp (own: 32.0% → 38.6%)** and **+12.0 pp (coupling: 62.0% → 74.0%)**, and the new error is almost "high" 100%.
+  4. **Why can't the existing options `balance_level = "free"` and `initial_state = "auto"` be eradicated?**
+     - In [sparse_joint_model.h](../src/sparse_joint_model.h#L117-L136), `balance_level` ** only translates the balance prior `balance_residual` of $t_0$, and does not enter the forward flus of $t_0 \to t_1$ `log_n1`**; and the two-way free `balance_level` is completely colinear with the two-way free $\gamma_{\text{dist}}$, which will eat the real non-ploid average cost when $\beta$ is given to the right, making the development set RMSE deteriorate by about 20%.
+     - At [sparse-joint.R](../R/sparse-joint.R#L1038-L1045) in, `initial_state = "auto"` In a short interval `history = data$dt` Check the size of the cloud, resulting in even $\beta$ It is completely accurate, and there is also about in a short interval. 95% Accidentaly trigger switching.
 
-### 2.2 根因二：拟合前直接丢弃 43%–72% 的已观测核型（`dropped`），预测时压成同一个常数
+### 2.2 Root Cause II: Directly discard the observed karyotype of 43%–72% (`dropped`) before fitting, and press into the same constant when predicted.
 
-- **实证数据**（[REP_UA_stage1_supplement_Ver2.md](karst_next_20261205_1433/report/REP_UA_stage1_supplement_Ver2.md) §6.1–6.2）：
-  - `sparse_joint_domain()` 仅保留 $\mathcal{M} \cup N_1(\mathcal{M})$，所有域外已观测核型（`dropped`）及其细胞在拟合前被彻底丢弃。
-  - 在 `lit2 (4.9e-4)` 与 `lit3 (2.2e-3)` 下，`dropped` 占全部已观测核型的 **43.0%（自有 `4.9e-4`）/ 59.8%（耦合 `4.9e-4`）/ 72.0%（自有 `2.2e-3`）**。
-  - 这些被丢弃的核型贡献了**已观测核型总平方误差的 57.7%（自有）和 78.2%（耦合）**，并承载了 **84.9%（自有）/ 83.8%（耦合）** 的地图外起点细胞（占全部起点细胞的 20.7%–38.2%）。
-  - 它们的真实 70 天适应度展宽（$\text{SD} \times 70$）高达 **5.7（自有）至 12.0（耦合）**（即相对增长因子相差 $e^{12}$ 量级），但 [sparse-joint.R](../R/sparse-joint.R#L1453-L1456) 在 `predict()` 中把所有 `dropped` 核型统一赋为**同一个标量常数 `observed_level`**，抹平了它们全部的个体差异！
-  - 此外，由于域内仅保留 major 及其一步邻居，高 CIN（`lit3`）下常出现某时间点在域内细胞数为 0 的情况，直接导致 **14%–33% 的拟合崩溃**（`A timepoint has no cell inside the model domain`，见 [sparse-joint.R](../R/sparse-joint.R#L144-L152)）；而 [alfak-compat.R](../R/alfak-compat.R#L396-L401) 沿用的 `minobs = 10` 硬阈值又额外造成 **16%（自有）/ 22%（耦合）/ 47%（强耦合）** 的数据集连预测地图都无法输出。
+- **Emptrical data**([REP_UA_stage1_supplement_Ver2.md](karst_next_20261205_1433/report/REP_UA_stage1_supplement_Ver2.md) § 6.1 – 6.2):
+  - `sparse_joint_domain()` Only $\mathcal{M} \cup N_1(\mathcal{M})$ is retained, and all extraterritorial observed karyotypes (`dropped`) and their cells are completely discarded before fitting.
+  - Under `lit2 (4.9e-4)` and `lit3 (2.2e-3)`, `dropped` accounts for **43.0% (own `4.9e-4`)/ 59.8% (coupled `4.9e-4`)/ 72.0% (own `2.2e-3`)** of all observed karyotypes.
+  - These discarded nucleated types contributed **57.7% (own) and 78.2% (coupled)** of the total square error of the observed karyotype, and carried **84.9% (own) / 83.8% (coupled)** off-map starting cells (20.7% – 38.2% of all starting cells).
+  - Their truth 70 The degree of adaptation is wide. ($\text{SD} \times 70$) Gundam **5.7 (Own) to 12.0 (coupling) ** (That is, the relative growth factor difference $e^{12}$ Rank), Only [sparse-joint.R](../R/sparse-joint.R#L1453-L1456) At `predict()` Put all in the middle `dropped` The karyotype is uniformly assigned to ** The same sala sal constant `observed_level`**, It erases all their individual differences.!
+  - In addition, because the domain only retains major And its one-step neighbor, high CIN (`lit3`) The number of cells in the domain at a certain point in time is 0 The situation directly leads to **14%–33% The fitting collapse ** (`A timepoint has no cell inside the model domain`, See [sparse-joint.R](../R/sparse-joint.R#L144-L152)); And [alfak-compat.R](../R/alfak-compat.R#L396-L401) Followed `minobs = 10` The hard threshold also causes additional **16% (own) / 22% (coupling) / 47% (Strong coupling) ** The dataset can't even output the prediction map.
 
-### 2.3 根因三：残差尺度 $\hat\sigma_r$ 坍缩至 `0.006–0.011` + 残差零空间相关性
+### 2.3 Root Cause Three: Residual Scale $\hat\sigma_r$ Collapse to `0.006–0.011` + Residual zero space correlation
 
-即便在**给定精确真实 $\beta$（oracle 臂）**的理想条件下，KARST 的景观重建与预测仍然偏弱：耦合景观的 $K_h / K_{h,\text{neutral}} = 0.90\text{–}0.93$（[REP_UA_stage1_supplement_Ver2.md](karst_next_20261205_1433/report/REP_UA_stage1_supplement_Ver2.md) §5.2），未观测大步恢复率 `R-large` 仅 **5%（耦合）/ 20%（自有）**，[REP_TRJ_Ver2.md](karst_next_20261205_1433/report/REP_TRJ_Ver2.md) 中预测群体移动距离只有真实的 **0.31–0.85 倍**。核心原因有二：
+Even under the ideal conditions of **give accurate real $\beta$ (oracle arm)**, the landscape reconstruction and prediction of KARST are still weak: $K_h / K_{h,\text{neutral}} = 0.90\text{–}0.93$ ([REP_UA_stage1_supplement_Ver2.md](karst_next_20261205_1433/report/REP_UA_stage1_supplement_Ver2.md) § 5.2) of the coupled landscape, the unobserved step recovery rate `R-large` is only **5% (coupled)/20% (own)**, and the predicted group movement distance in [REP_TRJ_Ver2.md](karst_next_20261205_1433/report/REP_TRJ_Ver2.md) is only the real **0.31–0.85 times**. There are two core reasons:
 
-1. **残差尺度 $\hat\sigma_r$ 严重坍缩（压扁绝大多数稀疏信号）**：
-   - [sparse-joint.R](../R/sparse-joint.R#L595) 将 4 个尺度超先验均值全部设在 `log_scale_prior_mean = rep(log(0.01), 4L)`（每步 1% 效应），而真实景观的 1-step GRF 标准差为 **0.027–0.188**，驱动事件步长更是 **0.26–0.69**（[PLAN_Ver6.md](karst_next_20261205_1433/PLAN_Ver6.md#L169)）。
-   - 同时，拟合域中超过 90% 的状态是 `y0 = 0, y1 = 0` 的未观测邻居，它们与偏向 `0.01` 的超先验在 Laplace 边际似然中共同把 $\hat\sigma_r$ 压死在 **`0.006–0.011`**（[REP_L2d_rate_Ver2.md](karst_next_20261205_1433/report/REP_L2d_rate_Ver2.md) 表 C1）。
-   - **量级核验**：$\sigma_r = 0.006$ 对应的先验精度高达 $1/\sigma_r^2 \approx 27{,}778$。一个在 11 天内从 5 个细胞增长到 15 个细胞的克隆，其 Poisson 计数 Fisher 信息仅约
+1. **Residual scale $\hat\sigma_r$ serious collapse (flatten most sparse signals)**:
+   - [sparse-joint.R](../R/sparse-joint.R#L595) Bring 4 The scale exceeds the prior mean all set in `log_scale_prior_mean = rep(log(0.01), 4L)` (Every step 1% Effect), And the real landscape's 1-step GRF The standard deviation is **0.027–0.188**, The step length of the driving event is even more **0.26–0.69** ([PLAN_Ver6.md](karst_next_20261205_1433/PLAN_Ver6.md#L169)).
+   - At the same time, the state of more than 90% in the fit domain is the unobserved neighbors of `y0 = 0, y1 = 0`, and they and hypera priors of biased `0.01` suppress $\hat\sigma_r$ in **`0.006–0.011`** ([REP_L2d_rate_Ver2.md](karst_next_20261205_1433/report/REP_L2d_rate_Ver2.md) Table C1) in the Laplace marginal likelihood.
+   - **Quantity-level verification**: The prior accuracy corresponding to $\sigma_r = 0.006$ is as high as $1/\sigma_r^2 \approx 27{,}778$. A clone that grows from 5 cells to 15 cells in 11 days, and its Poisson count Fisher information is only about
      $$I \approx \frac{y_0 y_1}{y_0 + y_1} T^2 = \frac{5 \times 15}{20} \times 11^2 \approx 454$$
-     其个体偏差会被先验**直接收缩掉约 98%**（$27778 / (27778 + 454)$）！对于零计数邻居，似然最多提供 1–3 nat 增益，而偏离趋势 `−0.05` 需要付出 $\frac{1}{2}(0.05/0.006)^2 \approx 35$ nat 的先验代价，根本不可能被拉动。
-   - **一因多果**：这一坍缩同时解释了为何模型后验标准差 `relative_sd_model` 偏窄 1.7–2.9 倍、为何 `F2` 再收缩会伤 RMSE、为何 `F3 (draws_model)` 毫无效果、以及为何强行膨胀方差的 `F3 (draws_cal)` 引发 Jensen 爆炸。
+     Its individual deviation will be directly reduced by about 98%** by prior** ($27778 / (27778 + 454)$)! For zero-counted neighbors, it is likely to provide 1–3 nat gain at most, while deviation trend `−0.05` needs to pay the prior cost of $\frac{1}{2}(0.05/0.006)^2 \approx 35$ nat, which cannot be pulled at all.
+   - **One cause and many results**: This collapse also explains why the model post-test standard deviation `relative_sd_model` is narrow 1.7–2.9 times, why `F2` shrinkage will hurt RMSE, why `F3 (draws_model)` is ineffective, and why `F3 (draws_cal)` with forced expansion variance causes Jensen explosion.
 
-2. **残差完全独立，缺乏局部空间相关性**：
-   - [sparse_joint_model.h](../src/sparse_joint_model.h#L80) 中 $g_i \sim \mathcal{N}(\text{trend}_i, \sigma_r^2)$ 假设所有状态的残差相互独立——模型中根本没有“相邻核型适应度更相似”的局部平滑机制。
-   - 因此一旦离开全局平滑单峰景观，进入 `patchy`、`structured`、`coupled` 或多克隆峰景观，[REP_TRJ_Ver2.md](karst_next_20261205_1433/report/REP_TRJ_Ver2.md) 表 4.4 显示 KARST 的一步相关性立刻从 0.75 跌至 **0.14–0.50**。
+2. **The residual is completely independent and lacks local spatial correlation**:
+   - [sparse_joint_model.h](../src/sparse_joint_model.h#L80) in $g_i \sim \mathcal{N}(\text{trend}_i, \sigma_r^2)$ It is assumed that the residuals of all states are independent of each other. —— There is no local smoothing mechanism in the model that "adjacent karyotype fitness is more similar".
+   - Therefore, once you leave the global smooth single peak landscape and enter the `patchy`, `structured`, `coupled` or multi-clone peak landscape, the [REP_TRJ_Ver2.md](karst_next_20261205_1433/report/REP_TRJ_Ver2.md) table 4.4 shows that the one-step correlation of KARST immediately falls from 0.75 to **0.14–0.50**.
 
-### 2.4 根因四：预测端只修了“起点丢失”，完全放过了“途中丢失”（16%–32% 缺口）+ 引擎步长失真
+### 2.4 Fourth cause — the forecast fix addresses missing starting cells but leaves losses during propagation (16%–32% gap) and step-size distortion
 
-- **途中丢失（`T-start − T-map`）被忽略**（[REP_L2d_gap_Ver2.md](karst_next_20261205_1433/report/REP_L2d_gap_Ver2.md) §2.1、[REP_UA_stage1_supplement_Ver2.md](karst_next_20261205_1433/report/REP_UA_stage1_supplement_Ver2.md) §4、§5.2）：
-  - “途中丢失”占自有景观缺口的 **16.0%（+0.207 nat/细胞）**，占耦合景观缺口的 **26.4%（+0.332 nat/细胞）**（第 70 天可达 32%）。
-  - 到第 70 天，耦合景观上**高达 93% 的真实细胞已走出默认地图 `R_d`**。
-  - Route 2（`F1b`）虽然把地图扩到了 `R_d ∪ P0`，却**没有加入 `P0` 的一步/二步邻居 `N_1(P0)` / `N_2(P0)`**。结果位于 `P0 \ R_d` 上的起点细胞只要发生一次错分离，子代就掉出地图并被直接清除；而中性参照 `N` 运行在完整支撑集 `U`（包含 `N_1(P0)` 和 `N_2(P0)`）上。仅此不对称就令 Route 2 在耦合景观上白白损失约 0.3 nat/细胞，成为其跑不赢中性的关键直接原因之一。
-- **引擎时间步长失真**：在 `mean_model` 下，61%–94% 的起点细胞分裂率高于 1/天，触发了 `abm_delta_t = 0.1` 的 `fitness * dt > 0.1` 截断失真警告（[REP_UA_stage2A1_Ver2.md](karst_next_20261205_1433/report/REP_UA_stage2A1_Ver2.md) §2），目前仍未修复。
+- **Lost on the way (`T-start − T-map`) is ignored**([REP_L2d_gap_Ver2.md](karst_next_20261205_1433/report/REP_L2d_gap_Ver2.md) § 2.1, [REP_UA_stage1_supplement_Ver2.md](karst_next_20261205_1433/report/REP_UA_stage1_supplement_Ver2.md) §4, § 5.2):
+  - "Lost on the way" accounts for **16.0% (+0.207 nat/cell)** of the own landscape gap, and accounts for **26.4% (+0.332 nat/cell)** of the coupled landscape gap (the 70 day can reach 32%).
+  - To the 70 Heaven, on the coupled landscape ** Gundam 93% The real cell has come out of the default map. `R_d`**.
+  - Route 2 (`F1b`) has expanded the map to `R_d ∪ P0`, but ** did not join the one/two-step neighbor `N_1(P0)` / `N_2(P0)`** of `P0`. As a result, as long as the starting cell on `P0 \ R_d` occurs, the offspring will fall out of the map and be directly cleared; while the neutral reference `N` runs on the complete support set `U` (including `N_1(P0)` and `N_2(P0)`). This asymmetry alone causes Route 2 to lose about 0.3 nat/ cells in the coupling landscape, which is one of the key and direct reasons for its failure to run neutrality.
+- **Engine time step distortion**: Under `mean_model`, the starting cell division rate of 61% – 94% is higher than 1/ days, which triggers the `fitness * dt > 0.1` truncation distortion warning ([REP_UA_stage2A1_Ver2.md](karst_next_20261205_1433/report/REP_UA_stage2A1_Ver2.md) §2) of `abm_delta_t = 0.1`, which has not been repaired yet.
 
-### 2.5 根因五：研究方案与实验工作流的瓶颈
+### 2.5 Fifth cause — bottlenecks in the research plan and experimental workflow
 
-审视 [PLAN_FORECAST_IMPROVEMENT_CLAUDE_20261225.md](PLAN_FORECAST_IMPROVEMENT_CLAUDE_20261225.md) 与 Line UA 的推进过程，存在两个方法论层面的效率瓶颈：
+Looking at the promotion process of [PLAN_FORECAST_IMPROVEMENT_CLAUDE_20261225.md](PLAN_FORECAST_IMPROVEMENT_CLAUDE_20261225.md) and Line UA, there are two methodological efficiency bottlenecks:
 
-1. **目标与杠杆错配**：绝大部分算力与人力花在不改模型的预测后处理（`F1`–`F4`）与天花板极低/受残余缺陷牵制的局部修改（`M2`、`M4`、`M5`）上，而真正决定三项精度的四大建模/支撑短板（根因 1–4）几乎未在主体方案中立项。
-2. **过早重型审计 + 孤立单因子硬护栏陷阱**：每次只试一个孤立局部改动，便动用数千套数据集、重型 ABM 与多轮独立复算；而在其他 3 个结构性缺陷尚未解除时，单个改动（例如 `U3` 或放宽残差尺度）极易与残余缺陷产生负交互、触碰 `1.02` 护栏被一票否决。研发探索期缺少“低成本多因子快速诊断沙盒”。
-
----
-
-## 3. 具体技术改进建议（按 ROI 与依赖顺序排列）
-
-以下 5 项建议全部针对 **两时间点主场景** 设计，同时**天然兼容多时间点**（`series` / `pairwise` / `state_space`），并严格保持 TMB Laplace 近似所需的 **稀疏 Hessian** 与 **单峰对数凹性**。
+1. **Goal and leverage mismatch**: Most of the compute resources and manpower are spent on the prediction post-processing (`F1` - `F4`) without changing the model and the partial modification of the ceiling is extremely low/restrained by residual defects (`M2`, `M4`, `M5`), and the four major modeling/supporting short boards that really determine the accuracy of the three items (root cause 1–4) are almost not neutral in the main scheme.
+2. **Premature heavy audit + isolated single-factor hard guardrail trap**: Each time only one isolated local change is tried, thousands of sets of datasets, heavy ABM and multiple rounds of independent recomputation are used; while when other 3 structural defects have not been lifted, single changes (such as `U3` or relaxed residual scale) are very easy to have negative interaction with residual defects, and touching the `1.02` guardrail is rejected by one vote. There is a lack of "low-cost multi-factor rapid diagnosis sandbox" during the research and development exploration period.
 
 ---
 
-### 建议 1（最高优先级·建模核心）：非正 `shell` + 单侧过量云吸收 $\ell_+ \ge 0$ + 长历史保守前向通量修正
+## 3. Specific technical improvement suggestions (in order of ROI and dependency)
 
-**目标**：在不重蹈 `beta_choice`（短间隔把 $\beta$ 估高导致 RMSE 暴涨 2–3 倍）覆辙的前提下，根治默认速率 `5e-5` 下 30%–62% 的灾难性符号反转，同时保持真速率下精度无损。
+The following 5 suggestions are all designed for **two time point main scene**. At the same time, **naturally compatible with multiple time points** (`series` / `pairwise` / `state_space`), and strictly maintain the **sparse Hesian** and **single peak logarithm concave** required by TMB Laplace approximation.
 
-#### 数学设计
-1. **对 `shell` 系数施加非正约束 $\gamma_{\text{dist}} \le 0$**：
-   - 将原无约束参数 $\gamma_{\text{dist}} \sim \mathcal{N}(0, 0.5^2)$ 改为非正参数化（例如 $\gamma_{\text{dist}} = -\exp(\eta_{\text{dist}})$，或光滑截断软负项 $\gamma_{\text{dist}} = -\text{softplus}(\eta_{\text{dist}})$ 配合适当先验，使其可平滑逼近 0 而梯度不消失）。
-   - **机理**：远离优势克隆的随机一步非整倍体邻居，其平均适应度最多与优势克隆持平，绝不应因突变云偏大而被推断为“平均更适应”。
+---
 
-2. **引入单侧正则化的过量突变云吸收项 $\ell_+ \ge 0$**：
-   - 在平衡先验残差中改为：
+### Suggested 1 (highest priority · modeling core): non-positive `shell` + unilateral excessive cloud absorption $\ell_+ \ge 0$ + long-history conservative forward flux correction
+
+**Target**: Assuming not repeating the mistake of `beta_choice` (exaluating $\beta$ in a short interval, causing RMSE to skyrocket by 2–3), the catastrophic symbol reversal of 30%–62% under the default rate `5e-5` is eradicated, while maintaining the accuracy at the true rate without loss.
+
+#### Mathematical design
+1. **Impose non-positive constraints on the `shell` coefficient $\gamma_{\text{dist}} \le 0$**:
+   - Change the original unconstrained parameter $\gamma_{\text{dist}} \sim \mathcal{N}(0, 0.5^2)$ to non-positive parameterization (for example, $\gamma_{\text{dist}} = -\exp(\eta_{\text{dist}})$, or smooth truncated soft negative term $\gamma_{\text{dist}} = -\text{softplus}(\eta_{\text{dist}})$ with appropriate priors, so that it can smoothly approach 0 without the gradient does not disappear).
+   - **Methosm**: The average fitness of the random one-step non-eploid neighbor away from the dominant clone is at most equal to that of the dominant clone, and it should never be inferred as "average more adaptable" because of the large mutation cloud.
+
+2. **Introduce the excessive mutation cloud absorption term of unilateral regularization $\ell_+ \ge 0$**:
+   - In the equilibrium prior residual, change it to:
      $$\text{balance\_residual}_i = \zeta_i - \log n_{i,\text{start}} - \ell_+, \qquad \ell_+ = \text{softplus}(u_\ell) \ge 0$$
-     并对 $\ell_+$ 施加强向零收缩的单侧先验（如 $\ell_+ \sim \text{HalfNormal}(0, \sigma_\ell^2)$ 或指数先验 $\text{Exp}(\lambda)$）。
-   - **为什么不会重演 `balance_level = "free"` 在真速率下精度下降 20% 的问题？**
-     - 原 `balance_level = "free"` 允许 $\ell \in (-\infty, +\infty)$，与无约束 $\gamma_{\text{dist}}$ 完全共线，在 $\beta$ 正确时负的 $\ell$ 吃掉了真实的非整倍体平均代价。
-     - 现在 $\gamma_{\text{dist}} \le 0$ 与 $\ell_+ \ge 0$ 位于**相反半轴**，**共线性被结构性打破**：
-       - **当 $\beta$ 正确时**：观测突变云不超过中性平衡上限，由 $\gamma_{\text{dist}} \le 0$ 解释有害邻居，单侧先验将 $\hat\ell_+ \approx 0$ 压回零，**真速率精度无损**；
-       - **当真实 $\beta \gg \beta_0$ 时**：即使 $\gamma_{\text{dist}} \to 0$，观测突变云仍远超最大历史 $h_{\max}$ 下的中性平衡预测，此时 $\hat\ell_+ > 0$ 自动接管过量云，**$\gamma_{\text{dist}}$ 永不翻正**，一步错号率直接大幅下降。
+     And apply a unilateral prior of zero contraction to $\ell_+$ (such as $\ell_+ \sim \text{HalfNormal}(0, \sigma_\ell^2)$ or exponential a prior $\text{Exp}(\lambda)$).
+   - **Why don't you re-enact the problem of `balance_level = "free"`'s accuracy decrease at the true rate 20%?**
+     - The original `balance_level = "free"` allows $\ell \in (-\infty, +\infty)$ to be completely colinear with the unconstrained $\gamma_{\text{dist}}$, and the negative $\ell$ when $\beta$ is correct eats the real non-ploid average cost.
+     - Now $\gamma_{\text{dist}} \le 0$ and $\ell_+ \ge 0$ are in **the opposite semi-axis**, and **the colinearity is structurally broken**:
+       - **When $\beta$ is correct**: Observe that the mutation cloud does not exceed the upper limit of the neutral equilibrium, and the harmful neighbor is explained by $\gamma_{\text{dist}} \le 0$, and the unilateral prior is pressed back to zero by $\hat\ell_+ \approx 0$, ** the true rate accuracy is lossless**;
+       - **When the real $\beta \gg \beta_0$**: Even if $\gamma_{\text{dist}} \to 0$, the observed mutation cloud still far exceeds the neutral balance prediction under the largest historical $h_{\max}$. At this time, $\hat\ell_+ > 0$ automatically takes over the excess cloud, **$\gamma_{\text{dist}}$ never reverses**, and the one-step error rate directly drops significantly.
 
-3. **基于长历史 $\hat\ell_+$ 的保守前向通量修正**：
-   - 原 `initial_state = "auto"`（[sparse-joint.R](../R/sparse-joint.R#L1041-L1044)）误触发的根源是用极短间隔 `history = data$dt` 测云。
-   - 改在长历史（$h_{\max} = 3000 / b_0$）平衡下读取 $\hat\ell_+$：若 $\hat\ell_+$ 仍显著超过阈值（例如 $\hat\ell_+ > 1.5$，意味着即使经历 3000 代中性平衡，当前突变云仍大 4.5 倍以上），说明真实 $\beta$ 必然远高于假设值 $\beta_0$。此时可在 $t_0 \to t_1$ 前向通量中引入保守的有效错分离率缩放：
+3. **Conservative forward flux correction based on long history $\hat\ell_+$**:
+   - Basic `initial_state = "auto"` ([sparse-joint.R](../R/sparse-joint.R#L1041-L1044)) The root cause of the false trigger is the use of extremely short intervals. `history = data$dt` Measure the clouds.
+   - Read $\hat\ell_+$ under long history ($h_{\max} = 3000 / b_0$) balance: If $\hat\ell_+$ still significantly exceeds the threshold (for example, $\hat\ell_+ > 1.5$, which means that even if the 3000 generation neutral equilibrium is experienced, the current mutation cloud is still more than more than 4.5), it means that the real $\beta$ must be much higher than the hypothetical value $\beta_0$. At this time, conservative effective missegregation rate scaling can be introduced in the $t_0 \to t_1$ forward tax:
      $$\beta_{\text{eff}} = \beta_0 \cdot \exp(\alpha \cdot \max(0,\ \hat\ell_+ - \ell_0)), \qquad \alpha \in (0,\ 0.5]$$
-     取保守系数（宁低勿高）以同时缓解 $t_0 \to t_1$ 新生突变被误判为强正选择的问题，避免过估 $\beta$。
+     Take the conservative coefficient (it's better to be low than high) to alleviate the problem that $t_0 \to t_1$ new mutations are misjudged as strong positive choices at the same time, and avoid overestimation of $\beta$.
 
-#### 源码改动点与多时间点兼容
-- 在 [sparse_joint_model.h](../src/sparse_joint_model.h#L71-L137) 中修改 `coef_group(k) == 4` 的符号约束与 `balance_residual`，并将同样的 3–5 行逻辑同步写入 [sparse_joint_series_model.h](../src/sparse_joint_series_model.h)、[sparse_joint_pairwise_model.h](../src/sparse_joint_pairwise_model.h) 和 [sparse_joint_state_space_model.h](../src/sparse_joint_state_space_model.h)（顺手补齐目前 `balance_level` 仅支持 2 时间点的历史缺口）。
-- 在 [sparse-joint.R](../R/sparse-joint.R#L1038-L1055) 中用长历史检测替换 `check$history <- data$dt`。
+#### Source code modification points are compatible with multiple time points.
+- At [sparse_joint_model.h](../src/sparse_joint_model.h#L71-L137) Modify in `coef_group(k) == 4` The symbol constraint of and `balance_residual`, And the same 3–5 Synchronous writing of line logic [sparse_joint_series_model.h](../src/sparse_joint_series_model.h), [sparse_joint_pairwise_model.h](../src/sparse_joint_pairwise_model.h) and [sparse_joint_state_space_model.h](../src/sparse_joint_state_space_model.h) (Make up for the current `balance_level` Only support 2 The historical gap of the time point).
+- At [sparse-joint.R](../R/sparse-joint.R#L1038-L1055) Medium and long history detection and replacement `check$history <- data$dt`.
 
 ---
 
-### 建议 2（极高优先级·同时打中三轴）：用“无偏条件多项 / 二项似然”请回 43%–72% 的域外已观测核型（`dropped`）
+### Suggestion 2 (extremely high priority · hit three axes at the same time): please use "unbiased conditional multiple / two-term likelihood" to return the extraterritorial observed karyotype of 43%–72% (`dropped`)
 
-**目标**：把贡献了 **58%–78% 已观测平方误差** 和 **85% 地图外起点细胞** 的 `dropped` 核型无偏纳入似然，既直接估计其个体适应度，又把全局趋势与空间核的训练样本量扩大 2–3 倍，并消除高 CIN 拟合崩溃。
+**Objective**: The `dropped` karyotype of **58%–78% observed square error** and **85% out-of-map starting cell** is included in the likelihood, which not only directly estimates its individual fitness, but also expands the training sample volume of the global trend and space nucleus by 2–3 times, and eliminates high CIN fitting collapse.
 
-#### 数学设计：为何严格消除观测选择偏差（Ascertainment Bias）？
-- [karst_method.tex](../doc/karst_method.tex#L257-L260) 过去排除 `dropped` 的理由是：若将其放入**无条件 Poisson 计数似然**而不纳入同距离上成百上千个零计数兄弟核型，会导致绝对适应度水平高估。
-- **解法**：对每个域外已观测核型 $k \in \mathcal{O} \setminus \mathcal{D}$，记其跨时间点总细胞数 $S_k = \sum_{t=0}^{K-1} y_{tk} \ge 1$，使用**给定 $S_k$ 的条件多项分布（两时间点时即条件二项分布）似然**：
+#### Mathematical design: Why strictly eliminate the observation selection bias (Ascertainment Bias)?
+- [karst_method.tex](../doc/karst_method.tex#L257-L260) The reason for excluding `dropped` in the past was that if it was put in **unconditional Poisson count likelihood** instead of including hundreds of thousands of zero-counted brother karyotypes at the same distance, it would lead to overestimation of the absolute adaptation level.
+- **Solution**: For each extraterricular observed karyotype $k \in \mathcal{O} \setminus \mathcal{D}$, record its total number of cells across time points $S_k = \sum_{t=0}^{K-1} y_{tk} \ge 1$, and use **the conditional multiple distribution given $S_k$ (the conditional binary distribution at two time points) is likely**:
   $$(y_{0k}, \dots, y_{K-1,k}) \mid S_k \sim \operatorname{Multinomial}(S_k,\ \pi_k), \qquad \pi_{tk} = \frac{\exp\!\bigl((d_k - d_r)\tau_t + \theta_t\bigr)}{\sum_{s=0}^{K-1} \exp\!\bigl((d_k - d_r)\tau_s + \theta_s\bigr)}$$
-  其中 $\tau_0 = 0,\ \theta_0 = 0$，$d_k = (2 P_{kk} - 1) e^{g_k}$ 为净增长率，$d_r$ 为参考状态净增长率，$\theta_t$ 复用主模型中的对数测序深度比。在两时间点（$K = 2, \tau_1 = T$）时直接退化为：
+  Among them, $\tau_0 = 0,\ \theta_0 = 0$ and $d_k = (2 P_{kk} - 1) e^{g_k}$ are the net growth rate, $d_r$ is the net growth rate of the reference state, and $\theta_t$ is the logarithm sequencing depth ratio in the main model. At two points of time ($K = 2, \tau_1 = T$), it directly degrades to:
   $$y_{1k} \mid S_k \sim \operatorname{Binomial}\!\Bigl(S_k,\ \operatorname{sigmoid}\bigl((d_k - d_r) T + \theta_1\bigr)\Bigr)$$
 
-#### 四大关键优势与边界防护
-1. **严格零选择偏差**：事件“核型 $k$ 被观测到”即 $\{S_k \ge 1\}$，仅依赖于充分统计量 $S_k$；按 $S_k$ 条件化后，截断因子 $P(S_k \ge 1)$ 精确消去，无需枚举距离 $\ge 2$ 的任何未观测核型。
-2. **零新增 $\zeta_k$，稀疏性零损失**：每个 `dropped` 核型只需新增 1 个标量潜变量 $g_k$（不引入初始丰度 $\zeta_k$，也不存在无观测初态的平坦岭方向），似然项只耦合 $(g_k, g_r, \theta)$，Hessian 保持高度稀疏，计算开销极低。
-3. **防止“单细胞新生突变”误判为正选择**：若某域外核型呈现 `y0 = 0, y1 = 1`，且恰好距离某个在 $t_0 \to t_1$ 扩张的已观测克隆只有一步，它可能是 $t_0 \to t_1$ 期间新产生的突变而非自身高适应度。提供两种简洁防护（在沙盒中对比选优）：
-   - **防护 A（最稳健）**：仅对满足 $y_{0k} \ge 1$ 或 $S_k \ge 2$ 的 `dropped` 核型启用条件多项似然；对纯末期单细胞（`y0 = 0, y1 = 1`）不进条件似然，改由建议 3 的局部空间 GP 外推预测；
-   - **防护 B（更精确）**：在 $\pi_{tk}$ 的分子中为存在已观测一步亲代 $j$ 的状态加入 1-step 流入修正项（仅用已观测一步边，保持稀疏）。
-4. **顺手解决 `lit3` 14%–33% 的拟合崩溃**：在 [sparse-joint.R](../R/sparse-joint.R) 的域构建阶段，若某时间点在默认 major 一步域内细胞数为 0，则自动将各时间点丰度最高的核型补入锚点集（并允许 `major_count` 自动降级到 2），再配合域外条件多项似然，基本消除 `no cell inside the model domain` 崩溃。
-5. **天然统一 2 时间点与多时间点**：同一个 Multinomial 公式无缝支持 $K = 2$ 与 $K > 2$，直接写入 `sparse_joint_model.h` 和 `sparse_joint_series_model.h` / `state_space`。
+#### Four key advantages and boundary protection
+1. **Strict zero selection deviation**: The event "the karyotype $k$ is observed", that is, $\{S_k \ge 1\}$, only depends on the sufficient statistic $S_k$; after conditioning according to $S_k$, the truncation factor $P(S_k \ge 1)$ is accurately eliminated, and there is no need to enumerate any unobserved karyotype at a distance of $\ge 2$.
+2. **Zero new $\zeta_k$, sparse zero loss**: Each `dropped` karyotype only needs to add 1 scalar latent variable $g_k$ (the initial abundance $\zeta_k$ is not introduced, and there is no flat ridge direction without observation of the initial state). The likelihood term is only coupled with $(g_k, g_r, \theta)$, and Hessian remains highly sparse, and the calculation overhead is extremely low.
+3. **Prevent "single-cell neonatal mutation" from being misjudged as a positive choice**: If an extracellular karyotype presents `y0 = 0, y1 = 1` and is just one step away from an observed clone that expands in $t_0 \to t_1$, it may be a new mutation during $t_0 \to t_1$ rather than its own high fitness. Provide two simple protections (compare and choose the best in the sandbox):
+   - **Protection A (the most stable)**: Only for the `dropped` karyotype that satisfies $y_{0k} \ge 1$ or $S_k \ge 2$, multiple likelihood of enabling conditions; for pure terminal single cells (`y0 = 0, y1 = 1`), the local space GP of the recommended 3 is extraphesive prediction;
+   - **Protection B (more accurate)**: In the molecules of $\pi_{tk}$, add the 1-step inflow correction term for the state of the observed one-step parent $j$ (only use the observed step edge and keep it sparse).
+4. **Solve the fitting crash of `lit3` 14%–33%**: In the domain construction stage of [sparse-joint.R](../R/sparse-joint.R), if the number of cells in the domain of the default major step at a certain point is 0, the most abundant karyotoid type at each time point will be automatically added to the anchor set (and allow `major_count` to be automatically downgraded to 2), and then combined with the multiple likelihood of extra-domain conditions, the `no cell inside the model domain` collapse will be basically eliminated.
+5. **Natural unification 2 time point and multi-time point**: The same Multinomial formula seamlessly supports $K = 2$ and $K > 2$, and is directly written to `sparse_joint_model.h` and `sparse_joint_series_model.h` / `state_space`.
 
 ---
 
-### 建议 3（高优先级·重塑 Landscape 先验几何）：稀疏锚点 GP/NNGP + 修复 $\sigma_r$ 坍缩与严格对数凹长尾创新 + 自适应趋势 `U4`
+### Suggestion 3 (high priority · reshaping Landscape prior geometry): sparse anchor point GP/NNGP + repair $\sigma_r$ collapse and strict logarithm concave long tail innovation + adaptive trend `U4`
 
-这是同时拉升 **数值精度（RMSE、`R-large`）**、**方向精度（一步符号、跨克隆排序）** 和 **长时距预测（70 天 $K_h$、移动距离）** 的核心建模引擎。
+This is the core modeling engine that simultaneously raises **numerical accuracy (RMSE, `R-large`)**, **directional accuracy (one-step symbol, cross-clone sorting)** and **long-distance prediction (70 days $K_h$, moving distance)**.
 
-#### 3.1 复活 `L4`：建立稀疏锚点空间核先验（Anchored NNGP / Matérn-L1）
-将当前独立的残差先验 $r_i = g_i - z_i^\top \gamma \stackrel{\text{iid}}{\sim} \mathcal{N}(0, \sigma_r^2)$ 升级为**稀疏锚点高斯过程（Anchored NNGP）**：
+#### 3.1 Resurrection `L4`: Establish a sparse anchor space verification prior (Anchored NNGP / Mat é rn-L1)
+Upgrade the current independent residual prior $r_i = g_i - z_i^\top \gamma \stackrel{\text{iid}}{\sim} \mathcal{N}(0, \sigma_r^2)$ to **Sparse Anchor Point Gaussian Process (Anchored NNGP)**:
 
-- 选取**锚点集 $\mathcal{A}$** 为 major 核型（一般仅 1–30 个；若超过 50 个则取总计数前 50 个，外加少量高频多时间点锚点）。
-- **锚点块采用精确 GP 先验**（仅增加 **1 个超参数** $\log \ell$）：
-  $$r_{\mathcal{A}} \sim \mathcal{N}\!\bigl(0,\ \sigma_r^2 K_{\mathcal{A}\mathcal{A}}(\ell)\bigr), \qquad K(x, x') = \exp\!\left(-\frac{\|x - x'\|_1}{\ell}\right) \text{ 或 Matérn-3/2}$$
-- **每个非锚点状态 $j \notin \mathcal{A}$**（包括所有域内一步邻居与建议 2 引入的 `dropped` 核型），仅条件于其在 $\mathcal{A}$ 中距离最近的 $m$ 个父锚点 $\text{pa}(j)$（通常 $m = 1\text{–}3$，域内一步邻居直接取与其相连的 major 父节点）：
+- Select the ** anchor set $\mathcal{A}$** as the major karyotype (generally only 1–30; if it exceeds 50, take 50 before the total count, plus a small number of high-frequency multi-time anchor points).
+- **The anchor block adopts precise GP priori** (Only add **1 hyperparameter** $\log \ell$):
+  $$r_{\mathcal{A}} \sim \mathcal{N}\!\bigl(0,\ \sigma_r^2 K_{\mathcal{A}\mathcal{A}}(\ell)\bigr), \qquad K(x, x') = \exp\!\left(-\frac{\|x - x'\|_1}{\ell}\right) \text{ or Matérn-3/2}$$
+- **Each non-anchor point status $j \notin \mathcal{A}$** (Including all domain one-step neighbors and the `dropped` karyotype introduced by 2), only subject to the closest $m$ parent anchor point $\text{pa}(j)$ in $\mathcal{A}$ (usually $m = 1\text{–}3$, the one-step neighbor in the domain directly takes the major parent node connected to it):
   $$r_j \mid r_{\text{pa}(j)} \sim \mathcal{N}\!\bigl(w_j^\top r_{\text{pa}(j)},\ \sigma_r^2 v_j\bigr)$$
-  其中 $w_j = K_{\text{pa}(j),\text{pa}(j)}^{-1} k_{\text{pa}(j), j}$，$v_j = 1 - k_{j,\text{pa}(j)} w_j > 0$。当只有单一 major 父节点 $p$ 时，直接简化为极其清爽的一步自回归形式：
+  Among them, $w_j = K_{\text{pa}(j),\text{pa}(j)}^{-1} k_{\text{pa}(j), j}$, $v_j = 1 - k_{j,\text{pa}(j)} w_j > 0$. When there is only a single major parent node $p$, it is directly simplified into an extremely refreshing one-step autoregressive form:
   $$r_j \mid r_p \sim \mathcal{N}\!\bigl(\rho\, r_p,\ (1 - \rho^2)\sigma_r^2\bigr), \qquad \rho = e^{-1/\ell}$$
-- **四大工程与统计优势**：
-  1. **严格嵌套当前模型**：当 $\ell \to 0$（$\rho \to 0$）时退化为当前独立残差 KARST；
-  2. **严格对数凹、零多峰风险**：条件高斯结构保持联合先验的严格凸性；
-  3. **不破坏稀疏性**：非锚点只与原本在动力学边中就相连的 major 父节点耦合，锚点块 $\le 50 \times 50$ 的 Cholesky 分解几乎无开销；
-  4. **彻底升级域外外推**：对任意域外核型 $x$（包括未入拟合的 `dropped` 和 `N_1(P0)`），`predict()` 不再使用僵硬常数 `observed_level` 或纯全局二次趋势，而是使用条件 GP 预测：
+- **Four major engineering and statistical advantages**:
+  1. **Strictly nest the current model**: When $\ell \to 0$ ($\rho \to 0$), it degenerates into the current independent residual KARST;
+  2. **Strict logarithm concave, zero multi-peak risk**: Conditional Gaussian structure maintains the strict convexity of joint priori;
+  3. **Do not destroy the sparseness**: The non-anchor point is only coupled with the major parent node that was originally connected in the dynamic edge, and the Cholesky decomposition of the anchor block $\le 50 \times 50$ is almost costless;
+  4. **Thoroughly upgrade the extraterritorial extraterritorial**: For any extraterrative karyotype $x$ (including unfitting `dropped` and `N_1(P0)`), `predict()` no longer uses the rigid constant `observed_level` or pure global quadratic trend, but uses the condition GP predicts:
      $$\hat g(x) = z(x)^\top \hat\gamma + k(x, \mathcal{A}) K_{\mathcal{A}\mathcal{A}}^{-1} \hat r_{\mathcal{A}}$$
-     自动继承最近克隆区域的真实局部适应度，直接修复 `patchy / structured / coupled` 景观上的局部相关性崩塌。
+     Automatically inherit the real local adaptation of the most recent cloned area, and directly repair the local correlation collapse on the `patchy / structured / coupled` landscape.
 
-#### 3.2 修复 $\sigma_r$ 过度坍缩 + 严格对数凹的 Pseudo-Huber / Log-Cosh 创新先验
-1. **解除 $\hat\sigma_r$ 被压死在 `0.006` 的结构性扼杀**：
-   - 将 [sparse-joint.R](../R/sparse-joint.R#L595) 中的 `log_scale_prior_mean` 从统一的 `rep(log(0.01), 4L)` 分离调校：把残差尺度超先验中心提升至更符合真实核型一步效应量级的 `log(0.05)`（并辅以温和下界或 PC prior 敏感性检查），同时在诊断实验中检验是否需要让零计数状态与观测状态对 $\sigma_r$ 边际似然的拖曳解耦（避免上千个 `y0=0, y1=0` 节点把 $\hat\sigma_r$ 拖向零）。
-   - 直接预期：释放被过度收缩掉的 90%+ 稀疏克隆信号，恢复 `distance moved`（目前仅 0.31–0.85×）、提升 `R-large` 并改善 `relative_sd_model` 的校准宽度。
-2. **用严格对数凹的 Pseudo-Huber / Log-Cosh 尾替代纯高斯创新**（作用于 Anchored NNGP 的条件创新 $e_j = (r_j - w_j^\top r_{\text{pa}(j)}) / \sqrt{v_j}$）：
-   $$\log p(e_j) = -\delta^2 \left(\sqrt{1 + \frac{e_j^2}{\delta^2 \sigma_r^2}} - 1\right) + \text{const} \quad \text{（或 } -\delta^2 \log \cosh\!\left(\frac{e_j}{\delta \sigma_r}\right)\text{）}$$
-   - **吸取 `OL1e` 的关键教训**：[REP_OL1e.md](karst_next_20261205_1433/report/REP_OL1e.md) §3 证明，Student-t 和 B1 混合先验失败的原因在于**非对数凹（redescending）引发多峰和稀疏节点失控**；而同一报告中作为敏感性测试的对数凹 Huber 型先验 `H-κ 1` **实现了零第二峰、在 `non_major/5-19` 获得 +0.115 增益，且 `k=0` 整体 RMSE 为 1.0188（稳过 1.02 护栏）**。
-   - **机理**：在 $|e_j| \ll \delta \sigma_r$ 时行为同高斯（稳住 0–1 细胞噪声节点），在 $|e_j| \gg \delta \sigma_r$ 时惩罚从二次增长转为线性增长（指数尾，仍**严格对数凹**），既保证 TMB 内层 Newton 唯一收敛，又不再用 35 nat 的二次墙把有 5–19+ 细胞强证据的驱动大步压扁。
+#### 3.2 Repair $\sigma_r$ Excessive collapse + strictly logarithm concave Pseudo-Huber / Log-Cosh Innovation prior
+1. **Remove the structural strangulation of $\hat\sigma_r$ crushed to death in `0.006`**:
+   - Bring [sparse-joint.R](../R/sparse-joint.R#L595) Hit the target `log_scale_prior_mean` From unified `rep(log(0.01), 4L)` Separation adjustment: raise the residual scale to the super prior center to a one-step effect level that is more in line with the real karyotype. `log(0.05)` (And supplemented by gentle lower boundary or PC prior Sensitivity test), At the same time, in the diagnostic experiment, it is necessary to check whether it is necessary to make the zero count state and the observation state $\sigma_r$ Marginal drag decoupling (avoid thousands of `y0=0, y1=0` The node will $\hat\sigma_r$ Drag to zero).
+   - Direct expectation: release the 90%+ sparse clone signal that has been excessively contracted, restore `distance moved` (currently only 0.31–0.85×), upgrade `R-large` and improve the calibration width of `relative_sd_model`.
+2. **Replace pure Gaussian innovation with strictly log-concave Pseudo-Huber / Log-Cosh tail** (conditional innovation $e_j = (r_j - w_j^\top r_{\text{pa}(j)}) / \sqrt{v_j}$ acting on Anchored NNGP):
+   $$\log p(e_j) = -\delta^2 \left(\sqrt{1 + \frac{e_j^2}{\delta^2 \sigma_r^2}} - 1\right) + \text{const} \quad \text{(or } -\delta^2 \log \cosh\!\left(\frac{e_j}{\delta \sigma_r}\right)\text{)}$$
+   - **Learn the key lesson of `OL1e`**: [REP_OL1e.md](karst_next_20261205_1433/report/REP_OL1e.md) §3 prove that the reason for the failure of Student-t and B1 mixed prior is that **non-rgorithmic concance (redescending) causes multi-peak and sparse nodes to run out of control**; and the logarithmic concave Huber-type prior in the same report as a sensitivity test `H-κ 1` ** achieves zero second peak, obtains +0.115 gain at `non_major/5-19`, and `k=0` overall RMSE is 1.0188 (over 1.02 guardrail)**.
+   - **Mechanism.** At $|e_j| \ll \delta \sigma_r$ the loss behaves like a Gaussian and stabilizes noisy nodes with 0–1 cells. At $|e_j| \gg \delta \sigma_r$ the penalty changes from quadratic to linear, giving exponential tails while remaining **strictly log-concave**. The proposed rationale is to preserve unique inner Newton convergence in TMB without suppressing large driver effects supported by 5–19+ cells through a 35 nat quadratic penalty.
 
-#### 3.3 趋势项升级为凸参数化的 `U4` 自适应连续趋势（前置条件：仅在建议 1 完成后）
-- [REP_L2d_coupling_Ver6.md](karst_next_20261205_1433/report/REP_L2d_coupling_Ver6.md) 已经表明：**`U4a` 显著优于 `U3`**——在强耦合上零损失（`Cu = 1.000`），在弱/正耦合上显著降误（`Ci = 0.927–0.968`），自有景观亦零损失（`1.004`）。`M2` 之所以惨败，是因为选了更极端的全解耦 `U3`，且在未修默认速率正向 `shell` 偏差前就强行上场。
-- **改进参数化**：把原 `U4` 中易双峰的两独立尺度 $(\sigma_{\text{sym}}, \sigma_{\text{asym}})$ 重参数化为**总染色体方差 $\sigma_{\text{chr}}^2$ + 温和正则化的共享比例 $\pi \in (0, 1)$**（如 $\text{logit}(\pi) \sim \mathcal{N}(\mu_\pi, \tau_\pi^2)$），消除初始化敏感；并且严格安排在建议 1 验证通过之后再评估是否合入。
-
----
-
-### 建议 4（立即见效·预测端彻底闭环）：补齐“途中丢失” + 脱离 `minobs = 10` 束缚 + 修复引擎步长
-
-在保留 Route 2（`mean_model` + 全部 `P0`）的基础上，一次性结清预测端的剩余工程欠账：
-
-1. **扩展预测支撑集从 `R_d ∪ P0` 到 `R_d ∪ P0 ∪ N_1(P0)`（及高频 `P0` 的 `N_2(P0)`）**：
-   - 仅基于输入观测计数（零真值泄漏），对按 $t_{\text{last}}$ 丰度排序的前 $M$ 个起点核型补全其全部一步邻居（以及前几个高频核型的二步邻居）。
-   - 直接回收“途中丢失”（自有 +0.207、耦合 +0.332 nat/细胞），消除孤立起点细胞一错分离即被清除的不对称劣势，与中性基线 `N` 的支撑集拉齐。
-   - **关键配合**：必须与建议 1（$\gamma_{\text{dist}} \le 0$）和建议 3（Anchored NNGP 局部外推）联动使用，避免把外推出来的 `N_1(P0)` 赋成虚假高适应度而反噬 70 天预测。
-2. **解除 `as_alfak()` / 预测导出对 `minobs = 10` 的硬依赖**：
-   - 修改 [alfak-compat.R](../R/alfak-compat.R#L396-L401)（或新增 KARST 原生预测导出路径）：当 `rowSums(counts) >= minobs` 为空时，不再直接 `stop()` 报错，而是自动回退到 KARST 拟合自己的 majors（`major_count = 3` 或最高丰度核型）+ `P0 ∪ N_1(P0)` 生成预测地图，直接将 **16%（自有）/ 22%（耦合）/ 47%（强耦合）的“无地图失败”清零**。
-3. **修复预测引擎的时间步长失真**：
-   - 在 `mean_model` 下分裂率常达 1–2 / 天，固定 `abm_delta_t = 0.1` 触发 61%–94% 的 `fitness * dt > 0.1` 截断警告。应将预测步长改为自适应 `dt = min(0.1, 0.05 / max(f))`（或采用精确指数/连续时间 Poisson 步进）。
-4. **正式永久放弃 `F2` 和 `F3`**：
-   - 2A-2 已清晰证明 `F2`（伤 RMSE 且无预测收益）与 `F3`（模型方差坍缩无作用、校准方差触发 Jensen 爆炸）在当前架构下均无可行性，不再在其 20 种子 ABM 上消耗任何算力。
+#### 3.3 trend item upgrade to convex parameterized `U4` adaptive continuous trend (precondition: only after the proposal 1 is completed)
+- [REP_L2d_coupling_Ver6.md](karst_next_20261205_1433/report/REP_L2d_coupling_Ver6.md) has been shown that **`U4a` is significantly better than `U3`** - zero loss on strong coupling (`Cu = 1.000`), significant error reduction in weak/positive coupling (`Ci = 0.927–0.968`), and zero loss in own landscape (`1.004`). The reason why `M2` failed was that it chose a more extreme full decoupling `U3`, and forced it to play before the default rate was positive `shell` deviation.
+- **Improve parameterization**: Re-parameterize the two independent scales $(\sigma_{\text{sym}}, \sigma_{\text{asym}})$ of the original `U4` into ** total chromosome variance $\sigma_{\text{chr}}^2$ + the shared ratio of gentle regularization $\pi \in (0, 1)$** (such as $\text{logit}(\pi) \sim \mathcal{N}(\mu_\pi, \tau_\pi^2)$) to eliminate the initialization sensitivity; and strictly arrange to evaluate whether to merge after the recommendation 1 verification is passed.
 
 ---
 
-### 建议 5（高 CIN `lit3` `2.2e-3` 专项补充）：长间隔高错分离率下的一阶动力学修正
+### Suggest 4 (immediate effect · prediction end completely closed loop): make up for "lost on the way" + break out of `minobs = 10` bondage + repair engine step length
 
-在 [REP_UA_stage1_supplement_Ver2.md](karst_next_20261205_1433/report/REP_UA_stage1_supplement_Ver2.md) 表 6.6 中，即便给对**真实速率 `2.2e-3`**，26–70 天时无细胞邻居仍系统性偏低 **−0.067 至 −0.146 / 天**。原因是单次分裂约 9.2% 的错分离概率下，20–60 代后一阶 Dyson 展开和 $h = 3000/b_0$ 的一阶平衡先验均严重超出一阶有效域。
+On the basis of retaining Route 2 (`mean_model` + all `P0`), settle the remaining project arrears of the forecast end at one time:
 
-有两个**完全保持稀疏性**的轻量解法（无需破坏稀疏性的二阶稠密展开）：
-1. **自适应截断一阶平衡历史 $h$**：当无量纲突变流出量 $p \beta b_0 h$ 超过一阶有效阈值（例如 $> 0.5$）时，自动将平衡先验的 `history` 截断在有效域内（或按 $p\beta b_0 h$ 放大 `balance_sd`），防止极端失真的一阶长历史平衡把无细胞邻居压死。
-2. **（进阶·可选）内部稀疏子步切片 + 域外汇槽**：当 $p \beta b_0 \Delta t > 0.3$ 时，在 $t_0 \to t_1$ 间插入 $S = 2\text{–}4$ 个无观测内部子步切片（直接复用 [sparse_joint_state_space_model.h](../src/sparse_joint_state_space_model.h) 的稀疏块三对角结构，每步 $p\beta b\Delta t$ 缩小 $S$ 倍），并加 1 个聚合标量状态表示域外回流/汇。在 TMB 中依然完全稀疏，却能高精度逼近真实矩阵指数 $\exp(AT)$。
+1. **Extended prediction support set from `R_d ∪ P0` to `R_d ∪ P0 ∪ N_1(P0)` (and `N_2(P0)` of high-frequency `P0`)**:
+   - Based only on the input observation count (zero ground truth leakage), all the first $M$Z starting karyotypes sorted by $t_{\text{last}}$ abundance are supplemented with all their one-step neighbors (and the two-step neighbors of the first few high-frequency karyotypes).
+   - Directly recover the "lost on the way" (own +0.207, coupled +0.332 nat/ cells), eliminate the asymmetric disadvantage that the isolated starting point cells are separated by mistake and are removed, and align with the support set of the neutral baseline `N`.
+   - **Key cooperation**: It must be used in conjunction with recommendation 1 ($\gamma_{\text{dist}} \le 0$) and recommendation 3 (Anchored NNGP partial extrapolation) to avoid giving the extraposived `N_1(P0)` a false high fitness and counter-eating 70 day prediction.
+2. **Remove `as_alfak()` / Predict the hard dependence on `minobs = 10`**:
+   - Alter [alfak-compat.R](../R/alfak-compat.R#L396-L401) (Or add KARST Native prediction export path): Be equal `rowSums(counts) >= minobs` When it is empty, it is no longer directly `stop()` Report an error, but automatically return to KARST Stat your own majors (`major_count = 3` Or the highest abundance karyotype) + `P0 ∪ N_1(P0)` Generate a prediction map, and directly **16% (own) / 22% (coupling) / 47% (Strong coupling)'s "no map failure" zeroing **.
+3. **Fix the time step distortion of the prediction engine**:
+   - Under `mean_model`, the split rate often reaches 1–2/day, and the fixed `abm_delta_t = 0.1` triggers the `fitness * dt > 0.1` truncation warning of 61%–94%. The predicted step length should be changed to adaptive `dt = min(0.1, 0.05 / max(f))` (or use precise index/continuous time Poisson step).
+4. **Formally and permanently give up `F2` and `F3`**:
+   - 2A-2 has clearly proved that `F2` (injury RMSE and no predicted return) and `F3` (model variance collapse has no effect, calibration variance trigger Jensen explosion) are not feasible under the current structure, and no longer consume any compute resources on its 20 seed ABM.
 
 ---
 
-## 4. 立即门控决策与快速原型验证路线
+### Suggestion 5 (high CIN `lit3` `2.2e-3` special supplement: first-order dynamic correction under long interval high missegregation rate
 
-### 4.1 对当下 [NOTE_UA_GM2_Ver2.md](karst_next_20261205_1433/report/NOTE_UA_GM2_Ver2.md) 三项待决问题的建议
+In the [REP_UA_stage1_supplement_Ver2.md](karst_next_20261205_1433/report/REP_UA_stage1_supplement_Ver2.md) table 6.6, even if the true rate of ** is given `2.2e-3`**, 26 – 70 day time without cell neighbors are still systematically low **−0.067 to −0.146 / day**. The reason is that with a missegregation probability of about 9.2% of single splitting, the first-order Dyson expansion and the first-order equilibrium prior of $h = 3000/b_0$ after 20–60 generations seriously exceed the first-order effective domain.
 
-| 门控决策项 | 建议选择 | 核心理由 |
+There are two lightweight solutions that **completely maintain sparseness** (no need to destroy the second-order dense expansion of sparseness):
+1. **Adaptive truncation first-order balance history $h$**: When the dimensionless mutation outflow $p \beta b_0 h$ exceeds the first-order effective threshold (such as $> 0.5$), the balanced prior `history` is automatically truncated in the effective domain (or `balance_sd` is enlarged according to $p\beta b_0 h$) to prevent the extreme distortion of the first-order long-term historical balance from killing the cellless neighbor.
+2. **(Advanced · Optional) Internal sparse sub-step slice + domain foreign exchange slot**: Be equal $p \beta b_0 \Delta t > 0.3$ When, in $t_0 \to t_1$ Inter-insertion $S = 2\text{–}4$ An internal sub-step slice without observation (directly reused [sparse_joint_state_space_model.h](../src/sparse_joint_state_space_model.h) The sparse block three-diagonal structure, each step $p\beta b\Delta t$ Reduce $S$ Double), And add 1 The aggregate scala state indicates the out-of-domain return / Converge. It is still completely sparse in TMB, but it can approach the real matrix index $\exp(AT)$ with high accuracy.
+
+---
+
+## 4. Immediate gate decision-making and rapid prototype verification route
+
+### 4.1 To the present [NOTE_UA_GM2_Ver2.md](karst_next_20261205_1433/report/NOTE_UA_GM2_Ver2.md) Suggestions for three pending issues
+
+| Door-controlled decision-making items | Suggested selection | The core reason |
 | :--- | :--- | :--- |
-| **决策 1**：M2（`U3` 趋势）是否进入默认预测拟合？ | **No（关闭）** | 默认速率下错号率大涨 +6.5 / +12.0 pp，预测无差异，严格服从规则关闭。 |
-| **决策 2**：是否立刻进入 Stage 4 并准备封存确认集测试？ | **No / 暂缓打开封存集** | Route 2 仍落后真景观 0.80 nat/细胞、默认速率跑不赢中性、地图精度零提升。**切勿把一次性封存确认集浪费在半成品上**；应将 Route 2 冻结为“已验证的预测基座”，先完成建议 1–4 的核心模型升级。 |
-| **决策 3**：花 < 5 CPU-h 检查 `balance_level = "free"` 在默认速率下的错号率？ | **Yes（执行）** | 成本极低，且能立刻为本文根因 1 提供最直接的已有数据交叉验证。 |
+| **Decision-making 1**: Does M2 (`U3` trend) enter the default prediction fit? | **No (close)** | The error rate under the default rate has risen sharply +6.5 / +12.0 pp, there is no difference in the forecast, and strictly follow the rules to close. |
+| **Decision-making 2**: Do you want to enter Stage 4 immediately and prepare to seal the confirmation set test? | **No / Suspend the opening of the sealed set** | Route 2 still lags behind the real landscape 0.80 nat/ cells, the default rate is not neutral, and the map accuracy is zero improvement. **Do not waste the one-time sealed confirmation set on semi-finished products**; Route 2 should be frozen as a "verified prediction base" and the core model upgrade of the proposed 1–4 should be completed first. |
+| **Decision-making 3**: Flower < 5 CPU-h Check `balance_level = "free"` the error rate at the default rate? | **Yes (execution)** | The cost is extremely low, and it can immediately provide the most direct existing data cross-verification for the root cause of this article 1. |
 
-### 4.2 改造研发节奏：建立“微型多场景快速诊断沙盒”
+### 4.2 Transform the R&D rhythm: establish a "micro multi-scene rapid diagnosis sandbox"
 
-过去一轮消耗 4,000+ CPU-h 却进展缓慢，核心教训是**探索阶段流程过重、反馈周期过长**。如今研究已经拥有通过 V1/V2/V3 检验的极速确定性传播器 DET（[kn_ua_det.cpp](karst_next_20261205_1433/src/kn_ua_det.cpp)，338 套预测仅需 ~1 CPU-h），应彻底切换为 **“先轻量多因子快速沙盒迭代，再重型独立验证与封存确认”** 的双轨制：
+The past round of consumption 4,000+ CPU-h progressed slowly. The core lesson is that **the exploration stage process is too heavy and the feedback cycle is too long**. Nowadays, the research has passed the V1/V2/V3 test of the ultra-fast deterministic propagator DET ([kn_ua_det.cpp](karst_next_20261205_1433/src/kn_ua_det.cpp), 338 set prediction only needs ~1 CPU-h), which should be completely switched to the dual-track system of ** "lightweight multi-factor fast sandbox iteration, and then heavy independent verification and seal confirmation"**:
 
-- **沙盒规模（60–100 套开发数据集，单轮拟合 + DET 预测 < 10–20 CPU-h）**：
-  - 覆盖 4 个错分离率区间：`r1 (5e-5)`、`lit1 (1.1e-4)`、`lit2 (4.9e-4)`、`lit3 (2.2e-3)`；
-  - 覆盖 2 种速率设定：**真速率（oracle）** + **默认速率 `5e-5`（真实用户场景）**；
-  - 覆盖 5 类景观：`own`（3 种驱动类型）、`coupled`（强/中/弱耦合）、`patchy / structured`（来自 TRJ）、`controls A/B`（无驱动护栏）；
-  - 覆盖 2 种时间结构：**2 时间点（11d / 26d / 70d）为主** + **4 时间点（TRJ 子集）验证多时间点兼容性**。
-- **每轮统一输出的三轴诊断面板**：
-  - **数值精度**：`RMSE (d0 / d1 / d2 / dropped)`、`R-large`（观测 / 未观测分开）、`distance moved ratio`、超阈步占比；
-  - **方向精度**：大步错号率、一步整体符号准确率、跨克隆 Spearman 相关；
-  - **预测精度（DET，11d / 26d / 70d）**：相对默认 KARST / Route 2 / 中性 / 真景观的 log score 差值、`K_h / K_{h,\text{neutral}}`、失败/无地图率；
-  - **健康护栏**：收敛率、运行时间倍数、`controls A/B` 一步误差与假阳性率、多峰/重启率。
+- **Sandbox scale (60–100 sets of development datasets, single-round fitting + DET prediction < 10–20 CPU-h)**:
+  - Cover 4 missegregation rate interval: `r1 (5e-5)`, `lit1 (1.1e-4)`, `lit2 (4.9e-4)`, `lit3 (2.2e-3)`;
+  - Override 2 rate settings: **true rate (oracle)** + **default rate `5e-5` (real user scenario)**;
+  - Covering 5 landscape: `own` (3 drive type), `coupled` (strong/medium/weak coupling), `patchy / structured` (from TRJ), `controls A/B` (no drive guardrail);
+  - Overwrite 2 time structure: **2 time points (11d / 26d / 70d) mainly** + **4 time points (TRJ subset) verify multi-time point compatibility**.
+- **Three-axis diagnostic panel with unified output per round**:
+  - **numerical accuracy**: `RMSE (d0 / d1 / d2 / dropped)`, `R-large` (observed/unobserved separately), `distance moved ratio`, over-threshold step ratio;
+  - **directional accuracy**: Large step error rate, one-step overall sign accuracy, cross-clone Spearman correlation;
+  - **Prediction accuracy (DET, 11d / 26d / 70d)**: Relatively default KARST / Route 2 / neutral / real landscape log score difference, `K_h / K_{h,\text{neutral}}`, failure/no map rate;
+  - **Health fence**: convergence rate, multiple of running time, `controls A/B` one-step error and false positive rate, multi-peak/restart rate.
 
-### 4.3 四阶段递进消融实验路线（Step A → Step D）
+### 4.3 Four-stage progressive melting experimental route (Step A → Step D)
 
-> **原则**：按依赖顺序逐层叠加组合验证，而不是在残余缺陷下孤立考核脆弱单因子。
+> **Principle**: Layer-by-layer superimposed combination verification in the order of dependence, instead of isolatedly assessing vulnerable single factors under residual defects.
 
-| 阶段 | 实验内容（组合改动） | 核心验证目标与放行门槛 |
+| stage | Experimental content (combination change) | Core verification target and release threshold |
 | :--- | :--- | :--- |
-| **Step A**（验证建议 1） | `gamma_dist <= 0` + 单侧正则化 $\ell_+ \ge 0$（+ 长历史云检测与保守前向通量修正 $\alpha$ 网格） | 1. 默认速率 `5e-5` 下大步错号率断崖式下降（目标从 32%–62% 压回接近真速率水平），`R-large` 由负转正；<br>2. 真速率下 `RMSE` 与 `controls A/B` 退化 $\le 1\%$；<br>3. 2-tp 与 4-tp 行为一致。 |
-| **Step B**（叠加建议 2 + 建议 4） | Step A + 域外 `dropped` 条件多项/二项似然（对比防护 A vs B）+ 域自适应锚定 + 预测支撑扩至 `R_d ∪ P0 ∪ N_1(P0)` + 去 `minobs = 10` 报错 + 自适应引擎步长 | 1. 已观测核型总平方误差显著下降（直接砍掉当前集中在 `dropped` 的 58%–78% 误差）；<br>2. `lit3` 拟合崩溃与无地图失败率大幅压低至接近 0；<br>3. 预测 `LS` 在真速率和默认速率下，于 **自有与耦合两套主景观上均显著跑赢中性基线**。 |
-| **Step C**（叠加建议 3 + 建议 5） | Step B + Anchored NNGP 空间残差（Matérn-L1）+ 修正 $\sigma_r$ 超先验坍缩 + 严格对数凹 Pseudo-Huber 创新 + （可选）`U4` 凸趋势 + `lit3` 平衡历史截断 | 1. 未观测端 `R-large`、`distance moved ratio`、`patchy/structured/coupled` 一步相关性显著拉升；<br>2. 70 天预测 `LS` 与 $K_h / K_{h,\text{neutral}}$ 实质逼近真景观；<br>3. `relative_sd_model` 校准改善且无多峰/发散，`controls A/B` 护栏稳固。 |
-| **Step D**（多时间点检验 + 正式重型验证） | 在完整 TRJ 4 时间点数据验证兼容性与增益（对比 `series` 与 `state_space`）；锁定最终模型规格后，在留出开发基景观上跑完整 ABM + 独立复算；全部达标后再制定**一次性封存确认集方案** | 仅当**数值精度、方向精度、预测精度在真速率与默认速率下均实现大幅、一致的提升**后，才动用大规模 ABM 算力并打开封存确认集。 |
+| **Step A** (Verification suggestion 1) | `gamma_dist <= 0` + unilateral regularization $\ell_+ \ge 0$ (+ long-history cloud detection and conservative forward flus correction $\alpha$ grid) | 1. The default rate `5e-5` greatly decreases (the target is pressed back from 32%–62% to close to the true rate level), `R-large` from negative to positive; <br> 2. At the true rate, `RMSE` and `controls A/B` degenerate $\le 1\%$; <br> 3. 2-tp is consistent with 4-tp. |
+| **Step B** (Superimposed suggestion 2 + suggestion 4) | Step A + extra-domain `dropped` condition multiple/two-term likelihood (comparison protection A vs B) + domain adaptive anchoring + prediction support extension to `R_d ∪ P0 ∪ N_1(P0)` + go to `minobs = 10` error reporting + adaptive engine step length | 1. The observed total square error of the karyotype has decreased significantly (directly cut off the 58%–78% error currently concentrated in `dropped`); <br> 2. `lit3` The failure rate of fitting crash and no map was greatly reduced to close to 0; <br> 3. It is predicted that `LS` will significantly outperform the neutral baseline in both **in-house and coupled main landscapes at the true rate and the default rate**. |
+| **Step C** (Superimposed suggestion 3 + suggestion 5) | Step B + Anchored NNGP Spatial Residual (Mat é rn-L1) + Correction $\sigma_r$ Super Prior collapse + Strictly Logarithm Concave Pseudo-Huber Innovation + (Optional) `U4` Convex Trend + `lit3` Balance Historical Truncation | 1. The unobserved end `R-large`, `distance moved ratio`, `patchy/structured/coupled` one-step correlation increased significantly; <br> 2. 70 day prediction `LS` and $K_h / K_{h,\text{neutral}}$ are substantially close to the real landscape; <br> 3. `relative_sd_model` calibration is improved and there is no peak/divergence, and the `controls A/B` guardrail is stable. |
+| **Step D** (Multi-time point inspection + formal heavy verification) | Verify the compatibility and gain in the complete TRJ 4 time-point data (compare `series` and `state_space`); after locking the final model specification, run the complete ABM + independent recomputation on the development base landscape; after all meet the standards, formulate a ** one-time sealing confirmation set scheme** | Only when **the numerical accuracy, directional accuracy and prediction accuracy are significantly and consistently improved at the true rate and the default rate**, will the large-scale ABM compute resources be used and the sealed confirmation set will be opened. |
 
 ---
 
-## 5. 建议优先级与影响总览矩阵
+## 5. Suggestion Priority and Impact Overview Matrix
 
-| 建议项 | 数值精度 | 方向精度 | 预测精度 | 2-tp / 多时间点兼容 | 主要代码改动位置 | 工程复杂度 | 主要风险与缓解措施 |
+| Suggestions | numerical accuracy | directional accuracy | forecast accuracy | 2-tp / Multi-time point compatibility | The main code changes the position | Engineering complexity | Main risks and mitigation measures |
 | :--- | :---: | :---: | :---: | :---: | :--- | :---: | :--- |
-| **建议 1**：$\gamma_{\text{dist}} \le 0$ + 单侧 $\ell_+ \ge 0$ + 保守前向通量 | ★★★ | ★★★★★ | ★★★★ | 统一兼容（4 个 TMB 模板同步） | [sparse_joint_model.h](../src/sparse_joint_model.h)、[sparse_joint_series_model.h](../src/sparse_joint_series_model.h)、[sparse-joint.R](../R/sparse-joint.R) | 低 | **风险**：$\alpha$ 过大可能类似 `beta_choice` 过估 $\beta$。<br>**缓解**：仅在长历史 $h_{\max}$ 下 $\hat\ell_+ > 1.5$ 触发，且保守限定 $\alpha \in (0, 0.5]$。 |
-| **建议 2**：`dropped` 条件多项/二项似然 + 自适应锚定 | ★★★★★ | ★★★★ | ★★★★★ | 统一兼容（同一 Multinomial 公式） | [sparse_joint_model.h](../src/sparse_joint_model.h)、[sparse_joint_series_model.h](../src/sparse_joint_series_model.h)、[sparse-joint.R](../R/sparse-joint.R) | 低–中 | **风险**：`y0=0, y1=1` 新生突变被误判高适应度。<br>**缓解**：默认仅对 $y_{0k}\ge 1$ 或 $S_k \ge 2$ 启用条件似然，或加 1-step 流入修正。 |
-| **建议 3**：Anchored NNGP + 修正 $\sigma_r$ + Pseudo-Huber + 凸 `U4` | ★★★★★ | ★★★★ | ★★★★ | 统一兼容（共享先验层） | 4 个 TMB 模板的先验块、[sparse-joint.R](../R/sparse-joint.R)（`predict` 局部 GP 外推） | 中 | **风险**：放宽 $\sigma_r$ 可能在 `controls` 上增加假阳性。<br>**缓解**：采用严格对数凹 Pseudo-Huber 尾 + 锚点空间借力，并在沙盒中严格盯住 `controls A/B`。 |
-| **建议 4**：预测扩至 `N_1(P0)` + 去 `minobs=10` + 步长修复 | — | — | ★★★★★ | 统一兼容 | [alfak-compat.R](../R/alfak-compat.R)、预测脚本与 DET/ABM 引擎 | 低 | **风险**：若外推值偏高，扩支撑反伤长时距预测。<br>**缓解**：严格绑定建议 1（$\gamma_{\text{dist}} \le 0$）与建议 3（GP 外推）。 |
-| **建议 5**：`lit3` 平衡历史截断 +（可选）稀疏子步 | ★★★（高 CIN） | ★★★（高 CIN） | ★★★（高 CIN） | 复用 `state_space` 块三对角结构 | [sparse-joint.R](../R/sparse-joint.R)、[sparse_joint_state_space_model.h](../src/sparse_joint_state_space_model.h) | 低（截断）/ 中（子步） | **风险**：子步增加潜变量维度。<br>**缓解**：先落地零成本的 $p\beta b_0 h$ 平衡历史截断，按需启用 $S=2\text{–}4$ 子步。 |
+| **Suggestion 1**: $\gamma_{\text{dist}} \le 0$ + unilateral $\ell_+ \ge 0$ + conservative forward flex | ★★★ | ★★★★★ | ★★★★ | Unified compatibility (4 TMB template synchronization) | [sparse_joint_model.h](../src/sparse_joint_model.h), [sparse_joint_series_model.h](../src/sparse_joint_series_model.h), [sparse-joint.R](../R/sparse-joint.R) | Low | **Risk**: $\alpha$ is too large and may be similar to `beta_choice` overvaluation $\beta$. <br> **Relieve**: $\hat\ell_+ > 1.5$ is triggered only under the long history $h_{\max}$, and $\alpha \in (0, 0.5]$ is conservatively limited. |
+| **Suggestion 2**: `dropped` Conditional multiple/two-term likelihood + adaptive anchoring | ★★★★★ | ★★★★ | ★★★★★ | Unified compatibility (same Multinomial formula) | [sparse_joint_model.h](../src/sparse_joint_model.h), [sparse_joint_series_model.h](../src/sparse_joint_series_model.h), [sparse-joint.R](../R/sparse-joint.R) | Low-medium | **Risk**: `y0=0, y1=1` New mutations are misjudged as high fitness. <br>** Mitigation **: By default, only enable conditional likelihood for $y_{0k}\ge 1$ or $S_k \ge 2$, or add 1-step inflow correction. |
+| **Suggestion 3**: Anchored NNGP + Revise $\sigma_r$ + Pseudo-Huber + Protruding `U4` | ★★★★★ | ★★★★ | ★★★★ | Unified compatibility (shared prior layer) | 4 TMB The prior block of the template, [sparse-joint.R](../R/sparse-joint.R) (`predict` Part GP Extrapulse) | in | **Risk**: Relaxation $\sigma_r$ may increase false positives on `controls`. <br> **Relieve**: Use strictly logarithmic concave Pseudo-Huber tail + anchor space to borrow force, and strictly focus on `controls A/B` in the sandbox. |
+| **Suggestion 4**: Forecast to expand to `N_1(P0)` + go to `minobs=10` + step length repair | — | — | ★★★★★ | Unified compatibility | [alfak-compat.R](../R/alfak-compat.R), Prediction script and DET/ABM Engine | Low | **Risk**: If the extrusion value is high, expand the support and counter-injury long-distance prediction. <br> **Remission**: Strictly bind the recommendation 1 ($\gamma_{\text{dist}} \le 0$) and the recommendation 3 (GP extra extion). |
+| **Suggestion 5**: `lit3` Balance history truncation + (optional) sparse substep | ★★★(high CIN) | ★★★(high CIN) | ★★★(high CIN) | Reuse `state_space` block three-diagonal structure | [sparse-joint.R](../R/sparse-joint.R), [sparse_joint_state_space_model.h](../src/sparse_joint_state_space_model.h) | Low (truncated)/medium (sub-step) | **Risk**: Sub-step increases the dimension of latent variables. <br> **Relief**: First, the zero-cost $p\beta b_0 h$ balance history truncation, and enable the $S=2\text{–}4$ sub-step on demand. |
 
 ---
 
-## 6. 一句话总结
+## 6. One sentence summary
 
-此前的尝试不尽如人意，并不是因为两时间点稀疏数据已经触及信息论上限，而是因为 KARST 最核心的四块短板——**$\beta$ 失配经由无约束 `shell` 反转符号、43%–72% 已观测核型被拟合丢弃并压成常数、$\hat\sigma_r \approx 0.006$ 过度坍缩且缺乏局部空间相关性、预测支撑缺少 `N_1(P0)` 导致 16%–32% 途中丢失**——一直没有被真正动刀。
+The previous attempt was not satisfactory, not because the sparse data of the two time points had reached the upper limit of information theory, but because the four core short boards of KARST - **$\beta$ mismatched through the unconstrained `shell` reversal symbol, 43%–72% of the observed karyotype was fitted and discarded and pressed into constants, $\hat\sigma_r \approx 0.006$ excessive collapse and lack of local spatial correlation, predicted support lack of `N_1(P0)` resulting in 16%–32% loss on the way** - has not been really used.
 
-建议立即暂停过早的封存集消耗，在 **60–100 套 DET 微型诊断沙盒** 中按 **Step A（建议 1）→ Step B（建议 2 + 4）→ Step C（建议 3 + 5）→ Step D（多时间点 + 重型验证）** 串行打通，使 KARST 在稀疏两时间点与多时间点数据上的**数值精度、方向精度和预测精度**同步跨上新台阶。
+It is recommended to immediately suspend the consumption of premature sequestration sets, and press **Step A (recommendation 1) → Step B (recommendation 2 + 4) → Step C (recommendation 3 + 5) → Step D (multi-time point + heavy verification) ** serially in **60–100 sets of DET micro-diagnosis sandbox**, so that KARST's **numerical accuracy, directional accuracy and prediction accuracy** on sparse two-time-point data and multi-time-point data can be reached a new step synchronously.

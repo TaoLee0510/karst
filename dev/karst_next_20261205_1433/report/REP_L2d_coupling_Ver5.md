@@ -658,7 +658,7 @@ Oracle arm, three literature rates, stored data sets: 135, 132, 113 and 116 at t
 
 ## 8. Forecasts
 
-Do the fitted maps matter for the future population? Each fit's map is moved forward by one engine (package E's, pinned) from the last training time point, 11, 26 and 70 days on, and scored against the true population. The definition note `design/D2d_COUPLING_FC_r4.md` (729bae6a, "the forecast note") fixed every rule before any forecast existed. Tao chose its option B (F1): all 1,980 data sets, five forms (`U0`, `U2`, `U3`, `U4a`, `U4b`), oracle arm, the forecast from the true landscape `T` as the reference, no neutral forecast. He kept B at the price stop ("按原方案", 2026-12-21 16:17; main session's record of Tao's decision at the price stop). F2 (count what each forecast puts too little and too much on karyotypes without data) is answered in 8.4. No second map export (F3) was made.
+Do the fitted maps matter for the future population? Each fit's map is moved forward by one engine (package E's, pinned) from the last training time point, 11, 26 and 70 days on, and scored against the true population. The definition note `design/D2d_COUPLING_FC_r4.md` (729bae6a, "the forecast note") fixed every rule before any forecast existed. Tao chose its option B (F1): all 1,980 data sets, five forms (`U0`, `U2`, `U3`, `U4a`, `U4b`), oracle arm, the forecast from the true landscape `T` as the reference, no neutral forecast. He kept B at the price stop ("Follow the original plan", 2026-12-21 16:17; main session's record of Tao's decision at the price stop). F2 (count what each forecast puts too little and too much on karyotypes without data) is answered in 8.4. No second map export (F3) was made.
 
 Forecasts of `U4a` at −0.5 and +0.25 and of `U4b` at −0.25 come from fits at places where the start check of `U4` was missed (‡; section 4). The mark is printed wherever such a forecast shows in a table or a figure (the first page, 8.1, 8.2, 8.4, 8.6, Figures 6 to 8). A row or range that covers all forms or levels (row F "all four"; the ranges over the forms in 8.4) carries the same reservation where it holds one of these three places.
 
@@ -939,7 +939,7 @@ Open: 16 of the 59 protocol files lie only on RED and were not hashed again by t
 
 ### 9.6 Forecasts: compute
 
-You kept option B at the price stop ("按原方案", 21 December 2026, 16:17) at an estimate of 800 to 1,120 CPU-hours.
+You kept option B at the price stop ("Follow the original plan", 21 December 2026, 16:17) at an estimate of 800 to 1,120 CPU-hours.
 
 | Item | CPU-h used | The forecast note, 8.2 (option B): expected; upper |
 |---|---|---|
@@ -953,7 +953,7 @@ You kept option B at the price stop ("按原方案", 21 December 2026, 16:17) at
 - A form run cost 0.028 (slot 1), 0.039 (main) and 0.034 (`U4` main) by sacct; 0.026 to 0.035 by the runs' own seconds; priced at 0.0258.
 - Forecasts per data set: about 0.52 CPU-h (1,033 / 1,980; this report).
 
-*Sources: the stage-C forecast lines of `log/L2D_hpc_actual.md` (C.F5, C.F5b, C.F7b, C.F7c, C.F10; arrays 25705864, 25728820, 25734840, 25735182, 25736971, 25738016, 25738993 to 25739007, 25739012, 25744361, 25748393, 25750511); `fc_tables_F7b/l2d_cpl_fc_seconds_*.tsv` (`cpu_hours_per_run`); the note 8.1, 8.2; sums and ratios this report. The price stop (the estimate of 800 to 1,120 CPU-hours and Tao's "按原方案", 21 December 2026, 16:17): main session's record of Tao's decision at the price stop.*
+*Sources: the stage-C forecast lines of `log/L2D_hpc_actual.md` (C.F5, C.F5b, C.F7b, C.F7c, C.F10; arrays 25705864, 25728820, 25734840, 25735182, 25736971, 25738016, 25738993 to 25739007, 25739012, 25744361, 25748393, 25750511); `fc_tables_F7b/l2d_cpl_fc_seconds_*.tsv` (`cpu_hours_per_run`); the note 8.1, 8.2; sums and ratios this report. The price stop (the estimate of 800 to 1,120 CPU-hours and Tao's "Follow the original plan", 21 December 2026, 16:17): main session's record of Tao's decision at the price stop.*
 
 ## 10. Limits
 
@@ -1038,7 +1038,7 @@ Source of every change: the number check of version 3 (`log/L2D_C.16b_check.md`,
 12. **Wording point 1 (from Ver3).** First page: "16% to 23% of the places with data at one side only" now names its denominator: the one-sided units in bases with a value of Cu, 2,187 to 3,663 per level (5.4's at-hinge plus off-hinge units: 16.1, 20.7, 18.0, 22.8, 17.4%), and 15% to 23% of all one-sided units of 3.1. The checker's text; 5.4 itself holds no such phrase.
 13. **Wording point 2 (from Ver3).** 3.4: "`U4a` keeps a coupling that weakens" became "`U4a` fits −0.62, −0.71, −0.45 and −0.28 from −0.5 to +0.25: weaker from −0.25 on, not step by step". The checker's text.
 14. **Limits (from Ver3).** Section 10: three items added (13 complete cases only, 14 no noise floor, 15 map rule (a) beyond the fitted range), one line each, from the forecast note (3.5, 5.3), 8.6, 9.4 and the number check's log. Item 14 states what the report holds (5 replicates, check D not exercised, the margin the only scale); its name "noise floor" is the check's.
-15. **Sources (from Ver3).** 3.4: "7 of 841 data sets" and "15 of 1,605" cite the main session's record, brief of step C.16a, item 5 (counts of check 8.2). 9.6 and the start of 8: the estimate of 800 to 1,120 CPU-hours and Tao's "按原方案" (2026-12-21 16:17) cite the main session's record of Tao's decision at the price stop. Those records were not opened.
+15. **Sources (from Ver3).** 3.4: "7 of 841 data sets" and "15 of 1,605" cite the main session's record, brief of step C.16a, item 5 (counts of check 8.2). 9.6 and the start of 8: the estimate of 800 to 1,120 CPU-hours and Tao's "Follow the original plan" (2026-12-21 16:17) cite the main session's record of Tao's decision at the price stop. Those records were not opened.
 16. **Head, sections 11 and 12, numbering (from Ver3).** The head names version 4. Section 11 lists the new script, the three figures and the logs of the check and of this version. Version 3's list of changes stays as section 12; version 2's list moves from section 13 to section 14; the reference in section 12, item 5 follows.
 
 ## 13a. Changes from version 4 (this version)

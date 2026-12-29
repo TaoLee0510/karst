@@ -1,119 +1,119 @@
-# 扩展预测清单：alfak（kriging）与 KARST（predict）在"清单之外"的比较
+# Extended forecast list: Comparison of alfak (kriging) and KARST (predict) "outside the list"
 
-用户 2026-11-20（10:41 之后）确认："确认，两个方案同时做，按你的建议推进"。具体决定：
-- 同意在 HPC 上重跑 155 个 alfak 拟合，只多存 kriging 模型；
-- 扩展清单按"两个输入时间点的全部观测核型及其两步以内的邻居"定；
-- KARST 用 1.1.3 那一轮（6ae2a24）的拟合，等那一轮跑完。
+User 2026-11-20 (after 10:41) confirmed: "Confirm, do both plans at the same time, and follow your suggestion". Specific decision:
+- Agree to re-run 155 alfak fitting on HPC, and only save more kriging models;
+- The extended list is determined according to "all observed karyotypes of two input time points and their neighbors within two steps";
+- KARST uses the round of 1.1.3 (6ae2a24) to fit, and wait for that round to finish.
 
-本文件写于 2026-11-20 10:52 EST，在任何新拟合和预测之前。之后不改；需要更正的写进文末"更正"一节，注明时间和原因。
+This document is written in 2026-11-20 10:52 EST, before any new fitting and prediction. It will not be changed after that; if it needs to be corrected, write it in the "Correction" section at the end of the article, indicating the time and reason.
 
-## 问题
+## Question
 
-后续传代预测（论文基准的做法：`alfakR::predict_evo()` 的 ABM）只接受一张固定的核型清单（`landscape.Rds` 的 `k`），子细胞走出清单就被丢掉，打分也只在清单上做。Salehi 后续传代中，按组和天数有 15–69% 的细胞落在清单外（SA535 到 100%）。
+Subsequent transmission prediction (the practice of thesis benchmark: ABM of `alfakR::predict_evo()`) only accepts a fixed list of karyotypes (`k` of `landscape.Rds`). The subcells are thrown out of the list, and the scoring is only done on the list. In the subsequent transmission of Salehi, cells with 15–69% fell out of the list by group and number of days (SA535 to 100%).
 
-alfak 的 kriging 和 KARST 的 `predict()` 都能对清单外的核型给出适应度。本研究把清单向外扩，让两种方法在原来看不见的地方也能比较。
+The kriging of alfak and `predict()` of KARST can adapt to the out-of-list karyotypes. This study expands the list outward, so that the two methods can be compared where they were originally invisible.
 
-## 规则
+## rules
 
-- 代码在 `dev/realdata/extend/`，不 commit；包不改。
-- **alfak：** 容器里的 alfakR（与论文基准相同的路径 `/opt/pancankfls-host-r-library/4.4/alfakR`）。
-- **KARST：** 论文基准 6ae2a24 轮的 Salehi 拟合（`karst_fit.Rds`），用 6ae2a24 的库读取。那一轮的 Salehi 任务全部结束后才开始 KARST 部分。
-- **HPC：** xxlarge，一个任务一个拟合或一个预测，加时监控用 small QOS、3 天；额外参数用冒号分隔。
-- 不碰"Karst 错误修复"会话的 HPC 克隆和作业，只读它的结果。
-- 跑完、写好 `report.md` 后停下，等用户。
+- The code is in `dev/realdata/extend/`, do not commit; do not change the package.
+- **alfak: ** alfakR in the container (the same path as the thesis benchmark `/opt/pancankfls-host-r-library/4.4/alfakR`).
+- **KARST: ** The Salehi fitting of the 6ae2a24 round of the thesis benchmark (`karst_fit.Rds`), read with the library of 6ae2a24. The KARST part will not begin until the Salehi task of that round is finished.
+- **HPC: ** xxlarge, one task, one fitting or one prediction, overtime monitoring for small QOS, 3 days; additional parameters are separated by colons.
+- Don't touch the HPC clone and homework of the "Karst error repair" session, only read its results.
+- After running and writing `report.md`, stop and wait for the user.
 
-## 对象
+## Object
 
-155 条有后续传代的 Salehi 轨迹（`../beta/decomp/tasks/fit_ext.tsv`），首末两个时间点（ends），minobs 10，只看 ≤ 60 天的后续传代。两种方法都有拟合的轨迹才进入比较。
+155 has a follow-up Salehi trajectory (`../beta/decomp/tasks/fit_ext.tsv`), the first and last two time points (ends), minobs 10, only ≤ 60 days of follow-up. Both methods have the trajectory of fitting before entering the comparison.
 
-## 步骤
+## Step
 
-**X0 重跑 alfak，存 kriging 模型。**
-- 设置同论文基准：minobs 10、nboot 500、n0 1e5、nb 1e7、pm 5e-5、correct_efflux TRUE，只加 `landscape_data_output = TRUE`。
-- 每条轨迹在调用前 `set.seed()`，种子由轨迹名决定。原来的运行没有设种子，所以不能逐位重现。
-- **核对：**
-  - 清单（`k`）必须与原结果相同，因为它由规则决定；不同则停下。
-  - `mean` 报告与原结果的相关和最大差，作为蒙特卡洛误差的记录。
-  - 之后 alfak 的一切都用重跑的结果。
+**X0 Rerun alfak, save the kriging model.**
+- Set the same thesis benchmark: minobs 10, nboot 500, n0 1e5, nb 1e7, pm 5e-5, correct_efflux TRUE, only add `landscape_data_output = TRUE`.
+- Each track is `set.seed()` before calling, and the seed is determined by the track name. The original operation does not have seeds, so it cannot be reproduced one by one.
+- **Check:**
+  - The list (`k`) must be the same as the original result, because it is determined by the rules; if it is different, it will stop.
+  - `mean` reports the correlation with the original results and the maximum difference as a record of the Monte Carlo error.
+  - After that, everything of alfak is the result of re-run.
 
-**X1 定扩展清单 E**（只用输入数据，两种方法用同一张）：
-- E = 原清单（两种方法的 `k`，按同一规则应相同，核对之）
-  ∪ 两个输入时间点的全部观测核型
-  ∪ 这些观测核型两步以内的邻居。
-- 邻居规则同 `as_alfak()`：每步某一条染色体 ±1，拷贝数不小于 1。
-- **规模检查：** 先在观测核型最多的一条轨迹上试内存和时间。
-- **退路（事先写定）：** 单个预测超过 64 GB 或 12 小时时，只出现过一个细胞的观测核型改为只扩一步，全部轨迹统一这样做。
+**X1 Fixed Extension List E** (Only input data, use the same one in both ways):
+- E = original list (`k` of the two methods should be the same according to the same rules, check)
+  ∪ All observed karyotypes of two input time points
+  ∪ These observers are neighbors within two steps of the karyotype.
+- The neighborhood rule is the same as `as_alfak()`: a certain chromosome ±1 in each step, and the number of copies is not less than 1.
+- **Scale inspection:** First, test the memory and time on the trajectory with the most karyotypes.
+- **Retreat (written in advance):** When a single prediction exceeds 64 GB or 12 hours, the observed karyotype of only one cell is changed to only one step to expand, and the whole trajectory is unified in this way.
 
-**X2 给 E 赋适应度。**
-- **alfak：** `landscape_data.Rds` 中的 `krig_stable_mean`（`predict()`），在 E 的每个核型上取值。
-- **KARST：** `as_alfak(fit, minobs = 10, landscape_data_output = TRUE, …)`（设置同论文基准），用其中的 mean 对象（`predict.karst_alfak_landscape()`）在 E 上取值。
-- **核对：**
-  - KARST：在原清单上必须与 6ae2a24 轮的 `landscape.Rds` 的 `mean` 相同（差 < 1e-8），否则停下。
-  - alfak：`krig_stable_mean` 是对 bootstrap 平均适应度拟合的 kriging，`landscape.Rds` 的 `mean` 是 500 个 bootstrap kriging 预测的平均，两者按定义不同。只报告相关和最大差，不作停止条件。
-- 扩展预测在整个 E 上都用模型对象的取值，原清单内也一样，以保持同一个模型。
+**X2 Give E a degree of adaptation. **
+- `krig_stable_mean` (`predict()`) in **alfak: ** `landscape_data.Rds`, take the value on each karyotype of E.
+- **KARST: ** `as_alfak(fit, minobs = 10, landscape_data_output = TRUE, …)` (set the same thesis benchmark), use the mean object (`predict.karst_alfak_landscape()`) to get the value on E.
+- **Check:**
+  - KARST: On the original list, it must be the same as the `mean` of `landscape.Rds` of the 6ae2a24 wheel (difer < 1e-8), otherwise it will stop.
+  - alfak: `krig_stable_mean` is kriging to fit the average fitness of bootstrap, and `mean` of `landscape.Rds` is the average of 500 bootstrap kriging predicted. The two are different by definition. Only report the relevant and maximum deviations, and there is no stop condition.
+- The extended prediction uses the value of the model object on the whole E, and the same is true in the original list to maintain the same model.
 
-**X3 预测。** ABM 及其设置同论文基准（`bench_settings$forecast_salehi`：5 次重复，初始 1e5 个细胞，1e7 时保留 1%）。每条轨迹 10 个预测：
+**X3 Prediction.** ABM and its settings are the same as the thesis benchmark (`bench_settings$forecast_salehi`: 5 repetition, initial 1e5 cells, 1e7 retains 1%). Each trajectory 10 predictions:
 
-| 方法 | 清单 | 适应度 | 预测错配率 |
+| Way | Detailed list | fitness | Predict the missegregation rate |
 |---|---|---|---|
-| alfak | 原清单 | 重跑的 `landscape.Rds` 的 `mean` | ×1、×16 |
+| alfak | Original list | Re-running `landscape.Rds`'s `mean` | ×1, ×16 |
 | alfak | E | `krig_stable_mean` | ×1、×16 |
-| KARST | 原清单 | 6ae2a24 的 `landscape.Rds` 的 `mean` | ×1、×16 |
-| KARST | E | `landscape_data` 的 mean | ×1、×16 |
-| 中性对照 | E | 全部相同 | ×1、×16 |
+| KARST | Original list | 6ae2a24's `landscape.Rds`'s `mean` | ×1, ×16 |
+| KARST | E | The mean of `landscape_data` | ×1, ×16 |
+| Neutral control | E | All are the same. | ×1, ×16 |
 
-- ×1 = 5e-5 是论文设置；×16 是拆分研究中 landscape 内更好的预测错配率。
-- 初始频率：亲代传代（第二个输入时间点）在该清单上的频率。在 E 上，亲代的全部细胞都在清单内。
+- ×1 = 5e-5 is the thesis setting; ×16 is a better prediction missegregation rate in landscape in split research.
+- Initial frequency: the frequency of generational generation (the second input time point) on the list. On E, all the cells of the parents are on the list.
 
-**X4 打分。**
-- **支撑：** 每条轨迹的 E。
-- **分数：** 每细胞 log score，均匀下限 eps = 1e-2（同 `forecast_score.R`）。
-- **分区贡献：** 原清单内的细胞，和 E 中新纳入的细胞。
-- **覆盖：** 后续传代细胞在原清单、E 中的占比。
-- **排序检验（不依赖 ABM）：**
-  - 对象：E 中两个输入时间点都没出现过的核型。
-  - 比较两组：在 ≤ 60 天的后续传代里出现了的，和没出现的。
-  - 用两种方法预测的适应度算 AUC。
-  - 按离亲代样本 1 步、2 步分层。每条轨迹算一个 AUC，再在轨迹间平均。
+**X4 score.**
+- **Support:** E of each track.
+- **Score:** Each cell log score, uniform lower limit eps = 1e-2 (same as `forecast_score.R`).
+- **Subdivision contribution:** The cells in the original list, and the newly included cells in E.
+- **Cover:** The proportion of subsequent transmission cells in the original list, E.
+- **Sorting test (not dependent on ABM):**
+  - Object: The karyotype that has not appeared at two input points in E.
+  - Compare the two groups: the ones that appeared in the follow-up transmission of ≤ 60 days, and the ones that did not appear.
+  - The fitness predicted by two methods is calculated AUC.
+  - Stratified according to the 1 step and 2 step of the parents's sample. Each trajectory is counted as a AUC, and then the average between the trajectories.
 
-**分组与区间：** 开发组 SA609、SA039，确认组 SA906、SA532、SA535、SA1035。区间按轨迹做聚类 bootstrap，2000 次。
+**Grouping and interval:** Development group SA609, SA039, confirmation group SA906, SA532, SA535, SA1035. Cluster the interval according to the trajectory bootstrap, 2000 times.
 
-## 事先定的判定（看确认组，开发组只核对方向）
+## Pre-determined judgment (see the confirmation team, the development team only checks the direction)
 
-- **C1 哪个方法更好：** 在 E 上，KARST 与 alfak 每个后续传代 log score 的配对差，均值的区间不含 0 才下结论。×1 和 ×16 分开判。
-- **C2 外推有没有用：** 每个方法在 E 上相对中性对照的增益 > 0，且区间不含 0。×1 和 ×16 分开判。
-- **C3 排序：**
-  - 每个方法的 AUC > 0.5，且区间不含 0.5，1 步、2 步分开判；
-  - 两种方法 AUC 的配对差只报告。
+- **C1 Which method is better:** On E, the pairing difference between KARST and alfak for each subsequent transmission log score, and the interval of the mean value does not include 0 before the conclusion is made. ×1 and ×16 are judged separately.
+- **C2 Is extrapulsis useful:** The gain of the relative neutral control of each method on E > 0, and the interval does not include 0. ×1 and ×16 are judged separately.
+- **C3 Sorting:**
+  - AUC > 0.5 of each method, and the interval does not include 0.5, 1 step, 2 step is judged separately;
+  - The pairing difference of the two methods AUC is only reported.
 
-**只报告：**
-- 每个方法 E 对原清单的增益；
-- 分区贡献；
-- 各细胞系的结果；
-- alfak 重跑与原结果的差。
+**Report only:**
+- Each method E gain to the original list;
+- Subdivision contribution;
+- The results of each cell line;
+- alfak Re-run is different from the original result.
 
-## 停止规则
+## Stop rules
 
-- X0 清单不同，或 X2 的 KARST 核对不一致；
-- 构建或脚本失败且原因不明；
-- 某个数组 > 5% 的任务失败，且不是资源问题，也不是包本身的错误；
-- 规模检查连退路也放不下；
-- 规则没有覆盖的情况。
+- The X0 list is different, or the KARST check of X2 is inconsistent;
+- Construction or script failure and the reason is unknown;
+- The task of an array > 5% failed, and it is neither a resource problem nor an error in the package itself;
+- The scale inspection can't even let go of the retreat route;
+- The rules do not cover the situation.
 
-## 风险（事先说明）
+## Risk (explained in advance)
 
-×1 时预测在新区域的概率很小，两种方法在那里的差别可能被均匀下限掩盖。×16 时才有足够的概率可比。C3 的排序检验不依赖 ABM，是对外推本身最直接的检验。
+×1 predicts that the probability in the new region is very small, and the difference between the two methods there may be covered by the uniform lower limit. Only when ×16 is there enough probability to compare. The sorting test of C3 does not rely on ABM, which is the most direct test for pushing itself.
 
-## 更正
-- **2026-11-20 11:02 EST（澄清，在任何预测之前）：**
-  1. **中性对照每个方法一个，共两个**（`neutral_alfak`、`neutral_karst`）。
-     - 常数取该方法原清单适应度按亲代频率加权的平均。
-     - 原因：ABM 把适应度当作分裂速率，常数决定分裂次数，也就决定错配产生新核型的多少。所以每个方法要和"分裂速率相同、只是没有适应度差别"的自己比。
-     - 每条轨迹因此是 12 个预测，C2 中"相对中性对照"指相对该方法自己的中性对照。
-  2. **预测直接调用 alfakR 的 C++ ABM（`run_karyotype_abm`），按稀疏方式读结果。**
-     - 原因：`predict_evo()` 会为清单中每个核型建一列，在几十万个核型上不可行。
-     - 初始分配、步长、记录间隔和种子 1–5 都与 `predict_evo()` 相同。
-     - 核对模式（`check_alfak`）在原清单上同时跑两者，频率必须完全一致，否则停下。
-  3. **X0 核对结果：**
-     - 140 条两次都成功的轨迹清单完全相同，15 条两次都失败。
-     - mean 的相关中位数 0.996，最低 0.60（SA039U_X51_l_3）。
+## Correct
+- **2026-11-20 11:02 EST (clarification, before any prediction):**
+  1. **Neutral contrast one for each method, a total of two**(`neutral_alfak`, `neutral_karst`).
+     - The constant takes the average of the original list of the method and weighted according to the frequency of the parent.
+     - Reason: ABM regards the degree of adaptation as the rate of splitting. The constant determines the number of splits, which also determines how much the mismatch produces the new karyotype. Therefore, each method should be compared with itself with "the same splitting rate, but there is no difference in adaptation".
+     - Each trajectory is therefore 12 predictions. The "relative neutral control" in C2 refers to the neutral control relative to the method itself.
+  2. **Prediction directly calls C++ ABM (`run_karyotype_abm`) of alfakR, and read the results in a sparse way.**
+     - Reason: `predict_evo()` will build a column for each karyotype in the list, which is not feasible for hundreds of thousands of karyotypes.
+     - The initial allocation, step length, recording interval and seed 1–5 are the same as `predict_evo()`.
+     - Check mode (`check_alfak`) runs both at the same time on the original list, and the frequency must be exactly the same, otherwise it will stop.
+  3. **X0 Check the results:**
+     - The track list of 140 failed twice is exactly the same, and 15 failed both times.
+     - The relevant median of mean is 0.996, and the lowest is 0.60 (SA039U_X51_l_3).

@@ -1,113 +1,113 @@
-# 拟合前预处理 v2：异常波动及其结构
+# Pre-fitting pretreatment v2: abnormal fluctuations and their structure
 
-用户 2026-11-20（12:10 之后）确认：
-- 原假设用 β ∈ [5e-5, 1e-2] 的包络；
-- 选择主导暂时也走正常流程；
-- 验证中加入"按区域取样"的结构化噪声，测出这个限制有多大；
-- 噪声流程（P5）的方向是"外部估计 φ + 负二项拟合"。
+User 2026-11-20 (after 12:10) confirms:
+- The envelope of β ∈ [5e-5, 1e-2] is assumed;
+- Choose to dominate and follow the normal process for the time being;
+- Add the structured noise of "sampling by region" in the verification to measure how big this limit is;
+- The direction of the noise process (P5) is "external estimation φ + negative binary fitting".
 
-本文件写于 2026-11-20 12:30 EST，在任何计算之前。之后不改；需要更正的写进文末"更正"一节。
+This document is written in 2026-11-20 12:30 EST, before any calculation. Don't change it after that; if you need to correct it, write it in the "Correction" section at the end of the text.
 
-## 用户的设想
+## The user's idea
 
-只有两个时间点时，先做预处理。
-- 分不开错配和其他因素：走正常流程，β 固定为默认值。
-- 能分开：走噪声流程。
+When there are only two time points, do pre-processing first.
+- Mismatch and other factors cannot be distinguished: follow the normal process, β is fixed as the default value.
+- Can be separated: follow the noise process.
 
-**要看的：** 第二个时间点上（尤其间隔短时），核型占比升高或降低远超"中性 + 只靠错配"的预期。原因要么是强烈的适应度变化，要么是采样误差。
+**See:** At the second point in time (especially during the short interval), the proportion of karyotypes increases or decreases far beyond the expectation of "neutral + only relying on mismatch". The reason is either a strong change in fitness or a sampling error.
 
-**判别依据：**
-- 假定错配率极高之后，仍有大量核型异常波动，大概率是采样问题。
-- 真实的选择会产生一批适应度相近、在核型空间里连续的新核型，异常是成片的。
-- 采样误差是孤立的。
+**Discinming basis:**
+- Assuming that the missegregation rate is extremely high, there are still a large number of abnormal fluctuations in the karyotype, which is likely to be a sampling problem.
+- The real choice will produce a group of new karyotoids with similar fitness and continuous in the karyotype space, and the abnormality is fragmented.
+- The sampling error is isolated.
 
-## P1 异常（每个数据集，两个时间点 t0、t1）
+## P1 ABNORMAL (EACH Dataset, TWO TIME POINTS t0, t1)
 
-**中性 + 错配的预期：**
-- **单次分裂：** 每条染色体的子细胞转移概率同 KARST（`chromosome_transition_probability`）：c 个拷贝中 m ~ Binomial(c, β) 个错分，每个错分的拷贝以 1/2 的概率进入这个子细胞。
-- **区间内的分裂次数：** 指数增长时，一个随机细胞的祖先谱系在时间 t 内的分裂次数近似 Poisson(2ρt)。所以区间 Δt 的转移是
+**Expectations of neutral + mismatch:**
+- **Single split:** The probability of subcell transfer of each chromosome is the same as KARST (`chromosome_transition_probability`): m ~ Binomial (c, β) in the copies of c, and each copy of the wrong score enters the subcell with the probability of 1/2.
+- **The number of splits in the interval:** When it grows exponentially, the number of divisions of the ancestral lineage of a random cell in the time t is approximately Poisson (2ρt). So the transfer of the interval Δt is
 
   P = Σ_m Pois(m; 2ρΔt) · K^m
 
-  这里按染色体类型独立计算后相乘（忽略不同染色体共用分裂时刻的相关），拷贝数上限取观测最大值 + 4。
-- **分裂速率 ρ：** 模拟用 1/天（与拟合相同）；Salehi 用 1/天，并报告 0.141/天；NUMBAT 用 0.141/天。
-- **β 网格：** β 取 [5e-5, 1e-2] 上对数等距的 13 个值。
-- **预期占比：** 对每个 β，q_k(β) = Σ_j p0_j · P(j → k)，p0 是 t0 样本的频率；q 因 t0 抽样带来的方差为 (Σ_j p0_j P_jk² − q_k²) / n0。
-- **包络：** q_max_k = max_β q_k(β)，q_min_k = min_β q_k(β)。
-  - t0 样本中没有的核型，q_max 另加 3/n0，即零计数的 95% 上界，代表 t0 中存在但没被测到的可能。
+  Here, it is calculated independently according to the type of chromosome and multiplied (ignoring the correlation of the time of division shared by different chromosomes), and the upper limit of the number of copies is taken from the maximum observed value + 4.
+- **Splitting rate ρ:** 1/ days for simulation (same as fit); Salehi uses 1/ days, and reports 0.141/ days; NUMBAT uses 0.141/ days.
+- **β Grid:** β Take the logarithmic equidistant 13 values on [5e-5, 1e-2].
+- **Expected proportion:** For each β, q_k (β) = Σ_j p0_j · P (j → k), p0 is the frequency of t0 sample; q The variance caused by t0 sampling is (Σ_j p0_j P_jk ² − q_k ²) / n0.
+- **Envelosage:** q_max_k = max_β q_k(β), q_min_k = min_β q_k(β).
+  - The karyotype that is not in the t0 sample, q_max plus 3/n0, that is, the 95% upper bound of zero count, represents the possibility that it exists in t0 but has not been measured.
 
-**标准化残差 z：**
-- **升高：** x1_k ≥ 5 且 x1_k > n1·q_max 时，z = (x1 − n1·q_max) / √(n1·q_max(1 − q_max) + n1²·Var(q) 在取到 q_max 的 β 处)。
-- **降低：** k 在 t0 中出现、n1·q_min ≥ 5 且 x1_k < n1·q_min 时，同理与 q_min 比。
-- **其余：** z = 0（在包络内）。
+**Standardized residual z:**
+- **Raise:** WHEN x1_k ≥ 5 AND x1_k > n1 · q_max, z = (x1 − n1 · q_max) / √(n1 · q_max (1 − q_max) + n1 ²· Var (q) at β of q_max at ZX).
+- **Reduce:** When k appears in t0, n1·q_min ≥ 5 and x1_k < n1·q_min, the ratio is the same as q_min.
+- **The rest:** z = 0 (in the envelope).
 
-**异常与超额：**
-- 异常：|z| > 3。
-- 超额占比 A = [Σ升高的 (x1 − n1·q_max) + Σ降低的 (n1·q_min − x1)] ÷ n1。
+**Abnormality and excess:**
+- Abnormality:|z| > 3.
+- Excess ratio A = [Σ increased (x1 − n1·q_max) + Σ decreased (n1·q_min − x1)] ÷ n1.
 
-## P2 结构（相邻核型是否同向）
+## P2 structure (whether adjacent karyotypes are in the same direction)
 
-- **节点 T：** 可检验的核型，即 x1 ≥ 5，或在 t0 中出现且 n1·q_min ≥ 5。
-- **边：** T 中拷贝数 L1 距离为 1 的核型对。
-- **统计量：** Moran's I = (|T| / |边|) · Σ_边 z_a·z_b ÷ Σ_T z²。
-- **零分布：** z 在 T 内随机置换 999 次，p = (1 + 置换 I ≥ 观测 I 的次数) / 1000。种子固定。
-- **只报告：** 异常核型中，2 步以内另有同向异常核型的比例，及其置换期望。
+- **Node T:** The testable karyotype, that is, x1 ≥ 5, or appears in t0 and n1 · q_min ≥ 5.
+- **Edge: ** A karyotype pair with a copy number of L1 distance of 1 in T.
+- **Statistics:** Moran's I = (|T| / |Edge|) · Σ_ EDGE z_a · z_b ÷ Σ_T z².
+- **Zero distribution:** z randomly replaces 999 times in T, p = (1 + replacement I ≥ the number of observations I) / 1000. The seeds are fixed.
+- **Report only:** Among the abnormal karyotypes, there is another proportion of co-directional abnormal karyotypes within 2 steps, and its replacement expectations.
 
-## P3 判定（事先定的阈值）
+## P3 judgment (predetermined threshold)
 
-| 结果 | 条件 | 流程 |
+| results | Condition | Process |
 |---|---|---|
-| 无明显异常 | 异常核型 < 3，或 A < 0.05 | 正常流程，默认 β |
-| 不能判断 | 边 < 10；或下面两条都不满足 | 正常流程，默认 β |
-| 选择主导 | p < 0.05 | 正常流程（暂时） |
-| 采样主导 | p ≥ 0.20 且异常核型 ≥ 5 | 噪声流程（P5） |
+| No obvious abnormality | Abnormal karyotype < 3, or A < 0.05 | Normal process, default β |
+| Can't judge | Edge < 10; or the following two are not satisfied | Normal process, default β |
+| Choose to dominate | p < 0.05 | Normal process (temporarily) |
+| Sampling dominates | p ≥ 0.20 and abnormal karyotype ≥ 5 | Noise flow (P5) |
 
-## P4 模拟上验证
+## P4 Simulation Verification
 
-**基础数据：** β 研究的两个时间点输入（e 组首末两个时间点、C2），共 1344 个数据集。
+**Basic data:** The two time point inputs of β research (the first and last two time points of the e group, C2), a total of 1344 datasets.
 
-**注入噪声：** 每个数据集各注入一次，种子由数据集名决定。两个时间点各自独立注入，再按原细胞数重新多项抽样。
-- **独立过度离散：** p' ~ Dirichlet(α·p_obs)，α = (n − 1)/(φ − 1) − 1，φ = 5、20。
-- **按区域取样：**
-  - 每个观测核型归到 t0、t1 合计最多的 5 个核型中 L1 距离最近的一个，形成"克隆家族"；
-  - 每个家族乘一个共同的因子 exp(N(0, σ²))，σ = 0.5、1.0，再归一化。
-- **注入对象：**
-  - e3 注入全部四种；
-  - e1 和 C2 注入 φ = 20 和 σ = 1.0，只报告。
+**Inject noise:** Each dataset is injected once, and the seed is determined by the name of the dataset. The two Time points are injected independently, and then multiple samples are re-sampled according to the number of original cells.
+- **Independent excessive discrete:** p' ~ Dirichlet(α·p_obs), α = (n − 1)/(φ − 1) − 1, φ = 5, 20.
+- **Sample by region:**
+  - Each observed karyotype is attributed to t0, t1 the closest one of the 5 karyotypes with the most total L1, forming a "clone family";
+  - Each family is multiplied by a common factor exp(N (0, σ ²)), σ = 0.5, 1.0, and then normalize.
+- **Inject the object:**
+  - e3 Inject all four types;
+  - e1 and C2 inject φ = 20 and σ = 1.0, only report.
 
-**通过须全部满足：**
-1. e3（中性，不注入）：判为采样主导的 ≤ 10%。
-2. 有选择的 e1、e2、e4、C2（不注入）合并：判为采样主导的 ≤ 10%。
-3. e3 + 独立过度离散 φ = 20：判为采样主导的 ≥ 70%。
+**All must be satisfied through:**
+1. e3 (neutral, no injection): judged to be sampling-dominated ≤ 10%.
+2. Selective e1, e2, e4, C2 (no injection) merger: judged to be sampling-dominated ≤ 10%.
+3. e3 + independent excessive discrete φ = 20: judged as sampling-dominated ≥ 70%.
 
-**只报告：**
-- φ = 5 的结果；
-- 按区域取样时被判为选择、采样、不能判断的比例（这就是用户要测的限制）；
-- 注入噪声的 e1、C2 的结果；
-- 按每个时间点细胞数（200 / 1000）、间隔、各集分开的结果。
+**Report only:**
+- The result of φ = 5;
+- When sampling by region, it is judged as a selection, sampling, and the ratio that cannot be judged (this is the limit to be measured by the user);
+- The results of e1 and C2 injected with noise;
+- According to the number of cells at each time point (200 / 1000), interval, and the results of each set.
 
-## 之后
+## The Day After
 
-- **P4 通过：** 用到 Salehi（277 条轨迹；1/天为主，0.141/天也报告）和 NUMBAT 上，报告：
-  - 各细胞系、各癌型的判定分布；
-  - 平行谱系之间判定是否一致；
-  - 采样主导的数据集有哪些。
+- **P4 through:** Use Salehi (277 track; 1/ day mainly, 0.141/ day also report) and NUMBAT, report:
+  - The determination and distribution of each cell line and each cancer type;
+  - Determine whether the parallel spectralogy is consistent;
+  - What are the sampling-dominated datasets?
 
-  然后另写 P5 方案：用无结构部分的残差估计 φ，再固定 φ 用负二项拟合。
-- **P4 不通过：** 写报告，停下。
+  Then write the P5 scheme: estimate φ with the residual of the unstructured part, and then fix φ with negative two-term fitting.
+- **P4 does not pass:** Write a report and stop.
 
-## 规则
+## rules
 
-- 代码在 `dev/realdata/noise/`，不 commit；包不改，只读数据。
-- HPC：xxlarge，加时监控用 small QOS、3 天；额外参数用冒号分隔。
-- 写好 `report_v2.md` 后停下，等用户。
+- The code is in `dev/realdata/noise/`, do not commit; the package is not changed, only read data.
+- HPC: xxlarge, overtime monitoring for small QOS, 3 days; additional parameters are separated by colons.
+- After writing `report_v2.md`, stop and wait for the user.
 
-## 事先说明的限制
+## Pre-explained restrictions
 
-- **按区域取样可能被误判为选择。** 一个区域常是一整个克隆家族，其采样误差在核型空间里也是成片的。P4 会测出这种情况被判为"选择"的比例。
-- **模拟的错配率低，选择造成的新核型很少有成片的近亲。** 模拟中 β 多为 5e-5，选择性扩增的新克隆，其近亲核型很少达到 5 个细胞，异常可能显得孤立，被判为"采样"。这正是第 2 条标准要检验的。C2（β_sim 1.5e-4–1.5e-3）更接近用户设想的高 CIN 情形，单独报告。
-- **其余影响：**
-  - 分裂速率影响包络宽度：高估 ρ 会让包络更宽，判为"无明显异常"的更多，偏保守。
-  - 按染色体独立计算转移是近似。
+- **Sampling by region may be misjudged as a choice.** A region is usually a whole clone family, and its sampling error is also fragmented in the karyotype space. P4 will measure the proportion of this situation judged as "choice".
+- **The missegregation rate of simulation is low, and the new karyotype caused by selection has few close relatives.** In the simulation, β is mostly 5e-5, a new clone with selective amplification. Its kin-nucleotype rarely reaches 5 cells. The abnormality may appear isolated and be judged as "sampling". This is exactly what the 2 standard needs to be tested. C2 (β_sim 1.5e-4–1.5e-3) is closer to the high CIN situation imagined by the user, and it is reported separately.
+- **The rest of the effects:**
+  - Splitting rate affects envelope width: overestimating ρ will make the envelope wider, judging that there are more "no obvious abnormalities", which is conservative.
+  - It is approximate to calculate the transfer independently according to chromosomes.
 
-## 更正
+## Correct
