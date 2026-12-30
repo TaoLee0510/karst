@@ -1,0 +1,16 @@
+{
+  "p_cvs_ks_pos_Rpos": "99%",
+  "p_cvs_ks_neg_Rpos": "96%",
+  "p_cvs_ak_pos_Rpos": "85%",
+  "p_cvs_ak_neg_Rpos": "54%",
+  "p_cvs_ks_pos_R": "0.58",
+  "p_cvs_ks_neg_R": "0.22",
+  "p_cvs_ak_pos_R": "0.33",
+  "p_cvs_ak_neg_R": "0.04",
+  "p_cvs_ks_neg_share": "15%",
+  "p_cvs_ak_neg_share": "58%",
+  "p_cvs_ks_neg_cv": "-0.65",
+  "p_cvs_ak_neg_cv": "-0.04",
+  "p_cvs_rho_ks": "0.30",
+  "p_cvs_rho_ak": "0.46"
+}

@@ -1,0 +1,19 @@
+arm	route	R_pos	fits
+alfak	N_F ≤ 8	FALSE	230
+KARST	N_F ≤ 8	FALSE	103
+paper	N_F ≤ 8	FALSE	316
+alfak	R²_F > 0 and N_F > 8	FALSE	90
+KARST	R²_F > 0 and N_F > 8	FALSE	56
+paper	R²_F > 0 and N_F > 8	FALSE	102
+alfak	R²_F ≤ 0	FALSE	1067
+KARST	R²_F ≤ 0	FALSE	234
+paper	R²_F ≤ 0	FALSE	694
+alfak	N_F ≤ 8	TRUE	431
+KARST	N_F ≤ 8	TRUE	547
+paper	N_F ≤ 8	TRUE	268
+alfak	R²_F > 0 and N_F > 8	TRUE	1468
+KARST	R²_F > 0 and N_F > 8	TRUE	2413
+paper	R²_F > 0 and N_F > 8	TRUE	1574
+alfak	R²_F ≤ 0	TRUE	253
+KARST	R²_F ≤ 0	TRUE	247
+paper	R²_F ≤ 0	TRUE	307

@@ -1,0 +1,13 @@
+<section id="kester" class="slide" data-title="C5 Kester">
+  <div class="kicker">Part 3C · Real data · C5 Kester organoids at the default rate (C6 in Ver11)</div>
+  <h2>On the Kester cultures KARST forecasts the held-out harvest better than alfak in {{k_ls_wins_alfak}} folds, beats "no change" in {{k_ls_wins_persist}} and ties with a flat landscape</h2>
+  <p class="lede">Salehi-like cultures (APKS1–3): the last harvest is held out and forecast from the earlier ones with the same deterministic engine for every arm (list E, from the last training harvest). Mean log score per held-out cell over the 6 folds with every training harvest: KARST {{k_ls_karst_all}}, alfak (minobs 10) {{k_ls_alfak10_all}}, neutral (flat landscape) {{k_ls_neutral_all}}, persistence (no change) {{k_ls_persist_all}}; KARST − alfak = +{{k_ls_diff_alfak}} per cell. GBM-like cultures (A3, AP1): three-fold cell holdout within each harvest, negative log likelihood per held-out cell at the later harvest: A3 KARST {{k_gbm_a3_native}}, alfak {{k_gbm_a3_alfak10}}, persistence {{k_gbm_a3_persist}}; AP1 {{k_gbm_ap1_native}}, {{k_gbm_ap1_alfak10}} and {{k_gbm_ap1_persist}}.</p>
+  <figure class="fig" data-fig="realdata/kester_default"><figcaption>a: log score per fold (shapes) and mean (bar), every training harvest (top) and the first and last only (bottom). b: angle of the forecast change with the deterministic engine and with the paper's ABM forecast. c: cell holdout, three folds per culture.</figcaption></figure>
+  <!--TABLE:realdata/kester_default-->
+  <ul class="reading">
+    <li><b>alfak's rates are unstable on these tiny inputs</b> (3–20 training karyotypes): on AP1 its fitted rates span 15–100 per day, and the engine then moves almost every cell to one karyotype, which collapses the log score. alfak's paper-style ABM forecast keeps a good angle on the endpoint folds. These numbers reflect fits on very few cells, not a comparison of landscape shapes at equal scale.</li>
+    <li><b>Neutral ties with KARST at the default rate</b> on the every-harvest folds ({{k_ls_wins_neutral}} folds where KARST is higher). How the Kester scores change with the rate is in 3B (B7).</li>
+    <li>Descriptive only: 6 + 3 folds and two cultures.</li>
+  </ul>
+  <p class="fine">Source: <code>results_rc/part3_kester</code> (<code>scores.tsv</code>, <code>fold_manifest.tsv</code>; means checked against its summary tables); report <code>results_rc/reports/kester/REPORT.md</code>. Script <code>code/realdata/20_kester_default.R</code>.</p>
+</section>

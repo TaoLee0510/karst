@@ -1,0 +1,20 @@
+<!-- ============================================================ PART 2 -->
+<section id="vsalfak" class="slide" data-part="Part 2 · KARST vs alfak" data-title="The two models">
+  <div class="kicker">Part 2 · The model</div>
+  <h2>The difference is not counts vs frequencies but one joint likelihood vs a sequence of stages</h2>
+  <table class="cmp">
+    <thead><tr><th></th><th>alfak (ALFA-K)</th><th>KARST sparse joint model</th></tr></thead>
+    <tbody>
+      <tr><td>Estimation</td><td>Sequential: frequent karyotypes, then each neighbour given fixed parents, then Kriging</td><td>One likelihood for all states and the trend</td></tr>
+      <tr><td>Information flow</td><td>One way, parents → neighbours</td><td>Both ways, through the flux between neighbouring states</td></tr>
+      <tr><td>Dynamics among frequent karyotypes</td><td>Selection only</td><td>Selection and missegregation</td></tr>
+      <tr><td>Data used</td><td>Frequent karyotypes (≥ <code>minobs</code> cells) and their neighbours</td><td>Majors (≥ 1% and ≥ 3 cells) and all their neighbours, observed or not; zero counts included</td></tr>
+      <tr><td>Abundance of a neighbour</td><td>Accumulated since the parent's extrapolated emergence</td><td>Balance prior over a history chosen by evidence</td></tr>
+      <tr><td>Beyond the data</td><td>Kriging of first-stage estimates</td><td>Trend estimated in the same likelihood</td></tr>
+      <tr><td>Uncertainty</td><td>Bootstrap of counts and Kriging</td><td>Laplace posterior, calibrated</td></tr>
+      <tr><td>Absolute level</td><td><tex>\log(n_b/n_0)/\Delta t</tex></td><td>Relative fitness; baseline birth rate specified</td></tr>
+      <tr><td>Time points</td><td>Any number; designed for long series</td><td>Two or more; two is the design case</td></tr>
+      <tr><td>Output</td><td>alfak's files</td><td>Its own fit object, and alfak's files through <code>alfak_compat()</code></td></tr>
+    </tbody>
+  </table>
+</section>

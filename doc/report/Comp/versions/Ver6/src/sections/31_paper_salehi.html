@@ -1,0 +1,158 @@
+<!-- ============================================================ PART 3A: the paper's figures, Salehi (Comp) -->
+<section id="fig2ab" class="slide" data-title="Fig. 2a–b: CV score on Salehi">
+  <div class="kicker">Part 3A · Salehi data · the paper's Fig. 2a–b</div>
+  <p class="vs"><span class="chip na">not a comparison</span> each method's CV score is measured against its own target; the scores select fits within a method</p>
+  <h2>KARST's default CV scores are high almost everywhere because they are measured against KARST's own full-data estimate; against a like-for-like target they sit near zero</h2>
+  <p class="lede"><b>What this page asks.</b> What CV scores do the two methods reach on the Salehi passages, and why are KARST's default scores so high? In the paper the CV score selects the fits that are then scored (Fig. 2c–f, 3e–f); each method selects with its own score.</p>
+  <figure class="fig" data-fig="paper/fig2a_lineage_cv"><figcaption>Fig. 2a: one graph per method on the same layout as the sampling figure of 3.0 (cell-line passages divided by 5 to share the axis), KARST with its default target. Red edges: cisplatin. Grey nodes: no fit ends there (first samples, and the sub-lines without inputs).</figcaption></figure>
+  <div class="cols">
+    <figure class="fig" data-fig="paper/fig2b_cv_by_length"><figcaption>Fig. 2b: one point per trajectory, every passage fitted; bars: medians. Hollow orange (added here): KARST's score against the like-for-like target, its best minobs chosen by that score ({{c_f2b_ot_n}} trajectories).</figcaption></figure>
+    <div class="howto"><h3>How to read</h3>
+      <ul>
+        <li><b>2a:</b> the lineage graph, laid out like the sampling figure of 3.0. Cell-line passage numbers are divided by 5 to share one axis. One graph per method.</li>
+        <li><b>2a, colour:</b> each node shows the best CV score among the fits whose last training passage it is. KARST uses its default target here.</li>
+        <li><b>2a, other marks:</b> red edges = cisplatin. Grey nodes = no fit ends there, for example the first sample of every lineage.</li>
+        <li><b>2b:</b> one point per trajectory ({{p_f2b_trajectories}} trajectories, every passage fitted), at its best minobs. y axis = number of training passages; the four groups in a row are offset up and down. Bars = medians. Very low scores are drawn at the edge of the axis.</li>
+        <li><b>2b, hollow orange circles (added):</b> KARST's score against the like-for-like target, with its best minobs chosen by that score.</li>
+        <li><b>2b, position:</b> the groups are offset only along the vertical axis, so each point sits at its true CV value.</li>
+        <li><b>The table below</b> sets out, row by row, how each method computes its CV score. The "Target" row is where they differ most.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>How each method computes its CV score</h3>
+  <table class="cmp cvtab">
+    <thead><tr><th></th><th><span class="k ak"></span>alfak (<code>xval()</code>, dev2)</th><th><span class="k ks"></span>KARST (<code>as_alfak()</code>, 1.1.4)</th></tr></thead>
+    <tbody>
+      <tr><td>Folds</td><td colspan="2">The same: each frequent karyotype (≥ <code>minobs</code> cells) with its one-step neighbours; a karyotype belongs to the first fold that contains it.</td></tr>
+      <tr><td>Held out</td><td>The fold's first-stage fitness estimates are left out of the Kriging.</td><td>The fold's counts are set to unobserved: they leave the likelihood, their initial abundance gets the prior of an unseen karyotype, and the trend's reference points (the majors) are recomputed without them.</td></tr>
+      <tr><td>Prediction</td><td>Kriging fitted to the other folds' estimates, evaluated at the held-out karyotypes.</td><td>The posterior mode found again with the fitted scales; the held-out karyotypes' fitness at that mode, aligned on the majors outside the fold.</td></tr>
+      <tr><td>Target (what the prediction is compared with)</td><td>One bootstrap draw of each held-out karyotype's first-stage fitness: an estimate from its own counts, with their sampling noise.</td><td><b>Default:</b> KARST's own fitness estimate from all the data, which comes from the same smooth model as the prediction.<br><b>Like-for-like</b> (<code>xval_target = "own"</code>): the karyotype's fitness from its own counts (resampled once, as alfak's bootstrap), every other latent variable held at the fit's mode, without the landscape prior.</td></tr>
+      <tr><td>Karyotypes tested</td><td>Frequent karyotypes and their neighbours with a first-stage estimate.</td><td>Those inside the model domain (like-for-like: with at least one cell); a fold holding every major is skipped.</td></tr>
+      <tr><td>Score</td><td colspan="2">The same statistic, R²_X: prediction and target each centred, 1 − Σ(pred − target)² / Σ(target − mean)².</td></tr>
+    </tbody>
+  </table>
+  <div class="takeaway"><h3>What it shows</h3>
+    <ul>
+      <li><b>Median over trajectories</b> (every passage fitted): KARST {{c_f2b_ks_med_all}} with its default target, {{c_f2b_ot_med_all}} with the like-for-like target; alfak {{c_f2b_ak_med_all}}.</li>
+      <li><b>Share of trajectories above 0:</b> {{c_f2b_ks_pos}}, {{c_f2b_ot_pos}} and {{c_f2b_ak_pos}}.</li>
+      <li><b>Where to look next.</b> Whether selecting fits by the like-for-like score changes Fig. 2c–d: 3E, <a href="#rate-selection">E1</a>.</li>
+    </ul>
+  </div>
+  <div class="takeaway"><h3>Why the two CV scores cannot be compared</h3>
+    <ul>
+      <li><b>Same formula, different answer keys.</b> Both scores are R²_X = 1 − Σ(prediction − target)² / Σ(target − mean)². What differs is the target: the "answer" each held-out prediction is checked against (row "Target" of the table above).</li>
+      <li><b>alfak's target is noisy.</b> It is the fitness estimated from the held-out karyotype's own few cells, with their sampling noise. No prediction can foresee that noise, so alfak's score stays well below 1 even for a good landscape.</li>
+      <li><b>KARST's default target is KARST's own answer.</b> It is KARST's estimate from all the data, made by the same smooth model that makes the prediction. A refit without the fold usually lands close to it, so the score is usually high (the exceptions are the next block).</li>
+      <li><b>So a higher KARST score does not mean a more accurate landscape.</b> One method is graded against a noisy key, the other against its own answer. Against a key of the same kind as alfak's (like-for-like), KARST's median on Salehi is {{c_f2b_ot_med_all}}, alfak's {{c_f2b_ak_med_all}}. Even this is not a ranking: both keys are noisy estimates, not the truth, and the predictions come from different models.</li>
+      <li><b>What the scores are for.</b> In the paper, a method's score only chooses among that method's own fits: the best minobs, and CV &gt; 0 to keep a fit. The report uses them the same way.</li>
+    </ul>
+    <h3>Why KARST's landscape can be accurate with a negative score</h3>
+    <ul>
+      <li><b>A negative score is not a comparison with the truth.</b> For KARST (default target) it says: without the fold's own counts, the refit misses KARST's own full-data estimate at those karyotypes by more than those estimates differ from each other.</li>
+      <li><b>The full fit keeps the counts the refit lacks.</b> A fold is a frequent karyotype with its neighbours: the best-measured karyotypes, which also set the model's reference points (the majors). Removing them takes away the most informative data, so the refit can miss while the full fit, which keeps them, stays close to the truth.</li>
+      <li><b>Checked on alfak's ABM simulator, where the truth is known</b> (table below): {{p_cvs_ks_neg_Rpos}} of KARST's fits with CV ≤ 0 still have a landscape R² &gt; 0 ({{p_cvs_ks_pos_Rpos}} with CV &gt; 0); alfak's {{p_cvs_ak_neg_Rpos}} ({{p_cvs_ak_pos_Rpos}}).</li>
+      <li><b>The sign still means something within KARST.</b> Its fits with CV ≤ 0 are less accurate than those with CV &gt; 0: median landscape R² {{p_cvs_ks_neg_R}} against {{p_cvs_ks_pos_R}}. The score follows accuracy more loosely for KARST than for alfak: the Spearman correlation of CV score and landscape R² is {{p_cvs_rho_ks}} for KARST, {{p_cvs_rho_ak}} for alfak.</li>
+      <li><b>What this means for the tests that keep only CV &gt; 0</b> (Fig. 1g, Supp. Fig. 5, Fig. 2c–f): they also drop accurate KARST fits. Here {{p_cvs_ks_neg_share}} of KARST's fits have CV ≤ 0, and {{p_cvs_ak_neg_share}} of alfak's; each method is counted on its own n.</li>
+    </ul>
+    <!--TABLE:paper/cv_sign_accuracy-->
+    <p class="explain">alfak's ABM simulator, main set, the paper's design (every time point of the window; 2, 4 and 8 samples), every minobs (5, 10, 20), λ = 0.4, 0.8 and 1.6; λ = 0.2 is left out because there every method's landscape is near zero (Supp. Fig. 2a). Landscape R²: the rescaled R² of the whole inferred landscape against the truth, as in Supp. Fig. 2a. CV score: each method against its own default target.</p>
+  </div>
+  <p class="fine">Checked against <code>analysis/salehi/fig2b_cv_by_length.tsv</code> (63 rows) and, for the like-for-like target, <code>analysis_xv_own_target/salehi/fig2b_cv_by_length.tsv</code> (9 rows; scores from <code>tables/xv_own_target.Rds</code> of the round). Code: alfak dev2 f93b2d2 <code>xval()</code>; KARST <code>R/alfak-compat.R</code>. Script <code>code/paper/30_fig2.R</code>; the CV-sign table: <code>code/paper/23_cv_sign_accuracy.R</code> (from the round's <code>tables/abm_dfl.Rds</code>, checked against <code>analysis/abm/supp4b_cv_flags_accuracy.tsv</code>).</p>
+</section>
+
+<section id="fig2cd" class="slide" data-title="Fig. 2c–d: direction and size">
+  <div class="kicker">Part 3A · Salehi data · the paper's Fig. 2c and 2d</div>
+  <p class="vs"><span class="chip ahead">KARST ahead</span> Fig. 2c direction, not significant · <span class="chip behind">KARST behind</span> Fig. 2d ranking of the size of the change</p>
+  <h2>Fig. 2c: KARST's forecasts point closer to the next passage than alfak's, not significantly. Fig. 2d: alfak ranks the size of the change better; here KARST is behind</h2>
+  <p class="lede"><b>What this page asks.</b> On Salehi, do the forecasts point the right way (Fig. 2c)? And do they rank how far the population moves (Fig. 2d)? Forecasts are chosen by the paper's rule (best minobs, then the best trajectory per start, CV &gt; 0) and scored at the next measured passage.</p>
+  <figure class="fig" data-fig="paper/fig2c_angle"><figcaption>Fig. 2c: ECDFs of the angle between the predicted and observed change of the centroid; legend: n, median of lineage medians and the paper's Monte Carlo test against random directions (cluster test by lineage, 10,000 draws).</figcaption></figure>
+  <figure class="fig" data-fig="paper/fig2d_wasserstein"><figcaption>Fig. 2d: predicted against actual Wasserstein distance from the parent passage; right: the first and last passage only (additional). ρ: the paper's statistic. Lines: least-squares fit of each method, in its colour; dashed grey: predicted = actual.</figcaption></figure>
+  <figure class="fig" data-fig="paper/fig2c_angle_ends"><figcaption>Fig. 2c, additional design: first and last passage only (KARST {{p_f2c_mom_karst_ends}}°, alfak {{p_f2c_mom_alfak_ends}}°).</figcaption></figure>
+  <div class="howto"><h3>How to read</h3>
+    <ul>
+      <li><b>2c:</b> the ECDF of the angle between the predicted and the observed change of the centroid. Further left is better. 90° is typical for a random direction.</li>
+      <li><b>2c, legend:</b> n, the median of lineage medians (the paper's statistic: the median angle of each lineage, then the median over lineages), and the p value of the paper's Monte Carlo cluster test against random directions.</li>
+      <li><b>2c, reference lines:</b> green = forked sister passages, the change between two sisters from the same parent; it shows how repeatable the data themselves are. Grey = unrelated lineages.</li>
+      <li><b>2d:</b> each point is one selected forecast. x axis = actual Wasserstein distance W1 (parent → observed next passage). y axis = predicted W1 (parent → forecast). ρ = the paper's statistic, a rank correlation.</li>
+      <li><b>2d, lines:</b> each method's least-squares line, in its colour. Dashed grey = predicted equals actual. A point below the dashed line, or a slope below 1, means the forecast moved less than the population did.</li>
+      <li><b>2d, right panel:</b> the additional design with the first and last passage only.</li>
+      <li><b>Caution:</b> Fig. 2d ranks how far each forecast moves, not where it lands. A forecast can rank the step sizes well and still land in the wrong place, or the reverse (<a href="#rate-landing">E8</a>).</li>
+    </ul>
+  </div>
+  <div class="takeaway"><h3>What it shows</h3>
+    <ul>
+      <li><b>Fig. 2c, the paper's statistic</b> (every passage fitted): KARST {{p_f2c_mom_karst_all}}°, alfak {{p_f2c_mom_alfak_all}}°, the paper's fits {{p_f2c_mom_paper_all}}°. References: forked sister passages {{p_f2c_mom_forked}}°, unrelated lineages {{p_f2c_mom_unrelated}}°.</li>
+      <li><b>Fig. 2c, other summaries:</b> with the first and last passage only, {{p_f2c_mom_karst_ends}}° against {{p_f2c_mom_alfak_ends}}°. Median angle of every selected forecast: KARST {{p_f2c_median_karst_all}}°, alfak {{p_f2c_median_alfak_all}}°.</li>
+      <li><b>Fig. 2c is not significant in any form:</b> neither by the paper's rule nor paired on the same forecasts (3E, <a href="#rate-question">E0</a>).</li>
+      <li><b>Fig. 2d, Spearman ρ of predicted against actual distance</b> (every passage fitted): KARST {{p_f2d_rho_karst_all}} (n = {{p_f2d_n_karst_all}}), alfak {{p_f2d_rho_alfak_all}} (n = {{p_f2d_n_alfak_all}}), the paper's fits {{p_f2d_rho_paper_all}}. With the first and last passage only: {{p_f2d_rho_karst_ends}} against {{p_f2d_rho_alfak_ends}}.</li>
+      <li><b>Fig. 2d is the panel where KARST is clearly behind.</b></li>
+      <li><b>Reading the lines (left panel):</b> KARST's line lies below predicted = actual, with a slope well under 1. alfak's and the paper's lines follow the diagonal. So KARST's forecasts take steps that are too small.</li>
+      <li><b>Right panel:</b> alfak's line is steep because one forecast with a large predicted distance pulls it up.</li>
+      <li><b>ρ scores only the ranking, not the slope;</b> the slope shows the size of the steps. Why KARST's steps are small is the subject of 3E.</li>
+    </ul>
+  </div>
+  <p class="fine">Evaluation rows: <code>salehi_rate_grid/x01/analysis/salehi/sel_eval.Rds</code> (the round's fits rescored identically); Fig. 2d and the pooled Fig. 2f checked against the round's tables. Script <code>code/paper/30_fig2.R</code>.</p>
+</section>
+
+<section id="fig2efgh" class="slide" data-title="Fig. 2e–h: beat the parent">
+  <div class="kicker">Part 3A · Salehi data · the paper's Fig. 2e–h</div>
+  <p class="vs"><span class="chip ahead">KARST ahead</span> forecasts beating the parent passage, on all four metrics; partly because its forecasts move less far</p>
+  <h2>KARST's forecasts beat the parent passage more often than alfak's and the paper's fits, on every metric</h2>
+  <p class="lede"><b>What this page asks.</b> How often is a selected forecast closer to the next passage than the parent passage itself ("no evolution")? Shares are taken at the evaluation passage, every passage fitted. A share above 0.5 means the forecast beats doing nothing more often than not.</p>
+  <!--TABLE:paper/fig2f_reading-->
+  <figure class="fig" data-fig="paper/fig2e_beat_baseline_by_day"><figcaption>Fig. 2e: share beating the parent by days after the last training passage, per lineage (rows) and metric (columns).</figcaption></figure>
+  <figure class="fig" data-fig="paper/fig2fgh_beat_baseline"><figcaption>Fig. 2f: per lineage at the evaluation passage. Fig. 2g: the forked sister passages, the data's own reference (no method). Fig. 2h: the passages available to f and g.</figcaption></figure>
+  <div class="howto"><h3>How to read</h3>
+    <ul>
+      <li><b>The table:</b> rows = methods. Columns = the distance used to decide whether the forecast is closer to the next passage than the parent is.
+        <ul>
+          <li>Cosine and Euclidean: on the centroid.</li>
+          <li>Overlap and Wasserstein: on the whole karyotype distribution.</li>
+        </ul></li>
+      <li><b>A share above 0.5</b> means the forecast beats "no change" most of the time.</li>
+      <li><b>n</b> is the number of forecasts selected by the paper's rule; it differs between methods.</li>
+      <li><b>2e:</b> x axis = days after the last training passage; y axis = share beating the parent. Rows = lineages; columns = the four metrics. Red dashed line = 0.5.</li>
+      <li><b>2f:</b> the same share per lineage at the evaluation passage. The table pools all lineages.</li>
+      <li><b>2g:</b> the forked sister passages: how often a sister passage is closer than the parent. This is the data's own reference; no method is involved.</li>
+      <li><b>2h:</b> the number of passages available to 2f and 2g.</li>
+    </ul>
+  </div>
+  <div class="takeaway"><h3>What it shows</h3>
+    <ul>
+      <li><b>KARST is ahead on all four metrics.</b> On Wasserstein: {{p_f2f_wasserstein_karst_all}}, against {{p_f2f_wasserstein_alfak_all}} for alfak and {{p_f2f_wasserstein_paper_all}} for the paper's fits.</li>
+      <li><b>Every share but KARST's on Wasserstein is below 0.5.</b> On these passages the parent itself is usually the better guess, for every method.</li>
+      <li><b>Caution.</b> When a forecast points roughly the right way, a small step beats the parent more easily than a large step that overshoots. KARST's steps are smaller (Fig. 2d), and this is part of why it leads here.</li>
+      <li><b>So KARST's gap on Fig. 2d and its lead on Fig. 2f are two sides of the same trait.</b></li>
+    </ul>
+  </div>
+  <p class="fine">Tables <code>analysis/salehi/fig2e_*</code>, <code>fig2f_*</code>, <code>fig2g_sister_reference.tsv</code>; the table above: <code>tables/paper/fig2f_reading.tsv</code>. Script <code>code/paper/30_fig2.R</code>.</p>
+</section>
+
+<section id="fig3ef" class="slide" data-title="Fig. 3e–f: novel karyotypes">
+  <div class="kicker">Part 3A · Salehi data · the paper's Fig. 3e–f</div>
+  <p class="vs"><span class="chip ahead">KARST ahead</span> fitness predicting which novel karyotypes emerge, under the paper's rule and in both additional designs</p>
+  <h2>KARST's fitness predicts which novel karyotypes emerge in {{p_f3_fsig_karst_all_rule}} of the fitted lineages, alfak's in {{p_f3_fsig_alfak_all_rule}} and the paper's fits in {{p_f3_fsig_paper_all_rule}}</h2>
+  <p class="lede"><b>What this page asks.</b> Can the fitted fitness f predict which novel karyotypes appear in a later passage? For each fitted lineage and daughter, a logistic regression explains whether a novel karyotype emerges by f and by the distance features d1–d5 (two-sided Wald test, p &lt; 0.05, positive coefficient).</p>
+  <figure class="fig half" data-fig="paper/fig3ef_novel"><figcaption>Fig. 3e (top): share of regressions where the variable is significant; Fig. 3f (bottom): share of trajectories where it is the most significant. Paper's rule; every passage fitted.</figcaption></figure>
+  <div class="cols">
+    <figure class="fig" data-fig="paper/fig3ef_novel_allfits"><figcaption>Additional: every fit that ran ({{p_f3_n_karst_all_every}} KARST, {{p_f3_n_alfak_all_every}} alfak regressions). f significant: {{p_f3_fsig_karst_all_every}} against {{p_f3_fsig_alfak_all_every}}.</figcaption></figure>
+    <figure class="fig" data-fig="paper/fig3ef_novel_ends"><figcaption>Additional: first and last passage only, paper's rule. f significant: {{p_f3_fsig_karst_ends_rule}} against {{p_f3_fsig_alfak_ends_rule}}.</figcaption></figure>
+  </div>
+  <div class="howto"><h3>How to read</h3>
+    <ul>
+      <li><b>Top (3e):</b> for each variable (f, d1–d5), the share of regressions in which it is significant with a positive coefficient.</li>
+      <li><b>Bottom (3f):</b> the share of trajectories in which it is the <b>most</b> significant variable.</li>
+      <li><b>The two additional figures:</b> every fit that ran (no selection), and the first and last passage only (paper's rule).</li>
+      <li>A significant, positive f means the fitness helps predict which novel karyotype will appear. Higher shares are better.</li>
+    </ul>
+  </div>
+  <div class="takeaway"><h3>What it shows</h3>
+    <ul>
+      <li><b>f significant, paper's rule:</b> KARST {{p_f3_fsig_karst_all_rule}}, alfak {{p_f3_fsig_alfak_all_rule}}, the paper's fits {{p_f3_fsig_paper_all_rule}}.</li>
+      <li><b>f the most significant variable:</b> {{p_f3_fmost_karst_all_rule}} of KARST's trajectories, {{p_f3_fmost_alfak_all_rule}} of alfak's and {{p_f3_fmost_paper_all_rule}} of the paper's fits'.</li>
+      <li><b>Additional designs:</b> every fit, f significant in {{p_f3_fsig_karst_all_every}} against {{p_f3_fsig_alfak_all_every}}; first and last passage only, {{p_f3_fsig_karst_ends_rule}} against {{p_f3_fsig_alfak_ends_rule}}.</li>
+      <li><b>The distance d1 is the strongest predictor for every method</b> (significant in {{p_f3_d1sig_karst_all_rule}}, {{p_f3_d1sig_alfak_all_rule}} and {{p_f3_d1sig_paper_all_rule}}). The fitness f adds information on top of it.</li>
+    </ul>
+  </div>
+  <p class="fine">Checked against <code>analysis/salehi/fig3ef_novel_karyotypes.tsv</code> (f and d1 columns, counts). Script <code>code/paper/31_fig3.R</code>.</p>
+</section>

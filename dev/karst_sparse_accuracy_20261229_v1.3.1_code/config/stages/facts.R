@@ -1,0 +1,3 @@
+# Stage "facts" (G0): input facts of the development data sets, in 40 parts. Needs manifest/lineage/units.tsv and the baseline build. The lists were frozen from the first reading (checks/facts/partNN.rds); R/boot.R changed after it, so the present code reads the facts again into v2/ and the two are compared.
+plan_stage <- function(run) { n <- 40L; data.frame(task = sprintf("facts%02d", seq_len(n)), class = "facts", script = "scripts/task_facts.R", args = paste(seq_len(n), n), libs = "RUN/build/baseline/lib", inputs = "RUN/manifest/lineage/units.tsv",
+  sources = "CODE/R/boot.R,CODE/R/manifest.R,CODE/R/guard.R", output = sprintf("checks/facts/v2/part%02d.rds", seq_len(n)), mem = 8, timing = seq_len(n) <= 1L, stringsAsFactors = FALSE) }

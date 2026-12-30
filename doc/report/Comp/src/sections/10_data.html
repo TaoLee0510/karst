@@ -1,0 +1,79 @@
+<!-- ============================================================ PART 3.0: data and design -->
+<section id="data-overview" class="slide" data-part="Part 3 · Comparisons" data-title="3.0 Data and design">
+  <div class="kicker">Part 3.0 · Data and design</div>
+  <h2>Four evaluation data sets: three with a known landscape, one without (Salehi); every result below uses KARST 1.1.4 rc and alfak at the default rate unless a rate is named</h2>
+  <p class="lede"><b>Question.</b> Which data sets does Part 3 use? Which of them have a known landscape? When are they sampled, and with how many cells? Part 3 then runs in this order: <b>3A</b> the ALFA-K paper's own tests, on alfak's ABM simulator and on the Salehi passages; <b>3B</b> the performance analysis at the default rate, on the Sparse ABM simulator; <b>3C</b> the computational performance; <b>3D</b> KARST's three methods; <b>3E</b> the one test KARST loses (Fig. 2d, with Fig. 2c) and its possible causes, ending at the missegregation rate.</p>
+  <!--TABLE:data/data_overview-->
+  <figure class="fig r169" data-fig="data/simulator_timeline"><figcaption>The four data sets on one time axis, in days. The left panel starts at day 0; the right panel continues the axis from day 1,340 for the Sparse ABM simulator's two time points. Each panel is linear. The symbols are explained in the legend below.</figcaption></figure>
+  <div class="howto"><h3>Legend</h3>
+    <ul>
+      <li><b>The table:</b> one row per data set. "Units" is the size (simulations, landscapes, samples, trajectories). "Truth known" says whether the true landscape is known. "Used in" names the parts that use it.</li>
+      <li><b>The figure, axis:</b> days, in two panels with a break between them. Only the Sparse ABM simulator's time points lie in the right panel.</li>
+      <li><b>The figure, rows:</b> one data set or design per row. alfak's ABM simulator shows one typical simulation of each set ({{c_tl_abm_id}} for the main set, {{c_tl_vm_id}} for the varied-missegregation set). The Sparse ABM simulator has one row per gap between its two time points: 180, 360 and 1,080 days. Salehi has one row for the cell lines and one for the xenografts.</li>
+      <li><b>The lines under the two rows of alfak's ABM simulator</b> are the training windows of 2, 4 and 8 samples. All end at the last record before day 120 (dashed line).</li>
+    </ul>
+    <table class="cmp small">
+      <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Black diamond (day 0)</td><td>A simulation starts from 5×10<sup>4</sup> diploid founder cells.</td></tr>
+        <tr><td>Grey tick</td><td>The simulator recorded the population, but this record is <b>not given</b> to the methods.</td></tr>
+        <tr><td>Dark filled circle</td><td>A time point <b>given</b> to the methods. Area and label: the cells drawn at it.</td></tr>
+        <tr><td>Pink open circle</td><td>A record at which the forecasts on alfak's ABM simulator are scored.</td></tr>
+        <tr><td>Brown triangle</td><td>The bottleneck design: only 200 cells survive the first time point and regrow.</td></tr>
+        <tr><td>Light filled circle</td><td>A real sample (Salehi). Several sub-lines can share a passage, so circles overlap.</td></tr>
+        <tr><td>Legend, bottom</td><td>Circle area for a few cell numbers.</td></tr>
+      </tbody>
+    </table>
+    <table class="cmp small">
+      <thead><tr><th>Colour</th><th>Method and version</th></tr></thead>
+      <tbody>
+        <tr><td><span class="k ks"></span>KARST 1.1.4 rc</td><td>Commit 50e5889, tag <code>v1.1.4-rc1</code>, default model. Missegregation rate β = 5×10<sup>−5</sup> per chromosome copy per division unless stated.</td></tr>
+        <tr><td><span class="k ak"></span>alfak</td><td><code>dev2</code> f93b2d2, rerun on the same inputs, minobs 5, 10 and 20.</td></tr>
+        <tr><td><span class="k paper"></span>The paper's own fits</td><td>alfak <code>main</code> 4ad82b0, drawn in grey where the paper's published outputs contain them.</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><b>Every time point of the window</b> is the paper's design, used in every main figure of 3A: <b>both methods</b> are given all 2, 4 or 8 samples of the window on alfak's ABM simulator, and every passage of the trajectory on Salehi. KARST fits more than two time points with its default method (anchored, Part 1).</li>
+      <li><b>First and last time point only</b> is KARST's design case: both methods are given only the first and last time point of the same window. Where the paper has no such panel, it is shown as an additional figure. With a window of 2 samples the two designs are the same fit.</li>
+      <li><b>The paper's rule:</b> where the paper selects fits by the CV score (best minobs; on Salehi also the best trajectory per start, CV &gt; 0), the evaluation pipeline applies the same rule to each method with its own CV score. Ties within 10<sup>−8</sup> keep the lowest minobs.</li>
+    </ul>
+  </div>
+  <div class="takeaway"><h3>Findings</h3>
+    <ul>
+      <li><b>Three data sets have a known landscape:</b> alfak's ABM simulator (main set and varied-missegregation set) and the Sparse ABM simulator. Only on these can we speak of accuracy.</li>
+      <li><b>Salehi has no known landscape.</b> There we can only say which forecast is closer to the later observation.</li>
+      <li><b>The patient data of Part 1</b> have no known landscape and no held-out truth in this report, so they are not used here.</li>
+      <li><b>Cell numbers differ widely:</b> alfak's ABM simulator draws 1,000 cells at every time point; a Salehi sample holds {{d_salehi_cells_range}} (median {{d_salehi_cells_median}}); the Sparse ABM simulator draws 50 to 3,000.</li>
+      <li><b>Same simulator rules, different clocks.</b> Both simulators start from 5×10<sup>4</sup> founder cells. Both passage above 2×10<sup>6</sup> cells by keeping 1% of every clone.</li>
+      <li><b>alfak's ABM simulator is sampled early and densely.</b> It records every passage (median {{tp_paper_spacing_med}} days; {{c_tl_abm_nrec}} records to day {{c_tl_abm_end}} in the example). The methods get windows that end before day 120 (here days {{c_tl_abm_start8}} to {{c_tl_abm_last}} for the window of 8), with 1,000 cells at every time point. Its forecasts are scored at the next 10 passages, up to day {{c_tl_abm_hor}}.</li>
+      <li><b>The Sparse ABM simulator is sampled late and sparsely.</b> The population evolves until day {{c_tl_own_t0}} and is recorded every {{c_tl_own_rec}} days to day {{c_tl_own_end}}. The methods get only two time points, 180, 360 or 1,080 days apart, with 50 to 3,000 cells. It scores the landscape against the truth; there is no forecast.</li>
+      <li><b>Between the Sparse ABM simulator's two time points lie many passages</b> the methods never see.</li>
+      <li><b>The Salehi cultures run on a clock close to alfak's ABM simulator:</b> they are sampled up to day {{c_tl_sal_day_hi}} (passage × 5 or 15 days).</li>
+      <li><b>So the scores of 3A and 3B cannot be set side by side.</b> The simulation rules are the same, but the methods are given very different information (more on the next pages, <a href="#truthsims">two simulated truths</a>).</li>
+    </ul>
+  </div>
+</section>
+
+<section id="data-salehi" class="slide" data-title="Salehi data">
+  <div class="kicker">Part 3.0 · Data · Salehi et al. (2021)</div>
+  <h2>The Salehi data: {{d_salehi_samples}} sequenced samples in {{d_salehi_sublines}} sub-lines of {{d_salehi_models}} models, a few hundred cells each</h2>
+  <p class="lede"><b>Question.</b> What do the Salehi data look like: how many samples, how they are linked across passages, and how many cells each sample has?</p>
+  <figure class="fig r169" data-fig="data/salehi_sampling"><figcaption>Each point is one sequenced sample; lines link a sample to its parent passage. Numbers: cells per sample in the evaluation pipeline's input count matrices. Drawn in two columns: the cell lines and three xenografts on the left, SA609 on the right.</figcaption></figure>
+  <div class="howto"><h3>Legend</h3>
+    <ul>
+      <li><b>Points and lines:</b> each point is one sequenced sample. A line links a sample to its parent passage.</li>
+      <li><b>Colours:</b> dark blue = untreated. Red = the interval and sample under cisplatin. Amber = drug holiday.</li>
+      <li><b>Numbers under the points:</b> the cells of that sample in the evaluation pipeline's input.</li>
+      <li><b>Hollow points:</b> samples that enter no trajectory's input (only {{d_salehi_samples_in_inputs}} of the {{d_salehi_samples}} samples do). They belong to the sub-lines SA1035H, SA609R1, SA609U1 and SA609U2.</li>
+      <li><b>Layout:</b> left column, the two cell lines and the xenografts SA532, SA1035 and SA535; right column, SA609, which has the most sub-lines. All xenografts share one passage axis.</li>
+    </ul>
+  </div>
+  <div class="takeaway"><h3>Findings</h3>
+    <ul>
+      <li><b>Two kinds of lineage.</b> Two 184-hTERT mammary epithelial cell lines (p53 wild type and p53<sup>−/−</sup>), passaged every 5 days in culture. Four patient-derived xenografts, passaged every 15 days in mice, some with cisplatin and drug holidays.</li>
+      <li><b>Cells per sample:</b> {{d_salehi_cells_range}} (median {{d_salehi_cells_median}}).</li>
+      <li><b>Trajectories:</b> the evaluation pipeline treats every run of two or more consecutive samples as one trajectory, {{d_salehi_inputs}} in all.</li>
+      <li><b>Caution:</b> each sample holds only a few hundred cells. So much of the change seen between two neighbouring passages is sampling noise. 3E measures how much (<a href="#rate-noise">E2</a>).</li>
+    </ul>
+  </div>
+</section>

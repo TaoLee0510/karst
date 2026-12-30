@@ -1,0 +1,4 @@
+# Stage "P0-fit" (G0): the baseline fits on the 96 sets of list E. U0 = unmodified KARST, UAC = line UA's candidate (comparator), AD and AM = the two alfak versions. One fit per task.
+plan_stage <- function(run) { for (f in c("generate.R", "methods.R", "baseline_rows.R")) source(file.path(Sys.getenv("CODE"), "R", f), local = TRUE)
+  x <- ua_acc_e_rows(run); do.call(rbind, lapply(names(UA_ACC_FITS), function(m) data.frame(task = paste(m, x$arm, x$blind, sep = "_"), class = paste0(m, ifelse(grepl("^T2", x$design_id), "_2", "_4")), script = "scripts/task_fit.R", args = paste(m, x$blind, x$arm), libs = UA_ACC_FITS[[m]],
+    inputs = paste0("RUN/blind/", x$blind, ".rds"), sources = "CODE/R/boot.R,CODE/R/manifest.R,CODE/R/guard.R,CODE/R/methods.R,CODE/config/refs.tsv", output = paste0("fits/", m, "/", x$arm, "/", x$blind, ".rds"), mem = 8, timing = x$timing, stringsAsFactors = FALSE))) }

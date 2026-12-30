@@ -1,0 +1,53 @@
+<!-- ============================================================ PART 3.0: data and design -->
+<section id="data-overview" class="slide" data-part="Part 3 · Comparisons" data-title="3.0 Data and design">
+  <div class="kicker">Part 3.0 · Data and design</div>
+  <h2>Five evaluation data sets: three with a known landscape, two without; every result below uses KARST 1.1.4 rc and alfak at the default rate unless a rate is named</h2>
+  <p class="lede">Part 3 compares the two methods in three steps. <b>3A</b> runs the ALFA-K paper's own tests on alfak's ABM simulator and on the Salehi passages. <b>3B</b> follows the one test KARST loses (Fig. 2d, with Fig. 2c) through the hypotheses tested to explain it, ending at the missegregation rate. <b>3C</b> returns to the default rate on the Sparse ABM simulator and on the Kester organoids. The patient data of Part 1 have no known landscape and no held-out truth in this report.</p>
+  <!--TABLE:data/data_overview-->
+  <figure class="fig r169" data-fig="data/simulator_timeline"><figcaption>The data sets on one time axis, in days, linear in each panel; the right panel continues the axis from day 1,340 for the Sparse ABM simulator's two time points. Diamond: a simulation starts from 5×10<sup>4</sup> diploid founder cells. Grey ticks: the simulated population is recorded but not given to the methods. Dark circles: the time points the methods are given; area and labels: cells drawn at each. Pink circles: the records at which the forecasts on alfak's ABM simulator are scored. Brown triangle: in the bottleneck design only 200 cells survive the first time point and regrow. Light circles: the real samples (Salehi, Kester); several sub-lines share a passage, so circles overlap.</figcaption></figure>
+  <ul class="reading">
+    <li><b>Same simulator rules, different clocks.</b> Both simulators start from 5×10<sup>4</sup> founder cells and passage above 2×10<sup>6</sup> cells by keeping 1% of every clone. On alfak's ABM simulator the methods are fitted early, in windows that end before day 120 (here {{c_tl_abm_start8}} to {{c_tl_abm_last}} days for the window of 8), with 1,000 cells at every passage, and its forecasts are scored at the next 10 passages, up to day {{c_tl_abm_hor}}. The Sparse ABM simulator lets the population evolve until day {{c_tl_own_t0}} and gives the methods two time points 180, 360 or 1,080 days apart, with 50 to 3,000 cells; it scores the landscape against the truth, not a forecast.</li>
+    <li><b>Records per time point.</b> alfak's ABM simulator records every passage (median {{tp_paper_spacing_med}} days, {{c_tl_abm_nrec}} records to day {{c_tl_abm_end}} in the example); the Sparse ABM simulator every {{c_tl_own_rec}} days to day {{c_tl_own_end}}. Between the Sparse ABM simulator's two time points lie many passages the methods never see.</li>
+    <li><b>The real cultures</b> fall within the clock of alfak's ABM simulator: Salehi samples up to day {{c_tl_sal_day_hi}} (passage × 5 or 15 days), Kester harvests up to day {{c_tl_kes_day_hi}} (passage × 7 days), with tens to about 1,200 cells each.</li>
+  </ul>
+  <div class="cols">
+    <div>
+      <h3>Methods and versions</h3>
+      <ul>
+        <li><b><span class="k ks"></span>KARST 1.1.4 rc</b> (commit 50e5889, tag <code>v1.1.4-rc1</code>), default model; missegregation rate β = 5×10<sup>−5</sup> per chromosome copy per division unless stated. Its default fits are identical to round 6ae2a24 (60 of 60 refits identical), so every round-6ae2a24 fit is a 1.1.4 rc fit.</li>
+        <li><b><span class="k ak"></span>alfak</b> <code>dev2</code> f93b2d2, rerun on the same inputs, minobs 5, 10 and 20.</li>
+        <li><b><span class="k paper"></span>The paper's own fits</b> (alfak <code>main</code> 4ad82b0), drawn in grey where the paper's published outputs contain them.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Designs and rules</h3>
+      <ul>
+        <li><b>Every time point of the window</b> is the paper's design (2, 4 or 8 samples on alfak's ABM simulator; the trajectory's passages on Salehi). <b>First and last time point only</b> is KARST's design case; where the paper has no such panel it is shown as an additional figure.</li>
+        <li>Where the paper selects fits by the CV score (best minobs; on Salehi also the best trajectory per start, CV &gt; 0), the evaluation pipeline applies the same rule to each method with its own CV score. Ties within 10<sup>−8</sup> keep the lowest minobs.</li>
+        <li>Every number on these pages is read from the frozen results <code>benchmark/rc_1.1.4</code>; each input's sha256 is checked against its <code>MANIFEST.tsv</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="fine">Sources: <code>data/paper</code>, <code>data/own_benchmark</code>, <code>data/kester</code> of the freeze; scripts <code>code/data/02_overview.R</code> (table) and <code>code/data/03_simulator_timeline.R</code> (figure; the settings of alfak's ABM simulator from the paper's <code>scripts/S01_run_abm_sims.R</code>, the Sparse ABM simulator's from <code>Code/own/benchmark/sparse_two_timepoint/config.R</code> of the freeze).</p>
+</section>
+
+<section id="data-salehi" class="slide" data-title="Salehi data">
+  <div class="kicker">Part 3.0 · Data · Salehi et al. (2021)</div>
+  <h2>The Salehi data: {{d_salehi_samples}} sequenced samples in {{d_salehi_sublines}} sub-lines of {{d_salehi_models}} models, a few hundred cells each</h2>
+  <p class="lede">Two kinds of lineage: two 184-hTERT mammary epithelial cell lines (p53 wild type and p53<sup>−/−</sup>), passaged every 5 days in culture, and four patient-derived xenografts passaged every 15 days in mice, some with cisplatin and drug holidays. The evaluation pipeline forms {{d_salehi_inputs}} trajectories (every run of two or more consecutive samples). Cells per sample: {{d_salehi_cells_range}} (median {{d_salehi_cells_median}}).</p>
+  <figure class="fig r169" data-fig="data/salehi_sampling"><figcaption>Each point is one sequenced sample; lines link a sample to its parent passage. Red: the interval and sample under cisplatin; amber: drug holiday. Numbers: cells per sample in the evaluation pipeline's input count matrices. Drawn in the style of the Kester sampling timeline (next page), in two columns: the cell lines and three xenografts on the left, SA609 on the right.</figcaption></figure>
+</section>
+
+<section id="data-kester" class="slide" data-title="Kester data">
+  <div class="kicker">Part 3.0 · Data · Kester et al. (2022)</div>
+  <h2>The Kester organoids: five cultures split weekly, {{d_kester_harvests}} harvests with {{d_kester_cells_range}} cells each</h2>
+  <p class="lede">Colon organoid cultures of one line, followed for up to 25 weekly passages. Three cultures (APKS1–3) have three to five harvests, like a Salehi trajectory; two (A3, AP1) have two harvests, like a patient's primary and recurrence. One passage counts as 7 days, and KARST keeps its default birth rate of 1 per day; alfak gets the same time axis. {{d_kester_cells_used}} cells enter the KARST count tables ({{d_kester_cells_published}} in the published clustering).</p>
+  <figure class="fig" data-fig="data/kester_sampling"><figcaption>Each point is one harvest, with the cells that entered the KARST count tables. The timeline of <code>dev/kester_sampling/kester_sampling_timeline.svg</code>, redrawn from the frozen count tables.</figcaption></figure>
+  <!--TABLE:data/kester_samples-->
+  <ul class="reading">
+    <li><b>How Kester is scored (3B, 3C).</b> APKS1–3: forecast the held-out last harvest from the earlier ones (6 folds with every training harvest, 3 with the first and last only). A3 and AP1: three-fold holdout of cells within each harvest, scored on the held-out cells of the later harvest.</li>
+    <li>The data are small (3–20 distinct training karyotypes per fold), so every Kester result is descriptive.</li>
+  </ul>
+  <p class="fine">Sources: <code>data/kester/results/*/_karst_counts.tsv</code> of the freeze and <code>dev/kester_sampling/samples.tsv</code> (published counts); script <code>code/data/01_sampling.R</code>.</p>
+</section>
+

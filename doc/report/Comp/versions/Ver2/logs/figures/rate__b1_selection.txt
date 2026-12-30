@@ -1,0 +1,3 @@
+code/00_copy_ver11.R
+2026-11-29 04:02:55
+copied unchanged from doc/report/versions/Ver11/figures/rate/b1_selection.png

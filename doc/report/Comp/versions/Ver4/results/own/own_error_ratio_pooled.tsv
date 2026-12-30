@@ -1,0 +1,101 @@
+method	wave	stratum	value	lo	hi
+KARST	w0.2	d0	0.537	0.521	0.554
+KARST	w0.2	d1	0.389	0.382	0.396
+KARST	w0.2	d2	0.317	0.311	0.323
+KARST	w0.2	d3	0.283	0.276	0.291
+KARST	w0.2	d4	0.276	0.267	0.285
+KARST	w0.4	d0	0.528	0.517	0.54
+KARST	w0.4	d1	0.486	0.478	0.495
+KARST	w0.4	d2	0.481	0.474	0.487
+KARST	w0.4	d3	0.463	0.456	0.47
+KARST	w0.4	d4	0.452	0.445	0.459
+KARST	w0.8	d0	0.611	0.603	0.62
+KARST	w0.8	d1	0.558	0.55	0.568
+KARST	w0.8	d2	0.57	0.563	0.578
+KARST	w0.8	d3	0.575	0.567	0.583
+KARST	w0.8	d4	0.589	0.581	0.596
+KARST	w1.2	d0	0.67	0.663	0.677
+KARST	w1.2	d1	0.559	0.552	0.566
+KARST	w1.2	d2	0.558	0.553	0.564
+KARST	w1.2	d3	0.568	0.562	0.574
+KARST	w1.2	d4	0.583	0.577	0.588
+KARST	w1.6	d0	0.746	0.735	0.757
+KARST	w1.6	d1	0.594	0.581	0.608
+KARST	w1.6	d2	0.546	0.538	0.555
+KARST	w1.6	d3	0.53	0.523	0.536
+KARST	w1.6	d4	0.529	0.522	0.535
+alfak, minobs 5	w0.2	d0	6.091	3.232	10.722
+alfak, minobs 5	w0.2	d1	3.96	2.283	6.587
+alfak, minobs 5	w0.2	d2	3.574	2.122	5.857
+alfak, minobs 5	w0.2	d3	3.58	2.165	5.743
+alfak, minobs 5	w0.2	d4	3.657	2.219	5.788
+alfak, minobs 5	w0.4	d0	3.626	2.806	4.72
+alfak, minobs 5	w0.4	d1	2.46	2.008	3.033
+alfak, minobs 5	w0.4	d2	2.071	1.732	2.505
+alfak, minobs 5	w0.4	d3	1.918	1.628	2.305
+alfak, minobs 5	w0.4	d4	1.816	1.553	2.156
+alfak, minobs 5	w0.8	d0	2.451	1.774	3.431
+alfak, minobs 5	w0.8	d1	1.82	1.457	2.362
+alfak, minobs 5	w0.8	d2	1.55	1.305	1.914
+alfak, minobs 5	w0.8	d3	1.439	1.254	1.701
+alfak, minobs 5	w0.8	d4	1.367	1.211	1.582
+alfak, minobs 5	w1.2	d0	2.685	1.906	3.72
+alfak, minobs 5	w1.2	d1	1.958	1.539	2.521
+alfak, minobs 5	w1.2	d2	1.663	1.389	2.024
+alfak, minobs 5	w1.2	d3	1.524	1.318	1.799
+alfak, minobs 5	w1.2	d4	1.443	1.27	1.673
+alfak, minobs 5	w1.6	d0	21.831	8.685	37.143
+alfak, minobs 5	w1.6	d1	14.685	6.053	24.796
+alfak, minobs 5	w1.6	d2	10.829	4.615	18.143
+alfak, minobs 5	w1.6	d3	8.837	4.007	14.687
+alfak, minobs 5	w1.6	d4	7.412	3.514	12.194
+alfak, minobs 10	w0.2	d0	5.329	2.653	9.951
+alfak, minobs 10	w0.2	d1	3.487	1.951	6.132
+alfak, minobs 10	w0.2	d2	3.143	1.823	5.431
+alfak, minobs 10	w0.2	d3	3.1	1.83	5.273
+alfak, minobs 10	w0.2	d4	3.15	1.871	5.314
+alfak, minobs 10	w0.4	d0	4.284	3.313	5.434
+alfak, minobs 10	w0.4	d1	2.804	2.277	3.41
+alfak, minobs 10	w0.4	d2	2.294	1.912	2.725
+alfak, minobs 10	w0.4	d3	2.123	1.798	2.503
+alfak, minobs 10	w0.4	d4	2.014	1.721	2.353
+alfak, minobs 10	w0.8	d0	2.807	2.057	3.747
+alfak, minobs 10	w0.8	d1	1.975	1.573	2.483
+alfak, minobs 10	w0.8	d2	1.668	1.394	2.012
+alfak, minobs 10	w0.8	d3	1.546	1.324	1.829
+alfak, minobs 10	w0.8	d4	1.463	1.271	1.706
+alfak, minobs 10	w1.2	d0	8.461	4.155	14.175
+alfak, minobs 10	w1.2	d1	5.175	2.684	8.466
+alfak, minobs 10	w1.2	d2	3.377	2.034	5.158
+alfak, minobs 10	w1.2	d3	2.854	1.793	4.274
+alfak, minobs 10	w1.2	d4	2.539	1.652	3.746
+alfak, minobs 10	w1.6	d0	28.482	9.461	54.681
+alfak, minobs 10	w1.6	d1	19.063	6.36	37.064
+alfak, minobs 10	w1.6	d2	14.087	4.799	27.417
+alfak, minobs 10	w1.6	d3	11.181	4.042	21.523
+alfak, minobs 10	w1.6	d4	9.37	3.509	17.832
+alfak, minobs 20	w0.2	d0	4.797	2.082	9.507
+alfak, minobs 20	w0.2	d1	3.202	1.618	5.871
+alfak, minobs 20	w0.2	d2	2.891	1.512	5.191
+alfak, minobs 20	w0.2	d3	2.837	1.512	5.004
+alfak, minobs 20	w0.2	d4	2.873	1.535	5.033
+alfak, minobs 20	w0.4	d0	4.214	3.025	5.654
+alfak, minobs 20	w0.4	d1	2.698	2.057	3.467
+alfak, minobs 20	w0.4	d2	2.22	1.761	2.766
+alfak, minobs 20	w0.4	d3	2.042	1.654	2.504
+alfak, minobs 20	w0.4	d4	1.939	1.59	2.351
+alfak, minobs 20	w0.8	d0	5.514	3.147	8.955
+alfak, minobs 20	w0.8	d1	3.265	2.101	4.885
+alfak, minobs 20	w0.8	d2	2.51	1.733	3.584
+alfak, minobs 20	w0.8	d3	2.181	1.584	3
+alfak, minobs 20	w0.8	d4	1.982	1.486	2.672
+alfak, minobs 20	w1.2	d0	6.803	3.319	11.121
+alfak, minobs 20	w1.2	d1	4.241	2.291	6.661
+alfak, minobs 20	w1.2	d2	3.247	1.875	4.929
+alfak, minobs 20	w1.2	d3	2.741	1.673	4.046
+alfak, minobs 20	w1.2	d4	2.459	1.554	3.557
+alfak, minobs 20	w1.6	d0	80.965	47.448	118.506
+alfak, minobs 20	w1.6	d1	59.411	33.238	91.99
+alfak, minobs 20	w1.6	d2	46.632	25.172	74.186
+alfak, minobs 20	w1.6	d3	38.157	20.313	61.376
+alfak, minobs 20	w1.6	d4	32.88	17.423	53.371

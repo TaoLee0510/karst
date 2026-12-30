@@ -1,0 +1,54 @@
+diff --git a/R/sparse-joint.R b/R/sparse-joint.R
+index b7f477e..226c6c8 100644
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -627,6 +627,10 @@ sparse_joint_problem <- function(data, settings) {
+     drift_variance <- if (is.null(settings$drift_variance)) 0 else settings$drift_variance
+     n1 <- sum(domain$y1)
+     tmb_data$nb_phi <- if (drift_variance > 0) (n1 - 1) * drift_variance * (1 - domain$y1 / n1) else rep(0, n)
++    # Noise (dev v4): the later counts negative binomial with variance
++    # mu * noise_phi for every state; 1 (or not given): Poisson.
++    noise_phi <- if (is.null(settings$noise_phi)) 1 else settings$noise_phi
++    if (noise_phi > 1) tmb_data$nb_phi <- rep(noise_phi - 1, n)
+     tmb_data$info_scale1 <- rep(1, n)
+     tmb_data$level_free <- as.integer(level_free)
+     tmb_data$level_sd <- if (is.null(settings$balance_level_sd)) 1 else settings$balance_level_sd
+@@ -966,6 +970,10 @@ sparse_joint_rebuild <- function(fit, weight = NULL, zeta_prior_mean = NULL, zet
+ #'   cells that survive passage k). The later counts are then negative
+ #'   binomial with variance mu (1 + (N1 - 1) F (1 - p)). `NULL` or 0: Poisson,
+ #'   the fit as before.
++#' @param noise_phi dev (v4): with two time points, the variance inflation of
++#'   the later counts, from outside the fit (the pre-fit screen): every later
++#'   count is negative binomial with variance mu * noise_phi. `NULL` or 1:
++#'   Poisson, the fit as before.
+ #' @param intermediate_weight With `intermediate = "majors"` (anchored), the
+ #'   weight of the time points in between, in (0, 1]. `NULL` estimates it: the
+ #'   inverse of the dispersion of the majors' counts at those time points in a
+@@ -1031,7 +1039,13 @@ fit_sparse_joint <- function(counts,
+                              series = c("anchored", "pairwise", "state_space"),
+                              intermediate = c("majors", "all"),
+                              intermediate_weight = NULL,
+-                             drift = NULL) {
++                             drift = NULL,
++                             noise_phi = NULL) {
++  if (!is.null(noise_phi)) {
++    if (!is.numeric(noise_phi) || length(noise_phi) != 1L || !is.finite(noise_phi) || noise_phi < 1) {
++      stop("`noise_phi` must be one number >= 1.", call. = FALSE)
++    }
++  }
+   if (!is.null(drift)) {
+     if (!is.numeric(drift) || length(drift) != 1L || !is.finite(drift) || drift < 0 || drift >= 1) {
+       stop("`drift` must be one number in [0, 1).", call. = FALSE)
+@@ -1292,6 +1306,12 @@ fit_sparse_joint <- function(counts,
+     if (ncol(data$counts) != 2L) stop("`drift` is implemented for two time points only.", call. = FALSE)
+     settings$drift_variance <- drift
+   }
++  # Noise of the later counts (dev v4): only when above 1, so that other fits
++  # stay as they were.
++  if (!is.null(noise_phi) && noise_phi > 1) {
++    if (ncol(data$counts) != 2L) stop("`noise_phi` is implemented for two time points only.", call. = FALSE)
++    settings$noise_phi <- noise_phi
++  }
+   # Only when asked for, so that other fits stay as they were.
+   if (balance_level == "free" && initial_state == "balance") {
+     settings$balance_level <- balance_level

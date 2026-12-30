@@ -1,0 +1,7 @@
+model	system	sublines	samples	samples_in_inputs	cells	cells_median	passages
+SA039	hTERT	1	4	4	2713	686	25–60
+SA906	hTERT	2	14	14	8838	582.5	10–57
+SA532	PDX	1	8	8	2400	241	1–9
+SA1035	PDX	3	12	9	3611	410	4–8
+SA535	PDX	3	14	14	4870	322	5–10
+SA609	PDX	12	34	29	11842	448	1–10

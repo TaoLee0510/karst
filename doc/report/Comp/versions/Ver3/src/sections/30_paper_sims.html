@@ -1,0 +1,92 @@
+<!-- ============================================================ PART 3A: the paper's figures, simulations (Comp) -->
+<section id="fig1g" class="slide" data-part="Part 3A · The paper's tests, KARST against alfak" data-title="Fig. 1g: forecasts beat baseline">
+  <div class="kicker">Part 3A · alfak's ABM simulator · the paper's Fig. 1g</div>
+  <p class="vs"><span class="chip ahead">KARST ahead</span> forecasts beating "no change": every window, both λ, every horizon, in both designs</p>
+  <h2>KARST's forecasts beat the no-evolution baseline in more simulations than alfak's at every window, both wavelengths and every horizon</h2>
+  <p class="lede">Share of simulations whose forecast, from the landscape with the best CV score (CV &gt; 0), is closer to the true later population than "no change" (Euclidean distance of the centroid). At passage 10, λ = 0.8: KARST {{p_f1g_karst_w2_l08}}, {{p_f1g_karst_w4_l08}}, {{p_f1g_karst_w8_l08}} with 2, 4, 8 samples; alfak {{p_f1g_alfak_w2_l08}}, {{p_f1g_alfak_w4_l08}}, {{p_f1g_alfak_w8_l08}}; the paper's fits {{p_f1g_paper_w2_l08}}, {{p_f1g_paper_w4_l08}}, {{p_f1g_paper_w8_l08}}.</p>
+  <div class="figpair">
+    <figure class="fig" data-fig="paper/fig1g_beat_baseline"><figcaption>The paper's design: every time point of the window. Rows: number of samples; columns: λ as in the paper. n: simulations whose selected fit has CV &gt; 0 (each method its own). Bands: Wilson 95% intervals over simulations.</figcaption></figure>
+    <figure class="fig" data-fig="paper/fig1g_beat_baseline_ends"><figcaption>Additional design (not in the paper): first and last time point only, same size and layout. A window of 2 has only its first and last time point, so its row repeats the left figure's.</figcaption></figure>
+  </div>
+  <ul class="reading">
+    <li><b>λ = 0.4, 2 samples</b>, where the paper's fits fall below half by passage 4: KARST {{p_f1g_karst_w2_l04}} (n = {{p_f1g_karst_w2_l04_n}}), alfak {{p_f1g_alfak_w2_l04}} (n = {{p_f1g_alfak_w2_l04_n}}), the paper's fits {{p_f1g_paper_w2_l04}} at passage 10.</li>
+    <li>alfak dev2 reproduces the paper's own fits closely except with 2 samples at λ = 0.4, where it is higher; the paper's figure is drawn from its own fits.</li>
+  </ul>
+  <p class="fine">Source: <code>tables/abm_dfp.Rds</code> of the round and the paper's <code>ABM_summaries.Rds</code>; checked against <code>analysis/abm/fig1g_beat_baseline.tsv</code>. Script <code>code/paper/12_fig1g.R</code>.</p>
+</section>
+
+<section id="supp2a" class="slide" data-title="Supp. Fig. 2a: landscape accuracy">
+  <div class="kicker">Part 3A · alfak's ABM simulator · the paper's Supp. Fig. 2a</div>
+  <p class="vs"><span class="chip ahead">KARST ahead</span> landscape accuracy (r, rescaled R², ρ) at every λ ≥ 0.4, every minobs and every number of samples; all near zero at λ = 0.2</p>
+  <h2>KARST recovers the true landscape better than alfak and the paper's fits at every λ ≥ 0.4 and every minobs; at λ = 0.2 every method is near zero</h2>
+  <p class="lede">Pearson r, rescaled R² and Spearman ρ with the true landscape, every fit (no selection). Median r at minobs 10, λ = 0.8: with 2 samples KARST {{p_s2a_r_karst_w2_l08_m10}}, alfak {{p_s2a_r_alfak_w2_l08_m10}}, paper {{p_s2a_r_paper_w2_l08_m10}}; with 4 samples {{p_s2a_r_karst_w4_l08_m10}}, {{p_s2a_r_alfak_w4_l08_m10}}, {{p_s2a_r_paper_w4_l08_m10}}; with 8 samples {{p_s2a_r_karst_w8_l08_m10}}, {{p_s2a_r_alfak_w8_l08_m10}}, {{p_s2a_r_paper_w8_l08_m10}}.</p>
+  <figure class="fig" data-fig="paper/supp2a_accuracy"><figcaption>The paper's design, every time point of the window: 2, 4 and 8 samples side by side (column groups), λ within each group. Points: median over the 100 simulations per λ; bars: 10th to 90th percentile (the paper's summary).</figcaption></figure>
+  <figure class="fig" data-fig="paper/supp2a_accuracy_ends"><figcaption>Additional design: first and last time point of the windows of 4 and 8, KARST and alfak.</figcaption></figure>
+  <ul class="reading">
+    <li><b>λ = 1.6</b> (smooth): r = {{p_s2a_r_karst_w2_l16_m10}} for KARST against {{p_s2a_r_alfak_w2_l16_m10}} for alfak with 2 samples, {{p_s2a_r_karst_w8_l16_m10}} against {{p_s2a_r_alfak_w8_l16_m10}} with 8.</li>
+    <li><b>λ = 0.2</b> (rugged): {{p_s2a_r_karst_w2_l02_m10}} against {{p_s2a_r_alfak_w2_l02_m10}}; two or eight samples cannot resolve fitness that changes completely from one copy number to the next.</li>
+    <li>alfak's spread is wider at minobs 5 (its lower whiskers reach −1 for rescaled R²).</li>
+  </ul>
+  <p class="fine">Checked against <code>analysis/abm/supp2a_landscape_accuracy.tsv</code> (252 rows, identical). Script <code>code/paper/20_supp2.R</code>.</p>
+</section>
+
+<section id="supp2bf" class="slide" data-title="Supp. Fig. 2b, 2f: frequent subset">
+  <div class="kicker">Part 3A · alfak's ABM simulator · the paper's Supp. Fig. 2b and 2f</div>
+  <p class="vs"><span class="chip ahead">KARST ahead</span> share of fits whose whole landscape beats the mean (R² &gt; 0)</p>
+  <h2>As in the paper, a poor frequent subset gives a poor landscape for every method; KARST's whole landscape is positive in {{p_s2f_Rpos_karst}} of fits, alfak's in {{p_s2f_Rpos_alfak}}</h2>
+  <p class="lede">The paper shows that the global accuracy follows the accuracy of the frequent karyotypes (R²_F) and their number (N_F). Share of fits with a positive global R²: KARST {{p_s2f_Rpos_karst}}, alfak {{p_s2f_Rpos_alfak}}, the paper's fits {{p_s2f_Rpos_paper}} (every time-point design, all windows and minobs).</p>
+  <figure class="fig" data-fig="paper/supp2b_global_vs_frequent"><figcaption>Supp. Fig. 2b: global rescaled R² by the sign of R²_F and by N_F ≤ 8 or &gt; 8; violins per method; numbers: fits.</figcaption></figure>
+  <figure class="fig" data-fig="paper/supp2f_sankey"><figcaption>Supp. Fig. 2f: λ → time points → R²_F &gt; 0 → N_F &gt; 8 → R² &gt; 0, one diagram per method on the same layout. Flow colour: the fit's route (R²_F ≤ 0; N_F ≤ 8; both conditions met).</figcaption></figure>
+  <p class="fine">Checked against <code>analysis/abm/supp2b_R_by_nfq_and_Rfq.tsv</code>. Script <code>code/paper/20_supp2.R</code>.</p>
+</section>
+
+<section id="supp2cde" class="slide" data-title="Supp. Fig. 2c–e: one simulation">
+  <div class="kicker">Part 3A · alfak's ABM simulator · the paper's Supp. Fig. 2c–e</div>
+  <p class="vs"><span class="chip mixed">mixed</span> one simulation: KARST ranks the frequent karyotypes better (2c); alfak projects their frequencies more closely (2d–e)</p>
+  <h2>On the example simulation KARST ranks the frequent karyotypes better; alfak's projections follow their frequency trajectories more closely</h2>
+  <p class="lede">The example of the paper's code, simulation rep_74 at λ = 1.6. With 8 samples and minobs 20, Pearson r of the frequent karyotypes' fitness with the truth is {{p_s2c_r_karst_w8_m20}} for KARST and {{p_s2c_r_alfak_w8_m20}} for alfak. The mean absolute error of the projected frequencies of the 8 most common karyotypes is {{p_s2de_mae_karst_w8}} for KARST, {{p_s2de_mae_alfak_w8}} for alfak and {{p_s2de_mae_paper_w8}} for the paper's fits (8 samples; with 2 samples {{p_s2de_mae_karst_w2}}, {{p_s2de_mae_alfak_w2}}, {{p_s2de_mae_paper_w2}}).</p>
+  <figure class="fig" data-fig="paper/supp2c_example"><figcaption>Supp. Fig. 2c: estimated against true fitness (both centred) of the frequent karyotypes, by minobs and number of samples. Lines: least-squares fit of each method, in its colour; dashed grey: estimate = truth (a slope below 1 means the method shrinks the fitness differences). Triangles: the two karyotypes the paper highlights. Bottom row: additional design.</figcaption></figure>
+  <figure class="fig" data-fig="paper/supp2de_example"><figcaption>Supp. Fig. 2d–e: the 8 most common karyotypes (A–H), observed (points) and projected from each fit's starting frequencies and fitness (median over bootstrap replicates, minobs 20).</figcaption></figure>
+  <ul class="reading">
+    <li><b>Reading the lines (2c).</b> With 8 samples KARST's line is the steepest and the closest to estimate = truth at minobs 5 and 10, alfak's and the paper's are flatter (they shrink the differences). With 2 samples at minobs 5 and 10, alfak's and the paper's lines are flat or falling and KARST's rises slightly.</li>
+    <li>alfak fits these trajectories directly (replicator dynamics of the frequent karyotypes). KARST fits all karyotypes near them jointly, including missegregation in and out; its projection here uses only the fitness, as the paper's does, so the frequent karyotypes grow more slowly than observed (A–D, F–H).</li>
+  </ul>
+  <p class="fine">Inputs: the example's fits fetched from the HPC copy of the freeze (sha256 checked); checked against <code>supp2c_example.tsv</code> and <code>supp2de_example.tsv</code>. Script <code>code/paper/21_supp2cde.R</code>.</p>
+</section>
+
+<section id="supp3" class="slide" data-title="Supp. Fig. 3: missegregation rate">
+  <div class="kicker">Part 3A · alfak's ABM simulator · the paper's Supp. Fig. 3</div>
+  <p class="vs"><span class="chip mixed">mixed</span> given the true rate KARST is ahead or level except with 8 samples at 8×10<sup>−4</sup> in the paper's design; fitted at the default rate it falls behind with 2 samples at the two highest true rates</p>
+  <h2>Given the true rate, KARST is more accurate than alfak at every rate with 2 samples and clearly behind only at 8×10<sup>−4</sup> with 8 samples; fitted at the default 5×10<sup>−5</sup>, it falls behind when the true rate is 8 to 16 times higher and the window is short</h2>
+  <p class="lede">Pearson r of inferred and true fitness on the paper's 125 varied-missegregation simulations (λ = 0.8; 25 per true rate: 5×10<sup>−5</sup>, 10<sup>−4</sup>, 2×10<sup>−4</sup>, 4×10<sup>−4</sup> and 8×10<sup>−4</sup>, all five in every panel). <b>Top row, the paper's design</b> (1,000 cells at every time point, both methods given the simulated rate). Median at 5×10<sup>−5</sup> and 8×10<sup>−4</sup>: 2 samples KARST {{p_s3_r_karst_w2_5e5}} and {{p_s3_r_karst_w2_8e4}}, alfak {{p_s3_r_alfak_w2_5e5}} and {{p_s3_r_alfak_w2_8e4}}; 4 samples {{p_s3_r_karst_w4_5e5}} and {{p_s3_r_karst_w4_8e4}} against {{p_s3_r_alfak_w4_5e5}} and {{p_s3_r_alfak_w4_8e4}}; 8 samples {{p_s3_r_karst_w8_5e5}} and {{p_s3_r_karst_w8_8e4}} against {{p_s3_r_alfak_w8_5e5}} and {{p_s3_r_alfak_w8_8e4}}.</p>
+  <figure class="fig" data-fig="paper/supp3_misseg_pearson"><figcaption>Boxes: quartiles; points: simulations (minobs 10 in every row, as the paper's fits of these simulations). Top row: the paper's design (the paper shows alfak only and one design; its own fits of these simulations are not in its released outputs). Rows 2–3 (added here): the same simulations refitted at Salehi cell numbers with the first and last time point of each window (3B, B3), both methods given the true rate (row 2) or both fitted at the default 5×10<sup>−5</sup> whatever the true rate (row 3); only the simulations behind complete rows of B3.</figcaption></figure>
+  <ul class="reading">
+    <li><b>Every rate is drawn.</b> The x axis of every panel is the simulation's true rate, 5×10<sup>−5</sup> to 8×10<sup>−4</sup>; 8×10<sup>−4</sup> is the right-most pair of boxes.</li>
+    <li><b>Rate known (rows 1–2).</b> KARST is ahead or level everywhere except 8 samples at 8×10<sup>−4</sup> in the paper's design ({{p_s3_r_karst_w8_8e4}} against {{p_s3_r_alfak_w8_8e4}}). At Salehi cell numbers, 2 samples, 8×10<sup>−4</sup>: {{c_s3_true_w2_8e4_ks}} against {{c_s3_true_w2_8e4_ak}}.</li>
+    <li><b>Rate fixed at the default (row 3), as on real data.</b> At the default's own truth (5×10<sup>−5</sup>, 2 samples) KARST {{c_s3_fix_w2_5e5_ks}}, alfak {{c_s3_fix_w2_5e5_ak}}. With 2 samples KARST falls behind at 4×10<sup>−4</sup> ({{c_s3_fix_w2_4e4_ks}} against {{c_s3_fix_w2_4e4_ak}}) and at 8×10<sup>−4</sup> ({{c_s3_fix_w2_8e4_ks}} against {{c_s3_fix_w2_8e4_ak}}); with 4 samples at 8×10<sup>−4</sup> the two are level ({{c_s3_fix_w4_8e4_ks}} against {{c_s3_fix_w4_8e4_ak}}); with 8 samples KARST stays ahead ({{c_s3_fix_w8_8e4_ks}} against {{c_s3_fix_w8_8e4_ak}}). alfak, which uses the rate only for its neighbours, moves less.</li>
+    <li>Why a too-low rate costs KARST more, and what it does to Fig. 2d: 3B (B3).</li>
+  </ul>
+  <p class="fine">Rows 2–3 read Ver11's <code>results/rate/b3_fit_accuracy.tsv</code> (from <code>results_rc/part4_rate_choice/fig2d_misseg</code>). Script <code>code/paper/22_supp345.R</code>.</p>
+</section>
+
+<section id="supp4" class="slide" data-title="Supp. Fig. 4: CV score">
+  <div class="kicker">Part 3A · alfak's ABM simulator · the paper's Supp. Fig. 4</div>
+  <p class="vs"><span class="chip ahead">KARST ahead</span> within each method a positive CV score flags accurate landscapes; KARST's landscapes are accurate more often, also with a negative score (CV scores are not compared across methods)</p>
+  <h2>For both methods a positive CV score picks out accurate landscapes, as the paper found; KARST's landscapes are accurate more often even with a negative score</h2>
+  <p class="lede">The CV score (R²_X) compares a held-out prediction of each frequent karyotype and its neighbours with the full-data estimate. Each method's score is measured against its own targets, so scores are compared within a method, not across. Share of fits with a positive R² among those with CV &gt; 0 and CV ≤ 0, 8 samples: KARST {{p_s4b_ppos_karst_w8}} and {{p_s4b_pneg_karst_w8}}; alfak {{p_s4b_ppos_alfak_w8}} and {{p_s4b_pneg_alfak_w8}}; the paper's fits {{p_s4b_ppos_paper_w8}} and {{p_s4b_pneg_paper_w8}}.</p>
+  <figure class="fig" data-fig="paper/supp4a_cv_score"><figcaption>Supp. Fig. 4a: CV score by λ, minobs and number of samples (median, 10th–90th percentile).</figcaption></figure>
+  <figure class="fig" data-fig="paper/supp4b_sankey"><figcaption>Supp. Fig. 4b: λ → time points → CV &gt; 0 → R² &gt; 0, per method.</figcaption></figure>
+  <figure class="fig" data-fig="paper/supp4c_accuracy_by_cv"><figcaption>Supp. Fig. 4c: accuracy of each simulation's best-CV fit by the sign of its CV score.</figcaption></figure>
+  <p class="fine">Checked against <code>supp4a_cv_score.tsv</code>, <code>supp4b_cv_flags_accuracy.tsv</code> and <code>supp4c_selected_by_cv.tsv</code>. Script <code>code/paper/22_supp345.R</code>.</p>
+</section>
+
+<section id="supp5" class="slide" data-title="Supp. Fig. 5: forecasts">
+  <div class="kicker">Part 3A · alfak's ABM simulator · the paper's Supp. Fig. 5</div>
+  <p class="vs"><span class="chip ahead">KARST ahead</span> forecast direction and beating the baselines, at every horizon and metric</p>
+  <h2>KARST's simulated forecasts point in the right direction at least as often as alfak's and beat the baselines more often, at every horizon and metric</h2>
+  <p class="lede">Angle between forecast and true change, best-CV fits; median at passage 10 with CV &gt; 0: 2 samples KARST {{p_s5a_angle10_karst_w2}}°, alfak {{p_s5a_angle10_alfak_w2}}°, paper {{p_s5a_angle10_paper_w2}}°; 8 samples {{p_s5a_angle10_karst_w8}}°, {{p_s5a_angle10_alfak_w8}}°, {{p_s5a_angle10_paper_w8}}°. Random directions in 22 dimensions give 90°.</p>
+  <figure class="fig" data-fig="paper/supp5a_angle"><figcaption>Supp. Fig. 5a: ECDFs of the angle, rows: horizon (passage 1, 10), columns: samples; solid CV &gt; 0, dotted CV ≤ 0; black dashed: random directions.</figcaption></figure>
+  <figure class="fig" data-fig="paper/supp5b_beat_baseline_cvpos"><figcaption>Supp. Fig. 5b, CV &gt; 0: share of forecasts beating the no-evolution baseline by metric and horizon.</figcaption></figure>
+  <figure class="fig" data-fig="paper/supp5b_beat_baseline_cvneg"><figcaption>Supp. Fig. 5b, CV ≤ 0.</figcaption></figure>
+  <p class="fine">Checked against <code>supp5a_angle_selected.tsv</code> and <code>supp5b_beat_baseline_selected.tsv</code> (1,848 rows). Script <code>code/paper/22_supp345.R</code>.</p>
+</section>

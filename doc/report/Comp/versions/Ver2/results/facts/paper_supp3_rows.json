@@ -1,0 +1,18 @@
+{
+  "c_s3_true_w2_8e4_ks": "0.37",
+  "c_s3_true_w2_8e4_ak": "0.26",
+  "c_s3_fix_w2_8e4_ks": "-0.11",
+  "c_s3_fix_w2_8e4_ak": "0.13",
+  "c_s3_fix_w8_8e4_ks": "0.63",
+  "c_s3_fix_w8_8e4_ak": "0.43",
+  "c_s3_fix_w4_8e4_ks": "0.33",
+  "c_s3_fix_w4_8e4_ak": "0.31",
+  "c_s3_fix_w2_4e4_ks": "0.25",
+  "c_s3_fix_w2_4e4_ak": "0.30",
+  "c_s3_fix_w2_5e5_ks": "0.65",
+  "c_s3_fix_w2_5e5_ak": "0.38",
+  "c_s3_fix_w8_2e4_ks": "0.87",
+  "c_s3_fix_w8_2e4_ak": "0.78",
+  "c_s3_main_w8_8e4_ks": "0.70",
+  "c_s3_main_w8_8e4_ak": "0.81"
+}

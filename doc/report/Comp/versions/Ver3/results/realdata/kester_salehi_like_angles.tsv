@@ -1,0 +1,82 @@
+input	design	arm	forecast	angle	arm_l	design_l
+APKS1_P10-22_to_P25_all	all	neutral	deterministic engine	127.995761617869	neutral (flat landscape)	every training passage
+APKS1_P10-22_to_P25_all	all	karst	deterministic engine	9.72086192719496	KARST	every training passage
+APKS1_P10-22_to_P25_all	all	alfak_m5	deterministic engine	102.957548034268	alfak, minobs 5	every training passage
+APKS1_P10-22_to_P25_all	all	alfak_m10	deterministic engine	154.1210174722	alfak, minobs 10	every training passage
+APKS1_P10-22_to_P25_all	all	alfak_m20	deterministic engine	154.121253268094	alfak, minobs 20	every training passage
+APKS2_P5-14_to_P18_ends	ends	neutral	deterministic engine	35.0914564320799	neutral (flat landscape)	first and last only
+APKS2_P5-14_to_P18_ends	ends	karst	deterministic engine	143.240444837363	KARST	first and last only
+APKS2_P5-14_to_P18_ends	ends	alfak_m5	deterministic engine	75.9845421226764	alfak, minobs 5	first and last only
+APKS2_P5-14_to_P18_ends	ends	alfak_m10	deterministic engine	104.500221323985	alfak, minobs 10	first and last only
+APKS2_P5-14_to_P18_ends	ends	alfak_m20	deterministic engine	NA	alfak, minobs 20	first and last only
+APKS2_P5-8_to_P14_all	all	neutral	deterministic engine	147.199244593083	neutral (flat landscape)	every training passage
+APKS2_P5-8_to_P14_all	all	karst	deterministic engine	77.6106708590998	KARST	every training passage
+APKS2_P5-8_to_P14_all	all	alfak_m5	deterministic engine	100.825963958	alfak, minobs 5	every training passage
+APKS2_P5-8_to_P14_all	all	alfak_m10	deterministic engine	105.698223363051	alfak, minobs 10	every training passage
+APKS2_P5-8_to_P14_all	all	alfak_m20	deterministic engine	95.7780278028633	alfak, minobs 20	every training passage
+APKS2_P5-8-14_to_P18_all	all	neutral	deterministic engine	35.0373731483587	neutral (flat landscape)	every training passage
+APKS2_P5-8-14_to_P18_all	all	karst	deterministic engine	142.934115307501	KARST	every training passage
+APKS2_P5-8-14_to_P18_all	all	alfak_m5	deterministic engine	146.957854795233	alfak, minobs 5	every training passage
+APKS2_P5-8-14_to_P18_all	all	alfak_m10	deterministic engine	146.637326308268	alfak, minobs 10	every training passage
+APKS2_P5-8-14_to_P18_all	all	alfak_m20	deterministic engine	146.667340342461	alfak, minobs 20	every training passage
+APKS3_P3-15_to_P19_ends	ends	neutral	deterministic engine	133.069044750258	neutral (flat landscape)	first and last only
+APKS3_P3-15_to_P19_ends	ends	karst	deterministic engine	58.6319531229206	KARST	first and last only
+APKS3_P3-15_to_P19_ends	ends	alfak_m5	deterministic engine	60.3080702615583	alfak, minobs 5	first and last only
+APKS3_P3-15_to_P19_ends	ends	alfak_m10	deterministic engine	60.6125730881057	alfak, minobs 10	first and last only
+APKS3_P3-15_to_P19_ends	ends	alfak_m20	deterministic engine	86.2373518334549	alfak, minobs 20	first and last only
+APKS3_P3-19_to_P23_ends	ends	neutral	deterministic engine	88.6105140158194	neutral (flat landscape)	first and last only
+APKS3_P3-19_to_P23_ends	ends	karst	deterministic engine	39.1324468223052	KARST	first and last only
+APKS3_P3-19_to_P23_ends	ends	alfak_m5	deterministic engine	57.9051465913439	alfak, minobs 5	first and last only
+APKS3_P3-19_to_P23_ends	ends	alfak_m10	deterministic engine	64.6644703555745	alfak, minobs 10	first and last only
+APKS3_P3-19_to_P23_ends	ends	alfak_m20	deterministic engine	89.5734634332222	alfak, minobs 20	first and last only
+APKS3_P3-7_to_P15_all	all	neutral	deterministic engine	128.079997775633	neutral (flat landscape)	every training passage
+APKS3_P3-7_to_P15_all	all	karst	deterministic engine	57.2589536798352	KARST	every training passage
+APKS3_P3-7_to_P15_all	all	alfak_m5	deterministic engine	93.9474905516868	alfak, minobs 5	every training passage
+APKS3_P3-7_to_P15_all	all	alfak_m10	deterministic engine	87.0584847474974	alfak, minobs 10	every training passage
+APKS3_P3-7_to_P15_all	all	alfak_m20	deterministic engine	93.0700812584196	alfak, minobs 20	every training passage
+APKS3_P3-7-15_to_P19_all	all	neutral	deterministic engine	133.122393456623	neutral (flat landscape)	every training passage
+APKS3_P3-7-15_to_P19_all	all	karst	deterministic engine	57.3199315073554	KARST	every training passage
+APKS3_P3-7-15_to_P19_all	all	alfak_m5	deterministic engine	62.8171663669047	alfak, minobs 5	every training passage
+APKS3_P3-7-15_to_P19_all	all	alfak_m10	deterministic engine	62.6311995679659	alfak, minobs 10	every training passage
+APKS3_P3-7-15_to_P19_all	all	alfak_m20	deterministic engine	62.7998723083112	alfak, minobs 20	every training passage
+APKS3_P3-7-15-19_to_P23_all	all	neutral	deterministic engine	88.2663783518256	neutral (flat landscape)	every training passage
+APKS3_P3-7-15-19_to_P23_all	all	karst	deterministic engine	40.3684942699434	KARST	every training passage
+APKS3_P3-7-15-19_to_P23_all	all	alfak_m5	deterministic engine	56.0894081966855	alfak, minobs 5	every training passage
+APKS3_P3-7-15-19_to_P23_all	all	alfak_m10	deterministic engine	55.8215870543861	alfak, minobs 10	every training passage
+APKS3_P3-7-15-19_to_P23_all	all	alfak_m20	deterministic engine	54.660027249567	alfak, minobs 20	every training passage
+APKS1_P10-22_to_P25_all	all	karst	forecast with alfak's ABM simulator	9.27796217975513	KARST	every training passage
+APKS1_P10-22_to_P25_all	all	alfak_m5	forecast with alfak's ABM simulator	72.0299500386904	alfak, minobs 5	every training passage
+APKS1_P10-22_to_P25_all	all	alfak_m10	forecast with alfak's ABM simulator	141.327789023317	alfak, minobs 10	every training passage
+APKS1_P10-22_to_P25_all	all	alfak_m20	forecast with alfak's ABM simulator	161.084589798087	alfak, minobs 20	every training passage
+APKS2_P5-14_to_P18_ends	ends	karst	forecast with alfak's ABM simulator	144.390097345354	KARST	first and last only
+APKS2_P5-14_to_P18_ends	ends	alfak_m5	forecast with alfak's ABM simulator	67.6307424106582	alfak, minobs 5	first and last only
+APKS2_P5-14_to_P18_ends	ends	alfak_m10	forecast with alfak's ABM simulator	105.530148034111	alfak, minobs 10	first and last only
+APKS2_P5-14_to_P18_ends	ends	alfak_m20	forecast with alfak's ABM simulator	NA	alfak, minobs 20	first and last only
+APKS2_P5-8_to_P14_all	all	karst	forecast with alfak's ABM simulator	79.0219124061586	KARST	every training passage
+APKS2_P5-8_to_P14_all	all	alfak_m5	forecast with alfak's ABM simulator	101.169830560473	alfak, minobs 5	every training passage
+APKS2_P5-8_to_P14_all	all	alfak_m10	forecast with alfak's ABM simulator	106.973906198922	alfak, minobs 10	every training passage
+APKS2_P5-8_to_P14_all	all	alfak_m20	forecast with alfak's ABM simulator	95.5510297087766	alfak, minobs 20	every training passage
+APKS2_P5-8-14_to_P18_all	all	karst	forecast with alfak's ABM simulator	143.36892828601	KARST	every training passage
+APKS2_P5-8-14_to_P18_all	all	alfak_m5	forecast with alfak's ABM simulator	146.964665117836	alfak, minobs 5	every training passage
+APKS2_P5-8-14_to_P18_all	all	alfak_m10	forecast with alfak's ABM simulator	146.764388293746	alfak, minobs 10	every training passage
+APKS2_P5-8-14_to_P18_all	all	alfak_m20	forecast with alfak's ABM simulator	146.626901724075	alfak, minobs 20	every training passage
+APKS3_P3-15_to_P19_ends	ends	karst	forecast with alfak's ABM simulator	51.0845343196091	KARST	first and last only
+APKS3_P3-15_to_P19_ends	ends	alfak_m5	forecast with alfak's ABM simulator	50.8762521160266	alfak, minobs 5	first and last only
+APKS3_P3-15_to_P19_ends	ends	alfak_m10	forecast with alfak's ABM simulator	51.5831123295661	alfak, minobs 10	first and last only
+APKS3_P3-15_to_P19_ends	ends	alfak_m20	forecast with alfak's ABM simulator	92.8492390614707	alfak, minobs 20	first and last only
+APKS3_P3-19_to_P23_ends	ends	karst	forecast with alfak's ABM simulator	38.5887130782478	KARST	first and last only
+APKS3_P3-19_to_P23_ends	ends	alfak_m5	forecast with alfak's ABM simulator	55.5399364936179	alfak, minobs 5	first and last only
+APKS3_P3-19_to_P23_ends	ends	alfak_m10	forecast with alfak's ABM simulator	64.1063866782319	alfak, minobs 10	first and last only
+APKS3_P3-19_to_P23_ends	ends	alfak_m20	forecast with alfak's ABM simulator	82.3804073183348	alfak, minobs 20	first and last only
+APKS3_P3-7_to_P15_all	all	karst	forecast with alfak's ABM simulator	55.9488645457476	KARST	every training passage
+APKS3_P3-7_to_P15_all	all	alfak_m5	forecast with alfak's ABM simulator	94.7459396212581	alfak, minobs 5	every training passage
+APKS3_P3-7_to_P15_all	all	alfak_m10	forecast with alfak's ABM simulator	87.3751370984061	alfak, minobs 10	every training passage
+APKS3_P3-7_to_P15_all	all	alfak_m20	forecast with alfak's ABM simulator	93.6888994738346	alfak, minobs 20	every training passage
+APKS3_P3-7-15_to_P19_all	all	karst	forecast with alfak's ABM simulator	48.3401515795317	KARST	every training passage
+APKS3_P3-7-15_to_P19_all	all	alfak_m5	forecast with alfak's ABM simulator	53.8456915270015	alfak, minobs 5	every training passage
+APKS3_P3-7-15_to_P19_all	all	alfak_m10	forecast with alfak's ABM simulator	53.1010788113302	alfak, minobs 10	every training passage
+APKS3_P3-7-15_to_P19_all	all	alfak_m20	forecast with alfak's ABM simulator	53.479007176473	alfak, minobs 20	every training passage
+APKS3_P3-7-15-19_to_P23_all	all	karst	forecast with alfak's ABM simulator	40.0480793246743	KARST	every training passage
+APKS3_P3-7-15-19_to_P23_all	all	alfak_m5	forecast with alfak's ABM simulator	54.150047677451	alfak, minobs 5	every training passage
+APKS3_P3-7-15-19_to_P23_all	all	alfak_m10	forecast with alfak's ABM simulator	54.1107228005202	alfak, minobs 10	every training passage
+APKS3_P3-7-15-19_to_P23_all	all	alfak_m20	forecast with alfak's ABM simulator	56.9812739552842	alfak, minobs 20	every training passage

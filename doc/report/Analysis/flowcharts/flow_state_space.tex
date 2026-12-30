@@ -1,0 +1,84 @@
+% KARST sparse joint model, more than two time points: method B, state space
+% (series = "state_space").
+% 16:9 redraw of doc/flowcharts/flow_state_space.tex for the Comp report only; copied to Analysis/flowcharts with the notation of the explainer document
+% (same boxes, steps, decisions and text, in three columns). The original chart
+% is unchanged.
+% Mirrors sparse_joint_pair_left_out(), sparse_joint_pair_domains() and
+% sparse_joint_state_space_problem() in R/sparse-joint-series-methods.R.
+% Build: pdflatex flow_state_space.tex
+\documentclass[tikz,border=0pt]{standalone}
+\input{flowstyle}
+\begin{document}
+\begin{tikzpicture}
+% Origin at the top left; \sixteennine (flowstyle.tex) sets the 16:9 page at the end.
+
+% ---- column 1: pair domains, coverage, states ----------------------------------------
+\node[box=cState, w=6.6cm, anchor=north west] (in) at (0,0) {%
+  \textbf{B: state space} (\code{series = "state\_space"})\\
+  time points $t_0<t_1<\dots<t_K$, $K\ge2$};
+
+\node[box, w=6.6cm, below=0.55cm of in] (pairs) {%
+  \textbf{1 Pair domains and coverage}, as in A: every pair $(t_{k-1},t_k)$ has its own majors
+  $\mathcal M_k$ and domain $\mathcal D_k$; a time point with no cell in its pair's $\mathcal D_k$ is left
+  out (for an uncovered $t_0$ or $t_K$, its neighbour in between), until every pair is covered.};
+\node[dec, anchor=north west] (two) at ($(pairs.south west)+(0.05,-0.6)$) {More than two\\time points left?};
+\node[box=cTwo, w=2.75cm, font=\footnotesize, anchor=east] (twofit) at (two.east -| pairs.east) {%
+  \textbf{Two-time-point fit} of $t_0$ and $t_K$ (core chart)};
+\draw[arr] (in) -- (pairs);
+\draw[arr] (pairs.south -| two.north) -- (two.north);
+\draw[arr, draw=cTwoB] (two) -- node[lab, above] {no} (twofit);
+
+\node[box, w=6.6cm, anchor=north west] (states) at ($(pairs.south west |- two.south)+(0,-0.65)$) {%
+  \textbf{2 States}\quad $\bigcup_k\mathcal D_k$, the majors of every pair first.};
+\draw[arr] (two.south) -- node[lab, right] {yes} (two.south |- states.north);
+
+% ---- column 2: latent abundances, transition, observation; schematic ------------------
+\node[box, w=7.9cm, anchor=north west] (latent) at (7.85,0) {%
+  \textbf{3 Latent log abundances at every time point}\\ $\eta_0=\zeta$ with the initial prior and the
+  balance prior over $h$ (core chart step 4); $\eta_1,\dots,\eta_K$ follow from the transitions.};
+\node[box, w=7.9cm, below=0.5cm of latent] (trans) {%
+  \textbf{4 Transition} $t_{k-1}\to t_k$:
+  \[\eta_{ki}\sim\mathcal N\Bigl(\log n^{(k)}_i(\Delta_k;\eta_{k-1})-d_{\mathrm{ref}}\Delta_k+\theta_k,\ \frac{v_{\max}\,v_{ki}}{v_{\max}+v_{ki}}\Bigr),\]
+  $v_{ki}=\sigma^2_{\mathrm{drift}}\Delta_k/f_{ki}$, $v_{\max}=4$: neutral drift of a state with mean share
+  $f_{ki}$ at the two time points (plus half a cell), capped smoothly.};
+\node[box, w=7.9cm, below=0.5cm of trans] (obs) {%
+  \textbf{5 Observation}\quad each time point once:\\ $y_{ki}\sim\mathrm{Poisson}(e^{\eta_{ki}})$.};
+\draw[arr] (states.east) -- ++(0.4,0) |- (latent.west);
+\draw[arr] (latent) -- (trans);
+\draw[arr] (trans) -- (obs);
+
+
+
+% ---- column 3: scales, core -----------------------------------------------------------
+\node[box, w=5.6cm, anchor=north west] (scales) at (16.95,0) {%
+  \textbf{6 Scales}\quad $\sigma_d$, $\sigma_c$, $\sigma_r$ in $[10^{-4},0.5]$ and the drift
+  $\sigma^2_{\mathrm{drift}}$ in $[10^{-9},1]$, prior median $10^{-4}$ per unit time, log-sd 2.5
+  (\code{diagnostics\$drift}). One landscape for the whole series. TMB template
+  \code{sparse\_joint\_state\_space}. As $\sigma^2_{\mathrm{drift}}\to0$: the anchored fit with every
+  time point for every state.};
+\draw[arr] (obs.east) -- ++(0.4,0) |- (scales.west);
+
+\node[box=cCore, w=5.6cm, below=0.55cm of scales] (core) {%
+  \textbf{Core chart steps 3 and 6--11}\quad kernel and trend, Laplace fit at every history, posterior
+  (expected information with the transitions' residuals set to zero), relative fitness,
+  output.};
+\draw[arr] (scales) -- (core);
+
+% schematic
+\begin{scope}[shift={($(core.south)+(-0.7,-1.9)$)}]
+  \node[font=\footnotesize\bfseries, anchor=center] at (0.7,1.2) {How the time points are used};
+  \foreach \k/\x in {0/-1.4, 1/0.0, 2/1.4, 3/2.8} {
+    \node[circle, draw=cStateB, fill=cState, minimum size=6.5mm, inner sep=0pt, font=\footnotesize] (z\k) at (\x,0.3) {$\eta_\k$};
+    \node[rectangle, draw=cStateB, fill=white, minimum size=5.5mm, inner sep=0pt, font=\footnotesize] (y\k) at (\x,-0.85) {$y_\k$};
+    \draw[->, cStateB, line width=0.7pt] (z\k) -- (y\k);
+  }
+  \foreach \a/\b in {z0/z1, z1/z2, z2/z3} {
+    \draw[->, cStateB, line width=0.8pt] (\a) -- (\b);
+  }
+  \node[font=\footnotesize, align=center] at (0.7,-1.75) {latent $\eta_k$: dynamics plus drift;\\
+    each $y_k$ observed once};
+\end{scope}
+
+\sixteennine{0.3cm}
+\end{tikzpicture}
+\end{document}

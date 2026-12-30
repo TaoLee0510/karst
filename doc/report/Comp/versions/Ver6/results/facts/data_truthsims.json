@@ -1,0 +1,17 @@
+{
+  "c_ts_checks": "34",
+  "c_ts_own_n": "4,000",
+  "c_ts_kary_p2": "90",
+  "c_ts_kary_own": "60",
+  "c_ts_kary_m4": "464",
+  "c_ts_shared_p8": "0.20",
+  "c_ts_shared_own": "0.14",
+  "c_ts_tv_p2": "0.15",
+  "c_ts_tv_p8": "0.65",
+  "c_ts_tv_own": "0.42",
+  "c_ts_top_m4": "0.12",
+  "c_ts_top_p4": "0.54",
+  "c_ts_single_own": "0.59",
+  "c_ts_single_p4": "0.51",
+  "c_ts_single_m4": "0.62"
+}

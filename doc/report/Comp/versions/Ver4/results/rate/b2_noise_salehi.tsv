@@ -1,0 +1,11 @@
+group	subset	rows	trajectories	lineage_types	arm	measure	rho	lo	hi	arm_name
+2 time points	every trajectory	471	143	6	karst	raw	0.295	0.064	0.737	KARST
+2 time points	every trajectory	471	143	6	karst	noise held fixed	0.474	0.146	0.572	KARST
+2 time points	every trajectory	471	143	6	alfak	raw	0.323	0.085	0.63	alfak
+2 time points	every trajectory	471	143	6	alfak	noise held fixed	0.443	0.084	0.542	alfak
+2 time points	every trajectory	471	143	6	noise	raw	0.748	0.615	0.858	noise alone
+all time points	3-10 passages	346	99	6	karst	raw	0.23	-0.055	0.907	KARST
+all time points	3-10 passages	346	99	6	karst	noise held fixed	0.398	-0.106	0.7	KARST
+all time points	3-10 passages	346	99	6	alfak	raw	0.55	0.422	0.789	alfak
+all time points	3-10 passages	346	99	6	alfak	noise held fixed	0.52	0.303	0.606	alfak
+all time points	3-10 passages	346	99	6	noise	raw	0.727	0.609	0.889	noise alone

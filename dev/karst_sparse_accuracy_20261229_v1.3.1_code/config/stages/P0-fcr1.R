@@ -1,0 +1,4 @@
+# Stage "P0-fcr1" (G0): the informed references of the sets at the rate 5e-5. There the supplied and the true rate are one number and one record serves both, so P0-fc made no forecast from the true landscape for them. Same script and seeds, filed under the true rate.
+plan_stage <- function(run) { for (f in c("generate.R", "methods.R", "baseline_rows.R")) source(file.path(Sys.getenv("CODE"), "R", f), local = TRUE)
+  x <- ua_acc_e_rows(run); x <- x[x$rate_id == "r1", ]; data.frame(task = paste("fc_REF_O", x$blind, sep = "_"), class = "fc_REF2", script = "scripts/task_forecast.R", args = paste("REF", x$blind, "O"), libs = UA_ACC_FITS[["AD"]], inputs = paste0("RUN/blind/", x$blind, ".rds,RUN/truth/", x$blind, ".rds"),
+    sources = "CODE/R/boot.R,CODE/R/manifest.R,CODE/R/guard.R,CODE/R/methods.R,CODE/config/refs.tsv", output = paste0("forecasts/REF/O/", x$blind, ".rds"), mem = 8, timing = seq_len(nrow(x)) == 1L, stringsAsFactors = FALSE) }

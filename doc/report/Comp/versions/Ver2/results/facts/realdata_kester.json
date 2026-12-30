@@ -1,0 +1,18 @@
+{
+  "k_ls_karst_all": "-1.90",
+  "k_ls_alfak10_all": "-2.96",
+  "k_ls_neutral_all": "-1.89",
+  "k_ls_persist_all": "-2.11",
+  "k_ls_diff_alfak": "1.06",
+  "k_ls_wins_alfak": "6 of 6",
+  "k_ls_wins_persist": "5 of 6",
+  "k_ls_wins_neutral": "4 of 6",
+  "k_gbm_a3_native": "1.16",
+  "k_gbm_a3_alfak10": "1.21",
+  "k_gbm_a3_persist": "1.22",
+  "k_gbm_ap1_native": "0.78",
+  "k_gbm_ap1_alfak10": "5.92",
+  "k_gbm_ap1_persist": "2.40",
+  "k_ang_karst_all": "57.3",
+  "k_ang_alfak10_all": "96.4"
+}

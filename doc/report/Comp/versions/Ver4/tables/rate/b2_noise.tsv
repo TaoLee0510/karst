@@ -1,0 +1,6 @@
+Setting	Noise alone	True landscape	KARST	alfak
+Salehi, 2 time points (every forecast)	0.75	–	0.29	0.32
+Salehi, all time points (3–10 passages)	0.73	–	0.23	0.55
+Simulations, fits on 1000 cells, observed with 1000	0.67	0.96	0.88	0.63
+Simulations, fits on 1000 cells, observed with 100	0.77	0.82	0.77	0.58
+Simulations at Salehi cell numbers	0.71	0.89	0.74	0.58

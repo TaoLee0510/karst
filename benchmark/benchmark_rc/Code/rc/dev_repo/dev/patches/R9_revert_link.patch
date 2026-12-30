@@ -1,0 +1,139 @@
+diff --git a/R/sparse-joint.R b/R/sparse-joint.R
+index 2b4fa69..44fc709 100644
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -604,10 +604,20 @@ sparse_joint_problem <- function(data, settings) {
+   # or one log factor for all fed states, estimated with the latent variables.
+   if (template == "pair") {
+     tmb_data <- c(tmb_data, sparse_joint_shell2_data(data, domain, kernel, centre, settings))
++    r9 <- identical(settings$decline, "revert")
++    tmb_data$r9_on <- as.integer(r9)
++    tmb_data$dist_domain <- sparse_joint_major_distance(domain$karyotypes, domain$major)
++    tmb_data$dist2 <- rep(2, nrow(tmb_data$design2))
+     tmb_data$level_free <- as.integer(level_free)
+     tmb_data$level_sd <- if (is.null(settings$balance_level_sd)) 1 else settings$balance_level_sd
+     parameters$balance_level <- 0
+     if (level_free) random <- c(random, "balance_level") else map$balance_level <- factor(NA)
++    parameters$logit_rho <- 0
++    parameters$kappa <- 0
++    if (r9) random <- c(random, "logit_rho", "kappa") else {
++      map$logit_rho <- factor(NA)
++      map$kappa <- factor(NA)
++    }
+   }
+   list(domain = domain, kernel = kernel, total = total, centre = centre, design = design, used = used,
+        tmb_data = tmb_data, parameters = parameters, free_scale = free_scale, template = template,
+@@ -952,7 +962,9 @@ fit_sparse_joint <- function(counts,
+                              series = c("anchored", "pairwise", "state_space"),
+                              intermediate = c("majors", "all"),
+                              intermediate_weight = NULL,
+-                             shell2 = FALSE) {
++                             shell2 = FALSE,
++                             decline = c("power", "revert")) {
++  decline <- match.arg(decline)
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1164,6 +1176,11 @@ fit_sparse_joint <- function(counts,
+     if (ncol(data$counts) != 2L) stop("`shell2` is implemented for two time points only.", call. = FALSE)
+     settings$shell2 <- TRUE
+   }
++  # dev R9: only with the shell-2 aggregate
++  if (decline == "revert") {
++    if (!isTRUE(shell2)) stop("`decline = \"revert\"` needs `shell2 = TRUE`.", call. = FALSE)
++    settings$decline <- "revert"
++  }
+   # Only when asked for, so that other fits stay as they were.
+   if (balance_level == "free" && initial_state == "balance") {
+     settings$balance_level <- balance_level
+@@ -1258,7 +1275,10 @@ fit_sparse_joint <- function(counts,
+     trend = list(coefficients = coef_hat[, 1L], covariance = coef_covariance, centre = centre,
+                  major = domain$major, shell_power = shell_power, scales = scale,
+                  observed_level = observed_level, reference = relative$reference,
+-                 calibration = calibration, birth_rate = birth_rate),
++                 calibration = calibration, birth_rate = birth_rate,
++                 r9 = if (identical(settings$decline, "revert")) c(
++                   rho = stats::plogis(solver$mode[solver$names == "logit_rho"][1]),
++                   kappa = solver$mode[solver$names == "kappa"][1]) else NULL),
+     diagnostics = list(
+       convergence = optimum$convergence, message = optimum$message, objective = optimum$objective,
+       optimisation = optimum$check,
+@@ -1344,8 +1364,18 @@ predict.karst_sparse_joint_fit <- function(object, karyotypes, ...) {
+   if (length(outside)) {
+     trend <- object$trend
+     cn <- parse_karyotypes(labels[outside])
+-    design <- sparse_joint_design(cn, trend$centre, trend$major, trend$shell_power)$design
++    built <- sparse_joint_design(cn, trend$centre, trend$major, trend$shell_power)
++    design <- built$design
+     log_birth <- as.numeric(design %*% trend$coefficients)
++    if (!is.null(trend$r9)) {
++      # dev R9: the reverting shell term and the link
++      b <- trend$coefficients
++      dosage <- built$group %in% c(1L, 2L)
++      phi <- as.numeric(design[, dosage, drop = FALSE] %*% b[dosage])
++      d <- sparse_joint_major_distance(cn, trend$major)
++      rho <- trend$r9[["rho"]]
++      log_birth <- b[[1L]] + phi + 0.5 * trend$r9[["kappa"]] * phi^2 + b[[length(b)]] * (1 - rho^d) / (1 - rho)
++    }
+     log_birth_sd <- sqrt(rowSums((design %*% trend$covariance) * design) + trend$scales[["residual"]]^2)
+     left_out <- labels[outside] %in% object$dropped & !is.null(trend$observed_level)
+     if (any(left_out)) {
+diff --git a/src/sparse_joint_model.h b/src/sparse_joint_model.h
+index 086a890..21842c0 100644
+--- a/src/sparse_joint_model.h
++++ b/src/sparse_joint_model.h
+@@ -63,6 +63,10 @@ Type sparse_joint_model(objective_function<Type>* obj) {
+   DATA_IVECTOR(edge2_to);             // shell-2 index of its child
+   DATA_VECTOR(edge2_log_prob);
+   DATA_VECTOR(y2);                    // cells on shell-2 states at the two time points
++  // dev R9: shell term (1 - rho^d) / (1 - rho) and link phi + kappa phi^2 / 2
++  DATA_INTEGER(r9_on);
++  DATA_VECTOR(dist_domain);
++  DATA_VECTOR(dist2);
+   DATA_INTEGER(level_free);           // 1: the level of the balance is estimated (balance_level)
+   DATA_SCALAR(level_sd);              // prior spread of its log
+ 
+@@ -72,6 +76,8 @@ Type sparse_joint_model(objective_function<Type>* obj) {
+   PARAMETER(theta1);                  // log depth ratio, centred on the reference state
+   PARAMETER_VECTOR(log_scale);
+   PARAMETER(balance_level);           // log factor between the fed abundances and the balance
++  PARAMETER(logit_rho);               // dev R9
++  PARAMETER(kappa);                   // dev R9
+ 
+   int n = y0.size();
+   Type nll = 0;
+@@ -86,6 +92,19 @@ Type sparse_joint_model(objective_function<Type>* obj) {
+     else nll -= dnorm(coef(k), Type(0), scale(coef_group(k) - 1), true);
+   }
+   vector<Type> trend = design * coef;
++  // dev R9: trend = intercept + h(phi) + shell coefficient * (1 - rho^d) / (1 - rho)
++  int n_coef = coef.size();
++  Type rho = Type(1) / (Type(1) + exp(-logit_rho));
++  if (r9_on == 1) {
++    nll -= dnorm(logit_rho, Type(0), Type(1), true);
++    nll -= dnorm(kappa, Type(0), Type(1), true);
++    for (int i = 0; i < n; ++i) {
++      Type phi = 0;
++      for (int k = 0; k < n_coef; ++k) if (coef_group(k) == 1 || coef_group(k) == 2) phi += design(i, k) * coef(k);
++      Type shell_f = (Type(1) - pow(rho, dist_domain(i))) / (Type(1) - rho);
++      trend(i) = coef(0) + phi + Type(0.5) * kappa * phi * phi + coef(n_coef - 1) * shell_f;
++    }
++  }
+   for (int i = 0; i < n; ++i) nll -= dnorm(g(i), trend(i), scale(3), true);
+ 
+   // Dynamics, in log space.
+@@ -163,6 +182,14 @@ Type sparse_joint_model(objective_function<Type>* obj) {
+   if (shell2_on == 1) {
+     int m = design2.rows();
+     vector<Type> g2 = design2 * coef;
++    if (r9_on == 1) {
++      for (int k2 = 0; k2 < m; ++k2) {
++        Type phi = 0;
++        for (int k = 0; k < n_coef; ++k) if (coef_group(k) == 1 || coef_group(k) == 2) phi += design2(k2, k) * coef(k);
++        Type shell_f = (Type(1) - pow(rho, dist2(k2))) / (Type(1) - rho);
++        g2(k2) = coef(0) + phi + Type(0.5) * kappa * phi * phi + coef(n_coef - 1) * shell_f;
++      }
++    }
+     vector<Type> net2(m);
+     for (int k = 0; k < m; ++k) net2(k) = (Type(2) * exp(log_self2(k)) - Type(1)) * exp(g2(k));
+     vector<Type> log_n0(m), log_in(m);

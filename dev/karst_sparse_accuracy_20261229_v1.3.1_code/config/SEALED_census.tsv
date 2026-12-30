@@ -1,0 +1,212 @@
+root	machine	data_set	kind	seen_before	source_of_entry	verified	exception
+/Users/4482173/Documents/GBM_data	mac	GBM (20, PANcanKFLs inputs)	cell-level	design reference; development (weak); check	dir name; INVENTORY section 2	yes	
+/Users/4482173/Documents/GBM_data/ALFA-K_inputs	mac	GBM (20) ALFA-K input files	counts	design reference; development (weak); check	dir name; INVENTORY section 2	yes	
+/Users/4482173/Documents/FKLs_GBM	mac	GBM (PANcanKFLs working copy)	cell-level	unknown; same set as GBM	dir name only	yes	
+/Users/4482173/Documents/data	mac	unnamed data folder in Documents	counts	unknown	dir name only; contains inputs/; sealed to be safe	yes	
+/Users/4482173/Documents/KFL_test	mac	KFL tests incl. numbat diagnostic plots	cell-level	unknown	dir name only	yes	
+/Users/4482173/Documents/GitHub/PANcanKFLs/data	mac	GBM, HNSC, ovarian, melanoma, Curtis, Salehi TGI tables	counts	GBM/HNSC/ovarian/melanoma: development; Curtis: descriptive	dir name; INVENTORY sections 2-5, 7	yes	
+/Users/4482173/Documents/GitHub/PANcanKFLs_karst/data	mac	PANcanKFLs copy for karst	counts	as PANcanKFLs/data	dir name; INVENTORY section 2	yes	
+/Users/4482173/Documents/GitHub/PANcanKFLs/Results	mac	PANcanKFLs results	derived results	as PANcanKFLs/data	dir name only	yes	
+/Users/4482173/Documents/GitHub/PANcanKFLs_karst/Results	mac	PANcanKFLs_karst results	derived results	as PANcanKFLs/data	dir name only	yes	
+/Users/4482173/Documents/GitHub/PANcanKFLs/Data_Zuzanna	mac	external patient data	cell-level	unknown	dir name only	yes	
+/Users/4482173/Documents/GitHub/PANcanKFLs_karst/Data_Zuzanna	mac	external patient data	cell-level	unknown	dir name only	yes	
+/Users/4482173/Documents/GitHub/GBM_gowth_model	mac	GBM growth model data	cell-level	unknown	dir name only	yes	
+/Users/4482173/Documents/GitHub/GBM_annotation	mac	GBM annotation	cell-level	unknown	dir name only	yes	
+/Users/4482173/Documents/GitHub/GBM-CARE-WT	mac	GBM CARE-WT	cell-level	unknown	dir name only	yes	
+/Users/4482173/Documents/GitHub/Pareto-Front-GBM-Project	mac	GBM Pareto front project	cell-level	unknown	dir name only	yes	
+/Users/4482173/Documents/GitHub/ALFA-K/data	mac	Salehi (processed, raw), ALFA-K paper	cell-level	design reference; development; confirmation; check	dir name; INVENTORY section 1	yes	
+/Users/4482173/Documents/GitHub/missegregation-project/data/salehi_reference	mac	Salehi reference	derived results	design reference	dir name; INVENTORY section 1	yes	
+/Users/4482173/Documents/GitHub/alfak2-paper-benchmark	mac	alfak2-era paper benchmark rounds incl. Salehi tables	derived results	check	dir name; INVENTORY section 1.3	yes	
+/Users/4482173/Documents/GitHub/alfakR/data	mac	alfakR data folder (Salehi inputs, if any)	cell-level	unknown	dir name only; root may not exist	no	
+/Users/4482173/Documents/GitHub/karst/benchmark/benchmark_rc/Results	mac	benchmark_rc results (Salehi, GBM, ovarian, HNSC, melanoma, Kester, Curtis fits and scores)	derived results	check; descriptive	dir name; INVENTORY sections 1.3, 6, 7	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/kester	mac	Kester fits, folds and scores	derived results	descriptive	INVENTORY section 6	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/rc_1.1.4/data/pancan	mac	pancan (GBM, ovarian, HNSC, melanoma) processed	counts	descriptive; check	INVENTORY sections 2-5	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/rc_1.1.4/data/kester	mac	Kester counts and results	counts	descriptive	INVENTORY section 6	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/rc_1.1.4/data/paper	mac	paper benchmark data incl. Salehi inputs	counts	design reference; check	dir name; INVENTORY section 1	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/rc_1.1.4/results_rc	mac	rc 1.1.4 results (paper grid, Kester, rate choice)	derived results	descriptive; check	INVENTORY sections 1.4, 6	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/rc_1.1.4/results	mac	rc 1.1.4 own and paper grids	derived results	descriptive	INVENTORY section 1.4	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/rc_1.1.4/REPORT.md	mac	rc 1.1.4 report with Salehi, Kester findings	derived results	descriptive	INVENTORY sections 1.4, 6	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/paper/results_6ae2a24	mac	paper round 6ae2a24 (Salehi tables, scores, grids)	derived results	check; descriptive	INVENTORY section 1.3	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/paper/results_cd342db	mac	paper round cd342db	derived results	check	INVENTORY section 1.3	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/paper/results_e7e32f8	mac	paper round e7e32f8	derived results	check	INVENTORY section 1.3	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/paper/docs	mac	paper reports on Salehi (xv target, beta grid, fig2c/2d)	derived results	descriptive; development	INVENTORY sections 1.2, 1.4	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/review_2026_12	mac	review round 2026-12 (WP2 real data, WP3 Curtis, WP4 profiles); results discarded	derived results	descriptive	INVENTORY sections 1.4, 7	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/results	mac	earlier benchmark results	derived results	design reference	INVENTORY section 2	yes	
+/Users/4482173/Documents/GitHub/karst/dev/realdata	mac	real-data plan, A, B, CE, beta, noise, extend	derived results	development; confirmation	INVENTORY sections 1.2, 1.5, 2-5	yes	
+/Users/4482173/Documents/GitHub/karst/dev/results/realdata	mac	real-data fits A, B, CE, beta, extend, noise	derived results	development	dir name; INVENTORY	yes	
+/Users/4482173/Documents/GitHub/karst/dev/kester_sampling	mac	Kester sampling timeline and eligibility	derived results	data engineering	INVENTORY section 6	yes	
+/Users/4482173/Documents/GitHub/karst/dev/KESTER_PREDICTION_PROMPT_CLAUDE.md	mac	Kester prediction prompt	derived results	descriptive	INVENTORY section 6	yes	
+/Users/4482173/Documents/GitHub/karst/dev/literature_sources_20261121	mac	literature sources incl. Kester full text (exposure)	derived results	exposure	INVENTORY section 6	yes	
+/Users/4482173/Documents/GitHub/karst/dev/phase3	mac	autorun phase 3 (R10 on Salehi)	derived results	development	INVENTORY section 1.2	yes	
+/Users/4482173/Documents/GitHub/karst/dev/improve	mac	improve tracks (trust grade on Salehi, GBM, ovarian)	derived results	development; descriptive	INVENTORY sections 1.2, 2-5	yes	
+/Users/4482173/Documents/GitHub/karst/dev/p1_p2_20261121_2328	mac	P1/P2 on Salehi	derived results	development	INVENTORY section 1.2	yes	
+/Users/4482173/Documents/GitHub/karst/dev/two_timepoint_reliability_20261122_152133	mac	TTR on Salehi	derived results	development	INVENTORY section 1.2	yes	
+/Users/4482173/Documents/GitHub/karst/dev/forecast_diag_20261123_101435	mac	forecast diagnostics on Salehi	derived results	development; diagnostic	INVENTORY section 1.2	yes	
+/Users/4482173/Documents/GitHub/karst/dev/p1_fixed_propagation_20261123_143418	mac	fixed propagation on Salehi	derived results	development; diagnostic	INVENTORY section 1.2	yes	
+/Users/4482173/Documents/GitHub/karst/dev/nlminb_failed_20261205	mac	nlminb scan of reported fits incl. Salehi, Kester	derived results	descriptive	INVENTORY sections 1.4, 6	yes	
+/Users/4482173/Documents/GitHub/karst/dev/nlminb_fix_20261205	mac	nlminb fix study (Salehi fit files)	derived results	check	dir name	yes	
+/Users/4482173/Documents/GitHub/karst/dev/multimode_20261204_1520/fits	mac	multimode check (40 of 140 fits Salehi): fits, results, report; R/, hpc/ stay readable	derived results	descriptive	INVENTORY section 1.4	yes	
+/Users/4482173/Documents/GitHub/karst/dev/multimode_20261204_1520/results	mac	multimode check (40 of 140 fits Salehi): fits, results, report; R/, hpc/ stay readable	derived results	descriptive	INVENTORY section 1.4	yes	
+/Users/4482173/Documents/GitHub/karst/dev/multimode_20261204_1520/report	mac	multimode check (40 of 140 fits Salehi): fits, results, report; R/, hpc/ stay readable	derived results	descriptive	INVENTORY section 1.4	yes	
+/Users/4482173/Documents/GitHub/karst/dev/results/inputs	mac	development inputs (cloud, dev, devbench, e1-e4, regrowth)	counts	design reference	dir name; simulated? unverified, sealed to be safe	yes	
+/Users/4482173/Documents/GitHub/karst/dev/HANDOFF_1.1.3_Ver8.md	mac	handoff with real-data findings	derived results	development	INVENTORY section 1	yes	
+/Users/4482173/Documents/GitHub/karst/dev/HANDOFF_1.1.3_Ver7.md	mac	handoff with real-data findings	derived results	development	dir name	yes	
+/Users/4482173/Documents/GitHub/karst/dev/HANDOFF_1.1.3_Ver6.md	mac	handoff with real-data findings	derived results	development	dir name	yes	
+/Users/4482173/Documents/GitHub/karst/dev/REPORT.md	mac	dev autorun report	derived results	development	dir name	yes	
+/Users/4482173/Documents/GitHub/karst/patch	mac	patch studies (outside_domain, outside_rank, rank_gate, forecast_rate, marginal_pl, fig2c)	derived results	descriptive; development	INVENTORY sections 1.2, 1.4	yes	
+/Users/4482173/Documents/GitHub/karst/reports	mac	reports folder	derived results	unknown	dir name only	yes	
+/Users/4482173/Documents/GitHub/karst/validation/sparse_joint/cloud_level/salehi	mac	Salehi cloud-level fits	derived results	development	INVENTORY section 1.2	yes	
+/Users/4482173/Documents/GitHub/karst/validation/sparse_joint/salehi_horizon	mac	Salehi horizon results	derived results	development	INVENTORY section 1.2	yes	
+/Users/4482173/Documents/GitHub/karst/validation/sparse_joint/fig4d_check	mac	fig4d check on Salehi	derived results	development	INVENTORY section 1.2	yes	
+/Users/4482173/Documents/GitHub/karst/validation/sparse_joint/beta_choice	mac	beta choice on Salehi	derived results	development	INVENTORY section 1.2	yes	
+/Users/4482173/Documents/GitHub/karst/validation/sparse_joint/series_methods	mac	series methods held-out on Salehi	derived results	development; confirmation	INVENTORY section 1.2	yes	
+/Users/4482173/Documents/GitHub/karst/validation/sparse_joint/real_cohort.R	mac	real-cohort script on GBM (reads GBM data)	derived results	check	INVENTORY section 2	yes	
+/share/lab_crd/taoli/BackUp/Project/PanCancerKFLs	hpc	GBM, HNSC, ovarian, melanoma (backup)	cell-level	as PANcanKFLs	find name match	yes	
+/share/lab_crd/taoli/BackUp/Project/PanCancerKFLs.old	hpc	pancan old backup	cell-level	as PANcanKFLs	find name match	yes	
+/share/lab_crd/taoli/BackUp/Project/GBM	hpc	GBM backup	cell-level	GBM	find name match	yes	
+/share/lab_crd/taoli/BackUp/Project/GBM_Model	hpc	GBM model backup	cell-level	GBM	find name match	yes	
+/share/lab_crd/taoli/Project/GBM	hpc	GBM data and results	cell-level	design reference; development (weak)	find name match	yes	
+/share/lab_crd/taoli/Project/GBM_gowth_model	hpc	GBM growth model	cell-level	unknown	find name match	yes	
+/share/lab_crd/taoli/Project/ABM/GBM_Model	hpc	GBM model under ABM (may be simulation; sealed to be safe)	cell-level	unknown	find name match	yes	
+/share/lab_crd/taoli/Project/PANcanKFLs	hpc	GBM, HNSC, ovarian, melanoma data, fits, runtime	cell-level	development; descriptive	find name match; INVENTORY sections 2-5	yes	
+/share/lab_crd/taoli/Project/ABM/PanCancerKFLs	hpc	pancan under ABM	cell-level	unknown	find name match	yes	
+/share/lab_crd/taoli/Project/PANcanKFLs_karst	hpc	pancan for karst	cell-level	development; descriptive	find name match	yes	
+/share/lab_crd/taoli/Docker/build/pancankfls-apptainer-cache	hpc	pancan container cache	derived results	none	find name match; sealed to be safe	yes	
+/share/lab_crd/taoli/Project/Kester	hpc	Kester raw reads, counts, fits	cell-level	descriptive; exposure	find name match; INVENTORY section 6	yes	
+/share/lab_crd/taoli/Project/karst_rc_1.1.4/code/kester	hpc	Kester code and inputs (rc)	counts	descriptive	find name match	yes	
+/share/lab_crd/taoli/Project/karst_dev/results/realdata	hpc	real-data fits of development	derived results	development	find name match	yes	
+/share/lab_crd/taoli/Project/alfak2-multi-timepoint/cloud_level/salehi	hpc	Salehi cloud-level	derived results	development	find name match	yes	
+/share/lab_crd/taoli/Project/alfak2-multi-timepoint/salehi_horizon	hpc	Salehi horizon	derived results	development	find name match	yes	
+/share/lab_crd/taoli/Project/alfak2-salehi-variants	hpc	Salehi variant arms	derived results	development	find name match; INVENTORY section 9 item 3	yes	
+/share/lab_crd/taoli/Project/alfak2-paper-benchmark	hpc	alfak2-era paper benchmark (Salehi)	derived results	check	dir name; INVENTORY section 1.3	yes	
+/share/lab_crd/taoli/Project/missegregation-project/data/salehi_reference	hpc	Salehi reference	derived results	design reference	find name match	yes	
+/share/lab_crd/taoli/Project/ALFA-K	hpc	ALFA-K paper data (Salehi raw and processed)	cell-level	development; confirmation; check	dir name; INVENTORY section 1	yes	
+/share/lab_crd/taoli/Project/ALFA-K_old	hpc	ALFA-K old copy	cell-level	unknown	dir name only	yes	
+/share/lab_crd/taoli/Project/alfak2_results_backup_2026-11-17	hpc	alfak2-era results incl. Salehi	derived results	check	dir name	yes	
+/share/lab_crd/taoli/Project/alfak2_results_backup_2026-11-18_extra	hpc	alfak2-era results extra	derived results	check	dir name	yes	
+/share/lab_crd/taoli/Project/karst_history_choice_untracked_2026-11-19	hpc	history choice untracked	derived results	development	dir name	yes	
+/share/lab_crd/taoli/Project/BreastCancerOrthotopicModels/SUM-159/A03_Numbat	hpc	SUM-159 Numbat calls	cell-level	none	find name match (numbat)	yes	
+/share/lab_crd/taoli/Project/CarTKFLs/results/wang_gbm_ovarian_tcell_harmonization	hpc	GBM/ovarian tumour data, other project	cell-level	none	find name match	yes	
+/share/lab_crd/taoli/Project/CarTKFLs/results/wang_gbm_ovarian_immune_followup	hpc	GBM/ovarian tumour data, other project	cell-level	none	find name match	yes	
+/share/lab_crd/taoli/Project/karst_dev/results	hpc	earlier karst development results (phases, improve, ownround); sealed because they mix real-data fits	derived results	development	dir name	yes	
+/share/lab_crd/taoli/Project/karst_dev/two_timepoint_reliability_20261122_152133	hpc	TTR on Salehi (HPC)	derived results	development	dir name	yes	
+/share/lab_crd/taoli/Project/karst_dev/forecast_diag_20261123_101435	hpc	forecast diag (HPC)	derived results	development	dir name	yes	
+/share/lab_crd/taoli/Project/karst_dev/p1_p2_20261121_2328	hpc	P1/P2 (HPC)	derived results	development	dir name	yes	
+/share/lab_crd/taoli/Project/karst_dev/p1_fixed_propagation_20261123_143418	hpc	fixed propagation (HPC)	derived results	development	dir name	yes	
+/share/lab_crd/taoli/Project/karst_dev/nlminb_failed_20261205	hpc	nlminb scan (HPC)	derived results	descriptive	dir name	yes	
+/share/lab_crd/taoli/Project/karst_dev/nlminb_fix_20261205	hpc	nlminb fix (HPC)	derived results	check	dir name	yes	
+/mnt/ix1/Resources/data	workstation	Resource data (Curtis count tables, other patient data)	counts	Curtis: descriptive	INVENTORY section 7; path from memory of lab layout; NOT verified by ls (no workstation access in A2)	no	
+/mnt/ix1/Shared_Folders/taoli	workstation	Tao working folder (Curtis, others)	counts	Curtis: descriptive	INVENTORY section 7; path not verified by ls	no	
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/Results	hpc	HPC karst clone: benchmark_rc results (all data sets)	derived results	development; descriptive; check	split of whole-clone row; benchmark_rc/Code and rc_1.1.4/Code/env stay readable	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/Data	hpc	HPC karst clone: benchmark_rc data	counts	development; descriptive; check	split of whole-clone row; benchmark_rc/Code and rc_1.1.4/Code/env stay readable	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/work	hpc	HPC karst clone: benchmark_rc work folder	derived results	development; descriptive; check	split of whole-clone row; benchmark_rc/Code and rc_1.1.4/Code/env stay readable	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/ANALYSIS_MAP.md	hpc	HPC karst clone: analysis map with real-data findings	derived results	development; descriptive; check	split of whole-clone row; benchmark_rc/Code and rc_1.1.4/Code/env stay readable	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/ANALYSIS_MAP.xlsx	hpc	HPC karst clone: analysis map with real-data findings	derived results	development; descriptive; check	split of whole-clone row; benchmark_rc/Code and rc_1.1.4/Code/env stay readable	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/AUDIT_STAGE1.md	hpc	HPC karst clone: stage 1 audit	derived results	development; descriptive; check	split of whole-clone row; benchmark_rc/Code and rc_1.1.4/Code/env stay readable	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/README.md	hpc	HPC karst clone: benchmark_rc readme	derived results	development; descriptive; check	split of whole-clone row; benchmark_rc/Code and rc_1.1.4/Code/env stay readable	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/rc_1.1.4/data	hpc	HPC karst clone: rc 1.1.4 data (paper, own, pancan, kester)	counts	development; descriptive; check	split of whole-clone row; benchmark_rc/Code and rc_1.1.4/Code/env stay readable	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/rc_1.1.4/results	hpc	HPC karst clone: rc 1.1.4 grids	derived results	development; descriptive; check	split of whole-clone row; benchmark_rc/Code and rc_1.1.4/Code/env stay readable	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/rc_1.1.4/results_rc	hpc	HPC karst clone: rc 1.1.4 results	derived results	development; descriptive; check	split of whole-clone row; benchmark_rc/Code and rc_1.1.4/Code/env stay readable	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/rc_1.1.4/verify	hpc	HPC karst clone: rc 1.1.4 verification	derived results	development; descriptive; check	split of whole-clone row; benchmark_rc/Code and rc_1.1.4/Code/env stay readable	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/rc_1.1.4/REPORT.md	hpc	HPC karst clone: rc 1.1.4 report	derived results	development; descriptive; check	split of whole-clone row; benchmark_rc/Code and rc_1.1.4/Code/env stay readable	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/paper	hpc	HPC karst clone: paper benchmark rounds and docs (Salehi)	derived results	development; descriptive; check	split of whole-clone row; benchmark_rc/Code and rc_1.1.4/Code/env stay readable	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/results	hpc	HPC karst clone: earlier benchmark results	derived results	development; descriptive; check	split of whole-clone row; benchmark_rc/Code and rc_1.1.4/Code/env stay readable	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/review_2026_12	hpc	HPC karst clone: review round 2026-12	derived results	development; descriptive; check	split of whole-clone row; benchmark_rc/Code and rc_1.1.4/Code/env stay readable	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/review_2026_12_provenance_2026-12-02	hpc	HPC karst clone: review provenance	derived results	development; descriptive; check	split of whole-clone row; benchmark_rc/Code and rc_1.1.4/Code/env stay readable	yes	
+/share/lab_crd/taoli/Project/karst/doc	hpc	HPC karst clone: doc folder incl. reports	derived results	development; descriptive; check	split of whole-clone row; benchmark_rc/Code and rc_1.1.4/Code/env stay readable	yes	
+/share/lab_crd/taoli/Project/karst/patch	hpc	HPC karst clone: patch studies	derived results	development; descriptive; check	split of whole-clone row; benchmark_rc/Code and rc_1.1.4/Code/env stay readable	yes	
+/share/lab_crd/taoli/Project/karst/validation/sparse_joint	hpc	HPC karst clone: validation studies incl. Salehi subfolders	derived results	development; descriptive; check	split of whole-clone row; benchmark_rc/Code and rc_1.1.4/Code/env stay readable	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/benchmark_rc/Data	mac	local benchmark_rc data	counts	development; descriptive; check	split; benchmark_rc/Code stays readable	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/benchmark_rc/work	mac	local benchmark_rc work folder	derived results	development; descriptive; check	split; benchmark_rc/Code stays readable	no	
+/Users/4482173/Documents/GitHub/karst/benchmark/benchmark_rc/ANALYSIS_MAP.md	mac	local analysis map	derived results	development; descriptive; check	split; benchmark_rc/Code stays readable	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/benchmark_rc/ANALYSIS_MAP.xlsx	mac	local analysis map	derived results	development; descriptive; check	split; benchmark_rc/Code stays readable	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/benchmark_rc/AUDIT_STAGE1.md	mac	local stage 1 audit	derived results	development; descriptive; check	split; benchmark_rc/Code stays readable	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/benchmark_rc/AUDIT_STAGE1_E.md	mac	local stage 1 audit E	derived results	development; descriptive; check	split; benchmark_rc/Code stays readable	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/benchmark_rc/README.md	mac	local benchmark_rc readme	derived results	development; descriptive; check	split; benchmark_rc/Code stays readable	yes	
+/Users/4482173/Documents/ALFA-K	mac	ALFA-K inputs (karyotype distribution CSVs, RData)	cell-level	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GBM_data.zip	mac	GBM data archive	cell-level	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GBM_sample_info.xlsx	mac	GBM sample information	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/karyo.Rds	mac	karyotype object of unknown origin	cell-level	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/alfak2_private	mac	alfak2 private folder	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/MDA1_S1_L001_R2_001.fastq.gz	mac	raw reads	cell-level	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/ALFA-K	mac	ALFA-K repo (data, figs, figures, examples, scripts, ABM.zip); sealed whole	cell-level	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/CarTKFLs	mac	CarTKFLs local repo (GBM/ovarian tumour data)	cell-level	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karstpy/_reference	mac	karstpy reference	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karstpy/tests	mac	karstpy tests	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karstpy/examples	mac	karstpy examples	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst_md_zh_2026-11-26	mac	karst Chinese md copy	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/alfakR	mac	alfakR repo (examples, tests, benchmark may hold Salehi inputs)	cell-level	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/alfakR_dev2	mac	alfakR_dev2 repo (studies on real data)	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/results/phase0	mac	dev results	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/results/phase1	mac	dev results	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/results/phase2	mac	dev results	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/results/phase3	mac	dev results	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/results/improve	mac	dev results	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/results/ownround	mac	dev results	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/results/work	mac	dev results work	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/results/logs	mac	dev results logs	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/results/abm_cache	mac	dev results ABM cache (unverified origin)	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/HANDOFF_1.1.3.md	mac	handoff	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/HANDOFF_1.1.3_Ver2.md	mac	handoff	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/HANDOFF_1.1.3_Ver3.md	mac	handoff	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/HANDOFF_1.1.3_Ver4.md	mac	handoff	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/HANDOFF_1.1.3_Ver5.md	mac	handoff	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/PLAN.md	mac	dev plan	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/README.md	mac	dev readme	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/PLAN_P1_DIAGNOSTICS_ALFAK_ORACLE_P2_CONFIRM_CLAUDE_20261123.md	mac	plan	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/PLAN_P1_FIXED_LANDSCAPE_PROPAGATION_CLAUDE_20261123.md	mac	plan	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/PLAN_P1_P2_CLAUDE_20261121.md	mac	plan	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/PLAN_TWO_TIMEPOINT_RELIABILITY_CLAUDE_20261122.md	mac	plan	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/KARST_局限与改进方案_文献调研_20261121.md	mac	literature survey with findings	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/phase0	mac	autorun phase 0	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/phase1	mac	autorun phase 1	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/phase2	mac	autorun phase 2	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/ownround	mac	own round	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/abm	mac	dev abm	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/hpc	mac	dev hpc	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/dev/R	mac	dev R (old studies)	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/rc_1.1.4/data	mac	rc 1.1.4 data whole (dev, own_benchmark, own_benchmark_dev, dispersion_gate_step0, ...)	counts	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/rc_1.1.4/README.md	mac	rc 1.1.4 readme	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/rc_1.1.4/PLAN.md	mac	rc 1.1.4 plan	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/rc_1.1.4/MANIFEST.tsv	mac	rc 1.1.4 manifest	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/paper	mac	paper benchmark whole (README, R, scripts, hpc, docs, results)	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/research_notes	mac	research notes	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/validation/sparse_joint	mac	validation studies whole	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/Users/4482173/Documents/GitHub/karst/benchmark/benchmark_rc/~$ANALYSIS_MAP.xlsx	mac	Office lock file of ANALYSIS_MAP	derived results	unknown; sealed to be safe	A5 audit A2-1 (names only)	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/rc_1.1.4/README.md	hpc	rc readme	derived results	unknown; sealed to be safe	A5 audit A2-1; HPC equivalent of local gap (names only; existence checked)	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/rc_1.1.4/PLAN.md	hpc	rc plan	derived results	unknown; sealed to be safe	A5 audit A2-1; HPC equivalent of local gap (names only; existence checked)	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/rc_1.1.4/MANIFEST.tsv	hpc	rc manifest	derived results	unknown; sealed to be safe	A5 audit A2-1; HPC equivalent of local gap (names only; existence checked)	yes	
+/share/lab_crd/taoli/Project/alfakR	hpc	alfakR repo (HPC)	cell-level	unknown; sealed to be safe	A5 audit A2-1; HPC equivalent of local gap (names only; existence checked)	yes	
+/share/lab_crd/taoli/Project/alfak2	hpc	alfak2 repo (HPC)	derived results	unknown; sealed to be safe	A5 audit A2-1; HPC equivalent of local gap (names only; existence checked)	yes	
+/share/lab_crd/taoli/Project/CarTKFLs	hpc	CarTKFLs (HPC) whole	cell-level	unknown; sealed to be safe	A5 audit A2-1; HPC equivalent of local gap (names only; existence checked)	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/AUDIT_STAGE1_E.md	hpc	stage 1 audit E	derived results	unknown; sealed to be safe	A5 audit A2-1; HPC equivalent of local gap (names only; existence checked)	no	
+/share/lab_crd/taoli/Project/karst/dev	hpc	dev (if present)	derived results	unknown; sealed to be safe	A5 audit A2-1; HPC equivalent of local gap (names only; existence checked)	no	
+/share/lab_crd/taoli/Project/karst/reports	hpc	reports (if present)	derived results	unknown; sealed to be safe	A5 audit A2-1; HPC equivalent of local gap (names only; existence checked)	no	
+/share/lab_crd/taoli/Project/karst/research_notes	hpc	research notes (if present)	derived results	unknown; sealed to be safe	A5 audit A2-1; HPC equivalent of local gap (names only; existence checked)	no	
+/share/lab_crd/taoli/Project/karst/benchmark/kester	hpc	kester (if present)	derived results	unknown; sealed to be safe	A5 audit A2-1; HPC equivalent of local gap (names only; existence checked)	no	
+/Users/4482173/Documents/GitHub/karst/doc	mac	doc folder whole (reports, notes, plans, literature)	derived results	descriptive; development	A5 R-1; sealed whole	yes	
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/Results/review/data/sim/abm_alfak/truth	hpc	simulation output / source code inside sealed benchmark_rc	allowed_simulation	not real data	exception 2026-12-05 main session; evidence from names and Code	yes	allowed read: simulation output only (ABM truth trajectories written by Code/review/sim/20_trajectory.R or Code/expansion/populations/20_population.R from simulated landscapes); names checked: no data-set token; needed by C7 replay gate K1
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/Results/review/data/sim/abm_karst/truth	hpc	simulation output / source code inside sealed benchmark_rc	allowed_simulation	not real data	exception 2026-12-05 main session; evidence from names and Code	yes	allowed read: simulation output only (ABM truth trajectories written by Code/review/sim/20_trajectory.R or Code/expansion/populations/20_population.R from simulated landscapes); names checked: no data-set token; needed by C7 replay gate K1
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/Results/review/data/sim/design/trajectories.tsv	hpc	simulation output / source code inside sealed benchmark_rc	allowed_simulation	not real data	exception 2026-12-05 main session; evidence from names and Code	yes	allowed read: simulation design table or simulated landscape written by Code/review/sim/design/10_design.R or Code/expansion/design/*.R, seeded; names checked; needed by C7 replay gate K1
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/Results/review/data/sim/design/landscapes.tsv	hpc	simulation output / source code inside sealed benchmark_rc	allowed_simulation	not real data	exception 2026-12-05 main session; evidence from names and Code	yes	allowed read: simulation design table or simulated landscape written by Code/review/sim/design/10_design.R or Code/expansion/design/*.R, seeded; names checked; needed by C7 replay gate K1
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/Results/review/data/sim/design/landscapes	hpc	simulation output / source code inside sealed benchmark_rc	allowed_simulation	not real data	exception 2026-12-05 main session; evidence from names and Code	yes	allowed read: simulation design table or simulated landscape written by Code/review/sim/design/10_design.R or Code/expansion/design/*.R, seeded; names checked; needed by C7 replay gate K1
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/Results/review/data/sim/design/record_days.txt	hpc	simulation output / source code inside sealed benchmark_rc	allowed_simulation	not real data	exception 2026-12-05 main session; evidence from names and Code	yes	allowed read: simulation design table or simulated landscape written by Code/review/sim/design/10_design.R or Code/expansion/design/*.R, seeded; names checked; needed by C7 replay gate K1
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/Results/expansion/populations/abm_alfak/truth	hpc	simulation output / source code inside sealed benchmark_rc	allowed_simulation	not real data	exception 2026-12-05 main session; evidence from names and Code	yes	allowed read: simulation output only (ABM truth trajectories written by Code/review/sim/20_trajectory.R or Code/expansion/populations/20_population.R from simulated landscapes); names checked: no data-set token; needed by C7 replay gate K1
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/Results/expansion/populations/abm_karst/truth	hpc	simulation output / source code inside sealed benchmark_rc	allowed_simulation	not real data	exception 2026-12-05 main session; evidence from names and Code	yes	allowed read: simulation output only (ABM truth trajectories written by Code/review/sim/20_trajectory.R or Code/expansion/populations/20_population.R from simulated landscapes); names checked: no data-set token; needed by C7 replay gate K1
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/Results/expansion/design/trajectories.tsv	hpc	simulation output / source code inside sealed benchmark_rc	allowed_simulation	not real data	exception 2026-12-05 main session; evidence from names and Code	yes	allowed read: simulation design table or simulated landscape written by Code/review/sim/design/10_design.R or Code/expansion/design/*.R, seeded; names checked; needed by C7 replay gate K1
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/Results/expansion/design/conditions.tsv	hpc	simulation output / source code inside sealed benchmark_rc	allowed_simulation	not real data	exception 2026-12-05 main session; evidence from names and Code	yes	allowed read: simulation design table or simulated landscape written by Code/review/sim/design/10_design.R or Code/expansion/design/*.R, seeded; names checked; needed by C7 replay gate K1
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/Results/expansion/design/landscapes.tsv	hpc	simulation output / source code inside sealed benchmark_rc	allowed_simulation	not real data	exception 2026-12-05 main session; evidence from names and Code	yes	allowed read: simulation design table or simulated landscape written by Code/review/sim/design/10_design.R or Code/expansion/design/*.R, seeded; names checked; needed by C7 replay gate K1
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/Results/expansion/design/landscapes	hpc	simulation output / source code inside sealed benchmark_rc	allowed_simulation	not real data	exception 2026-12-05 main session; evidence from names and Code	yes	allowed read: simulation design table or simulated landscape written by Code/review/sim/design/10_design.R or Code/expansion/design/*.R, seeded; names checked; needed by C7 replay gate K1
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/Results/expansion/design/record_days.txt	hpc	simulation output / source code inside sealed benchmark_rc	allowed_simulation	not real data	exception 2026-12-05 main session; evidence from names and Code	yes	allowed read: simulation design table or simulated landscape written by Code/review/sim/design/10_design.R or Code/expansion/design/*.R, seeded; names checked; needed by C7 replay gate K1
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/Data/software/alfakR_4ad82b0.tar.gz	hpc	simulation output / source code inside sealed benchmark_rc	allowed_simulation	not real data	exception 2026-12-05 main session; evidence from names and Code	yes	allowed read: source code only: git archive of alfakR at 4ad82b0 (Code/env/build_libs.sh, review/env/build_alfak_main.sh); needed by C7 source-hash gate
+/share/lab_crd/taoli/Project/karst/benchmark/benchmark_rc/Data/software/SHA256SUMS	hpc	simulation output / source code inside sealed benchmark_rc	allowed_simulation	not real data	exception 2026-12-05 main session; evidence from names and Code	yes	allowed read: checksums of the source archives in Data/software (Code/env/build_libs.sh checks them); needed by C7 source-hash gate
+/Users/4482173/Documents/GitHub/karst/dev/R/families.R	mac	simulation code inside a sealed folder	allowed_simulation	not real data	Tao, 2026-12-29, answer A	yes	this one file, for the landscape register only
+/Users/4482173/Documents/GitHub/karst/dev/R/r10_wgd.R	mac	simulation code inside a sealed folder	allowed_simulation	not real data	Tao, 2026-12-29, answer A	yes	this one file, for the landscape register only
+/Users/4482173/Documents/GitHub/karst/dev/phase0/d1_families.R	mac	simulation code inside a sealed folder	allowed_simulation	not real data	Tao, 2026-12-29, answer A	yes	this one file, for the landscape register only
+/Users/4482173/Documents/GitHub/karst/benchmark/paper/R/abm.R	mac	simulation code inside a sealed folder	allowed_simulation	not real data	Tao, 2026-12-29, answer A	yes	this one file, for the landscape register only
+/Users/4482173/Documents/GitHub/karst/benchmark/paper/R/config.R	mac	simulation code inside a sealed folder	allowed_simulation	not real data	Tao, 2026-12-29, answer A	yes	this one file, for the landscape register only
+/Users/4482173/Documents/GitHub/karst/validation/sparse_joint/short_interval/setup.R	mac	simulation code inside a sealed folder	allowed_simulation	not real data	Tao, 2026-12-29, answer A	yes	this one file, for the landscape register only
+/Users/4482173/Documents/GitHub/karst/validation/sparse_joint/lattice_residual/setup.R	mac	simulation code inside a sealed folder	allowed_simulation	not real data	Tao, 2026-12-29, answer A	yes	this one file, for the landscape register only
+/Users/4482173/Documents/GitHub/karst/validation/sparse_joint/multi_timepoint/setup.R	mac	simulation code inside a sealed folder	allowed_simulation	not real data	Tao, 2026-12-29, answer A	yes	this one file, for the landscape register only
+/Users/4482173/Documents/GitHub/karst/validation/sparse_joint/patient_regrowth/setup.R	mac	simulation code inside a sealed folder	allowed_simulation	not real data	Tao, 2026-12-29, answer A	yes	this one file, for the landscape register only
+/Users/4482173/Documents/GitHub/karst/validation/sparse_joint/cloud_level/setup.R	mac	simulation code inside a sealed folder	allowed_simulation	not real data	Tao, 2026-12-29, answer A	yes	this one file, for the landscape register only

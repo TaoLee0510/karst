@@ -1,0 +1,4 @@
+# Stage "P0-more" (G0, step 5.2): one task, the tables added after the independent review. Needs P0-score and P0-tab.
+plan_stage <- function(run) { for (f in c("generate.R", "methods.R", "baseline_rows.R")) source(file.path(Sys.getenv("CODE"), "R", f), local = TRUE)
+  x <- ua_acc_e_rows(run); own <- c("boot", "manifest", "guard", "generate", "baseline_rows", "methods", "score_landscape", "score_forecast", "score_records", "aggregate", "baseline", "baseline_more")
+  data.frame(task = "more", class = "tables", script = "scripts/task_more.R", args = "all", libs = "", inputs = paste(c("RUN/manifest/freeze/E.tsv", sprintf("RUN/scores/v2/%s/%s.rds", x$arm, x$blind)), collapse = ","), sources = paste0("CODE/R/", own, ".R", collapse = ","), output = "tables/g0_more.rds", mem = 8, timing = TRUE, stringsAsFactors = FALSE) }

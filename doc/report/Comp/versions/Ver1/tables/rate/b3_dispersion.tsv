@@ -1,0 +1,7 @@
+Data	Simpson	Largest clone	Seen once	New in daughter
+varyMisseg 5e-05	0.78	0.42	0.08	0.11
+varyMisseg 1e-04	0.92	0.21	0.17	0.19
+varyMisseg 2e-04	0.96	0.14	0.31	0.36
+varyMisseg 4e-04	0.99	0.06	0.57	0.61
+varyMisseg 8e-04	1.00	0.02	0.80	0.83
+Salehi, all pairs (median)	0.90	0.21	0.22	0.29

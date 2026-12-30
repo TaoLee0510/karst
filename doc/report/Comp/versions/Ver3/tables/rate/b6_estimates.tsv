@@ -1,0 +1,13 @@
+Attempt	Data	Verdict	Report
+E1–E3: marginal likelihood, data term, held-out prediction	simulations e1–e4, Salehi	failed on the development set	realdata_beta/report.md
+E4: forecast of the later passages of the same line	Salehi (leave one trajectory out)	passed its rule, but the gain is the forecast rate, not the fitted rate (B5)	realdata_beta/decomp/report.md
+N1–N3: noise and drift measured from two time points	simulations e1–e4, C2; Salehi; NUMBAT cohorts	failed (N2 and N3)	noise/report.md
+v2: envelope of the null over 5e-5 to 1e-2	simulations	failed	noise/report_v2.md
+v3: thresholds on new simulations	simulations	failed (criteria 3 and 4)	noise/report_v3.md
+v4: negative-binomial noise term, rate from the data	simulations, Salehi	failed (all three treatments)	noise/report_v4.md
+v5: bound from the growth of the neighbour cloud	simulations	failed at step 2	noise/report_v5.md
+v6: calibration of the neighbour-cloud level	simulations	failed at step 3	noise/report_v6.md
+v7: v6 on new simulations aligned to the data	simulations	failed at step 2	noise/report_v7.md
+Dispersion gate: rate picked from the dispersion	simulations (v7, Sparse ABM simulator, alfak's ABM simulator with varied missegregation)	step 0 passed, step 1 failed	dispersion_gate/README.md
+Marginal pseudo-likelihood per chromosome	alfak's ABM simulator, Sparse ABM simulator	stopped at step 0	marginal_pl/report.md
+Fixed mixture over rates (forecast-rate study, Q4)	alfak's ABM simulator (varied missegregation and main set)	failed (costs 3–37% W1 at ×1)	forecast_rate/report.md

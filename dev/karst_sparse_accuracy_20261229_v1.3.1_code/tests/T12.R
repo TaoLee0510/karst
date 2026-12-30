@@ -1,0 +1,13 @@
+# T12 (register and alfak): the count of conditions, which builds are loaded, that every method uses its inner time points and their days, where interpolated values come from, on which scale each build works, and the way unsupported numbers of time points go.
+# Runs one child process per library (tests/T12_child.R), because the two alfak versions carry the same package name. Needs census, freeze and stage prep of the run, and the libraries on RED.
+source(file.path(Sys.getenv("CODE"), "R", "boot.R")); source(file.path(Sys.getenv("CODE"), "tests", "helper.R"))
+ua_acc_main({ ua_acc_boot(packages = "digest", own = c("tasks.R", "generate.R", "methods.R", "baseline_rows.R")); t_start("T12"); run <- Sys.getenv("RUN")
+  c1 <- ua_acc_read_tsv(file.path(run, "manifest", "census", "checks.tsv")); t_ok("the register's own checks", all(c1$pass) && any(grepl("75 conditions, 14", c1$check)))
+  a <- ua_acc_read_tsv(file.path(run, "manifest", "census", "conditions.tsv")); s <- ua_acc_read_tsv(file.path(run, "manifest", "census", "sources.tsv")); t_ok("every condition and source has a use or a reason", all(!is.na(a$use) & (a$use != "none" | nzchar(a$reason))) && all(!is.na(s$use)))
+  libs <- vapply(UA_ACC_FITS, ua_acc_path, ""); so <- c(AD = "6206493573403f5a1d769661c44e043fb55178ef0f9662e6a33a137e66729a43", AM = "03ac99a1d806958a07ce15a28bc526f70b3704e3b8c85ff52617bb7fc5aec75e"); git <- c(AD = "f93b2d28550d8a39a9cfff22edf53cf4a50c875a", AM = "4ad82b0c1a3a3d246222f4e910d79c51fededf61")
+  for (m in names(so)) { b <- ua_acc_read_tsv(file.path(libs[[m]], "ALFAK_BUILD.tsv")); t_ok(paste(m, "is the registered build"), b$value[b$item == "commit"] == git[[m]] && identical(ua_acc_sha256(file.path(libs[[m]], "alfakR", "libs", "alfakR.so")), so[[m]])) }
+  jobs <- c("U0", "UAC", "AD", "AM"); logs <- file.path(run, "logs", "tests", paste0("T12_", jobs, ".log")); outs <- file.path(run, "checks", paste0("T12_", jobs, ".rds")); unlink(outs)
+  code <- unlist(parallel::mclapply(seq_along(jobs), function(i) system2(file.path(R.home("bin"), "Rscript"), c("--vanilla", shQuote(file.path(Sys.getenv("CODE"), "tests", "T12_child.R")), jobs[i]), stdout = logs[i], stderr = logs[i],
+    env = c(paste0("R_LIBS=", shQuote(paste(c(libs[[jobs[i]]], Sys.getenv("ACC_R_LIBS_BASE")), collapse = ":"))), paste0("ACC_TASK_OUT=", shQuote(outs[i])))), mc.cores = as.integer(Sys.getenv("ACC_TEST_CORES", "1"))))
+  for (i in seq_along(jobs)) { t_ok(paste(jobs[i], "process ends well"), code[i] == 0L, code[i]); if (code[i] == 0L) { r <- readRDS(outs[i])$value; for (j in seq_len(nrow(r))) t_ok(paste(jobs[i], r$test[j]), r$pass[j], r$note[j]) } }
+  t_end() })

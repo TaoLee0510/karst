@@ -1,0 +1,66 @@
+<!-- ============================================================ PART 3D, 3E -->
+<section id="cost" class="slide" data-part="Part 3C–3D · Computational performance and KARST's methods" data-title="3C Time, memory, failures">
+  <div class="kicker">Part 3C · Computational performance of the fits for the paper's tests</div>
+  <h2>KARST fits about {{c_t_ratio_2}} times faster than alfak and needs a fraction of the memory</h2>
+  <p class="lede"><b>What this page asks.</b> For the fits of the paper's tests, how long does each method take, how much memory does it need, and how often does a fit fail?</p>
+  <figure class="fig" data-fig="cost/cost_time_memory"><figcaption>Median and 10th–90th percentile over inputs; one CPU per task. Time includes every minobs, not the forecasts.</figcaption></figure>
+  <!--TABLE:cost/cost_performance-->
+  <div class="howto">
+    <h3>How to read</h3>
+    <ul>
+      <li><b>The figure:</b> median time and memory per input, for all three minobs together. Whiskers: 10th–90th percentile over inputs.</li>
+      <li>One CPU per task. Time includes every minobs, not the forecasts.</li>
+      <li><b>The table:</b>
+        <table class="cmp small">
+          <thead><tr><th>Column</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>Inputs</td><td>number of inputs fitted</td></tr>
+            <tr><td>Failed fits</td><td>share of fits that failed, with its 95% interval</td></tr>
+            <tr><td>Median / Max time (s)</td><td>median and largest time per input, in seconds</td></tr>
+            <tr><td>Median / Max memory (GB)</td><td>median and largest memory per input, in GB</td></tr>
+          </tbody>
+        </table>
+      </li>
+    </ul>
+  </div>
+  <div class="takeaway">
+    <h3>What it shows</h3>
+    <ul>
+      <li><b>alfak's ABM simulator, two time points (median):</b> KARST {{c_t_abm_2_ks}} s and {{c_mem_abm_2_ks}} GB; alfak {{c_t_abm_2_ak}} s and {{c_mem_abm_2_ak}} GB. KARST is about {{c_t_ratio_2}} times faster.</li>
+      <li><b>Every time point of the window:</b> KARST {{c_t_abm_all_ks}} s and {{c_mem_abm_all_ks}} GB; alfak {{c_t_abm_all_ak}} s and {{c_mem_abm_all_ak}} GB.</li>
+      <li><b>Why KARST is faster:</b> it fits once per input and derives every minobs from that fit. alfak refits for each minobs, with bootstrap refits.</li>
+      <li><b>Failed fits:</b> none of KARST's on alfak's ABM simulator; alfak {{c_fail_abm_2_ak}} and {{c_fail_abm_all_ak}}. On Salehi with two time points, KARST {{c_fail_sal_2_ks}} and alfak {{c_fail_sal_2_ak}}.</li>
+      <li><b>State space is KARST's slowest method:</b> median {{c_t_ss_abm}} s per input on alfak's ABM simulator, with a long tail of slow fits (table).</li>
+    </ul>
+  </div>
+  <p class="fine">Failed fits: none of KARST's on alfak's ABM simulator (alfak {{c_fail_abm_2_ak}} and {{c_fail_abm_all_ak}}); on Salehi KARST {{c_fail_sal_2_ks}} and alfak {{c_fail_sal_2_ak}} of two-time-point fits. Source: <code>analysis/summary/summary_performance.tsv</code>. Script <code>code/cost/10_cost_methods.R</code>.</p>
+</section>
+
+<section id="methods" class="slide" data-title="3D KARST's three methods">
+  <div class="kicker">Part 3D · KARST's methods for more than two time points</div>
+  <h2>No method wins everywhere: anchored (the default) is the safe choice, state space gives slightly better landscapes at about twice the time, pairwise is weakest on simulated landscapes</h2>
+  <p class="lede"><b>What this page asks.</b> With more than two time points, KARST has three methods: anchored (the default), pairwise and state space. Which does best, and how do they compare with alfak?</p>
+  <figure class="fig" data-fig="methods/methods_compared"><figcaption>Values and intervals of the paper round's summary table, every time point fitted.</figcaption></figure>
+  <!--TABLE:methods/methods_compared-->
+  <div class="howto">
+    <h3>How to read</h3>
+    <ul>
+      <li><b>The figure:</b> one panel per test. Points are the values and intervals of the four methods: anchored, pairwise, state space and alfak.</li>
+      <li>Every time point is fitted; the inputs are paired across methods.</li>
+      <li><b>The table:</b> rows are tests and designs; columns are the four methods.</li>
+      <li>Each test means the same as in 3A: landscape r, forecasts beating the baseline, forecasts beating the parent on Salehi, and the prediction of novel karyotypes.</li>
+    </ul>
+  </div>
+  <div class="takeaway">
+    <h3>What it shows</h3>
+    <ul>
+      <li><b>Landscape r, window of 8:</b> anchored {{m_r_w8_anch}}, state space {{m_r_w8_ss}}, pairwise {{m_r_w8_pw}}, alfak {{m_r_w8_ak}}.</li>
+      <li>State space is better than anchored on {{m_r_w8_ss_vs_anch}} of inputs; pairwise on {{m_r_w8_pw_vs_anch}}.</li>
+      <li>All three KARST methods have a higher landscape r than alfak.</li>
+      <li><b>On Salehi:</b> pairwise is highest for novel karyotypes; for beating the parent the three KARST methods are close (table).</li>
+      <li><b>Time:</b> state space takes {{c_t_ss_abm}} s per input (median) on alfak's ABM simulator, about twice anchored.</li>
+      <li><b>No method wins everywhere.</b> Anchored (the default) is the safe choice. State space gives slightly better landscapes at about twice the time. Pairwise is weakest on simulated landscapes.</li>
+    </ul>
+  </div>
+  <p class="fine">Source: <code>analysis/summary/summary_accuracy.tsv</code>. Script <code>code/cost/10_cost_methods.R</code>.</p>
+</section>

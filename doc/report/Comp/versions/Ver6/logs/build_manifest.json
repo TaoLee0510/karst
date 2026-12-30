@@ -1,0 +1,274 @@
+{
+  "built": "2026-11-30T06:11:44.381Z",
+  "page": "doc/report/Comp/karst_comparison_Ver6.html",
+  "bytes": 14588846,
+  "sections": [
+    "00_title.html",
+    "05_part1.html",
+    "06_steps.html",
+    "07_series.html",
+    "08_part2.html",
+    "10_data.html",
+    "12_truthsims.html",
+    "30_paper_sims.html",
+    "31_paper_salehi.html",
+    "50_own.html",
+    "70_cost_methods.html",
+    "80_why_behind.html",
+    "90_summary.html"
+  ],
+  "figures": [
+    {
+      "key": "part1/patients_sampling",
+      "script": "code/part1/10_patient_data.R"
+    },
+    {
+      "key": "part1/patients_sparsity",
+      "script": "code/part1/10_patient_data.R"
+    },
+    {
+      "key": "data/simulator_timeline",
+      "script": "code/data/03_simulator_timeline.R"
+    },
+    {
+      "key": "data/salehi_sampling",
+      "script": "code/data/01_sampling.R"
+    },
+    {
+      "key": "data/truthsims_compare",
+      "script": "code/data/04_truthsims_compare.R"
+    },
+    {
+      "key": "paper/fig1g_beat_baseline",
+      "script": "code/paper/12_fig1g.R"
+    },
+    {
+      "key": "paper/fig1g_beat_baseline_ends",
+      "script": "code/paper/12_fig1g.R"
+    },
+    {
+      "key": "paper/supp2a_accuracy",
+      "script": "code/paper/20_supp2.R"
+    },
+    {
+      "key": "paper/supp2a_accuracy_ends",
+      "script": "code/paper/20_supp2.R"
+    },
+    {
+      "key": "paper/supp2b_global_vs_frequent",
+      "script": "code/paper/20_supp2.R"
+    },
+    {
+      "key": "paper/supp2f_sankey",
+      "script": "code/paper/20_supp2.R"
+    },
+    {
+      "key": "paper/supp2c_example",
+      "script": "code/paper/21_supp2cde.R"
+    },
+    {
+      "key": "paper/supp2de_example",
+      "script": "code/paper/21_supp2cde.R"
+    },
+    {
+      "key": "paper/supp3_misseg_pearson",
+      "script": "code/paper/22_supp345.R"
+    },
+    {
+      "key": "paper/supp5a_angle",
+      "script": "code/paper/22_supp345.R"
+    },
+    {
+      "key": "paper/supp5b_beat_baseline_cvpos",
+      "script": "code/paper/22_supp345.R"
+    },
+    {
+      "key": "paper/supp5b_beat_baseline_cvneg",
+      "script": "code/paper/22_supp345.R"
+    },
+    {
+      "key": "paper/fig2a_lineage_cv",
+      "script": "code/paper/30_fig2.R"
+    },
+    {
+      "key": "paper/fig2b_cv_by_length",
+      "script": "code/paper/30_fig2.R"
+    },
+    {
+      "key": "paper/fig2c_angle",
+      "script": "code/paper/30_fig2.R"
+    },
+    {
+      "key": "paper/fig2d_wasserstein",
+      "script": "code/paper/30_fig2.R"
+    },
+    {
+      "key": "paper/fig2c_angle_ends",
+      "script": "code/paper/30_fig2.R"
+    },
+    {
+      "key": "paper/fig2e_beat_baseline_by_day",
+      "script": "code/paper/30_fig2.R"
+    },
+    {
+      "key": "paper/fig2fgh_beat_baseline",
+      "script": "code/paper/30_fig2.R"
+    },
+    {
+      "key": "paper/fig3ef_novel",
+      "script": "code/00_copy_ver11.R"
+    },
+    {
+      "key": "paper/fig3ef_novel_allfits",
+      "script": "code/00_copy_ver11.R"
+    },
+    {
+      "key": "paper/fig3ef_novel_ends",
+      "script": "code/00_copy_ver11.R"
+    },
+    {
+      "key": "own/own_c1_error_ratio",
+      "script": "code/own/10_own_default.R"
+    },
+    {
+      "key": "own/own_c2_direction",
+      "script": "code/own/10_own_default.R"
+    },
+    {
+      "key": "own/own_c3_far",
+      "script": "code/own/10_own_default.R"
+    },
+    {
+      "key": "own/own_c4_time_points",
+      "script": "code/own/20_multi_timepoint.R"
+    },
+    {
+      "key": "own/own_c4_by_wavelength",
+      "script": "code/own/20_multi_timepoint.R"
+    },
+    {
+      "key": "cost/cost_time_memory",
+      "script": "code/cost/10_cost_methods.R"
+    },
+    {
+      "key": "methods/methods_compared",
+      "script": "code/cost/10_cost_methods.R"
+    },
+    {
+      "key": "rate/b0_gap",
+      "script": "code/00_copy_ver11.R"
+    },
+    {
+      "key": "rate/b1_selection",
+      "script": "code/00_copy_ver11.R"
+    },
+    {
+      "key": "rate/b2_noise",
+      "script": "code/rate/30_b2_noise.R"
+    },
+    {
+      "key": "rate/b3_dispersion",
+      "script": "code/rate/40_b3_dispersion.R"
+    },
+    {
+      "key": "rate/b4_grid_rho",
+      "script": "code/rate/50_b4_salehi_grid.R"
+    },
+    {
+      "key": "rate/b4_grid_angle",
+      "script": "code/rate/50_b4_salehi_grid.R"
+    },
+    {
+      "key": "rate/b4_fig2c_ecdf",
+      "script": "code/rate/50_b4_salehi_grid.R"
+    },
+    {
+      "key": "rate/b4_fig2d_scatter",
+      "script": "code/rate/50_b4_salehi_grid.R"
+    },
+    {
+      "key": "rate/b4_paired_scatter",
+      "script": "code/rate/50_b4_salehi_grid.R"
+    },
+    {
+      "key": "rate/b4_lines",
+      "script": "code/rate/50_b4_salehi_grid.R"
+    },
+    {
+      "key": "rate/b5_decomp",
+      "script": "code/rate/60_b5_fit_vs_forecast.R"
+    },
+    {
+      "key": "rate/b5_daughters",
+      "script": "code/rate/60_b5_fit_vs_forecast.R"
+    },
+    {
+      "key": "rate/b5_varymisseg",
+      "script": "code/rate/60_b5_fit_vs_forecast.R"
+    },
+    {
+      "key": "rate/b6_own_grid",
+      "script": "code/rate/70_b6_cost_and_estimates.R"
+    },
+    {
+      "key": "rate/b8_composition",
+      "script": "code/rate/90_b8_composition.R"
+    }
+  ],
+  "tables": [
+    "part1/patients_by_cohort",
+    "part1/patients_by_sample",
+    "data/data_overview",
+    "paper/cv_sign_accuracy",
+    "paper/fig2f_reading",
+    "own/own_summary",
+    "own/own_coverage",
+    "own/multi_tp",
+    "cost/cost_performance",
+    "methods/methods_compared",
+    "rate/b0_gap",
+    "rate/b1_selection",
+    "rate/b2_noise",
+    "rate/b3_dispersion",
+    "rate/b3_salehi_lines",
+    "rate/b3_fig2d",
+    "rate/b4_fig2d_rule",
+    "rate/b4_fig2c_paired",
+    "rate/b4_best_rate",
+    "rate/b4_failures",
+    "rate/b5_daughters",
+    "rate/b5_summary",
+    "rate/b6_own_grid",
+    "rate/b6_estimates",
+    "rate/b8_daughters"
+  ],
+  "facts_used": 600,
+  "facts_unused": 270,
+  "flowcharts": [
+    {
+      "name": "flow_overview",
+      "kb": 309
+    },
+    {
+      "name": "flow_core",
+      "kb": 356
+    },
+    {
+      "name": "flow_anchored",
+      "kb": 248
+    },
+    {
+      "name": "flow_pairwise",
+      "kb": 222
+    },
+    {
+      "name": "flow_state_space",
+      "kb": 225
+    }
+  ],
+  "logos": [
+    "karst_icon_64.png",
+    "karst_icon.svg",
+    "karst_wordmark.svg"
+  ]
+}

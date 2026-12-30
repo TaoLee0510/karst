@@ -1,0 +1,18 @@
+<!-- ============================================================ PART 3D, 3E -->
+<section id="cost" class="slide" data-part="Part 3D–3E · Cost and KARST's methods" data-title="3D Time, memory, failures">
+  <div class="kicker">Part 3D · Cost of the paper benchmark's fits</div>
+  <h2>KARST fits about {{c_t_ratio_2}} times faster than alfak and needs a fraction of the memory</h2>
+  <p class="lede">Per input, all three minobs: on the simulations with two time points KARST needs {{c_t_abm_2_ks}} s (median) and {{c_mem_abm_2_ks}} GB, alfak {{c_t_abm_2_ak}} s and {{c_mem_abm_2_ak}} GB; with every time point of the window {{c_t_abm_all_ks}} s and {{c_mem_abm_all_ks}} GB against {{c_t_abm_all_ak}} s and {{c_mem_abm_all_ak}} GB. KARST fits once per input and derives every minobs from that fit.</p>
+  <figure class="fig" data-fig="cost/cost_time_memory"><figcaption>Median and 10th–90th percentile over inputs; one CPU per task. Time includes every minobs, not the forecasts.</figcaption></figure>
+  <!--TABLE:cost/cost_performance-->
+  <p class="fine">Failed fits: none of KARST's on the simulations (alfak {{c_fail_abm_2_ak}} and {{c_fail_abm_all_ak}}); on Salehi KARST {{c_fail_sal_2_ks}} and alfak {{c_fail_sal_2_ak}} of two-time-point fits. Source: <code>analysis/summary/summary_performance.tsv</code>. Script <code>code/cost/10_cost_methods.R</code>.</p>
+</section>
+
+<section id="methods" class="slide" data-title="3E KARST's three methods">
+  <div class="kicker">Part 3E · KARST's methods for more than two time points</div>
+  <h2>No method wins everywhere: anchored (the default) is the safe choice, state space gives slightly better landscapes at about twice the time, pairwise is weakest on simulated landscapes</h2>
+  <p class="lede">Every time point fitted, paired inputs. Landscape r, window of 8: anchored {{m_r_w8_anch}}, state space {{m_r_w8_ss}} (better than anchored on {{m_r_w8_ss_vs_anch}} of inputs), pairwise {{m_r_w8_pw}} (better on {{m_r_w8_pw_vs_anch}}), alfak {{m_r_w8_ak}}. State space takes {{c_t_ss_abm}} s per input (median) on the simulations.</p>
+  <figure class="fig" data-fig="methods/methods_compared"><figcaption>Values and intervals of the paper round's summary table, every time point fitted.</figcaption></figure>
+  <!--TABLE:methods/methods_compared-->
+  <p class="fine">Source: <code>analysis/summary/summary_accuracy.tsv</code>. Script <code>code/cost/10_cost_methods.R</code>.</p>
+</section>

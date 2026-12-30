@@ -1,0 +1,71 @@
+test	design	multiple	advantage	lo	hi	significant
+Fig. 2c, every forecast (paired)	2 time points	1	1.41196189635989	-0.0623586459106789	4.92595400411788	FALSE
+Fig. 2c, every forecast (paired)	all time points	1	1.11832695674707	-0.315971149220857	4.34419082323052	FALSE
+Fig. 2c, every forecast (paired)	2 time points	2	1.75414865966277	-0.264368230235772	6.49738331899131	FALSE
+Fig. 2c, every forecast (paired)	all time points	2	1.73211631976292	-0.333484285724296	4.65069083185312	FALSE
+Fig. 2c, every forecast (paired)	2 time points	4	1.49427005797147	-0.475943202376842	5.65844404146042	FALSE
+Fig. 2c, every forecast (paired)	all time points	4	1.66326958015252	-0.508053940642498	4.95466608797889	FALSE
+Fig. 2c, every forecast (paired)	2 time points	8	0.826008583736389	-0.997153316357805	7.3611825797926	FALSE
+Fig. 2c, every forecast (paired)	all time points	8	1.37503702448708	-0.438928215708941	5.31863617178175	FALSE
+Fig. 2c, every forecast (paired)	2 time points	16	0.434989192925027	-1.42197407126937	5.85118801696089	FALSE
+Fig. 2c, every forecast (paired)	all time points	16	1.04498875754156	-1.69104307265545	6.62690146854628	FALSE
+Fig. 2c, every forecast (paired)	2 time points	32	2.99160681926713	-1.08259670370915	7.43409250264118	FALSE
+Fig. 2c, every forecast (paired)	all time points	32	4.94120106562805	-1.45594949263975	9.34185884838259	FALSE
+Fig. 2c, every forecast (paired)	2 time points	64	4.53755045130569	-2.94258319444745	11.6922296001842	FALSE
+Fig. 2c, every forecast (paired)	all time points	64	8.21392288777403	0.316314698536956	23.136919656565	TRUE
+Fig. 2c, paper's rule	2 time points	1	11.1380761913656	-14.9237536340908	31.249584339927	FALSE
+Fig. 2c, paper's rule	all time points	1	13.8638441977651	-14.9303853812897	33.9392569046	FALSE
+Fig. 2c, paper's rule	2 time points	2	4.82137909412955	-26.8053498035833	23.104886937434	FALSE
+Fig. 2c, paper's rule	all time points	2	1.14667955271054	-23.0117629996624	30.4141838476486	FALSE
+Fig. 2c, paper's rule	2 time points	4	-34.2983475342201	-60.7455540318898	19.7265977042989	FALSE
+Fig. 2c, paper's rule	all time points	4	-13.4381750591652	-31.9194768684179	28.6777719500064	FALSE
+Fig. 2c, paper's rule	2 time points	8	-8.92241632812342	-50.9000693909892	26.8857685264918	FALSE
+Fig. 2c, paper's rule	all time points	8	-23.0607504899728	-49.8871688142279	1.3761603383642	FALSE
+Fig. 2c, paper's rule	2 time points	16	-26.6548334516331	-52.7751082678481	23.0119306348743	FALSE
+Fig. 2c, paper's rule	all time points	16	-29.2756247466033	-49.6875973507969	-0.943777922824566	TRUE
+Fig. 2c, paper's rule	2 time points	32	-1.9132594132752	-27.2595902622985	44.4914522079625	FALSE
+Fig. 2c, paper's rule	all time points	32	0.691318433964327	-20.6973555082035	32.3379133768851	FALSE
+Fig. 2c, paper's rule	2 time points	64	-22.8758367194821	-42.6330073111944	18.6861573328937	FALSE
+Fig. 2c, paper's rule	all time points	64	-4.76630374205895	-45.3630031064273	22.8723198422447	FALSE
+Fig. 2d, paper's rule	2 time points	1	-0.228323646001847	-0.571204784570112	0.0285195763637857	FALSE
+Fig. 2d, paper's rule	all time points	1	-0.413126674835394	-0.962331472497906	-0.0199994535956748	TRUE
+Fig. 2d, paper's rule	2 time points	2	-0.330840103356295	-0.769222295979523	0.0566776186346406	FALSE
+Fig. 2d, paper's rule	all time points	2	-0.405460882148518	-0.945829318024539	-0.0804433928157958	TRUE
+Fig. 2d, paper's rule	2 time points	4	-0.0604127171929354	-0.346955415185637	0.473741063016293	FALSE
+Fig. 2d, paper's rule	all time points	4	-0.37574353946575	-0.769276304253825	-0.163967526618633	TRUE
+Fig. 2d, paper's rule	2 time points	8	0.0842199863956637	-0.294008193536774	0.545840640542389	FALSE
+Fig. 2d, paper's rule	all time points	8	-0.192038841160942	-0.838835364203718	0.163800290408271	FALSE
+Fig. 2d, paper's rule	2 time points	16	0.0878850524677356	-0.411121547108465	0.568097383189478	FALSE
+Fig. 2d, paper's rule	all time points	16	-0.0446237342324178	-0.625752871004517	0.285029472976971	FALSE
+Fig. 2d, paper's rule	2 time points	32	0.289173120882735	-0.34373695561704	0.757196533514367	FALSE
+Fig. 2d, paper's rule	all time points	32	0.100410485023295	-0.491477252192888	0.409442576839827	FALSE
+Fig. 2d, paper's rule	2 time points	64	0.385501153048566	-0.121992951028554	0.784661506641202	FALSE
+Fig. 2d, paper's rule	all time points	64	0.262783891577036	-0.0446154019974846	0.580884969450025	FALSE
+Fig. 2d, every forecast	2 time points	1	-0.028	-0.189	0.148	FALSE
+Fig. 2d, noise held fixed	2 time points	1	0.03	-0.164	0.214	FALSE
+Fig. 2d, every forecast	2 time points	2	-0.04	-0.197	0.154	FALSE
+Fig. 2d, noise held fixed	2 time points	2	0.035	-0.184	0.207	FALSE
+Fig. 2d, every forecast	2 time points	4	-0.025	-0.192	0.185	FALSE
+Fig. 2d, noise held fixed	2 time points	4	0.045	-0.206	0.201	FALSE
+Fig. 2d, every forecast	2 time points	8	-0.016	-0.209	0.198	FALSE
+Fig. 2d, noise held fixed	2 time points	8	0.021	-0.256	0.23	FALSE
+Fig. 2d, every forecast	2 time points	16	0.035	-0.182	0.195	FALSE
+Fig. 2d, noise held fixed	2 time points	16	0.036	-0.25	0.25	FALSE
+Fig. 2d, every forecast	2 time points	32	0.088	-0.081	0.255	FALSE
+Fig. 2d, noise held fixed	2 time points	32	0.131	-0.055	0.348	FALSE
+Fig. 2d, every forecast	2 time points	64	0.076	-0.084	0.285	FALSE
+Fig. 2d, noise held fixed	2 time points	64	0.141	-0.028	0.295	FALSE
+Fig. 2d, every forecast	all time points	1	-0.319	-0.521	0.092	FALSE
+Fig. 2d, noise held fixed	all time points	1	-0.121	-0.425	0.136	FALSE
+Fig. 2d, every forecast	all time points	2	-0.357	-0.569	0.082	FALSE
+Fig. 2d, noise held fixed	all time points	2	-0.151	-0.445	0.097	FALSE
+Fig. 2d, every forecast	all time points	4	-0.346	-0.592	0.107	FALSE
+Fig. 2d, noise held fixed	all time points	4	-0.127	-0.448	0.142	FALSE
+Fig. 2d, every forecast	all time points	8	-0.297	-0.524	0.12	FALSE
+Fig. 2d, noise held fixed	all time points	8	-0.088	-0.36	0.149	FALSE
+Fig. 2d, every forecast	all time points	16	-0.194	-0.44	0.179	FALSE
+Fig. 2d, noise held fixed	all time points	16	-0.006	-0.27	0.241	FALSE
+Fig. 2d, every forecast	all time points	32	-0.072	-0.274	0.212	FALSE
+Fig. 2d, noise held fixed	all time points	32	0.029	-0.125	0.34	FALSE
+Fig. 2d, every forecast	all time points	64	0.045	-0.12	0.359	FALSE
+Fig. 2d, noise held fixed	all time points	64	0.058	-0.1	0.377	FALSE

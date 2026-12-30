@@ -1,0 +1,6 @@
+tables compared: 51; facts compared: 800
+text columns that differ in wording only:
+results/cost/cost_performance.tsv: data
+results/realdata/kester_salehi_like_angles.tsv: forecast
+numeric differences:
+none

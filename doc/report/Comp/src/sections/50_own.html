@@ -1,0 +1,158 @@
+<!-- ============================================================ PART 3C: Sparse ABM simulator and real data at the default rate -->
+<section id="own" class="slide" data-part="Part 3B · Performance analysis on the Sparse ABM simulator, default rate" data-title="B1 Numeric accuracy">
+  <div class="kicker">Part 3B · Performance analysis · Sparse ABM simulator · B1 numeric accuracy</div>
+  <h2>At the true rate, KARST's fitness error is {{o_ks_ratio_lo}}–{{o_ks_ratio_hi}} times that of "no fitness differences" at every wavelength; alfak's error is larger than that at every wavelength and minobs</h2>
+  <p class="lede"><b>Question.</b> The truth is known and KARST is given the right missegregation rate. How close are the fitted fitness values to the true ones? Each method is compared with the simplest guess: every karyotype has the same fitness.</p>
+  <figure class="fig" data-fig="own/own_c1_error_ratio"><figcaption>Distances 0–2 (steps from the nearest observed karyotype). Box: the 100 landscapes of a wavelength, each averaged over its 8 designs; point and whisker: pooled value and 95% interval from {{o_boot}} bootstrap draws of landscapes. Log scale.</figcaption></figure>
+  <!--TABLE:own/own_summary-->
+  <div class="howto">
+    <h3>Legend</h3>
+    <ul>
+      <li><b>The setting (all of 3B on the Sparse ABM simulator):</b> {{o_landscapes}} held-out landscapes, {{o_per_wave}} per λ (λ = 0.2, 0.4, 0.8, 1.2, 1.6). Each landscape is fitted on the 8 core designs: two time points, {{d_own_cells}} cells, {{d_own_days}} days apart; {{d_own_core}} datasets in all.</li>
+      <li><b>The rate is right here.</b> The simulations' true rate is the default, 5×10<sup>−5</sup>. A rate above the truth biases KARST's fitness down (3E, E6).</li>
+      <li><b>The same karyotypes for every method:</b> distance 0 = the observed karyotypes; distances 1 and 2 = a sample of one-step and two-step karyotypes; distances 3 and 4 = a separate sample (B3).</li>
+      <li><b>Error ratio:</b> the RMSE of the centred fitness, divided by the RMSE of predicting no differences. Lower is better. 1 (dashed line) = no better than "all the same"; only values below 1 are useful.</li>
+      <li><b>The figure:</b> panels are distances 0–2 (one step = one chromosome gains or loses one copy); x-axis λ; y-axis error ratio on a log scale. Boxes: landscapes; points and whiskers: pooled values with their 95% intervals. alfak's three minobs are three shades of blue.</li>
+      <li><b>The table</b> has one row per λ:
+        <table class="cmp small">
+          <thead><tr><th>Column</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>KARST error ratio, d0–d2</td><td>smallest–largest of KARST's pooled values at distances 0, 1 and 2</td></tr>
+            <tr><td>alfak best, d0–d2</td><td>the same range for alfak's best minobs</td></tr>
+            <tr><td>KARST direction, d0–d2 · alfak best, direction d0–d2</td><td>the range of direction accuracy (B2)</td></tr>
+            <tr><td>KARST error ratio, d3–d4 · KARST direction, d3–d4</td><td>the ranges far from the data (B3)</td></tr>
+          </tbody>
+        </table>
+      </li>
+    </ul>
+  </div>
+  <div class="takeaway">
+    <h3>Findings</h3>
+    <ul>
+      <li><b>Pooled:</b> KARST {{o_ks_ratio_lo}}–{{o_ks_ratio_hi}} at distances 0–2; every interval ends at or below {{o_ks_ratio_ci_hi}}. alfak {{o_ak_ratio_lo}}–{{o_ak_ratio_hi}} over its three minobs; every interval starts at or above {{o_ak_ratio_ci_lo}}.</li>
+      <li>KARST's fitness values are clearly closer to the truth than "all the same". alfak's are further from the truth than "all the same".</li>
+      <li><b>Per landscape:</b> at every distance 0–2, KARST is below the null on {{o_win_null_near}} of landscapes. It is below that landscape's best alfak minobs on {{o_win_alfak_near}}.</li>
+      <li><b>Where KARST is weakest:</b> the observed karyotypes (distance 0) of smooth landscapes (λ 1.6), at the top of its range ({{o_ks_ratio_hi}}).</li>
+      <li><b>Why alfak's ratio is above 1:</b>
+        <ul>
+          <li>A ratio above 1 means the predicted values scatter more, or sit at a wrong level, by more than the true fitness differences.</li>
+          <li>With two sparse time points alfak has few frequent karyotypes. It estimates neighbours one by one and extrapolates by kriging, so its estimates vary a lot.</li>
+          <li>E6 (its figure b) shows that alfak's estimates are also too high overall.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="own-direction" class="slide" data-title="B2 Direction">
+  <div class="kicker">Part 3B · Performance analysis · Sparse ABM simulator · B2 direction of fitness changes</div>
+  <h2>KARST gets the sign of a one-copy change right for {{o_ks_dir_lo}}–{{o_ks_dir_hi}} of neighbouring pairs; alfak for {{o_ak_dir_lo}}–{{o_ak_dir_hi}}, around or below guessing</h2>
+  <p class="lede"><b>Question.</b> When one chromosome gains or loses a copy, does fitness go up or down? Does each method get that sign right?</p>
+  <figure class="fig" data-fig="own/own_c2_direction"><figcaption>As B1, for direction accuracy (linear scale; red dashed: guessing).</figcaption></figure>
+  <div class="howto">
+    <h3>Legend</h3>
+    <ul>
+      <li><b>Direction accuracy:</b> take the pairs of karyotypes one copy apart whose true fitness change is not zero. It is the share of pairs whose predicted change has the true sign. Ties count 1/2.</li>
+      <li>Higher is better. 0.5 (red dashed line) = guessing.</li>
+      <li>The layout is as in B1: panels are distances 0–2, x-axis λ, boxes are landscapes, points and whiskers are pooled values with 95% intervals. The y-axis is linear here.</li>
+    </ul>
+  </div>
+  <div class="takeaway">
+    <h3>Findings</h3>
+    <ul>
+      <li>KARST gets the sign right for {{o_ks_dir_lo}}–{{o_ks_dir_hi}} of pairs. alfak gets it right for {{o_ak_dir_lo}}–{{o_ak_dir_hi}}: around guessing, or below it.</li>
+      <li>At every distance 0–2, KARST is above alfak's best minobs on {{o_win_dir_near}} of landscapes.</li>
+      <li><b>Relevance:</b> whether gaining or losing a chromosome raises or lowers fitness is the question a user most wants answered. KARST answers it correctly most of the time; alfak is close to a coin flip.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="own-far" class="slide" data-title="B3 Far from the data">
+  <div class="kicker">Part 3B · Performance analysis · Sparse ABM simulator · B3 far from the data</div>
+  <h2>Three and four copy changes from the nearest observed karyotype, KARST's error is {{o_ks_far_ratio_lo}}–{{o_ks_far_ratio_hi}} times the null and its direction {{o_ks_far_dir_lo}}–{{o_ks_far_dir_hi}}; alfak's {{o_ak_far_ratio_lo}}–{{o_ak_far_ratio_hi}} and {{o_ak_far_dir_lo}}–{{o_ak_far_dir_hi}}</h2>
+  <p class="lede"><b>Question.</b> How good are the fitness values far from the data, three and four copy changes from the nearest observed karyotype? And are KARST's 95% intervals honest?</p>
+  <figure class="fig" data-fig="own/own_c3_far"><figcaption>Distances 3 and 4: error ratio (left, log scale) and direction (right), as B1 and B2.</figcaption></figure>
+  <h3>Coverage of KARST's 95% intervals (core designs)</h3>
+  <!--TABLE:own/own_coverage-->
+  <div class="howto">
+    <h3>Legend</h3>
+    <ul>
+      <li><b>Distances 3 and 4:</b> a separate sample of karyotypes, scored with the same fits as B1 and B2.</li>
+      <li><b>The figure:</b> left, the error ratio (log scale; 1 = no better than "all the same"). Right, direction accuracy (0.5 = guessing).</li>
+      <li><b>The coverage table:</b> each cell is the share of true values inside KARST's calibrated 95% intervals, on the core designs. Rows are λ; columns are distances 0, 1 and 2. Close to 0.95 is best; far above 0.95 means the intervals are wide.</li>
+    </ul>
+  </div>
+  <div class="takeaway">
+    <h3>Findings</h3>
+    <ul>
+      <li><b>KARST:</b> error ratio {{o_ks_far_ratio_lo}}–{{o_ks_far_ratio_hi}}, direction {{o_ks_far_dir_lo}}–{{o_ks_far_dir_hi}}. <b>alfak:</b> {{o_ak_far_ratio_lo}}–{{o_ak_far_ratio_hi}} and {{o_ak_far_dir_lo}}–{{o_ak_far_dir_hi}}.</li>
+      <li><b>A result that looks odd:</b> on rugged landscapes (λ 0.2) the error ratio is lowest, while direction is close to guessing.
+        <ul>
+          <li>Far from the data, the fitness values of a rugged landscape are almost unrelated to each other.</li>
+          <li>Then only predicting the average level scores; the ordering cannot be predicted.</li>
+          <li>KARST's trend falls back to the average far from the data. So its error is small and its direction is near guessing.</li>
+        </ul>
+      </li>
+      <li><b>Coverage:</b> the calibrated intervals cover {{o_cov_lo}}–{{o_cov_hi}} in every wavelength × distance cell, all above 0.95. The model's own sd alone covers only {{o_cov_model_lo}}–{{o_cov_model_hi}}.</li>
+      <li><b>So</b> the calibrated intervals are honest and slightly conservative. But by construction they always contain zero, so they cannot be used as a significance test.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="own-timepoints" class="slide" data-title="B4 Two vs several time points">
+  <div class="kicker">Part 3B · Performance analysis · Sparse ABM simulator · B4 two against several time points</div>
+  <h2>On the Sparse ABM simulator more time points over the same 360 days do not improve KARST ({{o_mt_ks_2}} → {{o_mt_ks_7}}); alfak needs them, and with 7 it is still about twice KARST's error</h2>
+  <p class="lede"><b>Question.</b> Over a fixed 360 days, does sampling more time points make KARST better? On alfak's ABM simulator and on Salehi, more time points always come with a longer time span, so the two cannot be separated there. This run separates them.</p>
+  <figure class="fig" data-fig="own/own_c4_time_points"><figcaption>Error ratio (top, log scale) and direction (bottom), distances 0–2 weighted equally; boxes: landscapes; points and whiskers: pooled values with 95% landscape-bootstrap intervals.</figcaption></figure>
+  <!--TABLE:own/multi_tp-->
+  <figure class="fig" data-fig="own/own_c4_by_wavelength"><figcaption>By wavelength: KARST and alfak (minobs 10), pooled over the landscapes of each λ.</figcaption></figure>
+  <div class="howto">
+    <h3>Legend</h3>
+    <ul>
+      <li><b>N1</b> ({{o_mt_landscapes}} held-out landscapes): two core designs (200 / 200 and 500 / 700 cells, 360 days apart), refitted with 3 time points (days 0, 180, 360) and with 7 (every 60 days).
+        <ul>
+          <li>The first and last columns are the counts of the original two-time-point datasets. The new time points are added to them.</li>
+          <li>So in N1, more time points also means more cells.</li>
+        </ul>
+      </li>
+      <li><b>N1b</b> (100 landscapes): the total number of cells is fixed and spread over 2, 3 or 7 time points.</li>
+      <li><b>Methods:</b> KARST uses the default (anchored) method. alfak uses every time point, minobs 5, 10 and 20. Both are scored as in B1–B2, on the same karyotypes.</li>
+      <li><b>First figure:</b> top row, error ratio (log scale); bottom row, direction. Distances 0–2 are weighted equally. Boxes: landscapes; points and whiskers: pooled values with landscape-bootstrap intervals.</li>
+      <li><b>The table:</b>
+        <table class="cmp small">
+          <thead><tr><th>Column</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>Error ratio, 2 / 3 / 7 time points</td><td>the error ratio with 2, 3 and 7 time points</td></tr>
+            <tr><td>7 vs 2 (95% interval)</td><td>7 time points minus 2, paired by landscape; negative = better with 7</td></tr>
+            <tr><td>Direction, 2 / 3 / 7</td><td>direction accuracy with 2, 3 and 7 time points</td></tr>
+          </tbody>
+        </table>
+      </li>
+      <li><b>Second figure:</b> the same by wavelength, for KARST and alfak (minobs 10).</li>
+    </ul>
+  </div>
+  <div class="takeaway">
+    <h3>Findings</h3>
+    <ul>
+      <li><b>KARST stays flat when time points are added.</b>
+        <ul>
+          <li>N1: 7 against 2 time points {{o_mt_ks_d72}} ({{o_mt_ks_d72_ci}}); direction {{o_mt_ks_dir_2}} and {{o_mt_ks_dir_7}}.</li>
+          <li>The same cells spread over more time points (N1b) make it slightly worse: {{o_mt_b_ks_2}} → {{o_mt_b_ks_7}}, {{o_mt_b_ks_d72}} ({{o_mt_b_ks_d72_ci}}).</li>
+          <li>On these simulations the landscape does not change. Two time points already carry what KARST uses; thinner samples cost it a little.</li>
+        </ul>
+      </li>
+      <li><b>alfak improves strongly but stays behind.</b>
+        <ul>
+          <li>minobs 10: {{o_mt_ak10_2}} → {{o_mt_ak10_7}} ({{o_mt_ak10_d72}}, {{o_mt_ak10_d72_ci}}). minobs 20: {{o_mt_ak20_2}} → {{o_mt_ak20_7}}, just below the null.</li>
+          <li>With the same cells (N1b), minobs 10 goes from {{o_mt_b_ak10_2}} to {{o_mt_b_ak10_7}}.</li>
+          <li>At 7 time points, KARST − alfak is {{o_mt_kva10_7}} (minobs 10) and {{o_mt_kva20_7}} (minobs 20). KARST is lower on {{o_mt_kva10_7_share}} of landscapes.</li>
+          <li>alfak's direction stays near guessing.</li>
+        </ul>
+      </li>
+      <li><b>Cost:</b> KARST's median fit takes {{o_mt_t_ks}} s at 2 / 3 / 7 time points.</li>
+      <li><b>Not run:</b> alfak minobs 5 at 7 time points (too costly). {{o_mt_excluded}} landscapes (L01–L12) are left out: their datasets come from an earlier simulation run whose true landscapes were not kept, and simulating them again does not reproduce the datasets.</li>
+      <li><b>Why this run is needed:</b> in alfak's ABM simulator (3A) the windows with more samples also span more days, so they cannot separate the two. On Salehi, more passages also mean longer trajectories.</li>
+      <li><b>Reading:</b> alfak is built for long time series and does need several time points. KARST is built for two time points. On a fixed landscape, more time points do not help KARST.</li>
+    </ul>
+  </div>
+</section>

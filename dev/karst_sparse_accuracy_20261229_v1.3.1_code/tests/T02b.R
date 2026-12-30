@@ -1,0 +1,9 @@
+# T02b (added after the review of G0): a fit at the default rate does not depend on the true rate that its input record also holds, nor on the name of the record; no fitting code opens the truth. RED only (needs all libraries and stage P0-fit).
+source(file.path(Sys.getenv("CODE"), "R", "boot.R")); source(file.path(Sys.getenv("CODE"), "tests", "helper.R"))
+ua_acc_main({ ua_acc_boot(packages = "digest", own = c("tasks.R", "generate.R", "methods.R", "baseline_rows.R")); t_start("T02b"); run <- Sys.getenv("RUN"); code <- function(f) sub("#.*", "", readLines(file.path(Sys.getenv("CODE"), f)))
+  t_ok("the_fit_task_names_no_truth", !any(grepl("truth/|truth\"|beta_own", code("scripts/task_fit.R")))); a <- code("scripts/task_forecast.R"); t_ok("the_forecast_task_opens_the_truth_only_for_the_informed_references", all(grepl("a[1L] == \"REF\"", a[grepl("\"truth\"|truth/", a)], fixed = TRUE)))
+  jobs <- c("U0", "UAC", "AD", "AM"); logs <- file.path(run, "logs", "tests", paste0("T02b_", jobs, ".log")); outs <- file.path(run, "checks", paste0("T02b_", jobs, ".rds")); unlink(outs); libs <- vapply(UA_ACC_FITS, ua_acc_path, "")
+  end <- unlist(parallel::mclapply(seq_along(jobs), function(i) system2(file.path(R.home("bin"), "Rscript"), c("--vanilla", shQuote(file.path(Sys.getenv("CODE"), "tests", "T02b_child.R")), jobs[i]), stdout = logs[i], stderr = logs[i],
+    env = c(paste0("R_LIBS=", shQuote(paste(c(libs[[jobs[i]]], Sys.getenv("ACC_R_LIBS_BASE")), collapse = ":"))), paste0("ACC_TASK_OUT=", shQuote(outs[i])))), mc.cores = as.integer(Sys.getenv("ACC_TEST_CORES", "1"))))
+  for (i in seq_along(jobs)) { t_ok(paste(jobs[i], "process ends well"), end[i] == 0L, end[i]); if (end[i] == 0L) { r <- readRDS(outs[i])$value; for (j in seq_len(nrow(r))) t_ok(paste(jobs[i], r$test[j]), r$pass[j], r$note[j]) } }
+  t_end() })

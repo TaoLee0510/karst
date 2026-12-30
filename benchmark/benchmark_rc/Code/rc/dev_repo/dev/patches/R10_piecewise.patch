@@ -1,0 +1,126 @@
+diff --git a/R/sparse-joint.R b/R/sparse-joint.R
+index 33560c0..719d657 100644
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -562,6 +562,29 @@ sparse_joint_problem <- function(data, settings) {
+   random <- c("zeta", "g", "coef", names(depth))
+   # Level of the balance prior (two time points): fixed at the balance itself,
+   # or one log factor for all fed states, estimated with the latent variables.
++  # dev R10 (piecewise): the series template's treatment terms, off unless settings$treated
++  if (template == "series") {
++    n_later <- ncol(domain$y) - 1L
++    piecewise <- !is.null(settings$treated)
++    if (piecewise && length(settings$treated) != n_later) {
++      stop("`treated` must give one share per later time point fitted.", call. = FALSE)
++    }
++    tmb_data$piecewise <- as.integer(piecewise)
++    tmb_data$treated_share <- if (piecewise) as.numeric(settings$treated) else rep(0, n_later)
++    parameters$delta <- rep(0, n)
++    parameters$delta0 <- 0
++    if (piecewise) {
++      tmb_data$log_scale_prior_mean <- c(tmb_data$log_scale_prior_mean, log(0.01))
++      tmb_data$log_scale_prior_sd <- c(tmb_data$log_scale_prior_sd, 1.5)
++      parameters$log_scale <- tmb_data$log_scale_prior_mean
++      free_scale <- c(free_scale, TRUE)
++      map$log_scale <- factor(ifelse(free_scale, cumsum(free_scale), NA))
++      random <- c(random, "delta", "delta0")
++    } else {
++      map$delta <- factor(rep(NA, n))
++      map$delta0 <- factor(NA)
++    }
++  }
+   if (template == "pair") {
+     tmb_data$level_free <- as.integer(level_free)
+     tmb_data$level_sd <- if (is.null(settings$balance_level_sd)) 1 else settings$balance_level_sd
+@@ -570,7 +593,8 @@ sparse_joint_problem <- function(data, settings) {
+   }
+   list(domain = domain, kernel = kernel, total = total, centre = centre, design = design, used = used,
+        tmb_data = tmb_data, parameters = parameters, free_scale = free_scale, template = template,
+-       map = map, random = random)
++       map = map, random = random,
++       scale_names = if (length(free_scale) == 5L) c("dosage", "curvature", "interaction", "residual", "treated"))
+ }
+ 
+ # The posterior of a fitted model, rebuilt from its stored settings and mode
+@@ -910,7 +934,8 @@ fit_sparse_joint <- function(counts,
+                              times = NULL,
+                              series = c("anchored", "pairwise", "state_space"),
+                              intermediate = c("majors", "all"),
+-                             intermediate_weight = NULL) {
++                             intermediate_weight = NULL,
++                             treated = NULL) {
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1117,6 +1142,16 @@ fit_sparse_joint <- function(counts,
+                    shell_sd = shell_sd, initial_frequency = initial_frequency, initial_state = initial_state,
+                    history = history, balance_sd = balance_sd, calibration = calibration,
+                    inner_control = inner_control)
++  # dev R10 (piecewise): only when given, anchored series only
++  if (!is.null(treated)) {
++    if (ncol(data$counts) < 3L || series != "anchored") {
++      stop("`treated` needs more than two time points and the anchored method.", call. = FALSE)
++    }
++    if (!is.numeric(treated) || any(!is.finite(treated)) || any(treated < 0 | treated > 1)) {
++      stop("`treated` must be shares in [0, 1].", call. = FALSE)
++    }
++    settings$treated <- treated
++  }
+   # Only when asked for, so that other fits stay as they were.
+   if (balance_level == "free" && initial_state == "balance") {
+     settings$balance_level <- balance_level
+diff --git a/src/sparse_joint_series_model.h b/src/sparse_joint_series_model.h
+index aab1040..d27a602 100644
+--- a/src/sparse_joint_series_model.h
++++ b/src/sparse_joint_series_model.h
+@@ -48,12 +48,18 @@ Type sparse_joint_series_model(objective_function<Type>* obj) {
+   DATA_VECTOR(balance_offset);        // zero, except to evaluate the expected information
+   DATA_VECTOR(weight);                // 1: a state's counts enter the likelihood; 0: held out
+   DATA_MATRIX(sample_weight);         // per state and later time point: 1 counts, 0 left out
++  // dev R10 (piecewise): share of [t0, tau_k] under treatment; the net rate of
++  // state i towards time point k is net_i + treated_share_k * delta_i
++  DATA_INTEGER(piecewise);
++  DATA_VECTOR(treated_share);
+ 
+   PARAMETER_VECTOR(zeta);             // log expected count at the first time point
+   PARAMETER_VECTOR(g);                // log birth rate
+   PARAMETER_VECTOR(coef);             // trend coefficients
+   PARAMETER_VECTOR(theta);            // per later time point: log depth ratio, centred on the reference state
+   PARAMETER_VECTOR(log_scale);
++  PARAMETER_VECTOR(delta);            // dev R10: treatment effect on each state's net rate
++  PARAMETER(delta0);                  // dev R10: its mean
+ 
+   int n = y.rows();
+   int n_later = tau.size();
+@@ -73,6 +79,10 @@ Type sparse_joint_series_model(objective_function<Type>* obj) {
+ 
+   vector<Type> net(n);
+   for (int i = 0; i < n; ++i) net(i) = (Type(2) * exp(log_self(i)) - Type(1)) * exp(g(i));
++  if (piecewise == 1) {
++    nll -= dnorm(delta0, Type(0), Type(1), true);
++    for (int i = 0; i < n; ++i) nll -= dnorm(delta(i), delta0, scale(4), true);
++  }
+ 
+   // Initial abundances, as in sparse_joint_model.h.
+   vector<Type> balance_residual(n);
+@@ -110,15 +120,17 @@ Type sparse_joint_series_model(objective_function<Type>* obj) {
+   // Later time points: the forward solution from the first time point at tau_k.
+   matrix<Type> log_intensity(n, n_later);
+   for (int k = 0; k < n_later; ++k) {
++    vector<Type> net_k = net;
++    if (piecewise == 1) for (int i = 0; i < n; ++i) net_k(i) = net(i) + treated_share(k) * delta(i);
+     vector<Type> log_n(n);
+-    for (int i = 0; i < n; ++i) log_n(i) = zeta(i) + net(i) * tau(k);
++    for (int i = 0; i < n; ++i) log_n(i) = zeta(i) + net_k(i) * tau(k);
+     for (int e = 0; e < edge_from.size(); ++e) {
+       int i = edge_from(e), j = edge_to(e);
+       Type term = log(Type(2)) + edge_log_prob(e) + g(i) + zeta(i) +
+-        sparse_joint_log_phi1(net(j), net(i), tau(k));
++        sparse_joint_log_phi1(net_k(j), net_k(i), tau(k));
+       log_n(j) = logspace_add(log_n(j), term);
+     }
+-    Type centre = net(reference) * tau(k);
++    Type centre = net_k(reference) * tau(k);
+     for (int i = 0; i < n; ++i) {
+       log_intensity(i, k) = log_n(i) - centre + theta(k);
+       if (weight(i) == Type(0) || sample_weight(i, k) == Type(0)) continue;

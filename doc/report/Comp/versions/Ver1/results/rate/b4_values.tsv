@@ -1,0 +1,141 @@
+test	design	multiple	method	value	lo	hi
+Fig. 2c, every forecast (paired)	2 time points	1	KARST	79.6655579565527	NA	NA
+Fig. 2c, every forecast (paired)	2 time points	1	alfak	83.9304894854386	NA	NA
+Fig. 2c, every forecast (paired)	all time points	1	KARST	71.2058013622067	NA	NA
+Fig. 2c, every forecast (paired)	all time points	1	alfak	78.999333550483	NA	NA
+Fig. 2c, every forecast (paired)	2 time points	2	KARST	78.4665157763723	NA	NA
+Fig. 2c, every forecast (paired)	2 time points	2	alfak	84.271673085558	NA	NA
+Fig. 2c, every forecast (paired)	all time points	2	KARST	69.1130965447836	NA	NA
+Fig. 2c, every forecast (paired)	all time points	2	alfak	77.3102065599309	NA	NA
+Fig. 2c, every forecast (paired)	2 time points	4	KARST	79.1662811288865	NA	NA
+Fig. 2c, every forecast (paired)	2 time points	4	alfak	84.6458139000116	NA	NA
+Fig. 2c, every forecast (paired)	all time points	4	KARST	69.4849248623434	NA	NA
+Fig. 2c, every forecast (paired)	all time points	4	alfak	78.1592832452256	NA	NA
+Fig. 2c, every forecast (paired)	2 time points	8	KARST	79.5481214356616	NA	NA
+Fig. 2c, every forecast (paired)	2 time points	8	alfak	84.7768450293189	NA	NA
+Fig. 2c, every forecast (paired)	all time points	8	KARST	67.426257210987	NA	NA
+Fig. 2c, every forecast (paired)	all time points	8	alfak	76.5128535260346	NA	NA
+Fig. 2c, every forecast (paired)	2 time points	16	KARST	79.549759296543	NA	NA
+Fig. 2c, every forecast (paired)	2 time points	16	alfak	82.6033183777718	NA	NA
+Fig. 2c, every forecast (paired)	all time points	16	KARST	68.7084225721487	NA	NA
+Fig. 2c, every forecast (paired)	all time points	16	alfak	74.1089284074065	NA	NA
+Fig. 2c, every forecast (paired)	2 time points	32	KARST	74.6013981327399	NA	NA
+Fig. 2c, every forecast (paired)	2 time points	32	alfak	85.306622471995	NA	NA
+Fig. 2c, every forecast (paired)	all time points	32	KARST	70.6403067446232	NA	NA
+Fig. 2c, every forecast (paired)	all time points	32	alfak	82.4473039841566	NA	NA
+Fig. 2c, every forecast (paired)	2 time points	64	KARST	73.9074122949318	NA	NA
+Fig. 2c, every forecast (paired)	2 time points	64	alfak	89.2506469737649	NA	NA
+Fig. 2c, every forecast (paired)	all time points	64	KARST	68.5400088115722	NA	NA
+Fig. 2c, every forecast (paired)	all time points	64	alfak	87.1416774813472	NA	NA
+Fig. 2c, paper's rule	2 time points	1	KARST	72.0946347491552	NA	NA
+Fig. 2c, paper's rule	2 time points	1	alfak	83.2327109405207	NA	NA
+Fig. 2c, paper's rule	all time points	1	KARST	66.0134136795401	NA	NA
+Fig. 2c, paper's rule	all time points	1	alfak	79.8772578773051	NA	NA
+Fig. 2c, paper's rule	2 time points	2	KARST	78.9613224998731	NA	NA
+Fig. 2c, paper's rule	2 time points	2	alfak	83.7827015940026	NA	NA
+Fig. 2c, paper's rule	all time points	2	KARST	82.6360220412921	NA	NA
+Fig. 2c, paper's rule	all time points	2	alfak	83.7827015940026	NA	NA
+Fig. 2c, paper's rule	2 time points	4	KARST	82.3303080692508	NA	NA
+Fig. 2c, paper's rule	2 time points	4	alfak	48.0319605350307	NA	NA
+Fig. 2c, paper's rule	all time points	4	KARST	78.0925809128912	NA	NA
+Fig. 2c, paper's rule	all time points	4	alfak	64.6544058537259	NA	NA
+Fig. 2c, paper's rule	2 time points	8	KARST	79.3879589670256	NA	NA
+Fig. 2c, paper's rule	2 time points	8	alfak	70.4655426389021	NA	NA
+Fig. 2c, paper's rule	all time points	8	KARST	81.1625856582084	NA	NA
+Fig. 2c, paper's rule	all time points	8	alfak	58.1018351682355	NA	NA
+Fig. 2c, paper's rule	2 time points	16	KARST	81.9841265708524	NA	NA
+Fig. 2c, paper's rule	2 time points	16	alfak	55.3292931192193	NA	NA
+Fig. 2c, paper's rule	all time points	16	KARST	86.2417861737213	NA	NA
+Fig. 2c, paper's rule	all time points	16	alfak	56.966161427118	NA	NA
+Fig. 2c, paper's rule	2 time points	32	KARST	85.3784949587734	NA	NA
+Fig. 2c, paper's rule	2 time points	32	alfak	83.4652355454982	NA	NA
+Fig. 2c, paper's rule	all time points	32	KARST	84.9894143995671	NA	NA
+Fig. 2c, paper's rule	all time points	32	alfak	85.6807328335314	NA	NA
+Fig. 2c, paper's rule	2 time points	64	KARST	94.6013367033131	NA	NA
+Fig. 2c, paper's rule	2 time points	64	alfak	71.725499983831	NA	NA
+Fig. 2c, paper's rule	all time points	64	KARST	91.8214377724965	NA	NA
+Fig. 2c, paper's rule	all time points	64	alfak	87.0551340304375	NA	NA
+Fig. 2d, paper's rule	2 time points	1	KARST	0.218283150095883	NA	NA
+Fig. 2d, paper's rule	2 time points	1	alfak	0.44660679609773	NA	NA
+Fig. 2d, paper's rule	all time points	1	KARST	0.281696634345686	NA	NA
+Fig. 2d, paper's rule	all time points	1	alfak	0.694823309181081	NA	NA
+Fig. 2d, paper's rule	2 time points	2	KARST	0.241529127915168	NA	NA
+Fig. 2d, paper's rule	2 time points	2	alfak	0.572369231271463	NA	NA
+Fig. 2d, paper's rule	all time points	2	KARST	0.231490075687585	NA	NA
+Fig. 2d, paper's rule	all time points	2	alfak	0.636950957836104	NA	NA
+Fig. 2d, paper's rule	2 time points	4	KARST	0.399479440912586	NA	NA
+Fig. 2d, paper's rule	2 time points	4	alfak	0.459892158105521	NA	NA
+Fig. 2d, paper's rule	all time points	4	KARST	0.334248649927805	NA	NA
+Fig. 2d, paper's rule	all time points	4	alfak	0.709992189393555	NA	NA
+Fig. 2d, paper's rule	2 time points	8	KARST	0.498830121462554	NA	NA
+Fig. 2d, paper's rule	2 time points	8	alfak	0.414610135066891	NA	NA
+Fig. 2d, paper's rule	all time points	8	KARST	0.375264479392175	NA	NA
+Fig. 2d, paper's rule	all time points	8	alfak	0.567303320553117	NA	NA
+Fig. 2d, paper's rule	2 time points	16	KARST	0.537794472815506	NA	NA
+Fig. 2d, paper's rule	2 time points	16	alfak	0.44990942034777	NA	NA
+Fig. 2d, paper's rule	all time points	16	KARST	0.543584511530245	NA	NA
+Fig. 2d, paper's rule	all time points	16	alfak	0.588208245762663	NA	NA
+Fig. 2d, paper's rule	2 time points	32	KARST	0.556241351681921	NA	NA
+Fig. 2d, paper's rule	2 time points	32	alfak	0.267068230799186	NA	NA
+Fig. 2d, paper's rule	all time points	32	KARST	0.556894310772262	NA	NA
+Fig. 2d, paper's rule	all time points	32	alfak	0.456483825748967	NA	NA
+Fig. 2d, paper's rule	2 time points	64	KARST	0.740509851616337	NA	NA
+Fig. 2d, paper's rule	2 time points	64	alfak	0.355008698567772	NA	NA
+Fig. 2d, paper's rule	all time points	64	KARST	0.80245237421752	NA	NA
+Fig. 2d, paper's rule	all time points	64	alfak	0.539668482640484	NA	NA
+Fig. 2d, every forecast	2 time points	1	KARST	0.295	0.064	0.737
+Fig. 2d, every forecast	2 time points	1	alfak	0.323	0.085	0.63
+Fig. 2d, noise held fixed	2 time points	1	KARST	0.474	0.146	0.572
+Fig. 2d, noise held fixed	2 time points	1	alfak	0.443	0.084	0.542
+Fig. 2d, every forecast	2 time points	2	KARST	0.276	0.04	0.763
+Fig. 2d, every forecast	2 time points	2	alfak	0.316	0.099	0.629
+Fig. 2d, noise held fixed	2 time points	2	KARST	0.456	0.096	0.574
+Fig. 2d, noise held fixed	2 time points	2	alfak	0.42	0.05	0.512
+Fig. 2d, every forecast	2 time points	4	KARST	0.295	0.041	0.802
+Fig. 2d, every forecast	2 time points	4	alfak	0.32	0.106	0.629
+Fig. 2d, noise held fixed	2 time points	4	KARST	0.441	0.052	0.599
+Fig. 2d, noise held fixed	2 time points	4	alfak	0.396	0.037	0.498
+Fig. 2d, every forecast	2 time points	8	KARST	0.326	0.073	0.807
+Fig. 2d, every forecast	2 time points	8	alfak	0.342	0.131	0.645
+Fig. 2d, noise held fixed	2 time points	8	KARST	0.421	0.016	0.618
+Fig. 2d, noise held fixed	2 time points	8	alfak	0.4	0.016	0.491
+Fig. 2d, every forecast	2 time points	16	KARST	0.384	0.144	0.803
+Fig. 2d, every forecast	2 time points	16	alfak	0.35	0.143	0.647
+Fig. 2d, noise held fixed	2 time points	16	KARST	0.417	0.02	0.618
+Fig. 2d, noise held fixed	2 time points	16	alfak	0.381	-0.033	0.479
+Fig. 2d, every forecast	2 time points	32	KARST	0.461	0.251	0.801
+Fig. 2d, every forecast	2 time points	32	alfak	0.373	0.175	0.595
+Fig. 2d, noise held fixed	2 time points	32	KARST	0.433	0.064	0.611
+Fig. 2d, noise held fixed	2 time points	32	alfak	0.303	-0.074	0.393
+Fig. 2d, every forecast	2 time points	64	KARST	0.524	0.345	0.84
+Fig. 2d, every forecast	2 time points	64	alfak	0.449	0.204	0.696
+Fig. 2d, noise held fixed	2 time points	64	KARST	0.503	0.189	0.635
+Fig. 2d, noise held fixed	2 time points	64	alfak	0.362	-0.081	0.495
+Fig. 2d, every forecast	all time points	1	KARST	0.23	-0.055	0.907
+Fig. 2d, every forecast	all time points	1	alfak	0.55	0.422	0.789
+Fig. 2d, noise held fixed	all time points	1	KARST	0.398	-0.106	0.7
+Fig. 2d, noise held fixed	all time points	1	alfak	0.52	0.303	0.606
+Fig. 2d, every forecast	all time points	2	KARST	0.208	-0.074	0.912
+Fig. 2d, every forecast	all time points	2	alfak	0.566	0.437	0.83
+Fig. 2d, noise held fixed	all time points	2	KARST	0.385	-0.102	0.674
+Fig. 2d, noise held fixed	all time points	2	alfak	0.536	0.329	0.622
+Fig. 2d, every forecast	all time points	4	KARST	0.223	-0.081	0.925
+Fig. 2d, every forecast	all time points	4	alfak	0.569	0.445	0.807
+Fig. 2d, noise held fixed	all time points	4	KARST	0.385	-0.08	0.705
+Fig. 2d, noise held fixed	all time points	4	alfak	0.512	0.285	0.582
+Fig. 2d, every forecast	all time points	8	KARST	0.267	-0.03	0.93
+Fig. 2d, every forecast	all time points	8	alfak	0.564	0.446	0.805
+Fig. 2d, noise held fixed	all time points	8	KARST	0.398	-0.061	0.724
+Fig. 2d, noise held fixed	all time points	8	alfak	0.486	0.242	0.564
+Fig. 2d, every forecast	all time points	16	KARST	0.339	0.046	0.927
+Fig. 2d, every forecast	all time points	16	alfak	0.533	0.431	0.734
+Fig. 2d, noise held fixed	all time points	16	KARST	0.422	-0.011	0.736
+Fig. 2d, noise held fixed	all time points	16	alfak	0.428	0.181	0.499
+Fig. 2d, every forecast	all time points	32	KARST	0.467	0.208	0.929
+Fig. 2d, every forecast	all time points	32	alfak	0.539	0.41	0.719
+Fig. 2d, noise held fixed	all time points	32	KARST	0.479	0.07	0.753
+Fig. 2d, noise held fixed	all time points	32	alfak	0.45	0.139	0.529
+Fig. 2d, every forecast	all time points	64	KARST	0.55	0.327	0.942
+Fig. 2d, every forecast	all time points	64	alfak	0.505	0.29	0.719
+Fig. 2d, noise held fixed	all time points	64	KARST	0.542	0.131	0.784
+Fig. 2d, noise held fixed	all time points	64	alfak	0.484	0.122	0.57

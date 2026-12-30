@@ -6,6 +6,7 @@
 /doc/
 /Meta/
 /build/
+/data/
 /scripts/
 *.Rcheck/
 *.tar.gz
@@ -93,3 +94,39 @@ HANDOFF_CLAUDE_*.md
 /benchmark/**/analysis/
 /benchmark/**/PR_*.md
 /benchmark/**/HANDOFF_CLAUDE_*.md
+# Round review_2026_12: code, Markdown and the alfak ABM patch are tracked;
+# every result folder of the round stays local.
+!/benchmark/review_2026_12/**/*.patch
+/benchmark/review_2026_12/data/
+/benchmark/review_2026_12/fits/
+/benchmark/review_2026_12/scores/
+/benchmark/review_2026_12/tables/
+/benchmark/review_2026_12/figures/
+/benchmark/review_2026_12/ledger/
+/benchmark/review_2026_12/tasks/
+/benchmark/review_2026_12/archive/
+/benchmark/review_2026_12/work/
+/benchmark/review_2026_12/env/lib/
+/benchmark/review_2026_12/env/src/
+
+# benchmark_rc (2026-12-03): every result regenerated with seeds. Code and
+# Markdown are tracked; Data/, Results/ (except READMEs), task tables and
+# built libraries stay local.
+!/benchmark/benchmark_rc/**/*.patch
+/benchmark/benchmark_rc/Data/
+!/benchmark/benchmark_rc/Results/
+/benchmark/benchmark_rc/Results/**
+!/benchmark/benchmark_rc/Results/**/
+!/benchmark/benchmark_rc/Results/**/README.md
+/benchmark/benchmark_rc/Code/env/lib/
+/benchmark/benchmark_rc/Code/env/src/
+/benchmark/benchmark_rc/work/
+
+# KARST review expansion: standalone storage.
+# The explicit Results parent exception also works with core.ignorecase on APFS.
+/benchmark/review_2026_12/Data/
+!/benchmark/review_2026_12/Results/
+/benchmark/review_2026_12/Results/**
+!/benchmark/review_2026_12/Results/*/
+!/benchmark/review_2026_12/Results/*/README.md
+/benchmark/review_2026_12_provenance_2026-12-02/

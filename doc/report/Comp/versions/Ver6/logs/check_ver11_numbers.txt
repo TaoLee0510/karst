@@ -1,0 +1,5 @@
+tables compared: 44; facts compared: 737
+text columns that differ in wording only:
+results/cost/cost_performance.tsv: data
+numeric differences:
+none

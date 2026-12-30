@@ -1,0 +1,18 @@
+{
+  "c_tl_abm_id": "w_0p8_m_5e-05_rep_71",
+  "c_tl_vm_id": "w_0p8_m_8e-04_rep_10",
+  "c_tl_abm_last": "116.2",
+  "c_tl_abm_hor": "184.2",
+  "c_tl_abm_start8": "65.2",
+  "c_tl_abm_nrec": "45",
+  "c_tl_abm_end": "296.7",
+  "c_tl_abm_spacing": "6.7",
+  "c_tl_vm_last": "116.2",
+  "c_tl_vm_hor": "178.3",
+  "c_tl_own_t0": "1,440",
+  "c_tl_own_end": "2,520",
+  "c_tl_own_rec": "60",
+  "c_tl_own_bottleneck": "200",
+  "c_tl_sal_day_hi": "300",
+  "c_tl_kes_day_hi": "175"
+}

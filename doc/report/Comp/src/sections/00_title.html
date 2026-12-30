@@ -1,0 +1,30 @@
+<!-- ============================================================ TITLE (Comp) -->
+<section id="title" class="slide title-slide" data-title="About this report">
+  <h1 class="brand"><!--LOGO:karst_wordmark.svg:KARST: Karyotype Abundance-based Reconstruction of fitness landscape from Sparse Time points--></h1>
+  <p class="lede">KARST is an R package that estimates the karyotype fitness landscape of a cell population, the growth rate of every karyotype including those never observed, from single-cell copy-number data taken at as few as two time points. It fits all karyotypes jointly in one count model with chromosome missegregation, reads absent karyotypes as evidence, and reports calibrated uncertainty. Its aim is a usable landscape from sparse samples such as patient data. This report compares it with alfak, the method of the ALFA-K paper.</p>
+  <p class="legend-line"><span class="k ks"></span> KARST 1.1.4 rc (default model, missegregation rate β = 5×10<sup>−5</sup>) &nbsp; <span class="k ak"></span> alfak dev2 (f93b2d2), on the same inputs &nbsp; <span class="k paper"></span> the ALFA-K paper's own fits, where its released outputs hold them</p>
+  <table class="cmp structure">
+    <thead><tr><th>Part</th><th>Content</th><th>Question it answers</th><th>Data used</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#question">Part 1</a></td><td>Sparse data and KARST</td><td>What do the patient data look like, by cancer type and by sample? What information about fitness do two sparse time points still hold? How does KARST use it (pipeline, flowcharts, the 12 steps with their equations, methods for more than two time points)?</td><td>The patient data: {{pt_n_datasets}} datasets of {{pt_n_cohorts}} cancer types</td></tr>
+      <tr><td><a href="#vsalfak">Part 2</a></td><td>The two models side by side</td><td>How do KARST and alfak differ as models?</td><td>None (model description)</td></tr>
+      <tr><td><a href="#data-overview">3.0</a></td><td>Evaluation data</td><td>Which four data sets are used? How do the two simulators with a known landscape differ?</td><td>alfak's ABM simulator ({{tp_paper_n_abm}} simulations; varied missegregation {{tp_paper_n_mis}}), Sparse ABM simulator ({{tp_own_heldout}} held-out landscapes), Salehi</td></tr>
+      <tr><td><a href="#fig1g">3A</a></td><td>The ALFA-K paper's own tests</td><td>On alfak's ABM simulator and on the Salehi data, is KARST better or worse than alfak?</td><td>alfak's ABM simulator (main set and varied missegregation); Salehi</td></tr>
+      <tr><td><a href="#own">3B</a></td><td>Performance analysis at the default rate</td><td>With the truth known: how accurate are the fitness values, their direction, far from the data, and with more time points?</td><td>Sparse ABM simulator (held-out set, with two to seven time points)</td></tr>
+      <tr><td><a href="#cost">3C</a></td><td>Computational performance</td><td>How fast is each method, how much memory does it need, how often does a fit fail?</td><td>The fits of 3A: alfak's ABM simulator (both sets) and Salehi</td></tr>
+      <tr><td><a href="#methods">3D</a></td><td>KARST's three methods for more than two time points</td><td>Which of anchored, pairwise and state space does best, and how do they compare with alfak?</td><td>alfak's ABM simulator (both sets) and Salehi, every time point fitted</td></tr>
+      <tr><td><a href="#rate-question">3E</a></td><td>Where KARST falls short, and why: Fig. 2c/2d and sensitivity analysis to the missegregation rate (last in Part 3)</td><td>What causes the one test KARST clearly loses (the paper's Fig. 2d)?</td><td>Salehi; alfak's ABM simulator (main set at Salehi cell numbers, varied missegregation); Sparse ABM simulator (E6)</td></tr>
+      <tr><td><a href="#summary">Part 4</a></td><td>Every comparison in one table, and the limits</td><td>Where does KARST stand, test by test?</td><td>All of the above</td></tr>
+    </tbody>
+  </table>
+  <div class="takeaway">
+    <h3>Brief summary</h3>
+    <ul>
+      <li><b>Where the truth is known and the rate is right</b> (alfak's ABM simulator, Sparse ABM simulator), KARST is ahead of alfak in almost every test.</li>
+      <li><b>On the Salehi data, where there is no truth,</b> KARST is behind on the paper's Fig. 2d and ahead on most other tests.</li>
+      <li><b>What 3E finds:</b> the gap is reproduced in simulation when the missegregation rate is set lower than the population's dispersion implies; on Salehi, raising the rate for both methods closes the gap, but KARST's lead is not significant; the rate cannot be estimated from the data, and where the truth is known an overstated rate pushes KARST's fitness down as a whole.</li>
+      <li><b>So the default rate stays 5×10<sup>−5</sup>;</b> where a measured rate exists, use it.</li>
+    </ul>
+  </div>
+  <p class="vs-legend"><span class="chip ahead">KARST ahead</span> <span class="chip behind">KARST behind</span> <span class="chip mixed">mixed</span> <span class="chip na">not a comparison</span> &nbsp;Each comparison page opens with one of these verdicts; Part 4 lists them all.</p>
+</section>

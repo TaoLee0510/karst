@@ -1,0 +1,23 @@
+{
+  "c_t_abm_2_ks": "116",
+  "c_t_abm_2_ak": "1228",
+  "c_t_abm_all_ks": "354",
+  "c_t_abm_all_ak": "3525",
+  "c_t_ratio_2": "10.5",
+  "c_t_ratio_all": "10.0",
+  "c_mem_abm_2_ks": "1.0",
+  "c_mem_abm_2_ak": "5.3",
+  "c_mem_abm_all_ks": "1.8",
+  "c_mem_abm_all_ak": "12.3",
+  "c_fail_abm_2_ak": "2.2%",
+  "c_fail_abm_all_ak": "1.4%",
+  "c_fail_sal_2_ks": "6.3%",
+  "c_fail_sal_2_ak": "6.7%",
+  "c_t_ss_abm": "729",
+  "m_r_w8_anch": "0.71",
+  "m_r_w8_pw": "0.63",
+  "m_r_w8_ss": "0.72",
+  "m_r_w8_ak": "0.45",
+  "m_r_w8_ss_vs_anch": "64%",
+  "m_r_w8_pw_vs_anch": "30%"
+}

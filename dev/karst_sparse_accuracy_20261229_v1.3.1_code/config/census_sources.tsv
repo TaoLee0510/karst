@@ -1,0 +1,51 @@
+path	source_id	holds	use	reason
+benchmark/sparse_two_timepoint	STT	own benchmark: sine-wave landscapes, 14 scenarios	own	NA
+benchmark/paper	PAPER	code for the simulations of the ALFA-K paper (passaging, five rates)	own	NA
+benchmark/benchmark_rc	RC	simulation sets U0 to U4, expansion families, low rates; copies of older code; its results are sealed	own	NA
+benchmark/rc_1.1.4	RC114	repeat of the own and paper rounds	view	STT, PAPER
+benchmark/review_2026_12	REV	not opened by this study	name_only	sealed as a whole: listed by name only
+benchmark/kester	KESTER	real data	none	real data
+benchmark/results	OLDRES	not opened by this study	name_only	sealed as a whole: listed by name only
+benchmark/process_karyotype	PROCESS	spatial tumour simulations with ProCESS	out	a project of its own by Tao's decision of 2026-12-01; its fitness is not a map from karyotype to rate that this study can score
+validation/sparse_joint/beta_choice	V-BETA	not opened by this study	name_only	sealed as a whole: listed by name only
+validation/sparse_joint/cloud_level	V-CLOUD	diverse populations: higher rate, wavelength 2.4, calling errors	own	NA
+validation/sparse_joint/convergence	V-CONV	not opened by this study	name_only	sealed as a whole: listed by name only
+validation/sparse_joint/dispersion_gate	V-GATE	not opened by this study	name_only	sealed as a whole: listed by name only
+validation/sparse_joint/fig4d_check	V-FIG4D	not opened by this study	name_only	sealed as a whole: listed by name only
+validation/sparse_joint/history_choice	V-HIST	not opened by this study	name_only	sealed as a whole: listed by name only
+validation/sparse_joint/lattice_residual	V-LATTICE	rugged landscapes, paper-sized populations	own	NA
+validation/sparse_joint/model_m	V-MODELM	not opened by this study	name_only	sealed as a whole: listed by name only
+validation/sparse_joint/multi_timepoint	V-MULTI	series with passaging bottlenecks	own	NA
+validation/sparse_joint/patient_regrowth	V-REGROWTH	regrowth from few cells, on landscapes of the own benchmark	own	NA
+validation/sparse_joint/salehi_horizon	V-SALEHI	real data	none	real data
+validation/sparse_joint/series_methods	V-SERIES	sets e1 passage, e2 replacement, e3 neutral, e4 rate mismatch (names from plan 2.1)	name_only	sealed as a whole: listed by name only
+validation/sparse_joint/short_interval	V-SHORT	short intervals, young and old populations	own	NA
+validation/sparse_joint/unobserved_bias	V-UNOBS	not opened by this study	name_only	sealed as a whole: listed by name only
+dev/R	DEVLIB	constructors of the rough Mount Fuji, lattice NK and genome-doubling simulations	own	NA
+dev/abm	DEVABM	not opened by this study	name_only	sealed as a whole: listed by name only
+dev/hpc	DEVHPC	not opened by this study	name_only	sealed as a whole: listed by name only
+dev/patches	DEVPATCH	package patches	none	no landscape
+dev/ownround	DEVOWN	not opened by this study	name_only	sealed as a whole: listed by name only
+dev/phase0	DEV0	runner of the rough Mount Fuji and lattice NK sets	view	DEVLIB
+dev/phase1	DEV1	not opened by this study	name_only	sealed as a whole: listed by name only
+dev/phase2	DEV2	not opened by this study	name_only	sealed as a whole: listed by name only
+dev/phase3	DEV3	not opened by this study	name_only	sealed as a whole: listed by name only
+dev/improve	DEVIMP	not opened by this study	name_only	sealed as a whole: listed by name only
+dev/realdata	NOISE	not opened by this study; by its name real data and simulations aligned to them	name_only	real data may be used for the final test only (Tao, 2026-12-05)
+dev/realdata_provenance_20261205	RDPROV	list of real-data uses	none	real data
+dev/results	DEVRES	outputs of the dev studies	view	STT, PAPER, DEVLIB, V-SERIES, NOISE
+dev/kester_sampling	DEVKES	real data	none	real data
+dev/literature_sources_20261121	DEVLIT	not opened by this study	name_only	sealed as a whole: listed by name only
+dev/p1_p2_20261121_2328	DEVP12	not opened by this study	name_only	sealed as a whole: listed by name only
+dev/two_timepoint_reliability_20261122_152133	DEVTTR	not opened by this study	name_only	sealed as a whole: listed by name only
+dev/forecast_diag_20261123_101435	DEVFD	not opened by this study	name_only	sealed as a whole: listed by name only
+dev/p1_fixed_propagation_20261123_143418	DEVPROP	not opened by this study	name_only	sealed as a whole: listed by name only
+dev/multimode_20261204_1520	DEVMM	refits	view	STT, PAPER
+dev/nlminb_failed_20261205	DEVNF	not opened by this study	name_only	sealed as a whole: listed by name only
+dev/nlminb_fix_20261205	DEVNX	not opened by this study	name_only	sealed as a whole: listed by name only
+dev/driver_landscape_20261204_1610	DL	one or three driver chromosomes on sine-wave landscapes, two timings	own	NA
+dev/beyond_prior_20261205_0433	BP	reuses the driver study, the own benchmark and the paper simulations	view	DL, STT, PAPER
+dev/karst_next_20261205_1433	KN	the 75 conditions, the 11 coupled settings, rates per chromosome	own	NA
+dev/karst_sparse_accuracy_20261229_v1.3.1_code	THIS	this study	none	this study
+dev/karst_sparse_accuracy_20261229_v1.3.1_results	THISRES	this study	none	this study
+patch	PATCH	not opened by this study	name_only	sealed as a whole: listed by name only

@@ -1,0 +1,101 @@
+method	wave	stratum	value	lo	hi
+KARST	w0.2	d0	0.99	0.986	0.995
+KARST	w0.2	d1	0.85	0.845	0.855
+KARST	w0.2	d2	0.739	0.737	0.742
+KARST	w0.2	d3	0.64	0.639	0.642
+KARST	w0.2	d4	0.574	0.573	0.576
+KARST	w0.4	d0	0.958	0.952	0.963
+KARST	w0.4	d1	0.877	0.873	0.881
+KARST	w0.4	d2	0.836	0.834	0.838
+KARST	w0.4	d3	0.789	0.787	0.791
+KARST	w0.4	d4	0.755	0.753	0.757
+KARST	w0.8	d0	0.812	0.806	0.819
+KARST	w0.8	d1	0.825	0.822	0.829
+KARST	w0.8	d2	0.832	0.829	0.834
+KARST	w0.8	d3	0.804	0.801	0.806
+KARST	w0.8	d4	0.785	0.782	0.788
+KARST	w1.2	d0	0.743	0.738	0.747
+KARST	w1.2	d1	0.82	0.817	0.823
+KARST	w1.2	d2	0.821	0.819	0.824
+KARST	w1.2	d3	0.81	0.807	0.814
+KARST	w1.2	d4	0.796	0.792	0.8
+KARST	w1.6	d0	0.674	0.666	0.681
+KARST	w1.6	d1	0.789	0.785	0.794
+KARST	w1.6	d2	0.8	0.796	0.803
+KARST	w1.6	d3	0.804	0.799	0.808
+KARST	w1.6	d4	0.795	0.79	0.801
+alfak, minobs 5	w0.2	d0	0.502	0.484	0.517
+alfak, minobs 5	w0.2	d1	0.528	0.518	0.538
+alfak, minobs 5	w0.2	d2	0.506	0.5	0.512
+alfak, minobs 5	w0.2	d3	0.538	0.532	0.543
+alfak, minobs 5	w0.2	d4	0.529	0.525	0.533
+alfak, minobs 5	w0.4	d0	0.419	0.403	0.436
+alfak, minobs 5	w0.4	d1	0.458	0.448	0.468
+alfak, minobs 5	w0.4	d2	0.442	0.432	0.452
+alfak, minobs 5	w0.4	d3	0.494	0.482	0.507
+alfak, minobs 5	w0.4	d4	0.503	0.491	0.515
+alfak, minobs 5	w0.8	d0	0.29	0.281	0.3
+alfak, minobs 5	w0.8	d1	0.332	0.326	0.339
+alfak, minobs 5	w0.8	d2	0.294	0.287	0.301
+alfak, minobs 5	w0.8	d3	0.334	0.326	0.342
+alfak, minobs 5	w0.8	d4	0.36	0.352	0.368
+alfak, minobs 5	w1.2	d0	0.367	0.356	0.378
+alfak, minobs 5	w1.2	d1	0.334	0.328	0.341
+alfak, minobs 5	w1.2	d2	0.301	0.294	0.307
+alfak, minobs 5	w1.2	d3	0.325	0.318	0.332
+alfak, minobs 5	w1.2	d4	0.347	0.34	0.355
+alfak, minobs 5	w1.6	d0	0.472	0.461	0.483
+alfak, minobs 5	w1.6	d1	0.391	0.383	0.398
+alfak, minobs 5	w1.6	d2	0.355	0.348	0.362
+alfak, minobs 5	w1.6	d3	0.363	0.355	0.373
+alfak, minobs 5	w1.6	d4	0.381	0.372	0.39
+alfak, minobs 10	w0.2	d0	0.494	0.477	0.51
+alfak, minobs 10	w0.2	d1	0.534	0.524	0.544
+alfak, minobs 10	w0.2	d2	0.513	0.507	0.519
+alfak, minobs 10	w0.2	d3	0.545	0.54	0.549
+alfak, minobs 10	w0.2	d4	0.534	0.53	0.537
+alfak, minobs 10	w0.4	d0	0.445	0.427	0.463
+alfak, minobs 10	w0.4	d1	0.48	0.468	0.491
+alfak, minobs 10	w0.4	d2	0.47	0.46	0.48
+alfak, minobs 10	w0.4	d3	0.519	0.507	0.531
+alfak, minobs 10	w0.4	d4	0.526	0.514	0.537
+alfak, minobs 10	w0.8	d0	0.337	0.328	0.347
+alfak, minobs 10	w0.8	d1	0.384	0.376	0.392
+alfak, minobs 10	w0.8	d2	0.347	0.338	0.356
+alfak, minobs 10	w0.8	d3	0.392	0.383	0.401
+alfak, minobs 10	w0.8	d4	0.411	0.402	0.42
+alfak, minobs 10	w1.2	d0	0.412	0.4	0.424
+alfak, minobs 10	w1.2	d1	0.398	0.388	0.408
+alfak, minobs 10	w1.2	d2	0.367	0.357	0.377
+alfak, minobs 10	w1.2	d3	0.404	0.393	0.415
+alfak, minobs 10	w1.2	d4	0.421	0.41	0.433
+alfak, minobs 10	w1.6	d0	0.514	0.504	0.525
+alfak, minobs 10	w1.6	d1	0.468	0.459	0.477
+alfak, minobs 10	w1.6	d2	0.445	0.436	0.454
+alfak, minobs 10	w1.6	d3	0.464	0.454	0.475
+alfak, minobs 10	w1.6	d4	0.474	0.465	0.484
+alfak, minobs 20	w0.2	d0	0.5	0.481	0.516
+alfak, minobs 20	w0.2	d1	0.541	0.532	0.55
+alfak, minobs 20	w0.2	d2	0.516	0.51	0.521
+alfak, minobs 20	w0.2	d3	0.547	0.542	0.551
+alfak, minobs 20	w0.2	d4	0.535	0.532	0.539
+alfak, minobs 20	w0.4	d0	0.46	0.442	0.477
+alfak, minobs 20	w0.4	d1	0.496	0.484	0.508
+alfak, minobs 20	w0.4	d2	0.486	0.476	0.494
+alfak, minobs 20	w0.4	d3	0.536	0.524	0.547
+alfak, minobs 20	w0.4	d4	0.542	0.53	0.553
+alfak, minobs 20	w0.8	d0	0.394	0.383	0.404
+alfak, minobs 20	w0.8	d1	0.433	0.425	0.442
+alfak, minobs 20	w0.8	d2	0.416	0.406	0.426
+alfak, minobs 20	w0.8	d3	0.456	0.446	0.465
+alfak, minobs 20	w0.8	d4	0.467	0.458	0.476
+alfak, minobs 20	w1.2	d0	0.449	0.439	0.459
+alfak, minobs 20	w1.2	d1	0.443	0.434	0.453
+alfak, minobs 20	w1.2	d2	0.429	0.419	0.44
+alfak, minobs 20	w1.2	d3	0.464	0.454	0.475
+alfak, minobs 20	w1.2	d4	0.476	0.466	0.486
+alfak, minobs 20	w1.6	d0	0.522	0.515	0.531
+alfak, minobs 20	w1.6	d1	0.498	0.49	0.506
+alfak, minobs 20	w1.6	d2	0.491	0.482	0.5
+alfak, minobs 20	w1.6	d3	0.51	0.501	0.52
+alfak, minobs 20	w1.6	d4	0.517	0.508	0.526

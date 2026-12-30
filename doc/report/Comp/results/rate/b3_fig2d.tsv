@@ -1,0 +1,41 @@
+set	group	observed	rows	simulations	arm	measure	rho	lo	hi	rate	fit_arm	arm_name	panel
+15 days | no selection	rate 5e-05	Salehi-sized samples	222	25	karst	raw	0.717	0.485	0.859	5e-05	fixed	KARST	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 5e-05	Salehi-sized samples	222	25	alfak	raw	0.309	0.087	0.511	5e-05	fixed	alfak	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 5e-05	Salehi-sized samples	222	25	truth	raw	0.785	0.504	0.933	5e-05	fixed	true landscape	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 5e-05	Salehi-sized samples	222	25	noise	raw	0.663	0.331	0.859	5e-05	fixed	noise alone	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 1e-04	Salehi-sized samples	222	25	karst	raw	0.584	0.294	0.767	1e-04	fixed	KARST	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 1e-04	Salehi-sized samples	222	25	alfak	raw	0.507	0.366	0.648	1e-04	fixed	alfak	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 1e-04	Salehi-sized samples	222	25	truth	raw	0.836	0.668	0.926	1e-04	fixed	true landscape	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 1e-04	Salehi-sized samples	222	25	noise	raw	0.563	0.257	0.775	1e-04	fixed	noise alone	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 2e-04	Salehi-sized samples	220	25	karst	raw	0.24	-0.028	0.464	2e-04	fixed	KARST	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 2e-04	Salehi-sized samples	220	25	alfak	raw	0.268	0.124	0.416	2e-04	fixed	alfak	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 2e-04	Salehi-sized samples	220	25	truth	raw	0.652	0.366	0.849	2e-04	fixed	true landscape	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 2e-04	Salehi-sized samples	220	25	noise	raw	0.672	0.374	0.879	2e-04	fixed	noise alone	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 4e-04	Salehi-sized samples	221	25	karst	raw	0.049	-0.118	0.225	4e-04	fixed	KARST	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 4e-04	Salehi-sized samples	221	25	alfak	raw	0.18	0.069	0.313	4e-04	fixed	alfak	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 4e-04	Salehi-sized samples	221	25	truth	raw	0.594	0.425	0.746	4e-04	fixed	true landscape	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 4e-04	Salehi-sized samples	221	25	noise	raw	0.839	0.759	0.911	4e-04	fixed	noise alone	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 8e-04	Salehi-sized samples	152	25	karst	raw	-0.098	-0.291	0.077	8e-04	fixed	KARST	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 8e-04	Salehi-sized samples	152	25	alfak	raw	0.172	0.038	0.294	8e-04	fixed	alfak	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 8e-04	Salehi-sized samples	152	25	truth	raw	0.606	0.456	0.748	8e-04	fixed	true landscape	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 8e-04	Salehi-sized samples	152	25	noise	raw	0.789	0.635	0.911	8e-04	fixed	noise alone	fitted and forecast at 5e-5 (as on Salehi)
+15 days | no selection	rate 5e-05	Salehi-sized samples	222	25	karst	raw	0.717	0.485	0.859	5e-05	true	KARST	fitted and forecast at the true rate
+15 days | no selection	rate 5e-05	Salehi-sized samples	222	25	alfak	raw	0.309	0.087	0.511	5e-05	true	alfak	fitted and forecast at the true rate
+15 days | no selection	rate 5e-05	Salehi-sized samples	222	25	truth	raw	0.785	0.504	0.933	5e-05	true	true landscape	fitted and forecast at the true rate
+15 days | no selection	rate 5e-05	Salehi-sized samples	222	25	noise	raw	0.663	0.331	0.859	5e-05	true	noise alone	fitted and forecast at the true rate
+15 days | no selection	rate 1e-04	Salehi-sized samples	222	25	karst	raw	0.62	0.336	0.794	1e-04	true	KARST	fitted and forecast at the true rate
+15 days | no selection	rate 1e-04	Salehi-sized samples	222	25	alfak	raw	0.503	0.365	0.643	1e-04	true	alfak	fitted and forecast at the true rate
+15 days | no selection	rate 1e-04	Salehi-sized samples	222	25	truth	raw	0.836	0.668	0.926	1e-04	true	true landscape	fitted and forecast at the true rate
+15 days | no selection	rate 1e-04	Salehi-sized samples	222	25	noise	raw	0.563	0.257	0.775	1e-04	true	noise alone	fitted and forecast at the true rate
+15 days | no selection	rate 2e-04	Salehi-sized samples	220	25	karst	raw	0.384	0.1	0.637	2e-04	true	KARST	fitted and forecast at the true rate
+15 days | no selection	rate 2e-04	Salehi-sized samples	220	25	alfak	raw	0.284	0.154	0.43	2e-04	true	alfak	fitted and forecast at the true rate
+15 days | no selection	rate 2e-04	Salehi-sized samples	220	25	truth	raw	0.652	0.366	0.849	2e-04	true	true landscape	fitted and forecast at the true rate
+15 days | no selection	rate 2e-04	Salehi-sized samples	220	25	noise	raw	0.672	0.374	0.879	2e-04	true	noise alone	fitted and forecast at the true rate
+15 days | no selection	rate 4e-04	Salehi-sized samples	221	25	karst	raw	0.274	0.059	0.485	4e-04	true	KARST	fitted and forecast at the true rate
+15 days | no selection	rate 4e-04	Salehi-sized samples	221	25	alfak	raw	0.225	0.121	0.348	4e-04	true	alfak	fitted and forecast at the true rate
+15 days | no selection	rate 4e-04	Salehi-sized samples	221	25	truth	raw	0.594	0.425	0.746	4e-04	true	true landscape	fitted and forecast at the true rate
+15 days | no selection	rate 4e-04	Salehi-sized samples	221	25	noise	raw	0.839	0.759	0.911	4e-04	true	noise alone	fitted and forecast at the true rate
+15 days | no selection	rate 8e-04	Salehi-sized samples	152	25	karst	raw	0.296	0.076	0.499	8e-04	true	KARST	fitted and forecast at the true rate
+15 days | no selection	rate 8e-04	Salehi-sized samples	152	25	alfak	raw	0.14	-0.009	0.294	8e-04	true	alfak	fitted and forecast at the true rate
+15 days | no selection	rate 8e-04	Salehi-sized samples	152	25	truth	raw	0.606	0.456	0.748	8e-04	true	true landscape	fitted and forecast at the true rate
+15 days | no selection	rate 8e-04	Salehi-sized samples	152	25	noise	raw	0.789	0.635	0.911	8e-04	true	noise alone	fitted and forecast at the true rate

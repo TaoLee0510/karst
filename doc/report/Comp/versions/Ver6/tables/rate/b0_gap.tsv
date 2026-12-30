@@ -1,0 +1,12 @@
+Test	Design	Better	KARST	alfak	KARST's advantage (95% interval)	Verdict	n
+Fig. 2c, paper's rule	2 time points	lower angle	72.1°	83.2°	+11.1° (−14.9 to 31.2)	KARST ahead, n.s.	50 / 44 forecasts
+Fig. 2c, every forecast (paired)	2 time points	lower angle	79.7°	83.9°	+1.4° (−0.1 to 4.9)	KARST ahead, n.s.	394 pairs
+Fig. 2d, paper's rule	2 time points	higher Spearman	0.22	0.45	−0.23 (−0.57 to 0.03)	alfak ahead, n.s.	50 / 44 forecasts
+Fig. 2d, every forecast (raw)	2 time points	higher Spearman	0.29	0.32	−0.03 (−0.19 to 0.15)	alfak ahead, n.s.	471 forecasts
+Fig. 2d, every forecast (noise held fixed)	2 time points	higher Spearman	0.47	0.44	+0.03 (−0.16 to 0.21)	KARST ahead, n.s.	471 forecasts
+Fig. 2c, paper's rule	all time points	lower angle	66.0°	79.9°	+13.9° (−14.9 to 33.9)	KARST ahead, n.s.	49 / 46 forecasts
+Fig. 2c, every forecast (paired)	all time points	lower angle	71.2°	79.0°	+1.1° (−0.3 to 4.3)	KARST ahead, n.s.	409 pairs
+Fig. 2d, paper's rule	all time points	higher Spearman	0.28	0.69	−0.41 (−0.96 to −0.02)	alfak better	49 / 46 forecasts
+Fig. 2d, every forecast (raw)	all time points	higher Spearman	0.23	0.55	−0.32 (−0.52 to 0.09)	alfak ahead, n.s.	346 forecasts
+Fig. 2d, every forecast (noise held fixed)	all time points	higher Spearman	0.40	0.52	−0.12 (−0.42 to 0.14)	alfak ahead, n.s.	346 forecasts
+Fig. 2c, full parent, 41 daughters	2 time points	lower angle	88.6°	68.2°	+2.3° (−4.2 to 8.8)	KARST ahead, n.s.	41 daughters, 34 windows

@@ -1,0 +1,1849 @@
+fit	window	metric	passage	xv_pos	n	fwin	arm	tp
+KARST 2 time points	2	cosine	0	FALSE	122	0.049	KARST	ends
+KARST all time points	2	cosine	0	FALSE	122	0.049	KARST	all
+KARST pairwise all time points	2	cosine	0	FALSE	122	0.049	pairwise	all
+KARST state space all time points	2	cosine	0	FALSE	122	0.049	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	0	FALSE	177	0.028	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	0	FALSE	177	0.028	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	0	FALSE	106	0.038	paper	all
+KARST 2 time points	4	cosine	0	FALSE	99	0.081	KARST	ends
+KARST all time points	4	cosine	0	FALSE	100	0.08	KARST	all
+KARST pairwise all time points	4	cosine	0	FALSE	154	0.071	pairwise	all
+KARST state space all time points	4	cosine	0	FALSE	98	0.071	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	0	FALSE	122	0.057	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	0	FALSE	121	0.066	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	0	FALSE	80	0.075	paper	all
+KARST 2 time points	8	cosine	0	FALSE	113	0.053	KARST	ends
+KARST all time points	8	cosine	0	FALSE	106	0.057	KARST	all
+KARST pairwise all time points	8	cosine	0	FALSE	151	0.046	pairwise	all
+KARST state space all time points	8	cosine	0	FALSE	99	0.061	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	0	FALSE	101	0.02	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	0	FALSE	56	0.071	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	0	FALSE	27	0.037	paper	all
+KARST 2 time points	2	euclidean	0	FALSE	122	0	KARST	ends
+KARST all time points	2	euclidean	0	FALSE	122	0	KARST	all
+KARST pairwise all time points	2	euclidean	0	FALSE	122	0	pairwise	all
+KARST state space all time points	2	euclidean	0	FALSE	122	0	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	0	FALSE	177	0	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	0	FALSE	177	0	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	0	FALSE	106	0	paper	all
+KARST 2 time points	4	euclidean	0	FALSE	99	0	KARST	ends
+KARST all time points	4	euclidean	0	FALSE	100	0	KARST	all
+KARST pairwise all time points	4	euclidean	0	FALSE	154	0	pairwise	all
+KARST state space all time points	4	euclidean	0	FALSE	98	0	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	0	FALSE	122	0	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	0	FALSE	121	0	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	0	FALSE	80	0	paper	all
+KARST 2 time points	8	euclidean	0	FALSE	113	0	KARST	ends
+KARST all time points	8	euclidean	0	FALSE	106	0	KARST	all
+KARST pairwise all time points	8	euclidean	0	FALSE	151	0	pairwise	all
+KARST state space all time points	8	euclidean	0	FALSE	99	0	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	0	FALSE	101	0	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	0	FALSE	56	0	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	0	FALSE	27	0	paper	all
+KARST 2 time points	2	overlap	0	FALSE	122	0	KARST	ends
+KARST all time points	2	overlap	0	FALSE	122	0	KARST	all
+KARST pairwise all time points	2	overlap	0	FALSE	122	0	pairwise	all
+KARST state space all time points	2	overlap	0	FALSE	122	0	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	0	FALSE	177	0	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	0	FALSE	177	0	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	0	FALSE	106	0	paper	all
+KARST 2 time points	4	overlap	0	FALSE	99	0	KARST	ends
+KARST all time points	4	overlap	0	FALSE	100	0	KARST	all
+KARST pairwise all time points	4	overlap	0	FALSE	154	0	pairwise	all
+KARST state space all time points	4	overlap	0	FALSE	98	0	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	0	FALSE	122	0	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	0	FALSE	121	0	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	0	FALSE	80	0	paper	all
+KARST 2 time points	8	overlap	0	FALSE	113	0	KARST	ends
+KARST all time points	8	overlap	0	FALSE	106	0	KARST	all
+KARST pairwise all time points	8	overlap	0	FALSE	151	0	pairwise	all
+KARST state space all time points	8	overlap	0	FALSE	99	0	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	0	FALSE	101	0	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	0	FALSE	56	0	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	0	FALSE	27	0	paper	all
+KARST 2 time points	2	wasserstein	0	FALSE	122	0	KARST	ends
+KARST all time points	2	wasserstein	0	FALSE	122	0	KARST	all
+KARST pairwise all time points	2	wasserstein	0	FALSE	122	0	pairwise	all
+KARST state space all time points	2	wasserstein	0	FALSE	122	0	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	0	FALSE	177	0	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	0	FALSE	177	0	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	0	FALSE	106	0	paper	all
+KARST 2 time points	4	wasserstein	0	FALSE	99	0	KARST	ends
+KARST all time points	4	wasserstein	0	FALSE	100	0	KARST	all
+KARST pairwise all time points	4	wasserstein	0	FALSE	154	0	pairwise	all
+KARST state space all time points	4	wasserstein	0	FALSE	98	0	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	0	FALSE	122	0	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	0	FALSE	121	0	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	0	FALSE	80	0	paper	all
+KARST 2 time points	8	wasserstein	0	FALSE	113	0	KARST	ends
+KARST all time points	8	wasserstein	0	FALSE	106	0	KARST	all
+KARST pairwise all time points	8	wasserstein	0	FALSE	151	0	pairwise	all
+KARST state space all time points	8	wasserstein	0	FALSE	99	0	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	0	FALSE	101	0	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	0	FALSE	56	0	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	0	FALSE	27	0	paper	all
+KARST 2 time points	2	cosine	1	FALSE	122	0.762	KARST	ends
+KARST all time points	2	cosine	1	FALSE	122	0.762	KARST	all
+KARST pairwise all time points	2	cosine	1	FALSE	122	0.762	pairwise	all
+KARST state space all time points	2	cosine	1	FALSE	122	0.762	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	1	FALSE	177	0.514	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	1	FALSE	177	0.514	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	1	FALSE	106	0.566	paper	all
+KARST 2 time points	4	cosine	1	FALSE	99	0.828	KARST	ends
+KARST all time points	4	cosine	1	FALSE	100	0.86	KARST	all
+KARST pairwise all time points	4	cosine	1	FALSE	154	0.883	pairwise	all
+KARST state space all time points	4	cosine	1	FALSE	98	0.857	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	1	FALSE	122	0.516	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	1	FALSE	121	0.62	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	1	FALSE	80	0.738	paper	all
+KARST 2 time points	8	cosine	1	FALSE	113	0.876	KARST	ends
+KARST all time points	8	cosine	1	FALSE	106	0.887	KARST	all
+KARST pairwise all time points	8	cosine	1	FALSE	151	0.881	pairwise	all
+KARST state space all time points	8	cosine	1	FALSE	99	0.889	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	1	FALSE	101	0.485	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	1	FALSE	56	0.411	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	1	FALSE	27	0.407	paper	all
+KARST 2 time points	2	euclidean	1	FALSE	122	0.77	KARST	ends
+KARST all time points	2	euclidean	1	FALSE	122	0.77	KARST	all
+KARST pairwise all time points	2	euclidean	1	FALSE	122	0.77	pairwise	all
+KARST state space all time points	2	euclidean	1	FALSE	122	0.77	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	1	FALSE	177	0.48	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	1	FALSE	177	0.48	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	1	FALSE	106	0.557	paper	all
+KARST 2 time points	4	euclidean	1	FALSE	99	0.788	KARST	ends
+KARST all time points	4	euclidean	1	FALSE	100	0.81	KARST	all
+KARST pairwise all time points	4	euclidean	1	FALSE	154	0.851	pairwise	all
+KARST state space all time points	4	euclidean	1	FALSE	98	0.847	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	1	FALSE	122	0.574	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	1	FALSE	121	0.694	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	1	FALSE	80	0.713	paper	all
+KARST 2 time points	8	euclidean	1	FALSE	113	0.858	KARST	ends
+KARST all time points	8	euclidean	1	FALSE	106	0.858	KARST	all
+KARST pairwise all time points	8	euclidean	1	FALSE	151	0.848	pairwise	all
+KARST state space all time points	8	euclidean	1	FALSE	99	0.848	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	1	FALSE	101	0.495	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	1	FALSE	56	0.554	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	1	FALSE	27	0.407	paper	all
+KARST 2 time points	2	overlap	1	FALSE	122	0.787	KARST	ends
+KARST all time points	2	overlap	1	FALSE	122	0.787	KARST	all
+KARST pairwise all time points	2	overlap	1	FALSE	122	0.787	pairwise	all
+KARST state space all time points	2	overlap	1	FALSE	122	0.787	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	1	FALSE	177	0.362	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	1	FALSE	177	0.362	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	1	FALSE	106	0.406	paper	all
+KARST 2 time points	4	overlap	1	FALSE	99	0.798	KARST	ends
+KARST all time points	4	overlap	1	FALSE	100	0.84	KARST	all
+KARST pairwise all time points	4	overlap	1	FALSE	154	0.896	pairwise	all
+KARST state space all time points	4	overlap	1	FALSE	98	0.867	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	1	FALSE	122	0.492	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	1	FALSE	121	0.504	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	1	FALSE	80	0.65	paper	all
+KARST 2 time points	8	overlap	1	FALSE	113	0.832	KARST	ends
+KARST all time points	8	overlap	1	FALSE	106	0.858	KARST	all
+KARST pairwise all time points	8	overlap	1	FALSE	151	0.848	pairwise	all
+KARST state space all time points	8	overlap	1	FALSE	99	0.848	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	1	FALSE	101	0.386	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	1	FALSE	56	0.286	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	1	FALSE	27	0.333	paper	all
+KARST 2 time points	2	wasserstein	1	FALSE	122	0.787	KARST	ends
+KARST all time points	2	wasserstein	1	FALSE	122	0.787	KARST	all
+KARST pairwise all time points	2	wasserstein	1	FALSE	122	0.787	pairwise	all
+KARST state space all time points	2	wasserstein	1	FALSE	122	0.787	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	1	FALSE	177	0.328	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	1	FALSE	177	0.328	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	1	FALSE	106	0.368	paper	all
+KARST 2 time points	4	wasserstein	1	FALSE	99	0.788	KARST	ends
+KARST all time points	4	wasserstein	1	FALSE	100	0.82	KARST	all
+KARST pairwise all time points	4	wasserstein	1	FALSE	154	0.864	pairwise	all
+KARST state space all time points	4	wasserstein	1	FALSE	98	0.837	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	1	FALSE	122	0.467	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	1	FALSE	121	0.512	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	1	FALSE	80	0.588	paper	all
+KARST 2 time points	8	wasserstein	1	FALSE	113	0.858	KARST	ends
+KARST all time points	8	wasserstein	1	FALSE	106	0.821	KARST	all
+KARST pairwise all time points	8	wasserstein	1	FALSE	151	0.841	pairwise	all
+KARST state space all time points	8	wasserstein	1	FALSE	99	0.838	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	1	FALSE	101	0.356	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	1	FALSE	56	0.286	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	1	FALSE	27	0.296	paper	all
+KARST 2 time points	2	cosine	2	FALSE	122	0.869	KARST	ends
+KARST all time points	2	cosine	2	FALSE	122	0.869	KARST	all
+KARST pairwise all time points	2	cosine	2	FALSE	122	0.869	pairwise	all
+KARST state space all time points	2	cosine	2	FALSE	122	0.869	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	2	FALSE	177	0.429	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	2	FALSE	177	0.429	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	2	FALSE	106	0.443	paper	all
+KARST 2 time points	4	cosine	2	FALSE	99	0.899	KARST	ends
+KARST all time points	4	cosine	2	FALSE	100	0.93	KARST	all
+KARST pairwise all time points	4	cosine	2	FALSE	154	0.896	pairwise	all
+KARST state space all time points	4	cosine	2	FALSE	98	0.908	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	2	FALSE	122	0.5	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	2	FALSE	121	0.612	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	2	FALSE	80	0.65	paper	all
+KARST 2 time points	8	cosine	2	FALSE	113	0.938	KARST	ends
+KARST all time points	8	cosine	2	FALSE	106	0.962	KARST	all
+KARST pairwise all time points	8	cosine	2	FALSE	151	0.921	pairwise	all
+KARST state space all time points	8	cosine	2	FALSE	99	0.96	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	2	FALSE	101	0.446	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	2	FALSE	56	0.357	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	2	FALSE	27	0.444	paper	all
+KARST 2 time points	2	euclidean	2	FALSE	122	0.836	KARST	ends
+KARST all time points	2	euclidean	2	FALSE	122	0.836	KARST	all
+KARST pairwise all time points	2	euclidean	2	FALSE	122	0.836	pairwise	all
+KARST state space all time points	2	euclidean	2	FALSE	122	0.836	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	2	FALSE	177	0.469	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	2	FALSE	177	0.469	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	2	FALSE	106	0.462	paper	all
+KARST 2 time points	4	euclidean	2	FALSE	99	0.889	KARST	ends
+KARST all time points	4	euclidean	2	FALSE	100	0.91	KARST	all
+KARST pairwise all time points	4	euclidean	2	FALSE	154	0.903	pairwise	all
+KARST state space all time points	4	euclidean	2	FALSE	98	0.867	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	2	FALSE	122	0.5	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	2	FALSE	121	0.661	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	2	FALSE	80	0.738	paper	all
+KARST 2 time points	8	euclidean	2	FALSE	113	0.929	KARST	ends
+KARST all time points	8	euclidean	2	FALSE	106	0.943	KARST	all
+KARST pairwise all time points	8	euclidean	2	FALSE	151	0.861	pairwise	all
+KARST state space all time points	8	euclidean	2	FALSE	99	0.919	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	2	FALSE	101	0.485	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	2	FALSE	56	0.5	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	2	FALSE	27	0.444	paper	all
+KARST 2 time points	2	overlap	2	FALSE	122	0.844	KARST	ends
+KARST all time points	2	overlap	2	FALSE	122	0.844	KARST	all
+KARST pairwise all time points	2	overlap	2	FALSE	122	0.844	pairwise	all
+KARST state space all time points	2	overlap	2	FALSE	122	0.844	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	2	FALSE	177	0.311	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	2	FALSE	177	0.311	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	2	FALSE	106	0.34	paper	all
+KARST 2 time points	4	overlap	2	FALSE	99	0.869	KARST	ends
+KARST all time points	4	overlap	2	FALSE	100	0.9	KARST	all
+KARST pairwise all time points	4	overlap	2	FALSE	154	0.896	pairwise	all
+KARST state space all time points	4	overlap	2	FALSE	98	0.878	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	2	FALSE	122	0.426	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	2	FALSE	121	0.545	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	2	FALSE	80	0.575	paper	all
+KARST 2 time points	8	overlap	2	FALSE	113	0.867	KARST	ends
+KARST all time points	8	overlap	2	FALSE	106	0.934	KARST	all
+KARST pairwise all time points	8	overlap	2	FALSE	151	0.868	pairwise	all
+KARST state space all time points	8	overlap	2	FALSE	99	0.899	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	2	FALSE	101	0.337	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	2	FALSE	56	0.321	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	2	FALSE	27	0.37	paper	all
+KARST 2 time points	2	wasserstein	2	FALSE	122	0.811	KARST	ends
+KARST all time points	2	wasserstein	2	FALSE	122	0.811	KARST	all
+KARST pairwise all time points	2	wasserstein	2	FALSE	122	0.811	pairwise	all
+KARST state space all time points	2	wasserstein	2	FALSE	122	0.811	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	2	FALSE	177	0.288	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	2	FALSE	177	0.288	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	2	FALSE	106	0.34	paper	all
+KARST 2 time points	4	wasserstein	2	FALSE	99	0.899	KARST	ends
+KARST all time points	4	wasserstein	2	FALSE	100	0.9	KARST	all
+KARST pairwise all time points	4	wasserstein	2	FALSE	154	0.87	pairwise	all
+KARST state space all time points	4	wasserstein	2	FALSE	98	0.847	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	2	FALSE	122	0.434	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	2	FALSE	121	0.521	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	2	FALSE	80	0.588	paper	all
+KARST 2 time points	8	wasserstein	2	FALSE	113	0.885	KARST	ends
+KARST all time points	8	wasserstein	2	FALSE	106	0.915	KARST	all
+KARST pairwise all time points	8	wasserstein	2	FALSE	151	0.887	pairwise	all
+KARST state space all time points	8	wasserstein	2	FALSE	99	0.909	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	2	FALSE	101	0.347	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	2	FALSE	56	0.304	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	2	FALSE	27	0.37	paper	all
+KARST 2 time points	2	cosine	3	FALSE	122	0.869	KARST	ends
+KARST all time points	2	cosine	3	FALSE	122	0.869	KARST	all
+KARST pairwise all time points	2	cosine	3	FALSE	122	0.869	pairwise	all
+KARST state space all time points	2	cosine	3	FALSE	122	0.869	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	3	FALSE	177	0.401	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	3	FALSE	177	0.401	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	3	FALSE	106	0.387	paper	all
+KARST 2 time points	4	cosine	3	FALSE	99	0.919	KARST	ends
+KARST all time points	4	cosine	3	FALSE	100	0.94	KARST	all
+KARST pairwise all time points	4	cosine	3	FALSE	154	0.896	pairwise	all
+KARST state space all time points	4	cosine	3	FALSE	98	0.908	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	3	FALSE	122	0.459	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	3	FALSE	121	0.603	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	3	FALSE	80	0.625	paper	all
+KARST 2 time points	8	cosine	3	FALSE	113	0.938	KARST	ends
+KARST all time points	8	cosine	3	FALSE	106	0.953	KARST	all
+KARST pairwise all time points	8	cosine	3	FALSE	151	0.927	pairwise	all
+KARST state space all time points	8	cosine	3	FALSE	99	0.949	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	3	FALSE	101	0.376	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	3	FALSE	56	0.411	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	3	FALSE	27	0.444	paper	all
+KARST 2 time points	2	euclidean	3	FALSE	122	0.844	KARST	ends
+KARST all time points	2	euclidean	3	FALSE	122	0.844	KARST	all
+KARST pairwise all time points	2	euclidean	3	FALSE	122	0.844	pairwise	all
+KARST state space all time points	2	euclidean	3	FALSE	122	0.844	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	3	FALSE	177	0.435	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	3	FALSE	177	0.435	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	3	FALSE	106	0.425	paper	all
+KARST 2 time points	4	euclidean	3	FALSE	99	0.909	KARST	ends
+KARST all time points	4	euclidean	3	FALSE	100	0.92	KARST	all
+KARST pairwise all time points	4	euclidean	3	FALSE	154	0.903	pairwise	all
+KARST state space all time points	4	euclidean	3	FALSE	98	0.888	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	3	FALSE	122	0.475	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	3	FALSE	121	0.653	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	3	FALSE	80	0.713	paper	all
+KARST 2 time points	8	euclidean	3	FALSE	113	0.912	KARST	ends
+KARST all time points	8	euclidean	3	FALSE	106	0.915	KARST	all
+KARST pairwise all time points	8	euclidean	3	FALSE	151	0.881	pairwise	all
+KARST state space all time points	8	euclidean	3	FALSE	99	0.929	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	3	FALSE	101	0.465	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	3	FALSE	56	0.518	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	3	FALSE	27	0.407	paper	all
+KARST 2 time points	2	overlap	3	FALSE	122	0.844	KARST	ends
+KARST all time points	2	overlap	3	FALSE	122	0.844	KARST	all
+KARST pairwise all time points	2	overlap	3	FALSE	122	0.844	pairwise	all
+KARST state space all time points	2	overlap	3	FALSE	122	0.844	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	3	FALSE	177	0.305	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	3	FALSE	177	0.305	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	3	FALSE	106	0.321	paper	all
+KARST 2 time points	4	overlap	3	FALSE	99	0.889	KARST	ends
+KARST all time points	4	overlap	3	FALSE	100	0.92	KARST	all
+KARST pairwise all time points	4	overlap	3	FALSE	154	0.909	pairwise	all
+KARST state space all time points	4	overlap	3	FALSE	98	0.918	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	3	FALSE	122	0.434	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	3	FALSE	121	0.512	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	3	FALSE	80	0.575	paper	all
+KARST 2 time points	8	overlap	3	FALSE	113	0.903	KARST	ends
+KARST all time points	8	overlap	3	FALSE	106	0.943	KARST	all
+KARST pairwise all time points	8	overlap	3	FALSE	151	0.894	pairwise	all
+KARST state space all time points	8	overlap	3	FALSE	99	0.949	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	3	FALSE	101	0.327	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	3	FALSE	56	0.339	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	3	FALSE	27	0.37	paper	all
+KARST 2 time points	2	wasserstein	3	FALSE	122	0.836	KARST	ends
+KARST all time points	2	wasserstein	3	FALSE	122	0.836	KARST	all
+KARST pairwise all time points	2	wasserstein	3	FALSE	122	0.836	pairwise	all
+KARST state space all time points	2	wasserstein	3	FALSE	122	0.836	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	3	FALSE	177	0.254	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	3	FALSE	177	0.254	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	3	FALSE	106	0.33	paper	all
+KARST 2 time points	4	wasserstein	3	FALSE	99	0.899	KARST	ends
+KARST all time points	4	wasserstein	3	FALSE	100	0.9	KARST	all
+KARST pairwise all time points	4	wasserstein	3	FALSE	154	0.903	pairwise	all
+KARST state space all time points	4	wasserstein	3	FALSE	98	0.918	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	3	FALSE	122	0.41	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	3	FALSE	121	0.504	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	3	FALSE	80	0.525	paper	all
+KARST 2 time points	8	wasserstein	3	FALSE	113	0.912	KARST	ends
+KARST all time points	8	wasserstein	3	FALSE	106	0.934	KARST	all
+KARST pairwise all time points	8	wasserstein	3	FALSE	151	0.907	pairwise	all
+KARST state space all time points	8	wasserstein	3	FALSE	99	0.96	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	3	FALSE	101	0.297	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	3	FALSE	56	0.339	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	3	FALSE	27	0.333	paper	all
+KARST 2 time points	2	cosine	4	FALSE	122	0.885	KARST	ends
+KARST all time points	2	cosine	4	FALSE	122	0.885	KARST	all
+KARST pairwise all time points	2	cosine	4	FALSE	122	0.885	pairwise	all
+KARST state space all time points	2	cosine	4	FALSE	122	0.885	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	4	FALSE	177	0.35	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	4	FALSE	177	0.35	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	4	FALSE	106	0.377	paper	all
+KARST 2 time points	4	cosine	4	FALSE	99	0.939	KARST	ends
+KARST all time points	4	cosine	4	FALSE	100	0.95	KARST	all
+KARST pairwise all time points	4	cosine	4	FALSE	154	0.883	pairwise	all
+KARST state space all time points	4	cosine	4	FALSE	98	0.949	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	4	FALSE	122	0.459	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	4	FALSE	121	0.587	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	4	FALSE	80	0.575	paper	all
+KARST 2 time points	8	cosine	4	FALSE	113	0.947	KARST	ends
+KARST all time points	8	cosine	4	FALSE	106	0.981	KARST	all
+KARST pairwise all time points	8	cosine	4	FALSE	151	0.901	pairwise	all
+KARST state space all time points	8	cosine	4	FALSE	99	0.96	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	4	FALSE	101	0.317	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	4	FALSE	56	0.375	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	4	FALSE	27	0.444	paper	all
+KARST 2 time points	2	euclidean	4	FALSE	122	0.861	KARST	ends
+KARST all time points	2	euclidean	4	FALSE	122	0.861	KARST	all
+KARST pairwise all time points	2	euclidean	4	FALSE	122	0.861	pairwise	all
+KARST state space all time points	2	euclidean	4	FALSE	122	0.861	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	4	FALSE	177	0.401	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	4	FALSE	177	0.401	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	4	FALSE	106	0.425	paper	all
+KARST 2 time points	4	euclidean	4	FALSE	99	0.919	KARST	ends
+KARST all time points	4	euclidean	4	FALSE	100	0.96	KARST	all
+KARST pairwise all time points	4	euclidean	4	FALSE	154	0.89	pairwise	all
+KARST state space all time points	4	euclidean	4	FALSE	98	0.939	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	4	FALSE	122	0.434	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	4	FALSE	121	0.587	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	4	FALSE	80	0.613	paper	all
+KARST 2 time points	8	euclidean	4	FALSE	113	0.92	KARST	ends
+KARST all time points	8	euclidean	4	FALSE	106	0.972	KARST	all
+KARST pairwise all time points	8	euclidean	4	FALSE	151	0.841	pairwise	all
+KARST state space all time points	8	euclidean	4	FALSE	99	0.949	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	4	FALSE	101	0.416	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	4	FALSE	56	0.429	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	4	FALSE	27	0.481	paper	all
+KARST 2 time points	2	overlap	4	FALSE	122	0.828	KARST	ends
+KARST all time points	2	overlap	4	FALSE	122	0.828	KARST	all
+KARST pairwise all time points	2	overlap	4	FALSE	122	0.828	pairwise	all
+KARST state space all time points	2	overlap	4	FALSE	122	0.828	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	4	FALSE	177	0.294	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	4	FALSE	177	0.294	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	4	FALSE	106	0.311	paper	all
+KARST 2 time points	4	overlap	4	FALSE	99	0.899	KARST	ends
+KARST all time points	4	overlap	4	FALSE	100	0.93	KARST	all
+KARST pairwise all time points	4	overlap	4	FALSE	154	0.89	pairwise	all
+KARST state space all time points	4	overlap	4	FALSE	98	0.929	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	4	FALSE	122	0.41	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	4	FALSE	121	0.504	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	4	FALSE	80	0.575	paper	all
+KARST 2 time points	8	overlap	4	FALSE	113	0.903	KARST	ends
+KARST all time points	8	overlap	4	FALSE	106	0.962	KARST	all
+KARST pairwise all time points	8	overlap	4	FALSE	151	0.868	pairwise	all
+KARST state space all time points	8	overlap	4	FALSE	99	0.96	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	4	FALSE	101	0.287	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	4	FALSE	56	0.339	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	4	FALSE	27	0.333	paper	all
+KARST 2 time points	2	wasserstein	4	FALSE	122	0.828	KARST	ends
+KARST all time points	2	wasserstein	4	FALSE	122	0.828	KARST	all
+KARST pairwise all time points	2	wasserstein	4	FALSE	122	0.828	pairwise	all
+KARST state space all time points	2	wasserstein	4	FALSE	122	0.828	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	4	FALSE	177	0.254	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	4	FALSE	177	0.254	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	4	FALSE	106	0.283	paper	all
+KARST 2 time points	4	wasserstein	4	FALSE	99	0.929	KARST	ends
+KARST all time points	4	wasserstein	4	FALSE	100	0.95	KARST	all
+KARST pairwise all time points	4	wasserstein	4	FALSE	154	0.883	pairwise	all
+KARST state space all time points	4	wasserstein	4	FALSE	98	0.939	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	4	FALSE	122	0.393	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	4	FALSE	121	0.479	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	4	FALSE	80	0.488	paper	all
+KARST 2 time points	8	wasserstein	4	FALSE	113	0.938	KARST	ends
+KARST all time points	8	wasserstein	4	FALSE	106	0.972	KARST	all
+KARST pairwise all time points	8	wasserstein	4	FALSE	151	0.874	pairwise	all
+KARST state space all time points	8	wasserstein	4	FALSE	99	0.97	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	4	FALSE	101	0.267	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	4	FALSE	56	0.304	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	4	FALSE	27	0.333	paper	all
+KARST 2 time points	2	cosine	5	FALSE	122	0.844	KARST	ends
+KARST all time points	2	cosine	5	FALSE	122	0.844	KARST	all
+KARST pairwise all time points	2	cosine	5	FALSE	122	0.844	pairwise	all
+KARST state space all time points	2	cosine	5	FALSE	122	0.844	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	5	FALSE	177	0.345	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	5	FALSE	177	0.345	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	5	FALSE	106	0.349	paper	all
+KARST 2 time points	4	cosine	5	FALSE	99	0.929	KARST	ends
+KARST all time points	4	cosine	5	FALSE	100	0.95	KARST	all
+KARST pairwise all time points	4	cosine	5	FALSE	154	0.857	pairwise	all
+KARST state space all time points	4	cosine	5	FALSE	98	0.929	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	5	FALSE	122	0.426	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	5	FALSE	121	0.562	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	5	FALSE	80	0.562	paper	all
+KARST 2 time points	8	cosine	5	FALSE	113	0.938	KARST	ends
+KARST all time points	8	cosine	5	FALSE	106	0.972	KARST	all
+KARST pairwise all time points	8	cosine	5	FALSE	151	0.907	pairwise	all
+KARST state space all time points	8	cosine	5	FALSE	99	0.939	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	5	FALSE	101	0.287	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	5	FALSE	56	0.321	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	5	FALSE	27	0.444	paper	all
+KARST 2 time points	2	euclidean	5	FALSE	122	0.82	KARST	ends
+KARST all time points	2	euclidean	5	FALSE	122	0.82	KARST	all
+KARST pairwise all time points	2	euclidean	5	FALSE	122	0.82	pairwise	all
+KARST state space all time points	2	euclidean	5	FALSE	122	0.82	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	5	FALSE	177	0.35	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	5	FALSE	177	0.35	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	5	FALSE	106	0.387	paper	all
+KARST 2 time points	4	euclidean	5	FALSE	99	0.939	KARST	ends
+KARST all time points	4	euclidean	5	FALSE	100	0.96	KARST	all
+KARST pairwise all time points	4	euclidean	5	FALSE	154	0.877	pairwise	all
+KARST state space all time points	4	euclidean	5	FALSE	98	0.898	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	5	FALSE	122	0.443	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	5	FALSE	121	0.579	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	5	FALSE	80	0.6	paper	all
+KARST 2 time points	8	euclidean	5	FALSE	113	0.903	KARST	ends
+KARST all time points	8	euclidean	5	FALSE	106	0.934	KARST	all
+KARST pairwise all time points	8	euclidean	5	FALSE	151	0.841	pairwise	all
+KARST state space all time points	8	euclidean	5	FALSE	99	0.939	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	5	FALSE	101	0.347	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	5	FALSE	56	0.393	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	5	FALSE	27	0.444	paper	all
+KARST 2 time points	2	overlap	5	FALSE	122	0.82	KARST	ends
+KARST all time points	2	overlap	5	FALSE	122	0.82	KARST	all
+KARST pairwise all time points	2	overlap	5	FALSE	122	0.82	pairwise	all
+KARST state space all time points	2	overlap	5	FALSE	122	0.82	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	5	FALSE	177	0.294	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	5	FALSE	177	0.294	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	5	FALSE	106	0.292	paper	all
+KARST 2 time points	4	overlap	5	FALSE	99	0.919	KARST	ends
+KARST all time points	4	overlap	5	FALSE	100	0.94	KARST	all
+KARST pairwise all time points	4	overlap	5	FALSE	154	0.87	pairwise	all
+KARST state space all time points	4	overlap	5	FALSE	98	0.908	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	5	FALSE	122	0.393	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	5	FALSE	121	0.463	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	5	FALSE	80	0.525	paper	all
+KARST 2 time points	8	overlap	5	FALSE	113	0.92	KARST	ends
+KARST all time points	8	overlap	5	FALSE	106	0.943	KARST	all
+KARST pairwise all time points	8	overlap	5	FALSE	151	0.881	pairwise	all
+KARST state space all time points	8	overlap	5	FALSE	99	0.939	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	5	FALSE	101	0.267	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	5	FALSE	56	0.321	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	5	FALSE	27	0.296	paper	all
+KARST 2 time points	2	wasserstein	5	FALSE	122	0.779	KARST	ends
+KARST all time points	2	wasserstein	5	FALSE	122	0.779	KARST	all
+KARST pairwise all time points	2	wasserstein	5	FALSE	122	0.779	pairwise	all
+KARST state space all time points	2	wasserstein	5	FALSE	122	0.779	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	5	FALSE	177	0.237	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	5	FALSE	177	0.237	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	5	FALSE	106	0.283	paper	all
+KARST 2 time points	4	wasserstein	5	FALSE	99	0.929	KARST	ends
+KARST all time points	4	wasserstein	5	FALSE	100	0.93	KARST	all
+KARST pairwise all time points	4	wasserstein	5	FALSE	154	0.838	pairwise	all
+KARST state space all time points	4	wasserstein	5	FALSE	98	0.898	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	5	FALSE	122	0.393	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	5	FALSE	121	0.479	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	5	FALSE	80	0.525	paper	all
+KARST 2 time points	8	wasserstein	5	FALSE	113	0.929	KARST	ends
+KARST all time points	8	wasserstein	5	FALSE	106	0.953	KARST	all
+KARST pairwise all time points	8	wasserstein	5	FALSE	151	0.881	pairwise	all
+KARST state space all time points	8	wasserstein	5	FALSE	99	0.929	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	5	FALSE	101	0.257	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	5	FALSE	56	0.268	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	5	FALSE	27	0.296	paper	all
+KARST 2 time points	2	cosine	6	FALSE	122	0.869	KARST	ends
+KARST all time points	2	cosine	6	FALSE	122	0.869	KARST	all
+KARST pairwise all time points	2	cosine	6	FALSE	122	0.869	pairwise	all
+KARST state space all time points	2	cosine	6	FALSE	122	0.869	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	6	FALSE	177	0.328	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	6	FALSE	177	0.328	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	6	FALSE	106	0.311	paper	all
+KARST 2 time points	4	cosine	6	FALSE	99	0.949	KARST	ends
+KARST all time points	4	cosine	6	FALSE	100	0.95	KARST	all
+KARST pairwise all time points	4	cosine	6	FALSE	154	0.851	pairwise	all
+KARST state space all time points	4	cosine	6	FALSE	98	0.959	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	6	FALSE	122	0.443	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	6	FALSE	121	0.554	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	6	FALSE	80	0.575	paper	all
+KARST 2 time points	8	cosine	6	FALSE	113	0.947	KARST	ends
+KARST all time points	8	cosine	6	FALSE	106	0.981	KARST	all
+KARST pairwise all time points	8	cosine	6	FALSE	151	0.881	pairwise	all
+KARST state space all time points	8	cosine	6	FALSE	99	0.949	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	6	FALSE	101	0.287	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	6	FALSE	56	0.339	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	6	FALSE	27	0.444	paper	all
+KARST 2 time points	2	euclidean	6	FALSE	122	0.811	KARST	ends
+KARST all time points	2	euclidean	6	FALSE	122	0.811	KARST	all
+KARST pairwise all time points	2	euclidean	6	FALSE	122	0.811	pairwise	all
+KARST state space all time points	2	euclidean	6	FALSE	122	0.811	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	6	FALSE	177	0.333	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	6	FALSE	177	0.333	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	6	FALSE	106	0.387	paper	all
+KARST 2 time points	4	euclidean	6	FALSE	99	0.949	KARST	ends
+KARST all time points	4	euclidean	6	FALSE	100	0.94	KARST	all
+KARST pairwise all time points	4	euclidean	6	FALSE	154	0.844	pairwise	all
+KARST state space all time points	4	euclidean	6	FALSE	98	0.918	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	6	FALSE	122	0.443	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	6	FALSE	121	0.554	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	6	FALSE	80	0.537	paper	all
+KARST 2 time points	8	euclidean	6	FALSE	113	0.894	KARST	ends
+KARST all time points	8	euclidean	6	FALSE	106	0.934	KARST	all
+KARST pairwise all time points	8	euclidean	6	FALSE	151	0.801	pairwise	all
+KARST state space all time points	8	euclidean	6	FALSE	99	0.929	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	6	FALSE	101	0.307	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	6	FALSE	56	0.357	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	6	FALSE	27	0.519	paper	all
+KARST 2 time points	2	overlap	6	FALSE	122	0.844	KARST	ends
+KARST all time points	2	overlap	6	FALSE	122	0.844	KARST	all
+KARST pairwise all time points	2	overlap	6	FALSE	122	0.844	pairwise	all
+KARST state space all time points	2	overlap	6	FALSE	122	0.844	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	6	FALSE	177	0.26	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	6	FALSE	177	0.26	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	6	FALSE	106	0.274	paper	all
+KARST 2 time points	4	overlap	6	FALSE	99	0.939	KARST	ends
+KARST all time points	4	overlap	6	FALSE	100	0.95	KARST	all
+KARST pairwise all time points	4	overlap	6	FALSE	154	0.883	pairwise	all
+KARST state space all time points	4	overlap	6	FALSE	98	0.939	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	6	FALSE	122	0.41	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	6	FALSE	121	0.455	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	6	FALSE	80	0.5	paper	all
+KARST 2 time points	8	overlap	6	FALSE	113	0.903	KARST	ends
+KARST all time points	8	overlap	6	FALSE	106	0.934	KARST	all
+KARST pairwise all time points	8	overlap	6	FALSE	151	0.841	pairwise	all
+KARST state space all time points	8	overlap	6	FALSE	99	0.939	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	6	FALSE	101	0.257	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	6	FALSE	56	0.339	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	6	FALSE	27	0.333	paper	all
+KARST 2 time points	2	wasserstein	6	FALSE	122	0.803	KARST	ends
+KARST all time points	2	wasserstein	6	FALSE	122	0.803	KARST	all
+KARST pairwise all time points	2	wasserstein	6	FALSE	122	0.803	pairwise	all
+KARST state space all time points	2	wasserstein	6	FALSE	122	0.803	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	6	FALSE	177	0.215	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	6	FALSE	177	0.215	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	6	FALSE	106	0.264	paper	all
+KARST 2 time points	4	wasserstein	6	FALSE	99	0.939	KARST	ends
+KARST all time points	4	wasserstein	6	FALSE	100	0.92	KARST	all
+KARST pairwise all time points	4	wasserstein	6	FALSE	154	0.825	pairwise	all
+KARST state space all time points	4	wasserstein	6	FALSE	98	0.908	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	6	FALSE	122	0.393	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	6	FALSE	121	0.455	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	6	FALSE	80	0.475	paper	all
+KARST 2 time points	8	wasserstein	6	FALSE	113	0.912	KARST	ends
+KARST all time points	8	wasserstein	6	FALSE	106	0.925	KARST	all
+KARST pairwise all time points	8	wasserstein	6	FALSE	151	0.815	pairwise	all
+KARST state space all time points	8	wasserstein	6	FALSE	99	0.919	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	6	FALSE	101	0.267	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	6	FALSE	56	0.286	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	6	FALSE	27	0.333	paper	all
+KARST 2 time points	2	cosine	7	FALSE	122	0.852	KARST	ends
+KARST all time points	2	cosine	7	FALSE	122	0.852	KARST	all
+KARST pairwise all time points	2	cosine	7	FALSE	122	0.852	pairwise	all
+KARST state space all time points	2	cosine	7	FALSE	122	0.852	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	7	FALSE	177	0.339	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	7	FALSE	177	0.339	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	7	FALSE	106	0.349	paper	all
+KARST 2 time points	4	cosine	7	FALSE	99	0.939	KARST	ends
+KARST all time points	4	cosine	7	FALSE	100	0.94	KARST	all
+KARST pairwise all time points	4	cosine	7	FALSE	154	0.844	pairwise	all
+KARST state space all time points	4	cosine	7	FALSE	98	0.949	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	7	FALSE	122	0.475	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	7	FALSE	121	0.545	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	7	FALSE	80	0.55	paper	all
+KARST 2 time points	8	cosine	7	FALSE	113	0.929	KARST	ends
+KARST all time points	8	cosine	7	FALSE	106	0.972	KARST	all
+KARST pairwise all time points	8	cosine	7	FALSE	151	0.881	pairwise	all
+KARST state space all time points	8	cosine	7	FALSE	99	0.949	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	7	FALSE	101	0.307	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	7	FALSE	56	0.321	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	7	FALSE	27	0.519	paper	all
+KARST 2 time points	2	euclidean	7	FALSE	122	0.803	KARST	ends
+KARST all time points	2	euclidean	7	FALSE	122	0.803	KARST	all
+KARST pairwise all time points	2	euclidean	7	FALSE	122	0.803	pairwise	all
+KARST state space all time points	2	euclidean	7	FALSE	122	0.803	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	7	FALSE	177	0.322	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	7	FALSE	177	0.322	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	7	FALSE	106	0.368	paper	all
+KARST 2 time points	4	euclidean	7	FALSE	99	0.929	KARST	ends
+KARST all time points	4	euclidean	7	FALSE	100	0.93	KARST	all
+KARST pairwise all time points	4	euclidean	7	FALSE	154	0.805	pairwise	all
+KARST state space all time points	4	euclidean	7	FALSE	98	0.888	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	7	FALSE	122	0.426	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	7	FALSE	121	0.554	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	7	FALSE	80	0.55	paper	all
+KARST 2 time points	8	euclidean	7	FALSE	113	0.858	KARST	ends
+KARST all time points	8	euclidean	7	FALSE	106	0.915	KARST	all
+KARST pairwise all time points	8	euclidean	7	FALSE	151	0.801	pairwise	all
+KARST state space all time points	8	euclidean	7	FALSE	99	0.909	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	7	FALSE	101	0.337	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	7	FALSE	56	0.339	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	7	FALSE	27	0.481	paper	all
+KARST 2 time points	2	overlap	7	FALSE	122	0.811	KARST	ends
+KARST all time points	2	overlap	7	FALSE	122	0.811	KARST	all
+KARST pairwise all time points	2	overlap	7	FALSE	122	0.811	pairwise	all
+KARST state space all time points	2	overlap	7	FALSE	122	0.811	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	7	FALSE	177	0.277	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	7	FALSE	177	0.277	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	7	FALSE	106	0.292	paper	all
+KARST 2 time points	4	overlap	7	FALSE	99	0.939	KARST	ends
+KARST all time points	4	overlap	7	FALSE	100	0.92	KARST	all
+KARST pairwise all time points	4	overlap	7	FALSE	154	0.786	pairwise	all
+KARST state space all time points	4	overlap	7	FALSE	98	0.888	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	7	FALSE	122	0.418	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	7	FALSE	121	0.438	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	7	FALSE	80	0.512	paper	all
+KARST 2 time points	8	overlap	7	FALSE	113	0.894	KARST	ends
+KARST all time points	8	overlap	7	FALSE	106	0.943	KARST	all
+KARST pairwise all time points	8	overlap	7	FALSE	151	0.828	pairwise	all
+KARST state space all time points	8	overlap	7	FALSE	99	0.929	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	7	FALSE	101	0.257	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	7	FALSE	56	0.304	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	7	FALSE	27	0.37	paper	all
+KARST 2 time points	2	wasserstein	7	FALSE	122	0.787	KARST	ends
+KARST all time points	2	wasserstein	7	FALSE	122	0.787	KARST	all
+KARST pairwise all time points	2	wasserstein	7	FALSE	122	0.787	pairwise	all
+KARST state space all time points	2	wasserstein	7	FALSE	122	0.787	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	7	FALSE	177	0.237	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	7	FALSE	177	0.237	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	7	FALSE	106	0.245	paper	all
+KARST 2 time points	4	wasserstein	7	FALSE	99	0.939	KARST	ends
+KARST all time points	4	wasserstein	7	FALSE	100	0.94	KARST	all
+KARST pairwise all time points	4	wasserstein	7	FALSE	154	0.805	pairwise	all
+KARST state space all time points	4	wasserstein	7	FALSE	98	0.888	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	7	FALSE	122	0.402	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	7	FALSE	121	0.438	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	7	FALSE	80	0.475	paper	all
+KARST 2 time points	8	wasserstein	7	FALSE	113	0.867	KARST	ends
+KARST all time points	8	wasserstein	7	FALSE	106	0.915	KARST	all
+KARST pairwise all time points	8	wasserstein	7	FALSE	151	0.808	pairwise	all
+KARST state space all time points	8	wasserstein	7	FALSE	99	0.909	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	7	FALSE	101	0.277	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	7	FALSE	56	0.25	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	7	FALSE	27	0.37	paper	all
+KARST 2 time points	2	cosine	8	FALSE	122	0.844	KARST	ends
+KARST all time points	2	cosine	8	FALSE	122	0.844	KARST	all
+KARST pairwise all time points	2	cosine	8	FALSE	122	0.844	pairwise	all
+KARST state space all time points	2	cosine	8	FALSE	122	0.844	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	8	FALSE	177	0.339	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	8	FALSE	177	0.339	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	8	FALSE	106	0.34	paper	all
+KARST 2 time points	4	cosine	8	FALSE	99	0.919	KARST	ends
+KARST all time points	4	cosine	8	FALSE	100	0.94	KARST	all
+KARST pairwise all time points	4	cosine	8	FALSE	154	0.825	pairwise	all
+KARST state space all time points	4	cosine	8	FALSE	98	0.918	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	8	FALSE	122	0.492	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	8	FALSE	121	0.529	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	8	FALSE	80	0.537	paper	all
+KARST 2 time points	8	cosine	8	FALSE	113	0.929	KARST	ends
+KARST all time points	8	cosine	8	FALSE	106	0.981	KARST	all
+KARST pairwise all time points	8	cosine	8	FALSE	151	0.874	pairwise	all
+KARST state space all time points	8	cosine	8	FALSE	99	0.96	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	8	FALSE	101	0.297	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	8	FALSE	56	0.321	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	8	FALSE	27	0.519	paper	all
+KARST 2 time points	2	euclidean	8	FALSE	122	0.795	KARST	ends
+KARST all time points	2	euclidean	8	FALSE	122	0.795	KARST	all
+KARST pairwise all time points	2	euclidean	8	FALSE	122	0.795	pairwise	all
+KARST state space all time points	2	euclidean	8	FALSE	122	0.795	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	8	FALSE	177	0.311	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	8	FALSE	177	0.311	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	8	FALSE	106	0.358	paper	all
+KARST 2 time points	4	euclidean	8	FALSE	99	0.939	KARST	ends
+KARST all time points	4	euclidean	8	FALSE	100	0.92	KARST	all
+KARST pairwise all time points	4	euclidean	8	FALSE	154	0.786	pairwise	all
+KARST state space all time points	4	euclidean	8	FALSE	98	0.878	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	8	FALSE	122	0.426	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	8	FALSE	121	0.512	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	8	FALSE	80	0.55	paper	all
+KARST 2 time points	8	euclidean	8	FALSE	113	0.867	KARST	ends
+KARST all time points	8	euclidean	8	FALSE	106	0.915	KARST	all
+KARST pairwise all time points	8	euclidean	8	FALSE	151	0.788	pairwise	all
+KARST state space all time points	8	euclidean	8	FALSE	99	0.909	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	8	FALSE	101	0.347	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	8	FALSE	56	0.304	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	8	FALSE	27	0.519	paper	all
+KARST 2 time points	2	overlap	8	FALSE	122	0.811	KARST	ends
+KARST all time points	2	overlap	8	FALSE	122	0.811	KARST	all
+KARST pairwise all time points	2	overlap	8	FALSE	122	0.811	pairwise	all
+KARST state space all time points	2	overlap	8	FALSE	122	0.811	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	8	FALSE	177	0.271	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	8	FALSE	177	0.271	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	8	FALSE	106	0.274	paper	all
+KARST 2 time points	4	overlap	8	FALSE	99	0.929	KARST	ends
+KARST all time points	4	overlap	8	FALSE	100	0.92	KARST	all
+KARST pairwise all time points	4	overlap	8	FALSE	154	0.799	pairwise	all
+KARST state space all time points	4	overlap	8	FALSE	98	0.888	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	8	FALSE	122	0.426	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	8	FALSE	121	0.446	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	8	FALSE	80	0.5	paper	all
+KARST 2 time points	8	overlap	8	FALSE	113	0.938	KARST	ends
+KARST all time points	8	overlap	8	FALSE	106	0.962	KARST	all
+KARST pairwise all time points	8	overlap	8	FALSE	151	0.828	pairwise	all
+KARST state space all time points	8	overlap	8	FALSE	99	0.96	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	8	FALSE	101	0.238	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	8	FALSE	56	0.304	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	8	FALSE	27	0.333	paper	all
+KARST 2 time points	2	wasserstein	8	FALSE	122	0.787	KARST	ends
+KARST all time points	2	wasserstein	8	FALSE	122	0.787	KARST	all
+KARST pairwise all time points	2	wasserstein	8	FALSE	122	0.787	pairwise	all
+KARST state space all time points	2	wasserstein	8	FALSE	122	0.787	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	8	FALSE	177	0.237	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	8	FALSE	177	0.237	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	8	FALSE	106	0.255	paper	all
+KARST 2 time points	4	wasserstein	8	FALSE	99	0.939	KARST	ends
+KARST all time points	4	wasserstein	8	FALSE	100	0.92	KARST	all
+KARST pairwise all time points	4	wasserstein	8	FALSE	154	0.76	pairwise	all
+KARST state space all time points	4	wasserstein	8	FALSE	98	0.888	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	8	FALSE	122	0.41	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	8	FALSE	121	0.43	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	8	FALSE	80	0.488	paper	all
+KARST 2 time points	8	wasserstein	8	FALSE	113	0.903	KARST	ends
+KARST all time points	8	wasserstein	8	FALSE	106	0.943	KARST	all
+KARST pairwise all time points	8	wasserstein	8	FALSE	151	0.808	pairwise	all
+KARST state space all time points	8	wasserstein	8	FALSE	99	0.939	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	8	FALSE	101	0.257	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	8	FALSE	56	0.25	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	8	FALSE	27	0.333	paper	all
+KARST 2 time points	2	cosine	9	FALSE	122	0.861	KARST	ends
+KARST all time points	2	cosine	9	FALSE	122	0.861	KARST	all
+KARST pairwise all time points	2	cosine	9	FALSE	122	0.861	pairwise	all
+KARST state space all time points	2	cosine	9	FALSE	122	0.861	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	9	FALSE	177	0.328	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	9	FALSE	177	0.328	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	9	FALSE	106	0.358	paper	all
+KARST 2 time points	4	cosine	9	FALSE	99	0.929	KARST	ends
+KARST all time points	4	cosine	9	FALSE	100	0.95	KARST	all
+KARST pairwise all time points	4	cosine	9	FALSE	154	0.838	pairwise	all
+KARST state space all time points	4	cosine	9	FALSE	98	0.918	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	9	FALSE	122	0.475	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	9	FALSE	121	0.496	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	9	FALSE	80	0.55	paper	all
+KARST 2 time points	8	cosine	9	FALSE	113	0.92	KARST	ends
+KARST all time points	8	cosine	9	FALSE	106	0.981	KARST	all
+KARST pairwise all time points	8	cosine	9	FALSE	151	0.881	pairwise	all
+KARST state space all time points	8	cosine	9	FALSE	99	0.949	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	9	FALSE	101	0.317	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	9	FALSE	56	0.321	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	9	FALSE	27	0.481	paper	all
+KARST 2 time points	2	euclidean	9	FALSE	122	0.713	KARST	ends
+KARST all time points	2	euclidean	9	FALSE	122	0.713	KARST	all
+KARST pairwise all time points	2	euclidean	9	FALSE	122	0.713	pairwise	all
+KARST state space all time points	2	euclidean	9	FALSE	122	0.713	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	9	FALSE	177	0.328	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	9	FALSE	177	0.328	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	9	FALSE	106	0.34	paper	all
+KARST 2 time points	4	euclidean	9	FALSE	99	0.919	KARST	ends
+KARST all time points	4	euclidean	9	FALSE	100	0.91	KARST	all
+KARST pairwise all time points	4	euclidean	9	FALSE	154	0.779	pairwise	all
+KARST state space all time points	4	euclidean	9	FALSE	98	0.878	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	9	FALSE	122	0.41	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	9	FALSE	121	0.504	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	9	FALSE	80	0.562	paper	all
+KARST 2 time points	8	euclidean	9	FALSE	113	0.858	KARST	ends
+KARST all time points	8	euclidean	9	FALSE	106	0.925	KARST	all
+KARST pairwise all time points	8	euclidean	9	FALSE	151	0.781	pairwise	all
+KARST state space all time points	8	euclidean	9	FALSE	99	0.879	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	9	FALSE	101	0.287	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	9	FALSE	56	0.286	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	9	FALSE	27	0.481	paper	all
+KARST 2 time points	2	overlap	9	FALSE	122	0.811	KARST	ends
+KARST all time points	2	overlap	9	FALSE	122	0.811	KARST	all
+KARST pairwise all time points	2	overlap	9	FALSE	122	0.811	pairwise	all
+KARST state space all time points	2	overlap	9	FALSE	122	0.811	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	9	FALSE	177	0.26	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	9	FALSE	177	0.26	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	9	FALSE	106	0.283	paper	all
+KARST 2 time points	4	overlap	9	FALSE	99	0.919	KARST	ends
+KARST all time points	4	overlap	9	FALSE	100	0.93	KARST	all
+KARST pairwise all time points	4	overlap	9	FALSE	154	0.799	pairwise	all
+KARST state space all time points	4	overlap	9	FALSE	98	0.878	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	9	FALSE	122	0.434	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	9	FALSE	121	0.438	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	9	FALSE	80	0.512	paper	all
+KARST 2 time points	8	overlap	9	FALSE	113	0.885	KARST	ends
+KARST all time points	8	overlap	9	FALSE	106	0.934	KARST	all
+KARST pairwise all time points	8	overlap	9	FALSE	151	0.801	pairwise	all
+KARST state space all time points	8	overlap	9	FALSE	99	0.919	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	9	FALSE	101	0.228	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	9	FALSE	56	0.286	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	9	FALSE	27	0.444	paper	all
+KARST 2 time points	2	wasserstein	9	FALSE	122	0.738	KARST	ends
+KARST all time points	2	wasserstein	9	FALSE	122	0.738	KARST	all
+KARST pairwise all time points	2	wasserstein	9	FALSE	122	0.738	pairwise	all
+KARST state space all time points	2	wasserstein	9	FALSE	122	0.738	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	9	FALSE	177	0.237	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	9	FALSE	177	0.237	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	9	FALSE	106	0.264	paper	all
+KARST 2 time points	4	wasserstein	9	FALSE	99	0.909	KARST	ends
+KARST all time points	4	wasserstein	9	FALSE	100	0.92	KARST	all
+KARST pairwise all time points	4	wasserstein	9	FALSE	154	0.753	pairwise	all
+KARST state space all time points	4	wasserstein	9	FALSE	98	0.888	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	9	FALSE	122	0.385	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	9	FALSE	121	0.43	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	9	FALSE	80	0.475	paper	all
+KARST 2 time points	8	wasserstein	9	FALSE	113	0.858	KARST	ends
+KARST all time points	8	wasserstein	9	FALSE	106	0.896	KARST	all
+KARST pairwise all time points	8	wasserstein	9	FALSE	151	0.775	pairwise	all
+KARST state space all time points	8	wasserstein	9	FALSE	99	0.899	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	9	FALSE	101	0.248	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	9	FALSE	56	0.268	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	9	FALSE	27	0.333	paper	all
+KARST 2 time points	2	cosine	10	FALSE	122	0.852	KARST	ends
+KARST all time points	2	cosine	10	FALSE	122	0.852	KARST	all
+KARST pairwise all time points	2	cosine	10	FALSE	122	0.852	pairwise	all
+KARST state space all time points	2	cosine	10	FALSE	122	0.852	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	10	FALSE	177	0.322	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	10	FALSE	177	0.322	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	10	FALSE	106	0.358	paper	all
+KARST 2 time points	4	cosine	10	FALSE	99	0.909	KARST	ends
+KARST all time points	4	cosine	10	FALSE	100	0.93	KARST	all
+KARST pairwise all time points	4	cosine	10	FALSE	154	0.812	pairwise	all
+KARST state space all time points	4	cosine	10	FALSE	98	0.898	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	10	FALSE	122	0.484	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	10	FALSE	121	0.488	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	10	FALSE	80	0.537	paper	all
+KARST 2 time points	8	cosine	10	FALSE	113	0.929	KARST	ends
+KARST all time points	8	cosine	10	FALSE	106	0.981	KARST	all
+KARST pairwise all time points	8	cosine	10	FALSE	151	0.861	pairwise	all
+KARST state space all time points	8	cosine	10	FALSE	99	0.929	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	10	FALSE	101	0.277	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	10	FALSE	56	0.321	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	10	FALSE	27	0.481	paper	all
+KARST 2 time points	2	euclidean	10	FALSE	122	0.713	KARST	ends
+KARST all time points	2	euclidean	10	FALSE	122	0.713	KARST	all
+KARST pairwise all time points	2	euclidean	10	FALSE	122	0.713	pairwise	all
+KARST state space all time points	2	euclidean	10	FALSE	122	0.713	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	10	FALSE	177	0.305	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	10	FALSE	177	0.305	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	10	FALSE	106	0.349	paper	all
+KARST 2 time points	4	euclidean	10	FALSE	99	0.879	KARST	ends
+KARST all time points	4	euclidean	10	FALSE	100	0.9	KARST	all
+KARST pairwise all time points	4	euclidean	10	FALSE	154	0.76	pairwise	all
+KARST state space all time points	4	euclidean	10	FALSE	98	0.867	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	10	FALSE	122	0.418	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	10	FALSE	121	0.488	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	10	FALSE	80	0.525	paper	all
+KARST 2 time points	8	euclidean	10	FALSE	113	0.85	KARST	ends
+KARST all time points	8	euclidean	10	FALSE	106	0.915	KARST	all
+KARST pairwise all time points	8	euclidean	10	FALSE	151	0.775	pairwise	all
+KARST state space all time points	8	euclidean	10	FALSE	99	0.869	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	10	FALSE	101	0.228	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	10	FALSE	56	0.286	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	10	FALSE	27	0.481	paper	all
+KARST 2 time points	2	overlap	10	FALSE	122	0.779	KARST	ends
+KARST all time points	2	overlap	10	FALSE	122	0.779	KARST	all
+KARST pairwise all time points	2	overlap	10	FALSE	122	0.779	pairwise	all
+KARST state space all time points	2	overlap	10	FALSE	122	0.779	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	10	FALSE	177	0.254	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	10	FALSE	177	0.254	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	10	FALSE	106	0.283	paper	all
+KARST 2 time points	4	overlap	10	FALSE	99	0.899	KARST	ends
+KARST all time points	4	overlap	10	FALSE	100	0.91	KARST	all
+KARST pairwise all time points	4	overlap	10	FALSE	154	0.747	pairwise	all
+KARST state space all time points	4	overlap	10	FALSE	98	0.867	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	10	FALSE	122	0.443	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	10	FALSE	121	0.455	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	10	FALSE	80	0.488	paper	all
+KARST 2 time points	8	overlap	10	FALSE	113	0.876	KARST	ends
+KARST all time points	8	overlap	10	FALSE	106	0.934	KARST	all
+KARST pairwise all time points	8	overlap	10	FALSE	151	0.755	pairwise	all
+KARST state space all time points	8	overlap	10	FALSE	99	0.899	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	10	FALSE	101	0.218	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	10	FALSE	56	0.304	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	10	FALSE	27	0.37	paper	all
+KARST 2 time points	2	wasserstein	10	FALSE	122	0.705	KARST	ends
+KARST all time points	2	wasserstein	10	FALSE	122	0.705	KARST	all
+KARST pairwise all time points	2	wasserstein	10	FALSE	122	0.705	pairwise	all
+KARST state space all time points	2	wasserstein	10	FALSE	122	0.705	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	10	FALSE	177	0.243	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	10	FALSE	177	0.243	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	10	FALSE	106	0.255	paper	all
+KARST 2 time points	4	wasserstein	10	FALSE	99	0.889	KARST	ends
+KARST all time points	4	wasserstein	10	FALSE	100	0.9	KARST	all
+KARST pairwise all time points	4	wasserstein	10	FALSE	154	0.74	pairwise	all
+KARST state space all time points	4	wasserstein	10	FALSE	98	0.878	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	10	FALSE	122	0.377	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	10	FALSE	121	0.405	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	10	FALSE	80	0.45	paper	all
+KARST 2 time points	8	wasserstein	10	FALSE	113	0.867	KARST	ends
+KARST all time points	8	wasserstein	10	FALSE	106	0.906	KARST	all
+KARST pairwise all time points	8	wasserstein	10	FALSE	151	0.788	pairwise	all
+KARST state space all time points	8	wasserstein	10	FALSE	99	0.899	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	10	FALSE	101	0.208	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	10	FALSE	56	0.25	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	10	FALSE	27	0.296	paper	all
+KARST 2 time points	2	cosine	0	TRUE	259	0.035	KARST	ends
+KARST all time points	2	cosine	0	TRUE	259	0.035	KARST	all
+KARST pairwise all time points	2	cosine	0	TRUE	259	0.035	pairwise	all
+KARST state space all time points	2	cosine	0	TRUE	259	0.035	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	0	TRUE	208	0.019	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	0	TRUE	208	0.019	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	0	TRUE	259	0.027	paper	all
+KARST 2 time points	4	cosine	0	TRUE	283	0.028	KARST	ends
+KARST all time points	4	cosine	0	TRUE	282	0.025	KARST	all
+KARST pairwise all time points	4	cosine	0	TRUE	229	0.022	pairwise	all
+KARST state space all time points	4	cosine	0	TRUE	285	0.032	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	0	TRUE	263	0.023	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	0	TRUE	271	0.018	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	0	TRUE	285	0.028	paper	all
+KARST 2 time points	8	cosine	0	TRUE	275	0.018	KARST	ends
+KARST all time points	8	cosine	0	TRUE	282	0.035	KARST	all
+KARST pairwise all time points	8	cosine	0	TRUE	237	0.038	pairwise	all
+KARST state space all time points	8	cosine	0	TRUE	289	0.035	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	0	TRUE	290	0.034	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	0	TRUE	344	0.032	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	0	TRUE	338	0.038	paper	all
+KARST 2 time points	2	euclidean	0	TRUE	259	0	KARST	ends
+KARST all time points	2	euclidean	0	TRUE	259	0	KARST	all
+KARST pairwise all time points	2	euclidean	0	TRUE	259	0	pairwise	all
+KARST state space all time points	2	euclidean	0	TRUE	259	0	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	0	TRUE	208	0	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	0	TRUE	208	0	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	0	TRUE	259	0	paper	all
+KARST 2 time points	4	euclidean	0	TRUE	283	0	KARST	ends
+KARST all time points	4	euclidean	0	TRUE	282	0	KARST	all
+KARST pairwise all time points	4	euclidean	0	TRUE	229	0	pairwise	all
+KARST state space all time points	4	euclidean	0	TRUE	285	0	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	0	TRUE	263	0	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	0	TRUE	271	0	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	0	TRUE	285	0	paper	all
+KARST 2 time points	8	euclidean	0	TRUE	275	0	KARST	ends
+KARST all time points	8	euclidean	0	TRUE	282	0	KARST	all
+KARST pairwise all time points	8	euclidean	0	TRUE	237	0	pairwise	all
+KARST state space all time points	8	euclidean	0	TRUE	289	0	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	0	TRUE	290	0	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	0	TRUE	344	0	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	0	TRUE	338	0	paper	all
+KARST 2 time points	2	overlap	0	TRUE	259	0	KARST	ends
+KARST all time points	2	overlap	0	TRUE	259	0	KARST	all
+KARST pairwise all time points	2	overlap	0	TRUE	259	0	pairwise	all
+KARST state space all time points	2	overlap	0	TRUE	259	0	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	0	TRUE	208	0	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	0	TRUE	208	0	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	0	TRUE	259	0	paper	all
+KARST 2 time points	4	overlap	0	TRUE	283	0	KARST	ends
+KARST all time points	4	overlap	0	TRUE	282	0	KARST	all
+KARST pairwise all time points	4	overlap	0	TRUE	229	0	pairwise	all
+KARST state space all time points	4	overlap	0	TRUE	285	0	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	0	TRUE	263	0	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	0	TRUE	271	0	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	0	TRUE	285	0	paper	all
+KARST 2 time points	8	overlap	0	TRUE	275	0	KARST	ends
+KARST all time points	8	overlap	0	TRUE	282	0	KARST	all
+KARST pairwise all time points	8	overlap	0	TRUE	237	0	pairwise	all
+KARST state space all time points	8	overlap	0	TRUE	289	0	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	0	TRUE	290	0	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	0	TRUE	344	0	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	0	TRUE	338	0	paper	all
+KARST 2 time points	2	wasserstein	0	TRUE	259	0	KARST	ends
+KARST all time points	2	wasserstein	0	TRUE	259	0	KARST	all
+KARST pairwise all time points	2	wasserstein	0	TRUE	259	0	pairwise	all
+KARST state space all time points	2	wasserstein	0	TRUE	259	0	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	0	TRUE	208	0	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	0	TRUE	208	0	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	0	TRUE	259	0	paper	all
+KARST 2 time points	4	wasserstein	0	TRUE	283	0	KARST	ends
+KARST all time points	4	wasserstein	0	TRUE	282	0	KARST	all
+KARST pairwise all time points	4	wasserstein	0	TRUE	229	0	pairwise	all
+KARST state space all time points	4	wasserstein	0	TRUE	285	0	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	0	TRUE	263	0	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	0	TRUE	271	0	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	0	TRUE	285	0	paper	all
+KARST 2 time points	8	wasserstein	0	TRUE	275	0	KARST	ends
+KARST all time points	8	wasserstein	0	TRUE	282	0	KARST	all
+KARST pairwise all time points	8	wasserstein	0	TRUE	237	0	pairwise	all
+KARST state space all time points	8	wasserstein	0	TRUE	289	0	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	0	TRUE	290	0	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	0	TRUE	344	0	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	0	TRUE	338	0	paper	all
+KARST 2 time points	2	cosine	1	TRUE	259	0.915	KARST	ends
+KARST all time points	2	cosine	1	TRUE	259	0.915	KARST	all
+KARST pairwise all time points	2	cosine	1	TRUE	259	0.915	pairwise	all
+KARST state space all time points	2	cosine	1	TRUE	259	0.915	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	1	TRUE	208	0.505	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	1	TRUE	208	0.505	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	1	TRUE	259	0.637	paper	all
+KARST 2 time points	4	cosine	1	TRUE	283	0.943	KARST	ends
+KARST all time points	4	cosine	1	TRUE	282	0.95	KARST	all
+KARST pairwise all time points	4	cosine	1	TRUE	229	0.952	pairwise	all
+KARST state space all time points	4	cosine	1	TRUE	285	0.933	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	1	TRUE	263	0.719	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	1	TRUE	271	0.83	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	1	TRUE	285	0.842	paper	all
+KARST 2 time points	8	cosine	1	TRUE	275	0.935	KARST	ends
+KARST all time points	8	cosine	1	TRUE	282	0.95	KARST	all
+KARST pairwise all time points	8	cosine	1	TRUE	237	0.949	pairwise	all
+KARST state space all time points	8	cosine	1	TRUE	289	0.952	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	1	TRUE	290	0.666	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	1	TRUE	344	0.863	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	1	TRUE	338	0.814	paper	all
+KARST 2 time points	2	euclidean	1	TRUE	259	0.857	KARST	ends
+KARST all time points	2	euclidean	1	TRUE	259	0.857	KARST	all
+KARST pairwise all time points	2	euclidean	1	TRUE	259	0.857	pairwise	all
+KARST state space all time points	2	euclidean	1	TRUE	259	0.857	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	1	TRUE	208	0.548	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	1	TRUE	208	0.548	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	1	TRUE	259	0.633	paper	all
+KARST 2 time points	4	euclidean	1	TRUE	283	0.954	KARST	ends
+KARST all time points	4	euclidean	1	TRUE	282	0.965	KARST	all
+KARST pairwise all time points	4	euclidean	1	TRUE	229	0.926	pairwise	all
+KARST state space all time points	4	euclidean	1	TRUE	285	0.944	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	1	TRUE	263	0.749	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	1	TRUE	271	0.897	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	1	TRUE	285	0.888	paper	all
+KARST 2 time points	8	euclidean	1	TRUE	275	0.924	KARST	ends
+KARST all time points	8	euclidean	1	TRUE	282	0.94	KARST	all
+KARST pairwise all time points	8	euclidean	1	TRUE	237	0.92	pairwise	all
+KARST state space all time points	8	euclidean	1	TRUE	289	0.955	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	1	TRUE	290	0.697	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	1	TRUE	344	0.901	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	1	TRUE	338	0.858	paper	all
+KARST 2 time points	2	overlap	1	TRUE	259	0.896	KARST	ends
+KARST all time points	2	overlap	1	TRUE	259	0.896	KARST	all
+KARST pairwise all time points	2	overlap	1	TRUE	259	0.896	pairwise	all
+KARST state space all time points	2	overlap	1	TRUE	259	0.896	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	1	TRUE	208	0.438	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	1	TRUE	208	0.438	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	1	TRUE	259	0.571	paper	all
+KARST 2 time points	4	overlap	1	TRUE	283	0.961	KARST	ends
+KARST all time points	4	overlap	1	TRUE	282	0.954	KARST	all
+KARST pairwise all time points	4	overlap	1	TRUE	229	0.943	pairwise	all
+KARST state space all time points	4	overlap	1	TRUE	285	0.961	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	1	TRUE	263	0.684	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	1	TRUE	271	0.768	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	1	TRUE	285	0.793	paper	all
+KARST 2 time points	8	overlap	1	TRUE	275	0.942	KARST	ends
+KARST all time points	8	overlap	1	TRUE	282	0.965	KARST	all
+KARST pairwise all time points	8	overlap	1	TRUE	237	0.932	pairwise	all
+KARST state space all time points	8	overlap	1	TRUE	289	0.976	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	1	TRUE	290	0.579	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	1	TRUE	344	0.794	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	1	TRUE	338	0.746	paper	all
+KARST 2 time points	2	wasserstein	1	TRUE	259	0.857	KARST	ends
+KARST all time points	2	wasserstein	1	TRUE	259	0.857	KARST	all
+KARST pairwise all time points	2	wasserstein	1	TRUE	259	0.857	pairwise	all
+KARST state space all time points	2	wasserstein	1	TRUE	259	0.857	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	1	TRUE	208	0.399	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	1	TRUE	208	0.399	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	1	TRUE	259	0.486	paper	all
+KARST 2 time points	4	wasserstein	1	TRUE	283	0.958	KARST	ends
+KARST all time points	4	wasserstein	1	TRUE	282	0.954	KARST	all
+KARST pairwise all time points	4	wasserstein	1	TRUE	229	0.934	pairwise	all
+KARST state space all time points	4	wasserstein	1	TRUE	285	0.951	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	1	TRUE	263	0.681	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	1	TRUE	271	0.764	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	1	TRUE	285	0.793	paper	all
+KARST 2 time points	8	wasserstein	1	TRUE	275	0.935	KARST	ends
+KARST all time points	8	wasserstein	1	TRUE	282	0.957	KARST	all
+KARST pairwise all time points	8	wasserstein	1	TRUE	237	0.941	pairwise	all
+KARST state space all time points	8	wasserstein	1	TRUE	289	0.976	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	1	TRUE	290	0.562	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	1	TRUE	344	0.799	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	1	TRUE	338	0.775	paper	all
+KARST 2 time points	2	cosine	2	TRUE	259	0.946	KARST	ends
+KARST all time points	2	cosine	2	TRUE	259	0.946	KARST	all
+KARST pairwise all time points	2	cosine	2	TRUE	259	0.946	pairwise	all
+KARST state space all time points	2	cosine	2	TRUE	259	0.946	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	2	TRUE	208	0.471	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	2	TRUE	208	0.471	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	2	TRUE	259	0.541	paper	all
+KARST 2 time points	4	cosine	2	TRUE	283	0.972	KARST	ends
+KARST all time points	4	cosine	2	TRUE	282	0.975	KARST	all
+KARST pairwise all time points	4	cosine	2	TRUE	229	0.939	pairwise	all
+KARST state space all time points	4	cosine	2	TRUE	285	0.968	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	2	TRUE	263	0.715	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	2	TRUE	271	0.83	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	2	TRUE	285	0.825	paper	all
+KARST 2 time points	8	cosine	2	TRUE	275	0.964	KARST	ends
+KARST all time points	8	cosine	2	TRUE	282	0.982	KARST	all
+KARST pairwise all time points	8	cosine	2	TRUE	237	0.962	pairwise	all
+KARST state space all time points	8	cosine	2	TRUE	289	0.986	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	2	TRUE	290	0.6	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	2	TRUE	344	0.849	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	2	TRUE	338	0.787	paper	all
+KARST 2 time points	2	euclidean	2	TRUE	259	0.888	KARST	ends
+KARST all time points	2	euclidean	2	TRUE	259	0.888	KARST	all
+KARST pairwise all time points	2	euclidean	2	TRUE	259	0.888	pairwise	all
+KARST state space all time points	2	euclidean	2	TRUE	259	0.888	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	2	TRUE	208	0.495	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	2	TRUE	208	0.495	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	2	TRUE	259	0.56	paper	all
+KARST 2 time points	4	euclidean	2	TRUE	283	0.965	KARST	ends
+KARST all time points	4	euclidean	2	TRUE	282	0.965	KARST	all
+KARST pairwise all time points	4	euclidean	2	TRUE	229	0.921	pairwise	all
+KARST state space all time points	4	euclidean	2	TRUE	285	0.968	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	2	TRUE	263	0.726	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	2	TRUE	271	0.867	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	2	TRUE	285	0.86	paper	all
+KARST 2 time points	8	euclidean	2	TRUE	275	0.956	KARST	ends
+KARST all time points	8	euclidean	2	TRUE	282	0.972	KARST	all
+KARST pairwise all time points	8	euclidean	2	TRUE	237	0.941	pairwise	all
+KARST state space all time points	8	euclidean	2	TRUE	289	0.983	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	2	TRUE	290	0.628	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	2	TRUE	344	0.89	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	2	TRUE	338	0.828	paper	all
+KARST 2 time points	2	overlap	2	TRUE	259	0.919	KARST	ends
+KARST all time points	2	overlap	2	TRUE	259	0.919	KARST	all
+KARST pairwise all time points	2	overlap	2	TRUE	259	0.919	pairwise	all
+KARST state space all time points	2	overlap	2	TRUE	259	0.919	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	2	TRUE	208	0.423	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	2	TRUE	208	0.423	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	2	TRUE	259	0.486	paper	all
+KARST 2 time points	4	overlap	2	TRUE	283	0.972	KARST	ends
+KARST all time points	4	overlap	2	TRUE	282	0.979	KARST	all
+KARST pairwise all time points	4	overlap	2	TRUE	229	0.956	pairwise	all
+KARST state space all time points	4	overlap	2	TRUE	285	0.975	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	2	TRUE	263	0.703	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	2	TRUE	271	0.793	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	2	TRUE	285	0.775	paper	all
+KARST 2 time points	8	overlap	2	TRUE	275	0.964	KARST	ends
+KARST all time points	8	overlap	2	TRUE	282	0.968	KARST	all
+KARST pairwise all time points	8	overlap	2	TRUE	237	0.937	pairwise	all
+KARST state space all time points	8	overlap	2	TRUE	289	0.983	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	2	TRUE	290	0.517	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	2	TRUE	344	0.808	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	2	TRUE	338	0.769	paper	all
+KARST 2 time points	2	wasserstein	2	TRUE	259	0.873	KARST	ends
+KARST all time points	2	wasserstein	2	TRUE	259	0.873	KARST	all
+KARST pairwise all time points	2	wasserstein	2	TRUE	259	0.873	pairwise	all
+KARST state space all time points	2	wasserstein	2	TRUE	259	0.873	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	2	TRUE	208	0.418	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	2	TRUE	208	0.418	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	2	TRUE	259	0.452	paper	all
+KARST 2 time points	4	wasserstein	2	TRUE	283	0.975	KARST	ends
+KARST all time points	4	wasserstein	2	TRUE	282	0.968	KARST	all
+KARST pairwise all time points	4	wasserstein	2	TRUE	229	0.921	pairwise	all
+KARST state space all time points	4	wasserstein	2	TRUE	285	0.965	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	2	TRUE	263	0.684	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	2	TRUE	271	0.779	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	2	TRUE	285	0.765	paper	all
+KARST 2 time points	8	wasserstein	2	TRUE	275	0.967	KARST	ends
+KARST all time points	8	wasserstein	2	TRUE	282	0.968	KARST	all
+KARST pairwise all time points	8	wasserstein	2	TRUE	237	0.958	pairwise	all
+KARST state space all time points	8	wasserstein	2	TRUE	289	0.983	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	2	TRUE	290	0.503	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	2	TRUE	344	0.82	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	2	TRUE	338	0.766	paper	all
+KARST 2 time points	2	cosine	3	TRUE	259	0.907	KARST	ends
+KARST all time points	2	cosine	3	TRUE	259	0.907	KARST	all
+KARST pairwise all time points	2	cosine	3	TRUE	259	0.907	pairwise	all
+KARST state space all time points	2	cosine	3	TRUE	259	0.907	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	3	TRUE	208	0.452	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	3	TRUE	208	0.452	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	3	TRUE	259	0.471	paper	all
+KARST 2 time points	4	cosine	3	TRUE	283	0.965	KARST	ends
+KARST all time points	4	cosine	3	TRUE	282	0.975	KARST	all
+KARST pairwise all time points	4	cosine	3	TRUE	229	0.886	pairwise	all
+KARST state space all time points	4	cosine	3	TRUE	285	0.951	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	3	TRUE	263	0.677	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	3	TRUE	271	0.786	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	3	TRUE	285	0.775	paper	all
+KARST 2 time points	8	cosine	3	TRUE	275	0.978	KARST	ends
+KARST all time points	8	cosine	3	TRUE	282	0.982	KARST	all
+KARST pairwise all time points	8	cosine	3	TRUE	237	0.962	pairwise	all
+KARST state space all time points	8	cosine	3	TRUE	289	0.986	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	3	TRUE	290	0.517	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	3	TRUE	344	0.808	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	3	TRUE	338	0.763	paper	all
+KARST 2 time points	2	euclidean	3	TRUE	259	0.869	KARST	ends
+KARST all time points	2	euclidean	3	TRUE	259	0.869	KARST	all
+KARST pairwise all time points	2	euclidean	3	TRUE	259	0.869	pairwise	all
+KARST state space all time points	2	euclidean	3	TRUE	259	0.869	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	3	TRUE	208	0.471	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	3	TRUE	208	0.471	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	3	TRUE	259	0.502	paper	all
+KARST 2 time points	4	euclidean	3	TRUE	283	0.961	KARST	ends
+KARST all time points	4	euclidean	3	TRUE	282	0.968	KARST	all
+KARST pairwise all time points	4	euclidean	3	TRUE	229	0.917	pairwise	all
+KARST state space all time points	4	euclidean	3	TRUE	285	0.965	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	3	TRUE	263	0.711	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	3	TRUE	271	0.838	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	3	TRUE	285	0.804	paper	all
+KARST 2 time points	8	euclidean	3	TRUE	275	0.975	KARST	ends
+KARST all time points	8	euclidean	3	TRUE	282	0.979	KARST	all
+KARST pairwise all time points	8	euclidean	3	TRUE	237	0.945	pairwise	all
+KARST state space all time points	8	euclidean	3	TRUE	289	0.99	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	3	TRUE	290	0.579	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	3	TRUE	344	0.86	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	3	TRUE	338	0.802	paper	all
+KARST 2 time points	2	overlap	3	TRUE	259	0.911	KARST	ends
+KARST all time points	2	overlap	3	TRUE	259	0.911	KARST	all
+KARST pairwise all time points	2	overlap	3	TRUE	259	0.911	pairwise	all
+KARST state space all time points	2	overlap	3	TRUE	259	0.911	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	3	TRUE	208	0.413	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	3	TRUE	208	0.413	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	3	TRUE	259	0.448	paper	all
+KARST 2 time points	4	overlap	3	TRUE	283	0.968	KARST	ends
+KARST all time points	4	overlap	3	TRUE	282	0.975	KARST	all
+KARST pairwise all time points	4	overlap	3	TRUE	229	0.908	pairwise	all
+KARST state space all time points	4	overlap	3	TRUE	285	0.965	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	3	TRUE	263	0.688	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	3	TRUE	271	0.764	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	3	TRUE	285	0.761	paper	all
+KARST 2 time points	8	overlap	3	TRUE	275	0.945	KARST	ends
+KARST all time points	8	overlap	3	TRUE	282	0.972	KARST	all
+KARST pairwise all time points	8	overlap	3	TRUE	237	0.928	pairwise	all
+KARST state space all time points	8	overlap	3	TRUE	289	0.979	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	3	TRUE	290	0.479	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	3	TRUE	344	0.788	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	3	TRUE	338	0.751	paper	all
+KARST 2 time points	2	wasserstein	3	TRUE	259	0.857	KARST	ends
+KARST all time points	2	wasserstein	3	TRUE	259	0.857	KARST	all
+KARST pairwise all time points	2	wasserstein	3	TRUE	259	0.857	pairwise	all
+KARST state space all time points	2	wasserstein	3	TRUE	259	0.857	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	3	TRUE	208	0.418	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	3	TRUE	208	0.418	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	3	TRUE	259	0.425	paper	all
+KARST 2 time points	4	wasserstein	3	TRUE	283	0.965	KARST	ends
+KARST all time points	4	wasserstein	3	TRUE	282	0.961	KARST	all
+KARST pairwise all time points	4	wasserstein	3	TRUE	229	0.9	pairwise	all
+KARST state space all time points	4	wasserstein	3	TRUE	285	0.954	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	3	TRUE	263	0.677	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	3	TRUE	271	0.753	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	3	TRUE	285	0.744	paper	all
+KARST 2 time points	8	wasserstein	3	TRUE	275	0.964	KARST	ends
+KARST all time points	8	wasserstein	3	TRUE	282	0.972	KARST	all
+KARST pairwise all time points	8	wasserstein	3	TRUE	237	0.945	pairwise	all
+KARST state space all time points	8	wasserstein	3	TRUE	289	0.979	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	3	TRUE	290	0.479	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	3	TRUE	344	0.794	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	3	TRUE	338	0.746	paper	all
+KARST 2 time points	2	cosine	4	TRUE	259	0.9	KARST	ends
+KARST all time points	2	cosine	4	TRUE	259	0.9	KARST	all
+KARST pairwise all time points	2	cosine	4	TRUE	259	0.9	pairwise	all
+KARST state space all time points	2	cosine	4	TRUE	259	0.9	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	4	TRUE	208	0.438	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	4	TRUE	208	0.438	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	4	TRUE	259	0.452	paper	all
+KARST 2 time points	4	cosine	4	TRUE	283	0.954	KARST	ends
+KARST all time points	4	cosine	4	TRUE	282	0.957	KARST	all
+KARST pairwise all time points	4	cosine	4	TRUE	229	0.869	pairwise	all
+KARST state space all time points	4	cosine	4	TRUE	285	0.94	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	4	TRUE	263	0.684	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	4	TRUE	271	0.749	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	4	TRUE	285	0.716	paper	all
+KARST 2 time points	8	cosine	4	TRUE	275	0.967	KARST	ends
+KARST all time points	8	cosine	4	TRUE	282	0.982	KARST	all
+KARST pairwise all time points	8	cosine	4	TRUE	237	0.949	pairwise	all
+KARST state space all time points	8	cosine	4	TRUE	289	0.976	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	4	TRUE	290	0.507	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	4	TRUE	344	0.785	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	4	TRUE	338	0.743	paper	all
+KARST 2 time points	2	euclidean	4	TRUE	259	0.834	KARST	ends
+KARST all time points	2	euclidean	4	TRUE	259	0.834	KARST	all
+KARST pairwise all time points	2	euclidean	4	TRUE	259	0.834	pairwise	all
+KARST state space all time points	2	euclidean	4	TRUE	259	0.834	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	4	TRUE	208	0.433	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	4	TRUE	208	0.433	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	4	TRUE	259	0.452	paper	all
+KARST 2 time points	4	euclidean	4	TRUE	283	0.954	KARST	ends
+KARST all time points	4	euclidean	4	TRUE	282	0.947	KARST	all
+KARST pairwise all time points	4	euclidean	4	TRUE	229	0.886	pairwise	all
+KARST state space all time points	4	euclidean	4	TRUE	285	0.937	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	4	TRUE	263	0.703	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	4	TRUE	271	0.779	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	4	TRUE	285	0.747	paper	all
+KARST 2 time points	8	euclidean	4	TRUE	275	0.949	KARST	ends
+KARST all time points	8	euclidean	4	TRUE	282	0.968	KARST	all
+KARST pairwise all time points	8	euclidean	4	TRUE	237	0.932	pairwise	all
+KARST state space all time points	8	euclidean	4	TRUE	289	0.976	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	4	TRUE	290	0.541	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	4	TRUE	344	0.834	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	4	TRUE	338	0.784	paper	all
+KARST 2 time points	2	overlap	4	TRUE	259	0.888	KARST	ends
+KARST all time points	2	overlap	4	TRUE	259	0.888	KARST	all
+KARST pairwise all time points	2	overlap	4	TRUE	259	0.888	pairwise	all
+KARST state space all time points	2	overlap	4	TRUE	259	0.888	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	4	TRUE	208	0.413	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	4	TRUE	208	0.413	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	4	TRUE	259	0.417	paper	all
+KARST 2 time points	4	overlap	4	TRUE	283	0.961	KARST	ends
+KARST all time points	4	overlap	4	TRUE	282	0.975	KARST	all
+KARST pairwise all time points	4	overlap	4	TRUE	229	0.9	pairwise	all
+KARST state space all time points	4	overlap	4	TRUE	285	0.972	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	4	TRUE	263	0.673	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	4	TRUE	271	0.745	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	4	TRUE	285	0.712	paper	all
+KARST 2 time points	8	overlap	4	TRUE	275	0.945	KARST	ends
+KARST all time points	8	overlap	4	TRUE	282	0.982	KARST	all
+KARST pairwise all time points	8	overlap	4	TRUE	237	0.932	pairwise	all
+KARST state space all time points	8	overlap	4	TRUE	289	0.986	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	4	TRUE	290	0.483	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	4	TRUE	344	0.779	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	4	TRUE	338	0.728	paper	all
+KARST 2 time points	2	wasserstein	4	TRUE	259	0.834	KARST	ends
+KARST all time points	2	wasserstein	4	TRUE	259	0.834	KARST	all
+KARST pairwise all time points	2	wasserstein	4	TRUE	259	0.834	pairwise	all
+KARST state space all time points	2	wasserstein	4	TRUE	259	0.834	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	4	TRUE	208	0.399	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	4	TRUE	208	0.399	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	4	TRUE	259	0.394	paper	all
+KARST 2 time points	4	wasserstein	4	TRUE	283	0.958	KARST	ends
+KARST all time points	4	wasserstein	4	TRUE	282	0.957	KARST	all
+KARST pairwise all time points	4	wasserstein	4	TRUE	229	0.86	pairwise	all
+KARST state space all time points	4	wasserstein	4	TRUE	285	0.944	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	4	TRUE	263	0.665	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	4	TRUE	271	0.72	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	4	TRUE	285	0.688	paper	all
+KARST 2 time points	8	wasserstein	4	TRUE	275	0.967	KARST	ends
+KARST all time points	8	wasserstein	4	TRUE	282	0.975	KARST	all
+KARST pairwise all time points	8	wasserstein	4	TRUE	237	0.945	pairwise	all
+KARST state space all time points	8	wasserstein	4	TRUE	289	0.983	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	4	TRUE	290	0.462	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	4	TRUE	344	0.765	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	4	TRUE	338	0.746	paper	all
+KARST 2 time points	2	cosine	5	TRUE	259	0.861	KARST	ends
+KARST all time points	2	cosine	5	TRUE	259	0.861	KARST	all
+KARST pairwise all time points	2	cosine	5	TRUE	259	0.861	pairwise	all
+KARST state space all time points	2	cosine	5	TRUE	259	0.861	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	5	TRUE	208	0.442	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	5	TRUE	208	0.442	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	5	TRUE	259	0.448	paper	all
+KARST 2 time points	4	cosine	5	TRUE	283	0.951	KARST	ends
+KARST all time points	4	cosine	5	TRUE	282	0.95	KARST	all
+KARST pairwise all time points	4	cosine	5	TRUE	229	0.852	pairwise	all
+KARST state space all time points	4	cosine	5	TRUE	285	0.919	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	5	TRUE	263	0.677	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	5	TRUE	271	0.731	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	5	TRUE	285	0.702	paper	all
+KARST 2 time points	8	cosine	5	TRUE	275	0.964	KARST	ends
+KARST all time points	8	cosine	5	TRUE	282	0.979	KARST	all
+KARST pairwise all time points	8	cosine	5	TRUE	237	0.958	pairwise	all
+KARST state space all time points	8	cosine	5	TRUE	289	0.976	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	5	TRUE	290	0.514	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	5	TRUE	344	0.765	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	5	TRUE	338	0.746	paper	all
+KARST 2 time points	2	euclidean	5	TRUE	259	0.795	KARST	ends
+KARST all time points	2	euclidean	5	TRUE	259	0.795	KARST	all
+KARST pairwise all time points	2	euclidean	5	TRUE	259	0.795	pairwise	all
+KARST state space all time points	2	euclidean	5	TRUE	259	0.795	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	5	TRUE	208	0.433	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	5	TRUE	208	0.433	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	5	TRUE	259	0.432	paper	all
+KARST 2 time points	4	euclidean	5	TRUE	283	0.94	KARST	ends
+KARST all time points	4	euclidean	5	TRUE	282	0.943	KARST	all
+KARST pairwise all time points	4	euclidean	5	TRUE	229	0.852	pairwise	all
+KARST state space all time points	4	euclidean	5	TRUE	285	0.926	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	5	TRUE	263	0.677	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	5	TRUE	271	0.764	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	5	TRUE	285	0.716	paper	all
+KARST 2 time points	8	euclidean	5	TRUE	275	0.942	KARST	ends
+KARST all time points	8	euclidean	5	TRUE	282	0.972	KARST	all
+KARST pairwise all time points	8	euclidean	5	TRUE	237	0.92	pairwise	all
+KARST state space all time points	8	euclidean	5	TRUE	289	0.969	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	5	TRUE	290	0.548	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	5	TRUE	344	0.82	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	5	TRUE	338	0.76	paper	all
+KARST 2 time points	2	overlap	5	TRUE	259	0.869	KARST	ends
+KARST all time points	2	overlap	5	TRUE	259	0.869	KARST	all
+KARST pairwise all time points	2	overlap	5	TRUE	259	0.869	pairwise	all
+KARST state space all time points	2	overlap	5	TRUE	259	0.869	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	5	TRUE	208	0.438	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	5	TRUE	208	0.438	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	5	TRUE	259	0.409	paper	all
+KARST 2 time points	4	overlap	5	TRUE	283	0.951	KARST	ends
+KARST all time points	4	overlap	5	TRUE	282	0.957	KARST	all
+KARST pairwise all time points	4	overlap	5	TRUE	229	0.865	pairwise	all
+KARST state space all time points	4	overlap	5	TRUE	285	0.961	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	5	TRUE	263	0.665	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	5	TRUE	271	0.76	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	5	TRUE	285	0.716	paper	all
+KARST 2 time points	8	overlap	5	TRUE	275	0.96	KARST	ends
+KARST all time points	8	overlap	5	TRUE	282	0.982	KARST	all
+KARST pairwise all time points	8	overlap	5	TRUE	237	0.928	pairwise	all
+KARST state space all time points	8	overlap	5	TRUE	289	0.979	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	5	TRUE	290	0.486	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	5	TRUE	344	0.791	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	5	TRUE	338	0.731	paper	all
+KARST 2 time points	2	wasserstein	5	TRUE	259	0.811	KARST	ends
+KARST all time points	2	wasserstein	5	TRUE	259	0.811	KARST	all
+KARST pairwise all time points	2	wasserstein	5	TRUE	259	0.811	pairwise	all
+KARST state space all time points	2	wasserstein	5	TRUE	259	0.811	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	5	TRUE	208	0.399	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	5	TRUE	208	0.399	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	5	TRUE	259	0.378	paper	all
+KARST 2 time points	4	wasserstein	5	TRUE	283	0.947	KARST	ends
+KARST all time points	4	wasserstein	5	TRUE	282	0.943	KARST	all
+KARST pairwise all time points	4	wasserstein	5	TRUE	229	0.83	pairwise	all
+KARST state space all time points	4	wasserstein	5	TRUE	285	0.926	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	5	TRUE	263	0.646	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	5	TRUE	271	0.731	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	5	TRUE	285	0.67	paper	all
+KARST 2 time points	8	wasserstein	5	TRUE	275	0.971	KARST	ends
+KARST all time points	8	wasserstein	5	TRUE	282	0.972	KARST	all
+KARST pairwise all time points	8	wasserstein	5	TRUE	237	0.941	pairwise	all
+KARST state space all time points	8	wasserstein	5	TRUE	289	0.976	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	5	TRUE	290	0.466	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	5	TRUE	344	0.767	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	5	TRUE	338	0.719	paper	all
+KARST 2 time points	2	cosine	6	TRUE	259	0.861	KARST	ends
+KARST all time points	2	cosine	6	TRUE	259	0.861	KARST	all
+KARST pairwise all time points	2	cosine	6	TRUE	259	0.861	pairwise	all
+KARST state space all time points	2	cosine	6	TRUE	259	0.861	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	6	TRUE	208	0.457	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	6	TRUE	208	0.457	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	6	TRUE	259	0.452	paper	all
+KARST 2 time points	4	cosine	6	TRUE	283	0.943	KARST	ends
+KARST all time points	4	cosine	6	TRUE	282	0.929	KARST	all
+KARST pairwise all time points	4	cosine	6	TRUE	229	0.856	pairwise	all
+KARST state space all time points	4	cosine	6	TRUE	285	0.919	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	6	TRUE	263	0.719	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	6	TRUE	271	0.753	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	6	TRUE	285	0.709	paper	all
+KARST 2 time points	8	cosine	6	TRUE	275	0.949	KARST	ends
+KARST all time points	8	cosine	6	TRUE	282	0.979	KARST	all
+KARST pairwise all time points	8	cosine	6	TRUE	237	0.958	pairwise	all
+KARST state space all time points	8	cosine	6	TRUE	289	0.972	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	6	TRUE	290	0.517	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	6	TRUE	344	0.782	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	6	TRUE	338	0.76	paper	all
+KARST 2 time points	2	euclidean	6	TRUE	259	0.764	KARST	ends
+KARST all time points	2	euclidean	6	TRUE	259	0.764	KARST	all
+KARST pairwise all time points	2	euclidean	6	TRUE	259	0.764	pairwise	all
+KARST state space all time points	2	euclidean	6	TRUE	259	0.764	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	6	TRUE	208	0.428	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	6	TRUE	208	0.428	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	6	TRUE	259	0.417	paper	all
+KARST 2 time points	4	euclidean	6	TRUE	283	0.926	KARST	ends
+KARST all time points	4	euclidean	6	TRUE	282	0.929	KARST	all
+KARST pairwise all time points	4	euclidean	6	TRUE	229	0.808	pairwise	all
+KARST state space all time points	4	euclidean	6	TRUE	285	0.916	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	6	TRUE	263	0.65	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	6	TRUE	271	0.749	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	6	TRUE	285	0.698	paper	all
+KARST 2 time points	8	euclidean	6	TRUE	275	0.924	KARST	ends
+KARST all time points	8	euclidean	6	TRUE	282	0.957	KARST	all
+KARST pairwise all time points	8	euclidean	6	TRUE	237	0.907	pairwise	all
+KARST state space all time points	8	euclidean	6	TRUE	289	0.952	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	6	TRUE	290	0.538	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	6	TRUE	344	0.791	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	6	TRUE	338	0.737	paper	all
+KARST 2 time points	2	overlap	6	TRUE	259	0.842	KARST	ends
+KARST all time points	2	overlap	6	TRUE	259	0.842	KARST	all
+KARST pairwise all time points	2	overlap	6	TRUE	259	0.842	pairwise	all
+KARST state space all time points	2	overlap	6	TRUE	259	0.842	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	6	TRUE	208	0.438	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	6	TRUE	208	0.438	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	6	TRUE	259	0.405	paper	all
+KARST 2 time points	4	overlap	6	TRUE	283	0.94	KARST	ends
+KARST all time points	4	overlap	6	TRUE	282	0.943	KARST	all
+KARST pairwise all time points	4	overlap	6	TRUE	229	0.852	pairwise	all
+KARST state space all time points	4	overlap	6	TRUE	285	0.94	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	6	TRUE	263	0.673	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	6	TRUE	271	0.749	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	6	TRUE	285	0.705	paper	all
+KARST 2 time points	8	overlap	6	TRUE	275	0.953	KARST	ends
+KARST all time points	8	overlap	6	TRUE	282	0.965	KARST	all
+KARST pairwise all time points	8	overlap	6	TRUE	237	0.903	pairwise	all
+KARST state space all time points	8	overlap	6	TRUE	289	0.965	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	6	TRUE	290	0.493	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	6	TRUE	344	0.773	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	6	TRUE	338	0.731	paper	all
+KARST 2 time points	2	wasserstein	6	TRUE	259	0.764	KARST	ends
+KARST all time points	2	wasserstein	6	TRUE	259	0.764	KARST	all
+KARST pairwise all time points	2	wasserstein	6	TRUE	259	0.764	pairwise	all
+KARST state space all time points	2	wasserstein	6	TRUE	259	0.764	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	6	TRUE	208	0.413	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	6	TRUE	208	0.413	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	6	TRUE	259	0.371	paper	all
+KARST 2 time points	4	wasserstein	6	TRUE	283	0.929	KARST	ends
+KARST all time points	4	wasserstein	6	TRUE	282	0.929	KARST	all
+KARST pairwise all time points	4	wasserstein	6	TRUE	229	0.799	pairwise	all
+KARST state space all time points	4	wasserstein	6	TRUE	285	0.923	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	6	TRUE	263	0.654	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	6	TRUE	271	0.712	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	6	TRUE	285	0.646	paper	all
+KARST 2 time points	8	wasserstein	6	TRUE	275	0.949	KARST	ends
+KARST all time points	8	wasserstein	6	TRUE	282	0.957	KARST	all
+KARST pairwise all time points	8	wasserstein	6	TRUE	237	0.924	pairwise	all
+KARST state space all time points	8	wasserstein	6	TRUE	289	0.958	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	6	TRUE	290	0.462	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	6	TRUE	344	0.756	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	6	TRUE	338	0.686	paper	all
+KARST 2 time points	2	cosine	7	TRUE	259	0.846	KARST	ends
+KARST all time points	2	cosine	7	TRUE	259	0.846	KARST	all
+KARST pairwise all time points	2	cosine	7	TRUE	259	0.846	pairwise	all
+KARST state space all time points	2	cosine	7	TRUE	259	0.846	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	7	TRUE	208	0.5	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	7	TRUE	208	0.5	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	7	TRUE	259	0.463	paper	all
+KARST 2 time points	4	cosine	7	TRUE	283	0.94	KARST	ends
+KARST all time points	4	cosine	7	TRUE	282	0.933	KARST	all
+KARST pairwise all time points	4	cosine	7	TRUE	229	0.847	pairwise	all
+KARST state space all time points	4	cosine	7	TRUE	285	0.905	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	7	TRUE	263	0.711	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	7	TRUE	271	0.734	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	7	TRUE	285	0.733	paper	all
+KARST 2 time points	8	cosine	7	TRUE	275	0.953	KARST	ends
+KARST all time points	8	cosine	7	TRUE	282	0.975	KARST	all
+KARST pairwise all time points	8	cosine	7	TRUE	237	0.941	pairwise	all
+KARST state space all time points	8	cosine	7	TRUE	289	0.976	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	7	TRUE	290	0.538	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	7	TRUE	344	0.794	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	7	TRUE	338	0.763	paper	all
+KARST 2 time points	2	euclidean	7	TRUE	259	0.753	KARST	ends
+KARST all time points	2	euclidean	7	TRUE	259	0.753	KARST	all
+KARST pairwise all time points	2	euclidean	7	TRUE	259	0.753	pairwise	all
+KARST state space all time points	2	euclidean	7	TRUE	259	0.753	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	7	TRUE	208	0.438	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	7	TRUE	208	0.438	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	7	TRUE	259	0.405	paper	all
+KARST 2 time points	4	euclidean	7	TRUE	283	0.901	KARST	ends
+KARST all time points	4	euclidean	7	TRUE	282	0.915	KARST	all
+KARST pairwise all time points	4	euclidean	7	TRUE	229	0.799	pairwise	all
+KARST state space all time points	4	euclidean	7	TRUE	285	0.895	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	7	TRUE	263	0.627	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	7	TRUE	271	0.697	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	7	TRUE	285	0.67	paper	all
+KARST 2 time points	8	euclidean	7	TRUE	275	0.913	KARST	ends
+KARST all time points	8	euclidean	7	TRUE	282	0.954	KARST	all
+KARST pairwise all time points	8	euclidean	7	TRUE	237	0.895	pairwise	all
+KARST state space all time points	8	euclidean	7	TRUE	289	0.952	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	7	TRUE	290	0.534	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	7	TRUE	344	0.776	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	7	TRUE	338	0.725	paper	all
+KARST 2 time points	2	overlap	7	TRUE	259	0.815	KARST	ends
+KARST all time points	2	overlap	7	TRUE	259	0.815	KARST	all
+KARST pairwise all time points	2	overlap	7	TRUE	259	0.815	pairwise	all
+KARST state space all time points	2	overlap	7	TRUE	259	0.815	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	7	TRUE	208	0.452	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	7	TRUE	208	0.452	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	7	TRUE	259	0.432	paper	all
+KARST 2 time points	4	overlap	7	TRUE	283	0.933	KARST	ends
+KARST all time points	4	overlap	7	TRUE	282	0.936	KARST	all
+KARST pairwise all time points	4	overlap	7	TRUE	229	0.834	pairwise	all
+KARST state space all time points	4	overlap	7	TRUE	285	0.933	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	7	TRUE	263	0.688	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	7	TRUE	271	0.753	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	7	TRUE	285	0.712	paper	all
+KARST 2 time points	8	overlap	7	TRUE	275	0.942	KARST	ends
+KARST all time points	8	overlap	7	TRUE	282	0.968	KARST	all
+KARST pairwise all time points	8	overlap	7	TRUE	237	0.873	pairwise	all
+KARST state space all time points	8	overlap	7	TRUE	289	0.965	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	7	TRUE	290	0.51	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	7	TRUE	344	0.788	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	7	TRUE	338	0.737	paper	all
+KARST 2 time points	2	wasserstein	7	TRUE	259	0.745	KARST	ends
+KARST all time points	2	wasserstein	7	TRUE	259	0.745	KARST	all
+KARST pairwise all time points	2	wasserstein	7	TRUE	259	0.745	pairwise	all
+KARST state space all time points	2	wasserstein	7	TRUE	259	0.745	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	7	TRUE	208	0.423	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	7	TRUE	208	0.423	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	7	TRUE	259	0.363	paper	all
+KARST 2 time points	4	wasserstein	7	TRUE	283	0.926	KARST	ends
+KARST all time points	4	wasserstein	7	TRUE	282	0.926	KARST	all
+KARST pairwise all time points	4	wasserstein	7	TRUE	229	0.79	pairwise	all
+KARST state space all time points	4	wasserstein	7	TRUE	285	0.905	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	7	TRUE	263	0.639	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	7	TRUE	271	0.697	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	7	TRUE	285	0.639	paper	all
+KARST 2 time points	8	wasserstein	7	TRUE	275	0.942	KARST	ends
+KARST all time points	8	wasserstein	7	TRUE	282	0.961	KARST	all
+KARST pairwise all time points	8	wasserstein	7	TRUE	237	0.895	pairwise	all
+KARST state space all time points	8	wasserstein	7	TRUE	289	0.958	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	7	TRUE	290	0.459	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	7	TRUE	344	0.744	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	7	TRUE	338	0.678	paper	all
+KARST 2 time points	2	cosine	8	TRUE	259	0.826	KARST	ends
+KARST all time points	2	cosine	8	TRUE	259	0.826	KARST	all
+KARST pairwise all time points	2	cosine	8	TRUE	259	0.826	pairwise	all
+KARST state space all time points	2	cosine	8	TRUE	259	0.826	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	8	TRUE	208	0.495	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	8	TRUE	208	0.495	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	8	TRUE	259	0.467	paper	all
+KARST 2 time points	4	cosine	8	TRUE	283	0.922	KARST	ends
+KARST all time points	4	cosine	8	TRUE	282	0.911	KARST	all
+KARST pairwise all time points	4	cosine	8	TRUE	229	0.86	pairwise	all
+KARST state space all time points	4	cosine	8	TRUE	285	0.905	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	8	TRUE	263	0.684	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	8	TRUE	271	0.753	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	8	TRUE	285	0.744	paper	all
+KARST 2 time points	8	cosine	8	TRUE	275	0.956	KARST	ends
+KARST all time points	8	cosine	8	TRUE	282	0.972	KARST	all
+KARST pairwise all time points	8	cosine	8	TRUE	237	0.937	pairwise	all
+KARST state space all time points	8	cosine	8	TRUE	289	0.969	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	8	TRUE	290	0.545	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	8	TRUE	344	0.782	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	8	TRUE	338	0.769	paper	all
+KARST 2 time points	2	euclidean	8	TRUE	259	0.718	KARST	ends
+KARST all time points	2	euclidean	8	TRUE	259	0.718	KARST	all
+KARST pairwise all time points	2	euclidean	8	TRUE	259	0.718	pairwise	all
+KARST state space all time points	2	euclidean	8	TRUE	259	0.718	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	8	TRUE	208	0.442	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	8	TRUE	208	0.442	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	8	TRUE	259	0.402	paper	all
+KARST 2 time points	4	euclidean	8	TRUE	283	0.898	KARST	ends
+KARST all time points	4	euclidean	8	TRUE	282	0.908	KARST	all
+KARST pairwise all time points	4	euclidean	8	TRUE	229	0.812	pairwise	all
+KARST state space all time points	4	euclidean	8	TRUE	285	0.87	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	8	TRUE	263	0.593	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	8	TRUE	271	0.705	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	8	TRUE	285	0.653	paper	all
+KARST 2 time points	8	euclidean	8	TRUE	275	0.913	KARST	ends
+KARST all time points	8	euclidean	8	TRUE	282	0.947	KARST	all
+KARST pairwise all time points	8	euclidean	8	TRUE	237	0.865	pairwise	all
+KARST state space all time points	8	euclidean	8	TRUE	289	0.948	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	8	TRUE	290	0.524	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	8	TRUE	344	0.765	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	8	TRUE	338	0.71	paper	all
+KARST 2 time points	2	overlap	8	TRUE	259	0.815	KARST	ends
+KARST all time points	2	overlap	8	TRUE	259	0.815	KARST	all
+KARST pairwise all time points	2	overlap	8	TRUE	259	0.815	pairwise	all
+KARST state space all time points	2	overlap	8	TRUE	259	0.815	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	8	TRUE	208	0.462	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	8	TRUE	208	0.462	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	8	TRUE	259	0.44	paper	all
+KARST 2 time points	4	overlap	8	TRUE	283	0.929	KARST	ends
+KARST all time points	4	overlap	8	TRUE	282	0.94	KARST	all
+KARST pairwise all time points	4	overlap	8	TRUE	229	0.847	pairwise	all
+KARST state space all time points	4	overlap	8	TRUE	285	0.916	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	8	TRUE	263	0.677	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	8	TRUE	271	0.764	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	8	TRUE	285	0.719	paper	all
+KARST 2 time points	8	overlap	8	TRUE	275	0.938	KARST	ends
+KARST all time points	8	overlap	8	TRUE	282	0.968	KARST	all
+KARST pairwise all time points	8	overlap	8	TRUE	237	0.882	pairwise	all
+KARST state space all time points	8	overlap	8	TRUE	289	0.979	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	8	TRUE	290	0.503	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	8	TRUE	344	0.791	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	8	TRUE	338	0.749	paper	all
+KARST 2 time points	2	wasserstein	8	TRUE	259	0.73	KARST	ends
+KARST all time points	2	wasserstein	8	TRUE	259	0.73	KARST	all
+KARST pairwise all time points	2	wasserstein	8	TRUE	259	0.73	pairwise	all
+KARST state space all time points	2	wasserstein	8	TRUE	259	0.73	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	8	TRUE	208	0.413	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	8	TRUE	208	0.413	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	8	TRUE	259	0.371	paper	all
+KARST 2 time points	4	wasserstein	8	TRUE	283	0.919	KARST	ends
+KARST all time points	4	wasserstein	8	TRUE	282	0.922	KARST	all
+KARST pairwise all time points	4	wasserstein	8	TRUE	229	0.786	pairwise	all
+KARST state space all time points	4	wasserstein	8	TRUE	285	0.891	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	8	TRUE	263	0.597	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	8	TRUE	271	0.661	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	8	TRUE	285	0.642	paper	all
+KARST 2 time points	8	wasserstein	8	TRUE	275	0.931	KARST	ends
+KARST all time points	8	wasserstein	8	TRUE	282	0.957	KARST	all
+KARST pairwise all time points	8	wasserstein	8	TRUE	237	0.873	pairwise	all
+KARST state space all time points	8	wasserstein	8	TRUE	289	0.962	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	8	TRUE	290	0.441	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	8	TRUE	344	0.738	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	8	TRUE	338	0.686	paper	all
+KARST 2 time points	2	cosine	9	TRUE	259	0.803	KARST	ends
+KARST all time points	2	cosine	9	TRUE	259	0.803	KARST	all
+KARST pairwise all time points	2	cosine	9	TRUE	259	0.803	pairwise	all
+KARST state space all time points	2	cosine	9	TRUE	259	0.803	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	9	TRUE	208	0.476	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	9	TRUE	208	0.476	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	9	TRUE	259	0.463	paper	all
+KARST 2 time points	4	cosine	9	TRUE	283	0.919	KARST	ends
+KARST all time points	4	cosine	9	TRUE	282	0.911	KARST	all
+KARST pairwise all time points	4	cosine	9	TRUE	229	0.821	pairwise	all
+KARST state space all time points	4	cosine	9	TRUE	285	0.898	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	9	TRUE	263	0.688	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	9	TRUE	271	0.742	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	9	TRUE	285	0.73	paper	all
+KARST 2 time points	8	cosine	9	TRUE	275	0.949	KARST	ends
+KARST all time points	8	cosine	9	TRUE	282	0.965	KARST	all
+KARST pairwise all time points	8	cosine	9	TRUE	237	0.916	pairwise	all
+KARST state space all time points	8	cosine	9	TRUE	289	0.952	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	9	TRUE	290	0.555	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	9	TRUE	344	0.791	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	9	TRUE	338	0.778	paper	all
+KARST 2 time points	2	euclidean	9	TRUE	259	0.707	KARST	ends
+KARST all time points	2	euclidean	9	TRUE	259	0.707	KARST	all
+KARST pairwise all time points	2	euclidean	9	TRUE	259	0.707	pairwise	all
+KARST state space all time points	2	euclidean	9	TRUE	259	0.707	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	9	TRUE	208	0.438	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	9	TRUE	208	0.438	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	9	TRUE	259	0.386	paper	all
+KARST 2 time points	4	euclidean	9	TRUE	283	0.876	KARST	ends
+KARST all time points	4	euclidean	9	TRUE	282	0.879	KARST	all
+KARST pairwise all time points	4	euclidean	9	TRUE	229	0.799	pairwise	all
+KARST state space all time points	4	euclidean	9	TRUE	285	0.849	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	9	TRUE	263	0.563	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	9	TRUE	271	0.683	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	9	TRUE	285	0.653	paper	all
+KARST 2 time points	8	euclidean	9	TRUE	275	0.884	KARST	ends
+KARST all time points	8	euclidean	9	TRUE	282	0.933	KARST	all
+KARST pairwise all time points	8	euclidean	9	TRUE	237	0.835	pairwise	all
+KARST state space all time points	8	euclidean	9	TRUE	289	0.924	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	9	TRUE	290	0.521	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	9	TRUE	344	0.767	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	9	TRUE	338	0.704	paper	all
+KARST 2 time points	2	overlap	9	TRUE	259	0.795	KARST	ends
+KARST all time points	2	overlap	9	TRUE	259	0.795	KARST	all
+KARST pairwise all time points	2	overlap	9	TRUE	259	0.795	pairwise	all
+KARST state space all time points	2	overlap	9	TRUE	259	0.795	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	9	TRUE	208	0.452	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	9	TRUE	208	0.452	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	9	TRUE	259	0.432	paper	all
+KARST 2 time points	4	overlap	9	TRUE	283	0.929	KARST	ends
+KARST all time points	4	overlap	9	TRUE	282	0.94	KARST	all
+KARST pairwise all time points	4	overlap	9	TRUE	229	0.825	pairwise	all
+KARST state space all time points	4	overlap	9	TRUE	285	0.919	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	9	TRUE	263	0.669	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	9	TRUE	271	0.768	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	9	TRUE	285	0.716	paper	all
+KARST 2 time points	8	overlap	9	TRUE	275	0.927	KARST	ends
+KARST all time points	8	overlap	9	TRUE	282	0.954	KARST	all
+KARST pairwise all time points	8	overlap	9	TRUE	237	0.852	pairwise	all
+KARST state space all time points	8	overlap	9	TRUE	289	0.948	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	9	TRUE	290	0.51	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	9	TRUE	344	0.797	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	9	TRUE	338	0.751	paper	all
+KARST 2 time points	2	wasserstein	9	TRUE	259	0.703	KARST	ends
+KARST all time points	2	wasserstein	9	TRUE	259	0.703	KARST	all
+KARST pairwise all time points	2	wasserstein	9	TRUE	259	0.703	pairwise	all
+KARST state space all time points	2	wasserstein	9	TRUE	259	0.703	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	9	TRUE	208	0.438	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	9	TRUE	208	0.438	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	9	TRUE	259	0.375	paper	all
+KARST 2 time points	4	wasserstein	9	TRUE	283	0.894	KARST	ends
+KARST all time points	4	wasserstein	9	TRUE	282	0.911	KARST	all
+KARST pairwise all time points	4	wasserstein	9	TRUE	229	0.764	pairwise	all
+KARST state space all time points	4	wasserstein	9	TRUE	285	0.874	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	9	TRUE	263	0.582	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	9	TRUE	271	0.661	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	9	TRUE	285	0.621	paper	all
+KARST 2 time points	8	wasserstein	9	TRUE	275	0.905	KARST	ends
+KARST all time points	8	wasserstein	9	TRUE	282	0.947	KARST	all
+KARST pairwise all time points	8	wasserstein	9	TRUE	237	0.844	pairwise	all
+KARST state space all time points	8	wasserstein	9	TRUE	289	0.941	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	9	TRUE	290	0.431	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	9	TRUE	344	0.733	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	9	TRUE	338	0.663	paper	all
+KARST 2 time points	2	cosine	10	TRUE	259	0.799	KARST	ends
+KARST all time points	2	cosine	10	TRUE	259	0.799	KARST	all
+KARST pairwise all time points	2	cosine	10	TRUE	259	0.799	pairwise	all
+KARST state space all time points	2	cosine	10	TRUE	259	0.799	state_space	all
+alfak dev2@f93b2d2 2 time points	2	cosine	10	TRUE	208	0.471	alfak	ends
+alfak dev2@f93b2d2 all time points	2	cosine	10	TRUE	208	0.471	alfak	all
+paper (alfak main@4ad82b0)	2	cosine	10	TRUE	259	0.463	paper	all
+KARST 2 time points	4	cosine	10	TRUE	283	0.908	KARST	ends
+KARST all time points	4	cosine	10	TRUE	282	0.915	KARST	all
+KARST pairwise all time points	4	cosine	10	TRUE	229	0.808	pairwise	all
+KARST state space all time points	4	cosine	10	TRUE	285	0.898	state_space	all
+alfak dev2@f93b2d2 2 time points	4	cosine	10	TRUE	263	0.677	alfak	ends
+alfak dev2@f93b2d2 all time points	4	cosine	10	TRUE	271	0.749	alfak	all
+paper (alfak main@4ad82b0)	4	cosine	10	TRUE	285	0.747	paper	all
+KARST 2 time points	8	cosine	10	TRUE	275	0.945	KARST	ends
+KARST all time points	8	cosine	10	TRUE	282	0.968	KARST	all
+KARST pairwise all time points	8	cosine	10	TRUE	237	0.899	pairwise	all
+KARST state space all time points	8	cosine	10	TRUE	289	0.955	state_space	all
+alfak dev2@f93b2d2 2 time points	8	cosine	10	TRUE	290	0.552	alfak	ends
+alfak dev2@f93b2d2 all time points	8	cosine	10	TRUE	344	0.814	alfak	all
+paper (alfak main@4ad82b0)	8	cosine	10	TRUE	338	0.781	paper	all
+KARST 2 time points	2	euclidean	10	TRUE	259	0.676	KARST	ends
+KARST all time points	2	euclidean	10	TRUE	259	0.676	KARST	all
+KARST pairwise all time points	2	euclidean	10	TRUE	259	0.676	pairwise	all
+KARST state space all time points	2	euclidean	10	TRUE	259	0.676	state_space	all
+alfak dev2@f93b2d2 2 time points	2	euclidean	10	TRUE	208	0.452	alfak	ends
+alfak dev2@f93b2d2 all time points	2	euclidean	10	TRUE	208	0.452	alfak	all
+paper (alfak main@4ad82b0)	2	euclidean	10	TRUE	259	0.394	paper	all
+KARST 2 time points	4	euclidean	10	TRUE	283	0.845	KARST	ends
+KARST all time points	4	euclidean	10	TRUE	282	0.851	KARST	all
+KARST pairwise all time points	4	euclidean	10	TRUE	229	0.764	pairwise	all
+KARST state space all time points	4	euclidean	10	TRUE	285	0.835	state_space	all
+alfak dev2@f93b2d2 2 time points	4	euclidean	10	TRUE	263	0.563	alfak	ends
+alfak dev2@f93b2d2 all time points	4	euclidean	10	TRUE	271	0.668	alfak	all
+paper (alfak main@4ad82b0)	4	euclidean	10	TRUE	285	0.639	paper	all
+KARST 2 time points	8	euclidean	10	TRUE	275	0.865	KARST	ends
+KARST all time points	8	euclidean	10	TRUE	282	0.911	KARST	all
+KARST pairwise all time points	8	euclidean	10	TRUE	237	0.789	pairwise	all
+KARST state space all time points	8	euclidean	10	TRUE	289	0.893	state_space	all
+alfak dev2@f93b2d2 2 time points	8	euclidean	10	TRUE	290	0.517	alfak	ends
+alfak dev2@f93b2d2 all time points	8	euclidean	10	TRUE	344	0.753	alfak	all
+paper (alfak main@4ad82b0)	8	euclidean	10	TRUE	338	0.707	paper	all
+KARST 2 time points	2	overlap	10	TRUE	259	0.78	KARST	ends
+KARST all time points	2	overlap	10	TRUE	259	0.78	KARST	all
+KARST pairwise all time points	2	overlap	10	TRUE	259	0.78	pairwise	all
+KARST state space all time points	2	overlap	10	TRUE	259	0.78	state_space	all
+alfak dev2@f93b2d2 2 time points	2	overlap	10	TRUE	208	0.457	alfak	ends
+alfak dev2@f93b2d2 all time points	2	overlap	10	TRUE	208	0.457	alfak	all
+paper (alfak main@4ad82b0)	2	overlap	10	TRUE	259	0.444	paper	all
+KARST 2 time points	4	overlap	10	TRUE	283	0.905	KARST	ends
+KARST all time points	4	overlap	10	TRUE	282	0.911	KARST	all
+KARST pairwise all time points	4	overlap	10	TRUE	229	0.799	pairwise	all
+KARST state space all time points	4	overlap	10	TRUE	285	0.884	state_space	all
+alfak dev2@f93b2d2 2 time points	4	overlap	10	TRUE	263	0.665	alfak	ends
+alfak dev2@f93b2d2 all time points	4	overlap	10	TRUE	271	0.779	alfak	all
+paper (alfak main@4ad82b0)	4	overlap	10	TRUE	285	0.716	paper	all
+KARST 2 time points	8	overlap	10	TRUE	275	0.902	KARST	ends
+KARST all time points	8	overlap	10	TRUE	282	0.943	KARST	all
+KARST pairwise all time points	8	overlap	10	TRUE	237	0.81	pairwise	all
+KARST state space all time points	8	overlap	10	TRUE	289	0.934	state_space	all
+alfak dev2@f93b2d2 2 time points	8	overlap	10	TRUE	290	0.5	alfak	ends
+alfak dev2@f93b2d2 all time points	8	overlap	10	TRUE	344	0.794	alfak	all
+paper (alfak main@4ad82b0)	8	overlap	10	TRUE	338	0.749	paper	all
+KARST 2 time points	2	wasserstein	10	TRUE	259	0.691	KARST	ends
+KARST all time points	2	wasserstein	10	TRUE	259	0.691	KARST	all
+KARST pairwise all time points	2	wasserstein	10	TRUE	259	0.691	pairwise	all
+KARST state space all time points	2	wasserstein	10	TRUE	259	0.691	state_space	all
+alfak dev2@f93b2d2 2 time points	2	wasserstein	10	TRUE	208	0.428	alfak	ends
+alfak dev2@f93b2d2 all time points	2	wasserstein	10	TRUE	208	0.428	alfak	all
+paper (alfak main@4ad82b0)	2	wasserstein	10	TRUE	259	0.394	paper	all
+KARST 2 time points	4	wasserstein	10	TRUE	283	0.869	KARST	ends
+KARST all time points	4	wasserstein	10	TRUE	282	0.869	KARST	all
+KARST pairwise all time points	4	wasserstein	10	TRUE	229	0.703	pairwise	all
+KARST state space all time points	4	wasserstein	10	TRUE	285	0.86	state_space	all
+alfak dev2@f93b2d2 2 time points	4	wasserstein	10	TRUE	263	0.551	alfak	ends
+alfak dev2@f93b2d2 all time points	4	wasserstein	10	TRUE	271	0.653	alfak	all
+paper (alfak main@4ad82b0)	4	wasserstein	10	TRUE	285	0.611	paper	all
+KARST 2 time points	8	wasserstein	10	TRUE	275	0.884	KARST	ends
+KARST all time points	8	wasserstein	10	TRUE	282	0.936	KARST	all
+KARST pairwise all time points	8	wasserstein	10	TRUE	237	0.819	pairwise	all
+KARST state space all time points	8	wasserstein	10	TRUE	289	0.924	state_space	all
+alfak dev2@f93b2d2 2 time points	8	wasserstein	10	TRUE	290	0.445	alfak	ends
+alfak dev2@f93b2d2 all time points	8	wasserstein	10	TRUE	344	0.738	alfak	all
+paper (alfak main@4ad82b0)	8	wasserstein	10	TRUE	338	0.672	paper	all

@@ -1,0 +1,85 @@
+fit	window	w	fits	share_xv_pos	P_R_pos_if_xv_pos	P_R_pos_if_xv_neg	arm	tp
+KARST 2 time points	2	0.2	300	0.113	0.676	0.793	KARST	ends
+KARST all time points	2	0.2	300	0.113	0.676	0.793	KARST	all
+KARST pairwise all time points	2	0.2	300	0.113	0.676	0.793	pairwise	all
+KARST state space all time points	2	0.2	300	0.113	0.676	0.793	state_space	all
+alfak dev2@f93b2d2 2 time points	2	0.2	275	0.156	0.233	0.272	alfak	ends
+alfak dev2@f93b2d2 all time points	2	0.2	275	0.156	0.233	0.272	alfak	all
+paper (alfak main@4ad82b0)	2	0.2	201	0.249	0.02	0.265	paper	all
+KARST 2 time points	4	0.2	300	0.13	0.692	0.816	KARST	ends
+KARST all time points	4	0.2	300	0.13	0.41	0.64	KARST	all
+KARST pairwise all time points	4	0.2	300	0.143	0.349	0.595	pairwise	all
+KARST state space all time points	4	0.2	300	0.143	0.535	0.63	state_space	all
+alfak dev2@f93b2d2 2 time points	4	0.2	275	0.204	0.143	0.247	alfak	ends
+alfak dev2@f93b2d2 all time points	4	0.2	278	0.212	0.441	0.42	alfak	all
+paper (alfak main@4ad82b0)	4	0.2	201	0.318	0.141	0.255	paper	all
+KARST 2 time points	8	0.2	300	0.137	0.756	0.842	KARST	ends
+KARST all time points	8	0.2	300	0.167	0.34	0.472	KARST	all
+KARST pairwise all time points	8	0.2	300	0.2	0.3	0.417	pairwise	all
+KARST state space all time points	8	0.2	300	0.16	0.458	0.536	state_space	all
+alfak dev2@f93b2d2 2 time points	8	0.2	278	0.234	0.246	0.169	alfak	ends
+alfak dev2@f93b2d2 all time points	8	0.2	291	0.381	0.523	0.461	alfak	all
+paper (alfak main@4ad82b0)	8	0.2	201	0.507	0.098	0.212	paper	all
+KARST 2 time points	2	0.4	300	0.617	0.935	0.939	KARST	ends
+KARST all time points	2	0.4	300	0.617	0.935	0.939	KARST	all
+KARST pairwise all time points	2	0.4	300	0.617	0.935	0.939	pairwise	all
+KARST state space all time points	2	0.4	300	0.617	0.935	0.939	state_space	all
+alfak dev2@f93b2d2 2 time points	2	0.4	297	0.239	0.789	0.558	alfak	ends
+alfak dev2@f93b2d2 all time points	2	0.4	297	0.239	0.789	0.558	alfak	all
+paper (alfak main@4ad82b0)	2	0.4	294	0.35	0.68	0.654	paper	all
+KARST 2 time points	4	0.4	300	0.77	0.991	0.986	KARST	ends
+KARST all time points	4	0.4	300	0.77	0.978	0.957	KARST	all
+KARST pairwise all time points	4	0.4	300	0.49	0.959	0.954	pairwise	all
+KARST state space all time points	4	0.4	300	0.74	0.986	1	state_space	all
+alfak dev2@f93b2d2 2 time points	4	0.4	298	0.53	0.797	0.707	alfak	ends
+alfak dev2@f93b2d2 all time points	4	0.4	299	0.321	0.948	0.635	alfak	all
+paper (alfak main@4ad82b0)	4	0.4	294	0.401	0.966	0.67	paper	all
+KARST 2 time points	8	0.4	300	0.903	1	1	KARST	ends
+KARST all time points	8	0.4	300	0.91	0.996	0.963	KARST	all
+KARST pairwise all time points	8	0.4	300	0.63	1	1	pairwise	all
+KARST state space all time points	8	0.4	300	0.847	1	1	state_space	all
+alfak dev2@f93b2d2 2 time points	8	0.4	300	0.567	0.888	0.538	alfak	ends
+alfak dev2@f93b2d2 all time points	8	0.4	300	0.437	0.985	0.568	alfak	all
+paper (alfak main@4ad82b0)	8	0.4	282	0.606	0.982	0.622	paper	all
+KARST 2 time points	2	0.8	300	0.94	0.993	0.833	KARST	ends
+KARST all time points	2	0.8	300	0.94	0.993	0.833	KARST	all
+KARST pairwise all time points	2	0.8	300	0.94	0.993	0.833	pairwise	all
+KARST state space all time points	2	0.8	300	0.94	0.993	0.833	state_space	all
+alfak dev2@f93b2d2 2 time points	2	0.8	300	0.473	0.592	0.468	alfak	ends
+alfak dev2@f93b2d2 all time points	2	0.8	300	0.473	0.592	0.468	alfak	all
+paper (alfak main@4ad82b0)	2	0.8	299	0.585	0.646	0.573	paper	all
+KARST 2 time points	4	0.8	300	0.99	1	1	KARST	ends
+KARST all time points	4	0.8	300	1	1	NA	KARST	all
+KARST pairwise all time points	4	0.8	300	0.897	1	0.968	pairwise	all
+KARST state space all time points	4	0.8	300	0.99	1	1	state_space	all
+alfak dev2@f93b2d2 2 time points	4	0.8	300	0.653	0.765	0.615	alfak	ends
+alfak dev2@f93b2d2 all time points	4	0.8	300	0.537	0.988	0.734	alfak	all
+paper (alfak main@4ad82b0)	4	0.8	299	0.645	1	0.811	paper	all
+KARST 2 time points	8	0.8	300	0.983	1	1	KARST	ends
+KARST all time points	8	0.8	300	0.99	1	1	KARST	all
+KARST pairwise all time points	8	0.8	300	0.877	1	1	pairwise	all
+KARST state space all time points	8	0.8	300	0.98	1	1	state_space	all
+alfak dev2@f93b2d2 2 time points	8	0.8	299	0.652	0.923	0.683	alfak	ends
+alfak dev2@f93b2d2 all time points	8	0.8	299	0.569	0.982	0.612	alfak	all
+paper (alfak main@4ad82b0)	8	0.8	295	0.725	0.995	0.901	paper	all
+KARST 2 time points	2	1.6	300	0.82	0.959	0.981	KARST	ends
+KARST all time points	2	1.6	300	0.82	0.959	0.981	KARST	all
+KARST pairwise all time points	2	1.6	300	0.82	0.959	0.981	pairwise	all
+KARST state space all time points	2	1.6	300	0.82	0.959	0.981	state_space	all
+alfak dev2@f93b2d2 2 time points	2	1.6	300	0.303	0.297	0.258	alfak	ends
+alfak dev2@f93b2d2 all time points	2	1.6	300	0.303	0.297	0.258	alfak	all
+paper (alfak main@4ad82b0)	2	1.6	299	0.431	0.341	0.306	paper	all
+KARST 2 time points	4	1.6	300	0.887	1	1	KARST	ends
+KARST all time points	4	1.6	300	0.887	1	1	KARST	all
+KARST pairwise all time points	4	1.6	300	0.693	0.995	1	pairwise	all
+KARST state space all time points	4	1.6	300	0.933	1	1	state_space	all
+alfak dev2@f93b2d2 2 time points	4	1.6	300	0.333	0.65	0.44	alfak	ends
+alfak dev2@f93b2d2 all time points	4	1.6	300	0.383	0.87	0.632	alfak	all
+paper (alfak main@4ad82b0)	4	1.6	299	0.582	0.868	0.72	paper	all
+KARST 2 time points	8	1.6	300	0.63	1	1	KARST	ends
+KARST all time points	8	1.6	300	0.717	1	1	KARST	all
+KARST pairwise all time points	8	1.6	300	0.61	1	1	pairwise	all
+KARST state space all time points	8	1.6	300	0.863	1	1	state_space	all
+alfak dev2@f93b2d2 2 time points	8	1.6	299	0.361	0.852	0.618	alfak	ends
+alfak dev2@f93b2d2 all time points	8	1.6	300	0.553	0.976	0.507	alfak	all
+paper (alfak main@4ad82b0)	8	1.6	297	0.717	0.986	0.869	paper	all

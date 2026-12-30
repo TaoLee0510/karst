@@ -1,0 +1,25 @@
+fit	arm	window	tp	minobs	frequent	pearson_r
+alfak dev2@f93b2d2 2 time points	alfak	2	all	5	30	-0.24
+KARST 2 time points	KARST	2	all	5	30	0.438
+paper (alfak main@4ad82b0)	paper	2	all	5	24	0.049
+alfak dev2@f93b2d2 all time points	alfak	8	all	5	57	0.64
+KARST all time points	KARST	8	all	5	57	0.868
+paper (alfak main@4ad82b0)	paper	8	all	5	50	0.77
+alfak dev2@f93b2d2 2 time points	alfak	2	all	10	16	-0.235
+KARST 2 time points	KARST	2	all	10	16	0.463
+paper (alfak main@4ad82b0)	paper	2	all	10	15	-0.46
+alfak dev2@f93b2d2 all time points	alfak	8	all	10	36	0.831
+KARST all time points	KARST	8	all	10	36	0.955
+paper (alfak main@4ad82b0)	paper	8	all	10	34	0.849
+alfak dev2@f93b2d2 2 time points	alfak	2	all	20	11	0.15
+KARST 2 time points	KARST	2	all	20	11	0.533
+paper (alfak main@4ad82b0)	paper	2	all	20	10	0.29
+alfak dev2@f93b2d2 all time points	alfak	8	all	20	20	0.884
+KARST all time points	KARST	8	all	20	20	0.918
+paper (alfak main@4ad82b0)	paper	8	all	20	20	0.871
+alfak dev2@f93b2d2 2 time points	alfak	8	ends	5	23	0.605
+KARST 2 time points	KARST	8	ends	5	23	0.728
+alfak dev2@f93b2d2 2 time points	alfak	8	ends	10	14	0.302
+KARST 2 time points	KARST	8	ends	10	14	0.891
+alfak dev2@f93b2d2 2 time points	alfak	8	ends	20	9	0.892
+KARST 2 time points	KARST	8	ends	20	9	0.968

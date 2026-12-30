@@ -1,0 +1,124 @@
+diff --git a/R/sparse-joint.R b/R/sparse-joint.R
+index 33560c0..4998339 100644
+--- a/R/sparse-joint.R
++++ b/R/sparse-joint.R
+@@ -240,6 +240,12 @@ sparse_joint_posterior <- function(objective, tmb_data, parameters, map, random,
+     expected$y0 <- exp(unname(mode[names(mode) == "zeta"]))
+     expected$y1 <- exp(as.numeric(report$log_intensity1))
+   }
++  # dev R5: a negative binomial later count; its expected information for the
++  # log intensity is mu / (1 + phi), a Poisson curvature scaled by 1 / (1 + phi).
++  if (identical(as.integer(tmb_data$r5_on), 1L)) {
++    expected$info_scale1 <- 1 / (1 + as.numeric(report$r5_phi))
++    expected$r5_on <- 0L
++  }
+   # The balance prior on initial abundances is not log-linear either: its
+   # curvature is taken at zero residual in the same way.
+   if (!series_method) expected$balance_offset <- as.numeric(report$balance_residual)
+@@ -563,6 +569,13 @@ sparse_joint_problem <- function(data, settings) {
+   # Level of the balance prior (two time points): fixed at the balance itself,
+   # or one log factor for all fed states, estimated with the latent variables.
+   if (template == "pair") {
++    passages <- settings$passages
++    tmb_data$r5_on <- as.integer(!is.null(passages))
++    tmb_data$r5_tau <- if (is.null(passages)) numeric(0) else pmin(passages$time, data$dt)
++    tmb_data$r5_cb <- if (is.null(passages)) numeric(0) else pmin(passages$c / passages$survivors, 1)
++    tmb_data$r5_n0 <- sum(domain$y0)
++    tmb_data$r5_n1 <- sum(domain$y1)
++    tmb_data$info_scale1 <- rep(1, n)
+     tmb_data$level_free <- as.integer(level_free)
+     tmb_data$level_sd <- if (is.null(settings$balance_level_sd)) 1 else settings$balance_level_sd
+     parameters$balance_level <- 0
+@@ -910,7 +923,16 @@ fit_sparse_joint <- function(counts,
+                              times = NULL,
+                              series = c("anchored", "pairwise", "state_space"),
+                              intermediate = c("majors", "all"),
+-                             intermediate_weight = NULL) {
++                             intermediate_weight = NULL,
++                             passages = NULL,
++                             passage_c = 1.777) {
++  if (!is.null(passages)) {
++    passages <- as.data.frame(passages)
++    if (!all(c("time", "survivors") %in% names(passages)) || any(!is.finite(passages$time)) ||
++        any(!is.finite(passages$survivors)) || any(passages$survivors <= 0)) {
++      stop("`passages` must have finite `time` and positive `survivors`.", call. = FALSE)
++    }
++  }
+   data <- if (inherits(counts, "karst_data")) {
+     # A missegregation rate given explicitly replaces the one stored in the
+     # data (fit_sparse_joint_rates() refits prepared data at each rate).
+@@ -1117,6 +1139,16 @@ fit_sparse_joint <- function(counts,
+                    shell_sd = shell_sd, initial_frequency = initial_frequency, initial_state = initial_state,
+                    history = history, balance_sd = balance_sd, calibration = calibration,
+                    inner_control = inner_control)
++  # dev R5: passages between the two time points; only when given, so that
++  # other fits stay as they were.
++  if (!is.null(passages) && nrow(passages) > 0L) {
++    if (ncol(data$counts) != 2L) stop("`passages` is implemented for two time points only.", call. = FALSE)
++    keep <- passages$time > 0 & passages$time <= data$dt + 1e-9
++    if (any(keep)) {
++      settings$passages <- list(time = as.numeric(passages$time[keep]), survivors = as.numeric(passages$survivors[keep]),
++                                c = passage_c)
++    }
++  }
+   # Only when asked for, so that other fits stay as they were.
+   if (balance_level == "free" && initial_state == "balance") {
+     settings$balance_level <- balance_level
+diff --git a/src/sparse_joint_model.h b/src/sparse_joint_model.h
+index 061e9b7..fd071c2 100644
+--- a/src/sparse_joint_model.h
++++ b/src/sparse_joint_model.h
+@@ -55,6 +55,16 @@ Type sparse_joint_model(objective_function<Type>* obj) {
+   DATA_SCALAR(balance_sd);            // log-scale spread around it
+   DATA_VECTOR(balance_offset);        // zero, except to evaluate the expected information
+   DATA_VECTOR(weight);                // 1: a state's counts enter the likelihood; 0: held out
++  // dev R5: process noise of serial passaging, state by state (branching with
++  // immigration, linear noise approximation). r5_tau: passage times in
++  // (0, dt]; r5_cb: c / B_k; r5_n0, r5_n1: cells in the domain at the two
++  // time points. info_scale1: 1, except for the expected information.
++  DATA_INTEGER(r5_on);
++  DATA_VECTOR(r5_tau);
++  DATA_VECTOR(r5_cb);
++  DATA_SCALAR(r5_n0);
++  DATA_SCALAR(r5_n1);
++  DATA_VECTOR(info_scale1);
+   DATA_INTEGER(level_free);           // 1: the level of the balance is estimated (balance_level)
+   DATA_SCALAR(level_sd);              // prior spread of its log
+ 
+@@ -141,11 +151,35 @@ Type sparse_joint_model(objective_function<Type>* obj) {
+   // Counts. theta1 absorbs the depth ratio and the common growth factor.
+   Type centre = net(reference) * dt;
+   vector<Type> log_intensity1 = log_n1 - centre + theta1;
++  vector<Type> r5_phi(n);
++  r5_phi.setZero();
+   for (int i = 0; i < n; ++i) {
+     if (weight(i) == Type(0)) continue;
+     nll -= weight(i) * dpois(y0(i), exp(zeta(i)), true);
+-    nll -= weight(i) * dpois(y1(i), exp(log_intensity1(i)), true);
++    if (r5_on == 1) {
++      // Var x_i(T) = sum_k (c / B_k) x_i(tau_k) (1 - x_i(tau_k)) exp(2 (d_i - d_r) (T - tau_k)),
++      // x_i(tau) log-linear between x_i(0) = e^zeta / N0 and x_i(T) = mu / N1.
++      Type mu = exp(log_intensity1(i));
++      Type log_x0 = zeta(i) - log(r5_n0);
++      Type log_xT = log_intensity1(i) - log(r5_n1);
++      Type delta = net(i) - net(reference);
++      Type v = 0;
++      for (int k = 0; k < r5_tau.size(); ++k) {
++        Type f = r5_tau(k) / dt;
++        Type xk = exp((Type(1) - f) * log_x0 + f * log_xT);
++        Type rest = CppAD::CondExpLt(xk, Type(1), Type(1) - xk, Type(0));
++        v += r5_cb(k) * xk * rest * exp(Type(2) * delta * (dt - r5_tau(k)));
++      }
++      Type extra = r5_n1 * (r5_n1 - Type(1)) * v;
++      r5_phi(i) = extra / mu;
++      nll -= weight(i) * dnbinom2(y1(i), mu, mu * (Type(1) + Type(1e-8)) + extra, true);
++    } else if (info_scale1(i) != Type(1)) {
++      nll -= weight(i) * info_scale1(i) * dpois(y1(i), exp(log_intensity1(i)), true);
++    } else {
++      nll -= weight(i) * dpois(y1(i), exp(log_intensity1(i)), true);
++    }
+   }
++  REPORT(r5_phi);
+ 
+   REPORT(net);
+   REPORT(log_intensity1);

@@ -1,0 +1,31 @@
+<!-- ============================================================ PART 2 -->
+<section id="vsalfak" class="slide" data-part="Part 2 · KARST vs alfak" data-title="The two models">
+  <div class="kicker">Part 2 · The model</div>
+  <h2>The difference is not counts vs frequencies but one joint likelihood vs a sequence of stages</h2>
+  <p class="lede"><b>What this page asks.</b> How do KARST and alfak differ as models, before any result is compared?</p>
+  <table class="cmp">
+    <thead><tr><th></th><th>alfak (ALFA-K)</th><th>KARST sparse joint model</th><th>How to read it</th></tr></thead>
+    <tbody>
+      <tr><td>Estimation</td><td>Sequential: frequent karyotypes, then each neighbour given fixed parents, then Kriging</td><td>One likelihood for all states and the trend</td><td>The core difference is not counts vs frequencies but joint vs staged estimation</td></tr>
+      <tr><td>Information flow</td><td>One way, parents → neighbours</td><td>Both ways, through the flux between neighbouring states</td><td>In KARST, a neighbour's counts correct its parent's estimate</td></tr>
+      <tr><td>Dynamics among frequent karyotypes</td><td>Selection only</td><td>Selection and missegregation</td><td></td></tr>
+      <tr><td>Data used</td><td>Frequent karyotypes (≥ <code>minobs</code> cells) and their neighbours</td><td>Majors (≥ 1% and ≥ 3 cells) and all their neighbours, observed or not; zero counts included</td><td></td></tr>
+      <tr><td>Abundance of a neighbour</td><td>Accumulated since the parent's extrapolated emergence</td><td>Balance prior over a history chosen by evidence</td><td></td></tr>
+      <tr><td>Beyond the data</td><td>Kriging of first-stage estimates</td><td>Trend estimated in the same likelihood</td><td></td></tr>
+      <tr><td>Uncertainty</td><td>Bootstrap of counts and Kriging</td><td>Laplace posterior, calibrated</td><td></td></tr>
+      <tr><td>Absolute level</td><td><tex>\log(n_b/n_0)/\Delta t</tex></td><td>Relative fitness; baseline birth rate specified</td><td>The two sit on different numeric scales: compare shapes within a method, or use ranks and correlations</td></tr>
+      <tr><td>Time points</td><td>Any number; designed for long series</td><td>Two or more; two is the design case</td><td></td></tr>
+      <tr><td>Output</td><td>alfak's files</td><td>Its own fit object, and alfak's files through <code>alfak_compat()</code></td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="howto"><h3>How to read</h3><ul>
+    <li>One row per aspect of the model. The middle columns give each method's choice; the last column says how to read the row, where it needs a note.</li>
+    <li><b>Frequent karyotypes</b> (alfak): at least <code>minobs</code> cells over all time points. <b>Majors</b> (KARST): ≥ 1% of the cells at some time point and ≥ 3 cells in total.</li>
+    <li><b>Kriging:</b> smoothing the first-stage estimates over copy-number space to give values beyond the data.</li>
+  </ul></div>
+  <div class="takeaway"><h3>What it shows</h3><ul>
+    <li>alfak estimates in stages, and information flows only from parents to neighbours.</li>
+    <li>KARST fits everything in one likelihood, so information flows both ways.</li>
+    <li>The fitness values of the two methods are on different scales. Results are compared in Part 3.</li>
+  </ul></div>
+</section>

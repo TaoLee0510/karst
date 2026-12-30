@@ -1,0 +1,5 @@
+# Stage "P0-fc" (G0): the baseline forecasts on the 96 sets of list E. One task per fit record (all maps of that fit), one for the constant map, one for the informed references. Needs stages prep and P0-fit.
+plan_stage <- function(run) { for (f in c("generate.R", "methods.R", "baseline_rows.R")) source(file.path(Sys.getenv("CODE"), "R", f), local = TRUE)
+  x <- ua_acc_e_rows(run); do.call(rbind, lapply(c(names(UA_ACC_FITS), "N0", "REF"), function(m) data.frame(task = paste("fc", m, x$arm, x$blind, sep = "_"), class = paste0("fc_", m), script = "scripts/task_forecast.R", args = paste(m, x$blind, x$arm), libs = UA_ACC_FITS[["AD"]],
+    inputs = paste0("RUN/blind/", x$blind, ".rds", if (m == "REF") paste0(",RUN/truth/", x$blind, ".rds") else if (m != "N0") paste0(",RUN/fits/", m, "/", x$arm, "/", x$blind, ".rds") else ""),
+    sources = "CODE/R/boot.R,CODE/R/manifest.R,CODE/R/guard.R,CODE/R/methods.R,CODE/config/refs.tsv", output = paste0("forecasts/", m, "/", x$arm, "/", x$blind, ".rds"), mem = 8, timing = x$timing, stringsAsFactors = FALSE))) }

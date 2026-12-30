@@ -1,0 +1,6 @@
+True rate	Fig. 2d at 5e-5: KARST / alfak	KARST − alfak (95% interval)	Fig. 2d at the true rate: KARST / alfak	KARST − alfak, true rate	Landscape r at 5e-5: KARST / alfak	Landscape r at the true rate: KARST / alfak
+5e-05	0.72 / 0.31	+0.41 (0.18 to 0.56)	same fits	same fits	0.76 / 0.58	0.76 / 0.58
+1e-04	0.58 / 0.51	+0.08 (−0.17 to 0.26)	0.62 / 0.50	+0.12 (−0.11 to 0.28)	0.81 / 0.64	0.81 / 0.64
+2e-04	0.24 / 0.27	−0.03 (−0.26 to 0.14)	0.38 / 0.28	+0.10 (−0.15 to 0.32)	0.77 / 0.63	0.79 / 0.64
+4e-04	0.05 / 0.18	−0.13 (−0.29 to 0.04)	0.27 / 0.23	+0.05 (−0.17 to 0.24)	0.59 / 0.50	0.69 / 0.52
+8e-04	−0.10 / 0.17	−0.27 (−0.50 to −0.05)	0.30 / 0.14	+0.16 (−0.11 to 0.44)	0.20 / 0.32	0.51 / 0.37

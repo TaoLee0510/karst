@@ -1,0 +1,5 @@
+Method	CV score	Fits	Landscape R² > 0	Median landscape R²	Median Pearson r	Median CV score
+KARST	CV > 0	2,295	99%	0.58	0.78	0.74
+KARST	CV ≤ 0	405	96%	0.22	0.51	-0.65
+alfak	CV > 0	1,143	85%	0.33	0.60	0.19
+alfak	CV ≤ 0	1,552	54%	0.04	0.35	-0.04

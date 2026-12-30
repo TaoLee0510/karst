@@ -39,9 +39,12 @@ both ways, or any other argument, is an error.
    - A karyotype is *major* if it holds at least 1% of the cells at either time
      point and at least 3 cells over both. Without any, the most abundant one is used.
    - The *domain* is the majors and every one-step neighbour of a major (one
-     copy more or fewer of one chromosome), observed or not. An unobserved
-     neighbour enters the likelihood because its absence next to an abundant
-     clone is evidence that it is less fit.
+     copy more or fewer of one chromosome), including neighbours with zero
+     counts. The likelihood uses abundant, rare and zero counts jointly
+     within this domain. An absent neighbour constrains its fitness under
+     the model's assumptions about sampling depth, influx at the specified
+     missegregation rate and the population's history. The strength of that
+     constraint depends on those assumptions.
    - Observed karyotypes more than one step from every major are left out of
      the likelihood together with their cells. They would enter only because
      they were observed, while their unobserved siblings would not, which
@@ -247,6 +250,9 @@ Every row has `relative_fitness`, `relative_sd` and `relative_sd_model`.
   the majors and the domain come from the first and the last time point, and the
   time points in between inform the majors only, with a weight
   `1 / max(1, dispersion)` from a first fit (`diagnostics$intermediate_weight`).
+  With `series = "pairwise"`, the consecutive pairs jointly estimate one
+  landscape. Each retained intermediate time point enters as the end of
+  one pair and the start of the next.
   `as_alfak()` and `alfak_compat()` take such fits.
 - Every fit checks its scale optimisation (`diagnostics$optimisation`) and
   warns when the optimum is not accepted, naming the karyotype along which the

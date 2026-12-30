@@ -1,0 +1,13 @@
+group	model	n	w1_better	w1_tied	w1_worse	overlap_better	overlap_tied	overlap_worse	both_better	neither_better
+SA609 family	karst	19	14	0	5	14	0	5	14	5
+Other lineages	karst	26	10	0	16	10	0	16	6	12
+All	karst	45	24	0	21	24	0	21	20	17
+SA609 18 KARST wins	karst	18	13	0	5	13	0	5	13	5
+SA609 family	alfak_paper	19	7	0	12	4	0	15	4	12
+Other lineages	alfak_paper	26	6	0	20	8	0	18	1	13
+All	alfak_paper	45	13	0	32	12	0	33	5	25
+SA609 18 KARST wins	alfak_paper	18	6	0	12	3	0	15	3	12
+SA609 family	alfak_dev2	19	8	0	11	6	0	13	5	10
+Other lineages	alfak_dev2	26	6	0	20	6	0	20	2	16
+All	alfak_dev2	45	14	0	31	12	0	33	7	26
+SA609 18 KARST wins	alfak_dev2	18	7	0	11	5	0	13	4	10

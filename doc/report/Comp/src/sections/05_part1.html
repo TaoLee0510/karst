@@ -1,0 +1,228 @@
+<!-- ============================================================ PART 1 (Comp): sparse data and KARST -->
+<section id="question" class="slide" data-part="Part 1 · Sparse data and KARST" data-title="The question">
+  <div class="kicker">Part 1 · The question</div>
+  <h2>Patient data are sparse: two time points, a few hundred cells, most karyotypes seen once. What can such data tell us about a karyotype fitness landscape?</h2>
+  <p class="lede"><b>Question.</b> A fitness landscape gives the growth rate of every karyotype, including those never sampled. To forecast how a tumour's karyotypes evolve, we need it for the observed clones and for their unobserved neighbours; how much can sparse patient data give to start from?</p>
+  <div class="tiles">
+    <div class="tile"><div class="tile-label">Datasets (cancer types)</div><div class="tile-value">{{pt_n_datasets}} <small>({{pt_n_cohorts}})</small></div><div class="tile-sub">GBM {{pt_n_gbm}}, ovarian {{pt_n_ovarian}}, HNSC {{pt_n_hnsc}}, melanoma {{pt_n_melanoma}}</div></div>
+    <div class="tile"><div class="tile-label">Time points per dataset</div><div class="tile-value">2 <small>in {{pt_two_tp}}</small></div><div class="tile-sub">3–{{pt_max_tp}} in {{pt_multi_tp}} (melanoma); {{pt_span_lo}}–{{pt_span_hi}} days from first to last</div></div>
+    <div class="tile"><div class="tile-label">Cells per time point</div><div class="tile-value">{{pt_cells_med}} <small>median</small></div><div class="tile-sub">{{pt_cells_lo}}–{{pt_cells_hi}}; {{pt_tp_lt20}} time points have fewer than 20 cells</div></div>
+    <div class="tile"><div class="tile-label">Karyotypes seen in one cell</div><div class="tile-value">{{pt_single_med}} <small>median</small></div><div class="tile-sub">more than half in {{pt_single_gt50}} datasets; seen at two or more time points: {{pt_multi_med}}</div></div>
+  </div>
+  <div class="cols3">
+    <div><h3>1 · The data</h3><p>What the patient data look like, by cancer type and by sample: when they were sampled, how many cells each time point has, how the cells spread over karyotypes.</p></div>
+    <div><h3>2 · The information</h3><p>Three kinds of information about fitness that two sparse time points still hold, and which of them a method must use when most karyotypes are rare or unseen.</p></div>
+    <div><h3>3 · How KARST uses it</h3><p>How KARST puts them into one model: the pipeline, the flowcharts, the 12 steps with their equations, and the methods for more than two time points.</p></div>
+  </div>
+  <div class="takeaway"><h3>Findings</h3><ul>
+    <li>Patient data give little to start from: most datasets have two time points, and a typical time point has a few hundred cells.</li>
+    <li>Many karyotypes are seen in one cell only. Few are seen at two or more time points.</li>
+    <li>Part 1 does not compare KARST and alfak. All comparisons are in Part 3.</li>
+  </ul></div>
+</section>
+
+<section id="patients" class="slide" data-title="Patient data by cancer type">
+  <div class="kicker">Part 1 · The data · by cancer type</div>
+  <h2>Four cancer types, {{pt_n_datasets}} datasets: mostly two time points months to years apart, with tens to a few thousand cells each</h2>
+  <p class="lede"><b>Question.</b> How do the four cancer types differ in their time points, their cells and the spread of their karyotypes?</p>
+  <!--TABLE:part1/patients_by_cohort-->
+  <figure class="fig r169" data-fig="part1/patients_sampling"><figcaption>One row per dataset, one point per time point. Point area and number: cells at that time point in the methods' input. The x axis is logarithmic.</figcaption></figure>
+  <div class="howto"><h3>Legend</h3><ul>
+    <li><b>What the time points are</b> (from the labels in the count files, only where the files say so):
+      GBM pairs a primary tumour with its recurrence ({{pt_n_gbm}} patients).
+      Ovarian pairs a treatment-naive sample with one after neoadjuvant chemotherapy ({{pt_n_ovarian}} inputs; EOC153 comes once merged and twice as omentum splits, all three sharing the later sample).
+      HNSC has {{pt_n_hnsc}} pairs a year apart. Melanoma has {{pt_n_melanoma}} series of two to {{pt_max_tp}} time points, some with only a few cells.
+      For HNSC and melanoma the count files' columns do not match the input, so the sample type is not given.</li>
+    <li><b>The table</b> is transposed: one row per statistic, one column per cancer type. Each value is the median over datasets, with the range in brackets. A "–" in the labels row means the count file does not match the input.</li>
+    <li><b>KARST majors</b> (step 2 below): karyotypes with ≥ 1% of the cells at some time point and ≥ 3 cells in total. They are the core of KARST's model domain.</li>
+    <li><b>alfak's frequent karyotypes:</b> karyotypes with at least <code>minobs</code> cells over all time points (rows "≥ 5 / 10 / 20 cells"). alfak's first stage can only start from them.</li>
+    <li><b>One-step neighbour:</b> a karyotype with one chromosome copy more or less than a major. The last row gives the share of them seen in any cell.</li>
+    <li><b>The figure</b> has four panels: GBM on the left; ovarian, HNSC and melanoma on the right, top to bottom. Each row is a dataset, each point a time point.</li>
+    <li><b>Input:</b> the ALFA-K inputs of the four cohorts, as both methods receive them, with the all-diploid karyotype removed. Karyotypes were called with NUMBAT and are taken as correct.</li>
+    <li>Point area and number give the cells at that time point (the all-diploid karyotype removed). Numbers of odd time points sit above the point, even ones below, so that close numbers do not overlap.</li>
+    <li>The x axis is days from the first time point on a log scale, so that time points a few days apart stay apart. Rows are sorted by days from first to last.</li>
+  </ul></div>
+  <div class="takeaway"><h3>Findings</h3><ul>
+    <li><b>The four cancer types differ a lot.</b> GBM has the longest intervals and is the most clonal: few karyotypes seen once, large clones.</li>
+    <li>Ovarian is the most spread out: hundreds of karyotypes per dataset, most of them seen in one cell, few seen at both time points.</li>
+    <li>HNSC has few cells. Melanoma has very few, and some time points have none (PatientF's first time point has no cell once the all-diploid karyotype is removed).</li>
+    <li><b>KARST majors:</b> a median of {{pt_major_med}} per dataset ({{pt_major_lo}}–{{pt_major_hi}}).</li>
+    <li><b>alfak's frequent karyotypes</b> at minobs 10: a median of {{pt_freq10_med}}; fewer than 5 in {{pt_freq10_lt5}} of {{pt_n_datasets}} datasets.</li>
+    <li><b>Almost no neighbour is seen.</b> Of the majors' one-step neighbours, a median of {{pt_nb_seen_med}} is seen in any cell (at most {{pt_nb_seen_max}}). For the rest, a landscape must give a fitness without a single observation.</li>
+    <li>{{pt_one_kary}} GBM datasets (P18 and P21) keep a single karyotype once the all-diploid one is removed. No method can fit a landscape to them.</li>
+  </ul></div>
+</section>
+
+<section id="sparsity" class="slide" data-title="Patient data by sample">
+  <div class="kicker">Part 1 · The data · by sample</div>
+  <h2>In most samples the karyotypes spread thinly: many are seen in a single cell, and the share grows with the number of cells sequenced</h2>
+  <p class="lede"><b>Question.</b> How thinly do the cells of each sample spread over karyotypes, and does sequencing more cells make karyotypes more common?</p>
+  <figure class="fig r169" data-fig="part1/patients_sparsity"><figcaption>a: one point per time point (log scales). b: one bar per dataset; share of its distinct karyotypes with 1, 2–4, 5–19 and ≥ 20 cells over all time points.</figcaption></figure>
+  <details class="more"><summary>Every dataset ({{pt_n_datasets}} rows)</summary>
+  <!--TABLE:part1/patients_by_sample-->
+  </details>
+  <div class="howto"><h3>Legend</h3><ul>
+    <li><b>The table "Every dataset"</b> (unfold it): days are counted from the first time point. "Seen at ≥ 2 time points": share of the dataset's karyotypes with cells at two or more time points. "Largest clone": the largest share of one karyotype at any time point. "≥ 5 / 10 / 20 cells": karyotypes passing alfak's minobs 5, 10, 20 (cells over all time points). "Neighbours of majors seen": share of the majors' one-step neighbours with at least one cell, of how many.</li>
+    <li><b>a (left):</b> each point is a time point. x: cells; y: distinct karyotypes; both on log scales. One panel per cancer type.</li>
+    <li>The dashed line is "one karyotype per cell" (karyotypes = cells). The closer a point lies to it, the sparser the sample.</li>
+    <li><b>b (right):</b> each bar is a dataset, grouped by cancer type. A dataset's karyotypes fall into four bands by their cells over all time points: 1 cell (lightest), 2–4, 5–19, ≥ 20 cells (darkest).</li>
+    <li>The height of a band is its share of the dataset's karyotypes. Bars are sorted by the share seen in one cell, high to low.</li>
+    <li>The table under "Every dataset" gives the details of each dataset; its note explains the columns.</li>
+  </ul></div>
+  <div class="takeaway"><h3>Findings</h3><ul>
+    <li><b>Ovarian samples lie near the dashed line at every depth.</b> GBM samples lie far below it: they are much more clonal.</li>
+    <li><b>More cells bring more karyotypes, almost in proportion.</b> Sequencing more cells does not make karyotypes common; it only shows more rare ones.</li>
+    <li>In b, most of each ovarian bar is the lightest band: most karyotypes are seen once. Several GBM bars are almost all dark: few karyotypes, many cells each.</li>
+    <li><b>For a method:</b> frequency change (source 1 on the <a href="#info">next page</a>) works only on the small share of karyotypes seen at both time points. Most of the information sits in rare karyotypes and unseen neighbours: sources 2 and 3.</li>
+  </ul></div>
+</section>
+
+<section id="info" class="slide compact" data-title="Three sources of information">
+  <div class="kicker">Part 1 · The information</div>
+  <h2>Two sparse time points still carry three kinds of information about fitness</h2>
+  <p class="lede"><b>Question.</b> Which kinds of information about fitness do two sparse time points still hold, and which of them matter for data like these?</p>
+  <div class="cards3">
+    <div class="card"><div class="card-n">1</div><h3>Frequency change of abundant clones</h3>
+      <texd>\frac{x_i(T)}{x_i(0)} = e^{(d_i-\bar d)\,T}</texd>
+      <ul>
+        <li><tex>x_i</tex> is the frequency of clone <tex>i</tex>; <tex>d_i</tex> is its net growth rate (its fitness); <tex>\bar d</tex> is the population mean.</li>
+        <li>A clone fitter than the mean grows in frequency exponentially.</li>
+        <li>This is the information alfak mainly uses.</li>
+      </ul></div>
+    <div class="card"><div class="card-n">2</div><h3>Abundance of rare karyotypes</h3>
+      <texd>\frac{n_j}{n_p}\approx\frac{M_{jp}}{d_p-d_j},\qquad M_{jp}=2P_{pj}\,b_p</texd>
+      <ul>
+        <li>A neighbour <tex>j</tex> arises at each division of its parent <tex>p</tex> with probability <tex>P_{pj}</tex>. The 2 is there because each division gives two daughters; <tex>b_p</tex> is the parent's birth rate.</li>
+        <li>At the same time, selection removes <tex>j</tex>, because its fitness is lower than the parent's by <tex>d_p-d_j</tex>.</li>
+        <li>When the two balance, the ratio of <tex>j</tex> to <tex>p</tex> equals inflow rate ÷ fitness gap.</li>
+        <li>So the rare karyotype's level tells its fitness, not its change: <b>the smaller the ratio, the larger the fitness gap.</b></li>
+      </ul></div>
+    <div class="card"><div class="card-n">3</div><h3>Absence of neighbours</h3>
+      <texd>\Pr(y_j=0)=e^{-\mathrm{E}[y_j]}</texd>
+      <ul>
+        <li>This is the probability that a Poisson count <tex>y_j</tex> is 0.</li>
+        <li>If the model says <tex>j</tex> should have several cells (<tex>\mathrm{E}[y_j]</tex> large) but none were seen, that zero is unlikely.</li>
+        <li>The likelihood therefore pushes <tex>d_j</tex> down.</li>
+        <li><b>Zero counts are evidence.</b></li>
+      </ul></div>
+  </div>
+  <div class="takeaway"><h3>Findings</h3><ul>
+    <li>Source 1 needs clones seen at both time points: a median of only {{pt_multi_med}} of the karyotypes.</li>
+    <li>Sources 2 and 3 come from what sparse data have most of: rare karyotypes ({{pt_single_med}} seen in one cell) and unseen neighbours (only {{pt_nb_seen_med}} of the majors' neighbours seen).</li>
+    <li>Sources 2 and 3 depend on the missegregation rate β: β sets how many cells a neighbour should receive from its parent.</li>
+    <li>KARST uses all three in one likelihood.</li>
+  </ul></div>
+</section>
+
+<section id="why" class="slide" data-title="What a method needs">
+  <div class="kicker">Part 1 · From the data to a method</div>
+  <h2>A method for such data has to estimate all karyotypes jointly, read zeros as evidence, and work from two time points</h2>
+  <p class="lede"><b>Question.</b> Given what the data look like, what must a method do with them?</p>
+  <div class="cols">
+    <div>
+      <h3>Structure of the counts</h3>
+      <ul>
+        <li>A few abundant clones, and a long tail of karyotypes seen once or twice.</li>
+        <li>Most one-step neighbours of an abundant clone are never seen. Yet they are what we most want to know: is gaining or losing this chromosome beneficial?</li>
+        <li><b>Unseen is not missing data.</b> Next to a clone of several hundred cells, a neighbour that is not less fit should have been drawn. Not drawing it is itself evidence that it is less fit.</li>
+      </ul>
+      <h3>Limits of a staged method</h3>
+      <ul>
+        <li>alfak was built for passaged cultures with many time points.</li>
+        <li>It fits the frequent karyotypes (≥ <code>minobs</code> cells) first, then each neighbour on its own with its parents fixed, then smooths with Kriging.</li>
+        <li>With two sparse time points there are few frequent karyotypes to start from (a median of {{pt_freq10_med}} at minobs 10, previous pages). And a neighbour's counts never feed back into its parent's estimate.</li>
+        <li>How the two methods compare on data with a known landscape is Part 3; this part only describes the model.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="widget" data-widget="neighbourhood"></div>
+      <h3>Design goals</h3>
+      <ol class="goals">
+        <li><b>Use every cell, including zeros</b>, in one count likelihood.</li>
+        <li><b>Estimate all karyotypes jointly</b>: frequent clones, rare ones and unseen neighbours inform each other.</li>
+        <li><b>Two time points are the minimum</b>; more time points are an extension, never a requirement.</li>
+        <li><b>Honest uncertainty</b>, calibrated on held-out landscapes.</li>
+        <li><b>Drop-in for alfak</b>: the same output files, so existing analyses run unchanged.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="takeaway"><h3>Findings</h3><ul>
+    <li>The data have few frequent karyotypes and many unseen neighbours, so a method cannot rely on frequent karyotypes alone.</li>
+    <li>The five design goals follow from this: one count likelihood with zeros, joint estimation, two time points as the minimum, calibrated uncertainty, alfak's output files.</li>
+  </ul></div>
+</section>
+
+<section id="pipeline" class="slide" data-title="The pipeline">
+  <div class="kicker">Part 1 · Overview</div>
+  <h2>One fit: set up the problem, build one likelihood, fit it once, report relative fitness</h2>
+  <p class="lede"><b>Question.</b> What are the steps of one KARST fit, from the input counts to the reported fitness?</p>
+  <div class="flow" id="flow">
+    <div class="flow-in"><b>Input</b> counts per karyotype × time point, intervals, β, baseline birth rate <tex>b_0</tex> <button class="flow-link" data-step="1">step 1</button></div>
+    <div class="flow-row">
+      <div class="flow-label">Set up</div>
+      <button class="flow-box" data-step="2"><i>2</i><b>Majors and domain</b><span>abundant clones + all their one-step neighbours</span></button>
+      <button class="flow-box" data-step="3"><i>3</i><b>Missegregation kernel</b><span>probability a daughter changes karyotype</span></button>
+      <button class="flow-box" data-step="4"><i>4</i><b>Dynamics</b><span>growth + influx, closed form</span></button>
+    </div>
+    <div class="flow-row">
+      <div class="flow-label">Model</div>
+      <button class="flow-box" data-step="5"><i>5</i><b>Count likelihood</b><span>Poisson counts at every time point</span></button>
+      <button class="flow-box" data-step="6"><i>6</i><b>Initial abundances</b><span>mutation–selection balance over a history <tex>h</tex></span></button>
+      <button class="flow-box" data-step="7"><i>7</i><b>Landscape prior</b><span>trend in copy number + residual</span></button>
+    </div>
+    <div class="flow-row">
+      <div class="flow-label">Fit</div>
+      <button class="flow-box" data-step="8"><i>8</i><b>Laplace fit</b><span>at every candidate <tex>h</tex>; keep the best; check convergence</span></button>
+      <button class="flow-box" data-step="9"><i>9</i><b>Relative fitness</b><span>against the majors' mean</span></button>
+      <button class="flow-box" data-step="10"><i>10</i><b>Calibrated uncertainty</b><span>model sd + model error</span></button>
+    </div>
+    <div class="flow-row">
+      <div class="flow-label">Report</div>
+      <button class="flow-box" data-step="11"><i>11</i><b>Predict and export</b><span>beyond the domain; alfak's files</span></button>
+      <button class="flow-box flow-branch" data-step="12"><i>12</i><b>More than two time points</b><span>anchored (default), pairwise or state space change steps 2, 5 and 6</span></button>
+    </div>
+  </div>
+  <p class="note">The full flowcharts follow: the whole path of a fit, then the core in one chart with its steps linked to the explanations below.</p>
+</section>
+
+<section id="flowmap" class="slide" data-title="Flowchart: the whole path">
+  <div class="kicker">Part 1 · Flowcharts</div>
+  <h2>Every fit takes one of four paths into the same core</h2>
+  <p class="lede"><b>Question.</b> Which path does a fit take, given the number of time points and the <code>series</code> setting?</p>
+  <figure class="flowchart r169">
+    <!--FLOWCHART:flow_overview:Flowchart of fit_sparse_joint: input and checks; with two time points the two-time-point fit, with more the method named by series (pairwise, state space, or anchored by default); every path enters the common core of problem, fit at every history, best history and relative fitness; outputs are the fit object, predict() and the alfak files.-->
+    <figcaption>How <code>fit_sparse_joint()</code> chooses its path.</figcaption>
+  </figure>
+  <div class="takeaway"><h3>Findings</h3><ul>
+    <li>With two time points the fit goes straight to the core.</li>
+    <li>With more, <code>series</code> names the method: anchored (the default), pairwise or state space.</li>
+    <li>Pairwise and state space first leave out time points until every pair of consecutive time points is covered. If only the first and last are left, the two-time-point fit runs instead.</li>
+  </ul></div>
+</section>
+
+<section id="corechart" class="slide" data-title="Flowchart: the core">
+  <div class="kicker">Part 1 · Flowcharts</div>
+  <h2>The core: set up once, fit at every candidate history, keep one, report relative fitness</h2>
+  <p class="lede"><b>Question.</b> What does the core of every fit do, from the majors to the output? The chart shows two time points; the anchored, pairwise and state-space paths run the same steps on their own counts.</p>
+  <div class="chart-stack">
+    <figure class="flowchart r169">
+      <!--FLOWCHART:flow_core:Flowchart of the core for two time points: 1 major karyotypes, 2 domain, stop if a time point has no cell in the domain, 3 kernel and trend design; for every candidate history 4 priors, 5 likelihood, 6 scales by Laplace marginal likelihood, 7 convergence check; then 8 history, 9 posterior, 10 relative fitness, 11 output.-->
+    </figure>
+    <div class="chart-map">
+      <h3>Chart boxes and the corresponding steps of the method</h3>
+      <ol class="map">
+        <li><span><b>Input</b> (top box)</span><span class="map-go"><button type="button" data-step="1">1</button></span></li>
+        <li><span><b>1–2</b> Majors, domain; stop if a time point has no cell in it</span><span class="map-go"><button type="button" data-step="2">2</button></span></li>
+        <li><span><b>3</b> Missegregation kernel and trend design</span><span class="map-go"><button type="button" data-step="3">3</button><button type="button" data-step="7">7</button></span></li>
+        <li><span><b>4</b> Priors: initial abundances over the history <tex>h</tex>, landscape prior</span><span class="map-go"><button type="button" data-step="6">6</button><button type="button" data-step="7">7</button></span></li>
+        <li><span><b>5</b> Likelihood: dynamics in closed form, Poisson counts</span><span class="map-go"><button type="button" data-step="4">4</button><button type="button" data-step="5">5</button></span></li>
+        <li><span><b>6–7</b> Laplace fit of the scales, convergence check</span><span class="map-go"><button type="button" data-step="8">8</button></span></li>
+        <li><span><b>8</b> History: lowest objective at the posterior mode</span><span class="map-go"><button type="button" data-step="6">6</button><button type="button" data-step="8">8</button></span></li>
+        <li><span><b>9</b> Posterior: mode and expected information</span><span class="map-go"><button type="button" data-step="8">8</button></span></li>
+        <li><span><b>10</b> Relative fitness, calibrated sd</span><span class="map-go"><button type="button" data-step="9">9</button><button type="button" data-step="10">10</button></span></li>
+        <li><span><b>11</b> Output: fit object, <code>predict()</code>, alfak's files</span><span class="map-go"><button type="button" data-step="11">11</button></span></li>
+      </ol>
+      <p class="note">Steps 4–7 sit in the loop box: they run once for each candidate history <tex>h</tex>, one fit each. Step 8 keeps one of those fits.</p>
+    </div>
+  </div>
+</section>

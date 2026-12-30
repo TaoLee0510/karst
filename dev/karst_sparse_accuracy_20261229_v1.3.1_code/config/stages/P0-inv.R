@@ -1,0 +1,3 @@
+# Stage "P0-inv" (G0): the 1,014 stored fits of the 338 pilot sets, in 26 parts of 13 sets. Reads stored records only.
+plan_stage <- function(run) { n <- 26L; data.frame(task = sprintf("inv%02d", seq_len(n)), class = "inventory", script = "scripts/task_inventory.R", args = paste(seq_len(n), n), libs = "RUN/build/baseline/lib", inputs = "RUN/manifest/freeze/D.tsv",
+  sources = "CODE/R/boot.R,CODE/R/manifest.R,CODE/R/guard.R,CODE/R/generate.R,CODE/R/methods.R,CODE/R/score_landscape.R,CODE/R/inventory.R", output = sprintf("inventory/reading2/part%02d.rds", seq_len(n)), mem = 8, timing = seq_len(n) <= 1L, stringsAsFactors = FALSE) }

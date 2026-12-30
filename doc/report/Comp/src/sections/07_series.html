@@ -1,0 +1,82 @@
+<!-- ============================================================ PART 1: more than two time points -->
+<section id="series" class="slide" data-title="More than two time points">
+  <div class="kicker">Part 1 · More than two time points</div>
+  <h2>Three ways to use time points in between; anchored is the default</h2>
+  <p class="lede"><b>Question.</b> With more than two time points, how can a fit use the ones in between? The three methods differ in which time points define the majors and the domain, and in whether the trajectory restarts at each time point.</p>
+  <div class="seg" data-seg="series" role="group" aria-label="Method">
+    <button data-v="anchored" class="on">Anchored (default)</button>
+    <button data-v="pairwise">Pairwise</button>
+    <button data-v="state_space">State space</button>
+  </div>
+  <div class="series-grid">
+    <div class="widget" data-widget="series"></div>
+    <div>
+      <div class="method-panel" data-method="anchored">
+        <h3>Anchored · <code>series = "anchored"</code></h3>
+        <texd>y_{ki}\sim\operatorname{Poisson}\bigl(e^{\theta_k-d_rt_k}\,n_i(t_k)\bigr),\qquad n(t_k)\ \text{from } t_0</texd>
+        <ul>
+          <li><b>Uses:</b> majors and domain from the first and last time point. One trajectory from <tex>t_0</tex>, fitted to every later time point. Time points in between count for the majors only, with weight <tex>\omega</tex>.</li>
+          <li><b>Leaves out</b> a time point with no cell on the majors: its depth offset is free, so it carries no information. On Salehi, {{drop_sal_anch_inputs}} of {{sal_multi}} multi-passage trajectories lost {{drop_sal_anch_tp}} time points this way.</li>
+          <li><b>Assumes:</b> one landscape; intermediate counts follow the trajectory up to overdispersion.</li>
+          <li><b>Good for:</b> passaged cultures without sweeps. The cheapest of the three.</li>
+        </ul>
+      </div>
+      <div class="method-panel" data-method="pairwise" hidden>
+        <h3>Pairwise · <code>series = "pairwise"</code></h3>
+        <texd>y_{k-1,i}\sim\operatorname{Poisson}\bigl(e^{\zeta_{ki}}\bigr),\qquad i\in\mathcal D_k</texd>
+        <texd>y_{ki}\sim\operatorname{Poisson}\bigl(e^{\theta_k-d_r\Delta_k}\,n^{(k)}_i(\Delta_k;\zeta_k)\bigr)</texd>
+        <ul>
+          <li><b>Uses:</b> each pair of consecutive time points is fitted as two time points are, with its own majors, domain, initial abundances and depth. All pairs share one landscape.</li>
+          <li><b>Leaves out</b> a time point only if its pair's domain has none of its cells ({{drop_sal_pw_tp}} time points on Salehi).</li>
+          <li><b>Assumes:</b> each pair restarts from the observed counts, so the trajectory is not carried across time points.</li>
+          <li><b>Risk:</b> passaging drift within a pair is read as selection.</li>
+        </ul>
+      </div>
+      <div class="method-panel" data-method="state_space" hidden>
+        <h3>State space · <code>series = "state_space"</code></h3>
+        <texd>z_{ki}\sim\mathcal N\Bigl(\log n^{(k)}_i(\Delta_k;z_{k-1})-d_r\Delta_k+\theta_k,\ \frac{c\,v_{ki}}{c+v_{ki}}\Bigr)</texd>
+        <texd>v_{ki}=\frac{\sigma^2_{\text{drift}}\,\Delta_k}{f_{ki}},\qquad y_{ki}\sim\operatorname{Poisson}\bigl(e^{z_{ki}}\bigr)</texd>
+        <ul>
+          <li><b>Uses:</b> a latent abundance <tex>z_{ki}</tex> at every time point, linked to the next by the dynamics plus drift. The pairs' domains are as in pairwise.</li>
+          <li><b>Drift</b> has the variance of neutral drift in frequency (<tex>f_{ki}</tex>: the mean share at the two time points), capped at <tex>c=4</tex>. <tex>\sigma^2_{\text{drift}}</tex> is a fifth estimated scale; as it goes to 0, the method becomes anchored, with every time point used for every karyotype.</li>
+          <li><b>Assumes:</b> departures from the trajectory are drift-like.</li>
+          <li><b>Cost:</b> the most expensive, and the least often accepted by the convergence check.</li>
+        </ul>
+      </div>
+      <p class="note">There is no automatic choice between the three: the method is named in <code>series</code>. <a href="#methods">3D</a> compares them on the same inputs.</p>
+    </div>
+  </div>
+  <div class="series-chart-head">
+    <h3>The method as a flowchart</h3>
+    <div class="seg" data-seg="series" role="group" aria-label="Method of the flowchart">
+      <button data-v="anchored" class="on">Anchored (default)</button>
+      <button data-v="pairwise">Pairwise</button>
+      <button data-v="state_space">State space</button>
+    </div>
+  </div>
+  <figure class="flowchart series-chart r169" data-method="anchored">
+    <!--FLOWCHART:flow_anchored:Flowchart of the anchored method: majors and domain from the first and last time point; stop if either has no cell in the domain; leave out a time point in between with no cell on the majors; weight of the time points in between from a first fit unless given; counts used; one trajectory from the first time point; then the core steps 3 to 11.-->
+    <figcaption>Anchored (<code>series = "anchored"</code>, the default). "Core chart" is the chart under "Flowchart: the core".</figcaption>
+  </figure>
+  <figure class="flowchart series-chart r169" data-method="pairwise" hidden>
+    <!--FLOWCHART:flow_pairwise:Flowchart of the pairwise method: majors and domain for every pair of consecutive time points; leave out time points until every time point has a cell in its pair's domain, or fall back to the two-time-point fit; states; per pair its own initial abundances and depth; likelihood of each pair; one shared landscape; then the core steps 3 and 6 to 11.-->
+    <figcaption>Pairwise (<code>series = "pairwise"</code>). "Core chart" is the chart under "Flowchart: the core".</figcaption>
+  </figure>
+  <figure class="flowchart series-chart r169" data-method="state_space" hidden>
+    <!--FLOWCHART:flow_state_space:Flowchart of the state-space method: pair domains and coverage as in pairwise, or the two-time-point fit; states; latent log abundances at every time point; transition with drift; each time point observed once; scales including the drift; then the core steps 3 and 6 to 11.-->
+    <figcaption>State space (<code>series = "state_space"</code>). "Core chart" is the chart under "Flowchart: the core".</figcaption>
+  </figure>
+  <div class="howto"><h3>Legend</h3><ul>
+    <li>The example is a clonal sweep: clone A gives way to B, then B to C. Each bar is a time point; hover a block to see its share.</li>
+    <li>The buttons switch the method. The example, the panel beside it and the flowchart below follow the choice.</li>
+    <li>Each panel gives the method's formula, what it uses, what it leaves out, what it assumes, and its risk or cost.</li>
+    <li>Symbols: <tex>y_{ki}</tex>, cells of karyotype <tex>i</tex> at time point <tex>k</tex>; <tex>\theta_k</tex>, the depth offset (it absorbs the different number of cells sequenced); <tex>-d_r t_k</tex> removes the growth of the most abundant karyotype <tex>r</tex>; <tex>n_i</tex>, the expected abundance.</li>
+    <li><tex>\omega</tex> (anchored): the weight of the time points in between, set from the majors' overdispersion in a first fit. It keeps a clone that rises by chance and then vanishes from being read as highly fit.</li>
+  </ul></div>
+  <div class="takeaway"><h3>Findings</h3><ul>
+    <li><b>Anchored</b> (default): one trajectory, majors and domain from the first and last time point. The cheapest; suited to passaged cultures without sweeps.</li>
+    <li><b>Pairwise:</b> every pair restarts from its own counts. Drift within a pair can be read as selection.</li>
+    <li><b>State space:</b> adds drift between time points. The most expensive and the least often accepted by the convergence check.</li>
+    <li>With two time points the three methods give exactly the same fit.</li>
+  </ul></div>
+</section>

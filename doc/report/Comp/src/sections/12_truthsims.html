@@ -1,0 +1,100 @@
+<section id="truthsims" class="slide" data-title="The two simulated truths">
+  <div class="kicker">Part 3.0 · Data · the two simulators with a known landscape</div>
+  <h2>Both simulators draw their true landscapes from the same formula; they differ in the simulator's rules, the time scale and what the methods are given</h2>
+  <p class="lede"><b>Question.</b> alfak's ABM simulator (Part 3A) and the Sparse ABM simulator (Part 3B) both score fitness estimates against a known Gaussian-random-field landscape. Do they use the same landscape formula? Where do they differ?</p>
+  <texd>f(k) \;=\; \frac{1}{\pi\sqrt{N}}\sum_{i=1}^{N}\sin\!\Big(\frac{\lVert k-c_i\rVert_2}{\lambda}\Big),\qquad N = 10\ \text{centroids } c_i,\ \text{wavelength } \lambda</texd>
+  <p class="lede">The true fitness of karyotype k is a scaled sum of sines. Each sine takes the Euclidean distance from k to one of {{tp_paper_ncent}} random centroids c<sub>i</sub>, divided by the wavelength λ. A smaller λ makes the sine change faster, so the landscape is more rugged. Both simulators use this formula with the same generating settings: centroids at integer coordinates from {{tp_paper_cent_range}} on {{tp_paper_nchr}} chromosomes, redrawn until the diploid founder is fit enough.</p>
+
+  <figure class="fig r169" data-fig="data/truthsims_compare"><figcaption>a–g: what the methods are given, for every two-time-point input: alfak's ABM simulator's windows of 2, 4 and 8 records (first and last time point; 400 simulations) and of 4 records in the varied-missegregation set (125), and the Sparse ABM simulator's {{c_ts_own_n}} held-out core datasets. Circle: median; thick bar: quartiles; thin line: 10th to 90th percentile (the medians and quartiles are those of the table "What the methods are given" below, checked equal). h: the truth each simulator scores against, as a function of the formula's f: alfak's ABM simulator scores f itself; the Sparse ABM simulator scores the per-day rate the simulated counts follow, log(1 + max(f, 0) Δt) / Δt with Δt = 0.1 day, which is 0 for every f ≤ 0 and slightly below f above 0.</figcaption></figure>
+
+  <p class="lede">The table keeps the items that matter for reading Parts 3A and 3B side by side, from the landscape to the score. Also the same in both, not listed: the centroids and the founder rule, the time step and starting population, the missegregation rule, the passaging rule; the divisions per step have the same mean.</p>
+  <table class="cmp truthcmp">
+    <thead><tr><th>Item</th><th>alfak's ABM simulator (Part 3A)</th><th>Sparse ABM simulator (Part 3B)</th><th>Same?</th></tr></thead>
+    <tbody>
+      <tr class="grp"><th colspan="4">A · The landscape (the truth)</th></tr>
+      <tr><td>Fitness of a karyotype</td><td>f(k) above (<code>getf</code>, <code>utils_karyo.R</code>; the simulator writes π as 3.14159)</td><td>f(k) above (<code>landscape.R</code>, <code>abm.cpp</code>)</td><td><span class="sd same">same</span><span class="sd-note">π rounding: below 10<sup>−6</sup></span></td></tr>
+      <tr><td>Wavelengths λ</td><td>{{tp_paper_lambdas}}; the missegregation set at λ = {{tp_mis_lambda}} only</td><td>{{tp_own_lambdas}} (0.2 added on 2026-11-18)</td><td><span class="sd diff">different</span></td></tr>
+      <tr><td>Landscapes and trajectories</td><td>{{tp_paper_n_abm}} landscapes, {{abm_sims_per_lambda}} per λ, one trajectory each; missegregation set: {{tp_paper_n_mis}} landscapes, {{tp_mis_per_rate}} per rate</td><td>held-out split: {{tp_own_per_lambda}} landscapes per λ ({{tp_own_heldout}} in all), one trajectory scored on each; a separate development split of {{tp_own_dev}} landscapes was used to tune KARST</td><td><span class="sd effect">same number per λ</span><span class="sd-note">the wavelengths differ (row above)</span></td></tr>
+
+      <tr class="grp"><th colspan="4">B · The simulator</th></tr>
+      <tr><td>Code</td><td>alfakR <code>run_abm_simulation_grf</code> (<code>abm_core.cpp</code>, alfakR main 4ad82b0)</td><td>its own <code>abm.cpp</code>, checked against closed-form results (<code>validate_abm.R</code>)</td><td><span class="sd diff">different code</span></td></tr>
+      <tr><td>Clones with f ≤ 0</td><td>the whole clone dies in that step</td><td>no division; the cells survive and are thinned at passaging</td><td><span class="sd diff">different</span></td></tr>
+      <tr><td>Missegregation rate β</td><td>5×10<sup>−5</sup>; missegregation set {{tp_mis_rates}}</td><td>5×10<sup>−5</sup></td><td><span class="sd same">same</span><span class="sd-note">main set</span></td></tr>
+      <tr><td>Recorded population</td><td>at every passage, just before it: {{tp_paper_ntimes}} time points by day {{tp_paper_tlast}}, one every {{tp_paper_spacing_med}} days (median; {{tp_paper_spacing_range}})</td><td>every {{tp_own_record}} days up to day {{tp_own_end}}</td><td><span class="sd diff">different</span></td></tr>
+
+      <tr class="grp"><th colspan="4">C · What the methods are given</th></tr>
+      <tr><td>Period</td><td>before day 120</td><td>first time point on day {{tp_own_t0}}</td><td><span class="sd diff">different</span></td></tr>
+      <tr><td>Time points</td><td>windows of 2, 4 and 8 passages: first and last, or all of them</td><td>two</td><td><span class="sd diff">different</span></td></tr>
+      <tr><td>Days apart</td><td>1, 3 and 7 passages: {{tp_p2_days}}, {{tp_p4_days}} and {{tp_p8_days}} days (median, quartiles)</td><td>{{tp_own_core_days}} days; stress designs {{tp_own_short_days}}</td><td><span class="sd diff">different</span></td></tr>
+      <tr><td>Cells per time point</td><td>{{tp_paper_cells}}, a multinomial draw from the population</td><td>{{tp_own_core_cells}}, including 100 / 3,000 and 3,000 / 100; one design regrows from {{tp_own_bottleneck}} cells</td><td><span class="sd diff">different</span></td></tr>
+      <tr><td>The counts</td><td colspan="2">same statistics on both sides, in the table below</td><td><span class="sd diff">different</span></td></tr>
+
+      <tr class="grp"><th colspan="4">D · The score</th></tr>
+      <tr><td>Truth</td><td>f itself, negative values included</td><td>the per-day rate the simulated counts follow, log(1 + max(f, 0) Δt) / Δt</td><td><span class="sd diff">different</span></td></tr>
+      <tr><td>Karyotypes scored</td><td>those in each method's fitted landscape: frequent, one and two steps away; they differ between methods</td><td>the same for every method: the observed karyotypes and up to 2,000 sampled karyotypes one and two steps away (three and four in a separate check)</td><td><span class="sd diff">different</span></td></tr>
+      <tr><td>Measures</td><td>Pearson r, Spearman ρ and rescaled R² with the truth; forecasts that beat "no change"</td><td>error of the centred fitness against that of "no fitness differences"; Spearman; the sign of one-copy changes; interval coverage</td><td><span class="sd diff">different</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Inputs to the methods: the same statistics for both simulators</h3>
+  <table class="small truthprof">
+    <thead><tr><th></th><th>alfak's ABM simulator, window of 2</th><th>alfak's ABM simulator, window of 4</th><th>alfak's ABM simulator, window of 8</th><th>alfak's ABM simulator, varied missegregation, window of 4</th><th>Sparse ABM simulator, core designs</th></tr></thead>
+    <tbody>
+      <tr><td>Two-time-point inputs</td><td>{{tp_p2_n}}</td><td>{{tp_p4_n}}</td><td>{{tp_p8_n}}</td><td>{{tp_m4_n}}</td><td>{{tp_own_n}}</td></tr>
+      <tr><td>Days between the time points</td><td>{{tp_p2_days}}</td><td>{{tp_p4_days}}</td><td>{{tp_p8_days}}</td><td>{{tp_m4_days}}</td><td>{{tp_own_days}}</td></tr>
+      <tr><td>Cells per time point</td><td>{{tp_p2_cells}}</td><td>{{tp_p4_cells}}</td><td>{{tp_p8_cells}}</td><td>{{tp_m4_cells}}</td><td>{{tp_own_cells}}</td></tr>
+      <tr><td>Karyotypes observed</td><td>{{tp_p2_kary}}</td><td>{{tp_p4_kary}}</td><td>{{tp_p8_kary}}</td><td>{{tp_m4_kary}}</td><td>{{tp_own_kary}}</td></tr>
+      <tr><td>Share seen at both time points</td><td>{{tp_p2_shared}}</td><td>{{tp_p4_shared}}</td><td>{{tp_p8_shared}}</td><td>{{tp_m4_shared}}</td><td>{{tp_own_shared}}</td></tr>
+      <tr><td>Total variation between the time points</td><td>{{tp_p2_tv}}</td><td>{{tp_p4_tv}}</td><td>{{tp_p8_tv}}</td><td>{{tp_m4_tv}}</td><td>{{tp_own_tv}}</td></tr>
+      <tr><td>Largest clone</td><td>{{tp_p2_top}}</td><td>{{tp_p4_top}}</td><td>{{tp_p8_top}}</td><td>{{tp_m4_top}}</td><td>{{tp_own_top}}</td></tr>
+      <tr><td>Share seen in one cell only</td><td>{{tp_p2_single}}</td><td>{{tp_p4_single}}</td><td>{{tp_p8_single}}</td><td>{{tp_m4_single}}</td><td>{{tp_own_single}}</td></tr>
+    </tbody>
+  </table>
+
+  <div class="howto"><h3>Legend</h3>
+    <ul>
+      <li><b>The second table:</b> median (quartiles) over inputs. The columns of alfak's ABM simulator use the first and last time point of each window, as its two-time-point inputs do; the missegregation set pools its five rates. The Sparse ABM simulator's column is the {{tp_own_core_n}} held-out datasets of the eight core designs (five wavelengths), the datasets of Part 3B.</li>
+      <li><b>The settings of alfak's ABM simulator</b> in rows A and B are those of the paper's main set; the paper does not publish the script of its missegregation set, whose files agree with the main set on everything they record (chromosomes, centroids, copy numbers, recording, cells per time point).</li>
+      <li><b>Figure a–g</b> draws the second table. One panel per statistic, one row per group of inputs. Brown = alfak's ABM simulator; dark blue-grey = Sparse ABM simulator.</li>
+      <li><b>Marks:</b> circle = median; thick bar = quartiles; thin line = 10th to 90th percentile. Panels a–c use a log scale. The medians and quartiles equal the second table ({{c_ts_checks}} values checked by the script).</li>
+    </ul>
+    <table class="cmp small">
+      <thead><tr><th>Panel</th><th>Statistic</th></tr></thead>
+      <tbody>
+        <tr><td>a</td><td>Days between the two time points</td></tr>
+        <tr><td>b</td><td>Cells per time point</td></tr>
+        <tr><td>c</td><td>Karyotypes observed</td></tr>
+        <tr><td>d</td><td>Share of karyotypes seen at both time points</td></tr>
+        <tr><td>e</td><td>Total variation distance between the two time points (larger = the make-up changed more)</td></tr>
+        <tr><td>f</td><td>Share of the largest clone</td></tr>
+        <tr><td>g</td><td>Share of karyotypes seen in one cell only</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><b>Panel h:</b> x axis = the formula's f; y axis = the number used as the truth when scoring.
+        Brown solid line: alfak's ABM simulator uses f itself, negative values included.
+        Dark dashed line: the Sparse ABM simulator uses the per-day rate the simulated counts follow, log(1 + max(f, 0) Δt) / Δt with Δt = 0.1 day. It is 0 for f ≤ 0 and slightly below f above 0.</li>
+      <li><b>Shaded area in h:</b> f ≤ 0. In alfak's ABM simulator such a clone dies at once. In the Sparse ABM simulator it stops dividing and is scored 0.</li>
+      <li><b>The first table</b> has four groups: A the landscape, B the simulator, C what the methods are given, D the score. The last column, "Same?", marks each row same or different.</li>
+      <li><b>The second table</b> gives the median (quartiles) of each statistic over all two-time-point inputs.</li>
+    </ul>
+  </div>
+  <div class="takeaway"><h3>Findings</h3>
+    <ul>
+      <li><b>The landscapes come from the same source.</b> All differences come from the rows marked "different".</li>
+      <li><b>Same landscapes, different inputs.</b> alfak's ABM simulator gives {{tp_paper_cells}} cells at every passage, days to weeks apart, early in adaptation: it follows one population closely (a, b). The Sparse ABM simulator gives two samples of {{tp_own_core_cells}} cells, months to years apart, late in adaptation.</li>
+      <li><b>The Sparse ABM simulator's inputs see fewer karyotypes at both time points</b> (d: median {{c_ts_shared_own}}, against {{c_ts_shared_p8}} for alfak's ABM simulator's window of 8, and more for its shorter windows).</li>
+      <li><b>Its inputs also spread over the whole range of change and clonality</b> (e, f), from nearly frozen to complete turnover: total variation median {{c_ts_tv_own}}, against {{c_ts_tv_p2}} to {{c_ts_tv_p8}} as the window of alfak's ABM simulator grows.</li>
+      <li><b>The varied-missegregation set is the most dispersed</b> (panels c, f, g; medians):
+        <ul>
+          <li>karyotypes observed: {{c_ts_kary_m4}}, against {{c_ts_kary_p2}} in the main set and {{c_ts_kary_own}} in the Sparse ABM simulator;</li>
+          <li>largest clone: {{c_ts_top_m4}}, against {{c_ts_top_p4}} in the main set;</li>
+          <li>share of karyotypes seen in one cell: {{c_ts_single_m4}}, against {{c_ts_single_p4}} in the main set and {{c_ts_single_own}} in the Sparse ABM simulator.</li>
+        </ul></li>
+      <li><b>Why it is so dispersed:</b> it pools five missegregation rates up to 16 times the default, and the higher rates make the population more dispersed. 3E (<a href="#rate-dispersion">E3</a>) links this property to KARST's Fig. 2d gap.</li>
+      <li><b>Different truths (h).</b> For a fit karyotype the two truths almost agree. For a lethal one (f ≤ 0), alfak's ABM simulator keeps the negative f and the Sparse ABM simulator scores 0. So differences among lethal karyotypes count only in the score on alfak's ABM simulator.</li>
+      <li><b>Main differences (rows C and D):</b> the time scale; the cells per time point; the truth (signed f against a growth rate); the karyotypes scored (each method's own against a common set); the measures (r, ρ and R² against error ratio, direction and coverage).</li>
+      <li><b>Conclusion: the two parts' scores cannot be set side by side.</b> Compare KARST and alfak only within each part.</li>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+# ProCESS paper-comparison design
+
+This directory records the source configuration for P3. Run `Rscript Code/config/freeze_design.R PROJECT` to check the completed P2 ledger and pin metadata and write hashed manifests under `Results/02_design`. The exploration, pilot and sealed schedules are separate files. The sealed schedule contains seed assignments, and the exploration job manifests contain only exploration tissues.
+
+## Tissue, sampling and time points
+
+- Use one centered diploid founder and a 1,000 by 1,000 lattice. The engine and X6 builds are independently pinned by revision and binary hash.
+- Draw 100 GRF centroids per tissue with independent coordinate values uniform on [0, 8], using the tissue's landscape seed and wavelength 0.8. The additive optimum has three distinct autosomes, chosen with the same kind of tissue-specific seed, each displaced by one copy in a seeded direction. All additive weights are one.
+- The four planned destructive observation sizes are 50,000, 100,000, 200,000 and 300,000. The two-, three- and four-time-point fit inputs use the specified subsets of the same observed trajectory. Use the actual elapsed days for all methods. The forecast size targets are 500,000 and 800,000, with additional homogeneous-growth targets at 30 and 90 days after the tissue first reaches 900,000 cells.
+- X2 saves the first checkpoint before drawing any cells. Each restored arm applies its assigned geometry at each later time point. All arms stay on the same side of the split and share their tissue ID as the unit of inference.
+- X3 removes the tumor at 500,000 cells apart from its 1% residue and starts the observed series with 1,000 cells drawn from the removed tumor. Observe recurrence at 100,000 and 300,000 cells. The two-time-point forecast uses the primary sample and first recurrence observation to forecast later recurrence.
+- In X4's early arm, apply treatment immediately after the pre-switch observation at 100,000 cells. The post-switch 15-day observation supplies the second time point and the 45-day observation is a forecast target. The late arm completes the common training schedule through 300,000 cells before switching to treatment and taking 15- and 45-day target observations. Draw the two resistance chromosomes from the tissue's intervention seed.
+- In X5, introduce D1 at 10,000 live cells and D2 in a D1 cell at 50,000 live cells. The two driver changes multiply the precursor's birth rate by 1.5 and 1.3, respectively. The X6 native calibration uses these same relative multipliers and the approved chromosome deletion-fix build.
+- X7 starts in state `-`. A daughter switches state with probability 0.01 at division, conditional on her parent's state. The `+` state has 1.3 times the birth rate of `-`.
+
+## Fits and scoring
+
+Use the fixed generating missegregation rate for fork designs and 5e-5 for their sensitivity fits. For each X6 passenger-CNA condition, fit the same observed count tables at 0.25, 0.5, 1, 2, 4, 8, 16, 32 and 64 times the reference value of 5e-5. The reference and all sensitivity settings are in `fit_rates.tsv`. X6 uses the P1 calibrated passenger proposal rates to generate observations. Its fit manifests contain nine rates per tissue for each of Karst, alfak-dev and alfak-main, giving 108 pilot fits and 810 exploration fits. Input karyotype labels are dot-separated and time-point column names are days since the first input observation. The review wrappers provide the fit settings and forecast implementation. Use the review settings for non-paper simulations, including `n0 = 50,000`, `nb = 2,000,000`, `minobs = 10` and 45 alfak bootstraps. Compare the methods on the common node set with the ProCESS intrinsic birth-minus-death truth. The scoring configurations also retain the separate realized rate from event and exposure counts. Pair contrasts and resampling by tissue and apply Holm adjustment within each primary endpoint.
+
+The first two exploration tissue IDs from each of the 17 conditions are the P4 pilot. Each X1 tissue contributes four linked observation arms. This gives 34 independent pilot tissues and 82 pilot arms.

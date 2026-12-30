@@ -1,0 +1,22 @@
+{
+  "r_b1_at_2_ks": "0.37",
+  "r_b1_at_all_ks": "0.46",
+  "r_b1_ot_2_ks": "0.30",
+  "r_b1_ot_all_ks": "0.29",
+  "r_b1_ot_2_ang_ks": "55.8",
+  "r_b1_ot_all_ang_ks": "61.8",
+  "r_b1_B_2_ks": "0.35",
+  "r_b1_B_2_ak": "0.54",
+  "r_b1_B_all_ks": "0.30",
+  "r_b1_B_all_ak": "0.65",
+  "r_b1_B_2_ang_ks": "49.3",
+  "r_b1_B_2_ang_ak": "64.1",
+  "r_b1_none_2_ks": "0.29",
+  "r_b1_none_2_ak": "0.32",
+  "r_b1_none_all_ks": "0.23",
+  "r_b1_none_all_ak": "0.55",
+  "r_b1_none_2_n": "471",
+  "r_b1_none_all_n": "346",
+  "r_b1_rule_2_nks": "50",
+  "r_b1_rule_2_nak": "44"
+}

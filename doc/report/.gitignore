@@ -1,0 +1,5 @@
+# Built pages and their inputs stay local; the sources and the build scripts are tracked.
+/karst_report*.html
+/data/
+/versions/
+/vendor/node_modules/

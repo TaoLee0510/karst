@@ -1,0 +1,181 @@
+row	arm	window	pmis	n	r_median
+1,000 cells, every time point;
+given the true rate (the paper)	KARST	2	5e-05	25	0.733215226919594
+Salehi cell numbers, first and last;
+given the true rate	KARST	2	5e-05	25	0.651945510768378
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	KARST	2	5e-05	25	0.651945510768378
+1,000 cells, every time point;
+given the true rate (the paper)	alfak	2	5e-05	25	0.388047532455255
+Salehi cell numbers, first and last;
+given the true rate	alfak	2	5e-05	25	0.377299026070977
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	alfak	2	5e-05	25	0.377299026070977
+1,000 cells, every time point;
+given the true rate (the paper)	KARST	4	5e-05	25	0.785537004524094
+Salehi cell numbers, first and last;
+given the true rate	KARST	4	5e-05	24	0.76815466211714
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	KARST	4	5e-05	24	0.76815466211714
+1,000 cells, every time point;
+given the true rate (the paper)	alfak	4	5e-05	25	0.637825922766382
+Salehi cell numbers, first and last;
+given the true rate	alfak	4	5e-05	24	0.632157348226448
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	alfak	4	5e-05	24	0.632157348226448
+1,000 cells, every time point;
+given the true rate (the paper)	KARST	8	5e-05	25	0.833908037713157
+Salehi cell numbers, first and last;
+given the true rate	KARST	8	5e-05	25	0.834533010483315
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	KARST	8	5e-05	25	0.834533010483315
+1,000 cells, every time point;
+given the true rate (the paper)	alfak	8	5e-05	25	0.718744781378842
+Salehi cell numbers, first and last;
+given the true rate	alfak	8	5e-05	25	0.676908596917603
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	alfak	8	5e-05	25	0.676908596917603
+1,000 cells, every time point;
+given the true rate (the paper)	KARST	2	1e-04	25	0.743368237125795
+Salehi cell numbers, first and last;
+given the true rate	KARST	2	1e-04	25	0.708737823878234
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	KARST	2	1e-04	25	0.677488709746106
+1,000 cells, every time point;
+given the true rate (the paper)	alfak	2	1e-04	25	0.484238175840403
+Salehi cell numbers, first and last;
+given the true rate	alfak	2	1e-04	25	0.461701300340987
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	alfak	2	1e-04	25	0.452839311074567
+1,000 cells, every time point;
+given the true rate (the paper)	KARST	4	1e-04	25	0.817445950559226
+Salehi cell numbers, first and last;
+given the true rate	KARST	4	1e-04	25	0.825287647082508
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	KARST	4	1e-04	25	0.832125358341258
+1,000 cells, every time point;
+given the true rate (the paper)	alfak	4	1e-04	25	0.683148468111587
+Salehi cell numbers, first and last;
+given the true rate	alfak	4	1e-04	25	0.651364463727033
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	alfak	4	1e-04	25	0.676233597649804
+1,000 cells, every time point;
+given the true rate (the paper)	KARST	8	1e-04	25	0.846930418057157
+Salehi cell numbers, first and last;
+given the true rate	KARST	8	1e-04	24	0.884009542210805
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	KARST	8	1e-04	24	0.885397475469124
+1,000 cells, every time point;
+given the true rate (the paper)	alfak	8	1e-04	25	0.79549791042745
+Salehi cell numbers, first and last;
+given the true rate	alfak	8	1e-04	24	0.772918044930983
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	alfak	8	1e-04	24	0.770215889656758
+1,000 cells, every time point;
+given the true rate (the paper)	KARST	2	2e-04	25	0.696680032086888
+Salehi cell numbers, first and last;
+given the true rate	KARST	2	2e-04	24	0.596085452926086
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	KARST	2	2e-04	24	0.582628623933647
+1,000 cells, every time point;
+given the true rate (the paper)	alfak	2	2e-04	25	0.433953778012338
+Salehi cell numbers, first and last;
+given the true rate	alfak	2	2e-04	24	0.415322097566723
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	alfak	2	2e-04	24	0.399766083485231
+1,000 cells, every time point;
+given the true rate (the paper)	KARST	4	2e-04	25	0.790092637576981
+Salehi cell numbers, first and last;
+given the true rate	KARST	4	2e-04	25	0.786143035751234
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	KARST	4	2e-04	25	0.765736656133156
+1,000 cells, every time point;
+given the true rate (the paper)	alfak	4	2e-04	25	0.678858230882279
+Salehi cell numbers, first and last;
+given the true rate	alfak	4	2e-04	25	0.631698549302984
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	alfak	4	2e-04	25	0.61799315734483
+1,000 cells, every time point;
+given the true rate (the paper)	KARST	8	2e-04	25	0.843872505598485
+Salehi cell numbers, first and last;
+given the true rate	KARST	8	2e-04	25	0.881017028520847
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	KARST	8	2e-04	25	0.872734779460191
+1,000 cells, every time point;
+given the true rate (the paper)	alfak	8	2e-04	25	0.814578602614892
+Salehi cell numbers, first and last;
+given the true rate	alfak	8	2e-04	25	0.787567571958802
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	alfak	8	2e-04	25	0.782229531603848
+1,000 cells, every time point;
+given the true rate (the paper)	KARST	2	4e-04	25	0.604042712623054
+Salehi cell numbers, first and last;
+given the true rate	KARST	2	4e-04	25	0.508885209307946
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	KARST	2	4e-04	25	0.249448004817712
+1,000 cells, every time point;
+given the true rate (the paper)	alfak	2	4e-04	25	0.390486394523576
+Salehi cell numbers, first and last;
+given the true rate	alfak	2	4e-04	25	0.336719166085356
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	alfak	2	4e-04	25	0.295913653402701
+1,000 cells, every time point;
+given the true rate (the paper)	KARST	4	4e-04	25	0.70908291818738
+Salehi cell numbers, first and last;
+given the true rate	KARST	4	4e-04	25	0.722529986630828
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	KARST	4	4e-04	25	0.632393454918979
+1,000 cells, every time point;
+given the true rate (the paper)	alfak	4	4e-04	25	0.632088169101618
+Salehi cell numbers, first and last;
+given the true rate	alfak	4	4e-04	25	0.577627468916473
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	alfak	4	4e-04	25	0.552859969568973
+1,000 cells, every time point;
+given the true rate (the paper)	KARST	8	4e-04	25	0.770371015811346
+Salehi cell numbers, first and last;
+given the true rate	KARST	8	4e-04	25	0.836914407459024
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	KARST	8	4e-04	25	0.825370818487687
+1,000 cells, every time point;
+given the true rate (the paper)	alfak	8	4e-04	25	0.793926868132658
+Salehi cell numbers, first and last;
+given the true rate	alfak	8	4e-04	25	0.65941036746414
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	alfak	8	4e-04	25	0.632931421028987
+1,000 cells, every time point;
+given the true rate (the paper)	KARST	2	8e-04	25	0.498323621795869
+Salehi cell numbers, first and last;
+given the true rate	KARST	2	8e-04	20	0.37374426012688
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	KARST	2	8e-04	20	-0.111344000270338
+1,000 cells, every time point;
+given the true rate (the paper)	alfak	2	8e-04	25	0.333662063685223
+Salehi cell numbers, first and last;
+given the true rate	alfak	2	8e-04	20	0.262277742991346
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	alfak	2	8e-04	20	0.130818914450523
+1,000 cells, every time point;
+given the true rate (the paper)	KARST	4	8e-04	25	0.54369363185257
+Salehi cell numbers, first and last;
+given the true rate	KARST	4	8e-04	19	0.54589851997072
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	KARST	4	8e-04	19	0.327945689575433
+1,000 cells, every time point;
+given the true rate (the paper)	alfak	4	8e-04	25	0.561506680294274
+Salehi cell numbers, first and last;
+given the true rate	alfak	4	8e-04	19	0.407404816381154
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	alfak	4	8e-04	19	0.312110766159529
+1,000 cells, every time point;
+given the true rate (the paper)	KARST	8	8e-04	25	0.703066715608355
+Salehi cell numbers, first and last;
+given the true rate	KARST	8	8e-04	17	0.720129386784575
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	KARST	8	8e-04	17	0.631031219239329
+1,000 cells, every time point;
+given the true rate (the paper)	alfak	8	8e-04	25	0.813945762658882
+Salehi cell numbers, first and last;
+given the true rate	alfak	8	8e-04	17	0.441351082737921
+Salehi cell numbers, first and last;
+fitted at 5e-05 (the default)	alfak	8	8e-04	17	0.428489919827358

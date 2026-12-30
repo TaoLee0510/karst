@@ -1,0 +1,8 @@
+# Keep source inputs and generated output local to this project.
+!/.gitignore
+/Data/
+!/Results/
+/Results/**
+!/Results/**/
+!/Results/**/README.md
+/env/

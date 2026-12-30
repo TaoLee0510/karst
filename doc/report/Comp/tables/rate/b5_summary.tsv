@@ -1,0 +1,4 @@
+Where the rate is raised	Salehi later passages, log score per cell (KARST; confirmation lines)	Salehi 41 daughters, angle / W1 (KARST ×1: 88.6° / 1.46)	alfak's ABM simulator, varied missegregation: W1 vs 5e-5 (true rate ≥ ×4)	alfak's ABM simulator, varied missegregation: Fig. 2d	Sparse ABM simulator: error ratio at distance 1 (truth 5e-5)
+forecast only	+0.45 (0.35 to 0.55); all passages pooled peak at ×64	×16: 89.6° / 1.65	1.033 (1.026 to 1.041)	true landscape loses at most 0.08	not applicable (no forecast)
+fit only	+0.03 (−0.04 to 0.09); ×4 and up worse	not run	not run	not run	×1 0.44, ×2 0.60, ×4 1.09
+fit and forecast	+0.31 (0.18 to 0.46)	×64: 52.8° / 1.40	0.977 (0.961 to 0.990)	KARST at or above alfak at every rate (intervals include 0 from 1e-4)	as fit only

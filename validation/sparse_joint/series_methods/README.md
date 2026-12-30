@@ -58,7 +58,9 @@ Each pair is modelled as two time points are (`sparse_joint_model.h`):
 - the first-order closed form over the interval;
 - its own depth.
 
-All pairs share the birth rates and the trend. A pair starts at balance over
+The pairs jointly estimate one landscape, with the same birth rates and
+trend in every pair. Each retained intermediate time point is the end of
+one pair and the start of the next. A pair starts at balance over
 the history plus the population's age at its first time point (`"age"`, the
 default). The alternative `"same"` uses the history alone; it is an internal
 option, `karst.pair_history`, compared as `pairwise_same`.
@@ -192,11 +194,11 @@ false-positive rate:
 
 Results are in `results/` (git-ignored).
 
-On HPC, the task lists hold one line per fit:
+The historical HPC route used task lists with one line per fit:
 `sm_<set><TAB>method<TAB>dataset_id`. They are run by
-`../multi_timepoint/hpc/submit.sh fit BUILD TASKS MEM TIME`. Neither that
-script nor the task lists are in the repository, so the HPC route cannot be
-reproduced from it.
+`../multi_timepoint/hpc/submit.sh fit BUILD TASKS MEM TIME`. Reproducing those
+HPC submissions requires the submit script and task lists from the original
+environment. The repository includes the R entry points described above.
 
 ## Results (build cv10)
 

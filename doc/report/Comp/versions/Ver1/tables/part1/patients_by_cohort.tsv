@@ -1,0 +1,13 @@
+	Glioblastoma (GBM)	Ovarian cancer	Head and neck (HNSC)	Melanoma
+Datasets	20	13	 4	 5
+Time points per dataset	2	2	2	2–5
+Time-point labels in the count files	Primary → Recurrent	treatmentNaive → postNACT	–	–
+Days, first to last time point	179–3,599	13–519	365	2–475
+Cells per time point, median (range)	550 (8–3,889)	408 (46–4,472)	76 (30–289)	8 (0–243)
+Karyotypes per dataset, median (range)	60 (1–1,145)	393 (72–2,015)	24 (15–74)	14 (2–43)
+Karyotypes seen in one cell	14% (0%–67%)	63% (32%–74%)	45% (13%–64%)	50% (28%–63%)
+Karyotypes seen at two or more time points	41% (3%–100%)	16% (5%–41%)	44% (18%–73%)	40% (10%–50%)
+Largest clone at a time point	27% (9%–100%)	11% (5%–24%)	30% (13%–51%)	67% (17%–100%)
+KARST majors per dataset	22 (1–42)	25 (14–35)	12 (5–17)	6 (1–22)
+Karyotypes with ≥ 5 / 10 / 20 cells (alfak's minobs)	35 / 24 / 18	45 / 18 / 6	10 / 4 / 1	4 / 1 / 0
+One-step neighbours of the majors seen at all	3% (0%–23%)	11% (4%–29%)	3% (1%–9%)	3% (2%–5%)

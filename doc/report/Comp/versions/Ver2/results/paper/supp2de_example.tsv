@@ -1,0 +1,7 @@
+fit	arm	window	karyotypes	mae
+KARST 2 time points	KARST	2	8	0.0042
+alfak dev2@f93b2d2 2 time points	alfak	2	8	0.0012
+paper (alfak main@4ad82b0)	paper	2	8	0.0018
+KARST all time points	KARST	8	8	0.0115
+alfak dev2@f93b2d2 all time points	alfak	8	8	0.0041
+paper (alfak main@4ad82b0)	paper	8	8	0.0041

@@ -1,0 +1,5 @@
+# Stage "P0-tab" (G0): one task, the tables of the stage. Needs P0-fit, P0-score, P0-replay and P0-inv.
+plan_stage <- function(run) { for (f in c("generate.R", "methods.R", "baseline_rows.R")) source(file.path(Sys.getenv("CODE"), "R", f), local = TRUE)
+  x <- ua_acc_e_rows(run); own <- c("boot", "manifest", "guard", "generate", "baseline_rows", "methods", "score_landscape", "score_forecast", "score_records", "inventory", "aggregate", "baseline", "collect"); at <- function(d) sprintf("RUN/%s/%s/%s.rds", d, x$arm, x$blind)
+  data.frame(task = "tables", class = "tables", script = "scripts/task_tables.R", args = "all", libs = "", inputs = paste(c("RUN/manifest/freeze/E.tsv", at("scores/v2"), at("replay/v2"), unlist(lapply(names(UA_ACC_FITS), function(m) at(file.path("fits", m)))), sprintf("RUN/inventory/reading2/part%02d.rds", 1:26)), collapse = ","),
+    sources = paste0("CODE/R/", own, ".R", collapse = ","), output = "tables/g0_v2.rds", mem = 8, timing = TRUE, stringsAsFactors = FALSE) }

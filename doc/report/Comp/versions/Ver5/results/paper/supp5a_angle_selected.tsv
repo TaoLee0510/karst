@@ -1,0 +1,85 @@
+fit	window	passage	pos_xv	angle_q10	angle_median	angle_q90	n	arm	tp
+KARST 2 time points	2	1	FALSE	7.3436	26.0669	84.3346	122	KARST	ends
+KARST all time points	2	1	FALSE	7.3436	26.0669	84.3346	122	KARST	all
+KARST pairwise all time points	2	1	FALSE	7.3436	26.0669	84.3346	122	pairwise	all
+KARST state space all time points	2	1	FALSE	7.3436	26.0669	84.3346	122	state_space	all
+alfak dev2@f93b2d2 2 time points	2	1	FALSE	13.6346	52.2193	107.2861	177	alfak	ends
+alfak dev2@f93b2d2 all time points	2	1	FALSE	13.6346	52.2193	107.2861	177	alfak	all
+paper (alfak main@4ad82b0)	2	1	FALSE	11.9881	51.6288	115.6045	106	paper	all
+KARST 2 time points	4	1	FALSE	5.1121	22.7212	77.6517	99	KARST	ends
+KARST all time points	4	1	FALSE	5.2624	19.8771	66.5942	100	KARST	all
+KARST pairwise all time points	4	1	FALSE	7.4437	22.3474	63.5391	154	pairwise	all
+KARST state space all time points	4	1	FALSE	4.6063	19.6175	68.3663	98	state_space	all
+alfak dev2@f93b2d2 2 time points	4	1	FALSE	8.0456	41.7169	89.5956	122	alfak	ends
+alfak dev2@f93b2d2 all time points	4	1	FALSE	6.2689	37.5885	101.1658	121	alfak	all
+paper (alfak main@4ad82b0)	4	1	FALSE	7.1647	30.0023	87.5743	80	paper	all
+KARST 2 time points	8	1	FALSE	5.8654	22.8924	60.7501	113	KARST	ends
+KARST all time points	8	1	FALSE	3.9618	18.7564	54.6821	106	KARST	all
+KARST pairwise all time points	8	1	FALSE	6.2519	24.5266	65.979	151	pairwise	all
+KARST state space all time points	8	1	FALSE	3.6924	21.4852	63.3955	99	state_space	all
+alfak dev2@f93b2d2 2 time points	8	1	FALSE	10.5271	40.55	90.8334	101	alfak	ends
+alfak dev2@f93b2d2 all time points	8	1	FALSE	11.238	65.4154	139.1616	56	alfak	all
+paper (alfak main@4ad82b0)	8	1	FALSE	7.327	38.7147	133.4924	27	paper	all
+KARST 2 time points	2	10	FALSE	1.7038	32.6552	93.6859	122	KARST	ends
+KARST all time points	2	10	FALSE	1.7038	32.6552	93.6859	122	KARST	all
+KARST pairwise all time points	2	10	FALSE	1.7038	32.6552	93.6859	122	pairwise	all
+KARST state space all time points	2	10	FALSE	1.7038	32.6552	93.6859	122	state_space	all
+alfak dev2@f93b2d2 2 time points	2	10	FALSE	15.2539	68.6886	104.5078	177	alfak	ends
+alfak dev2@f93b2d2 all time points	2	10	FALSE	15.2539	68.6886	104.5078	177	alfak	all
+paper (alfak main@4ad82b0)	2	10	FALSE	12.742	63.1094	97.4857	106	paper	all
+KARST 2 time points	4	10	FALSE	0.81	15.6958	65.7472	99	KARST	ends
+KARST all time points	4	10	FALSE	0.7294	14.4085	65.5497	100	KARST	all
+KARST pairwise all time points	4	10	FALSE	1.7922	27.8615	77.3321	154	pairwise	all
+KARST state space all time points	4	10	FALSE	0.6669	14.8812	74.3871	98	state_space	all
+alfak dev2@f93b2d2 2 time points	4	10	FALSE	4.4998	54.4693	89.5228	122	alfak	ends
+alfak dev2@f93b2d2 all time points	4	10	FALSE	5.0813	53.6936	100.9507	121	alfak	all
+paper (alfak main@4ad82b0)	4	10	FALSE	7.5566	46.2863	86.4457	80	paper	all
+KARST 2 time points	8	10	FALSE	0.8959	20.9259	85.8874	113	KARST	ends
+KARST all time points	8	10	FALSE	0.6016	18.6277	62.2197	106	KARST	all
+KARST pairwise all time points	8	10	FALSE	1.5618	31.1388	100.3823	151	pairwise	all
+KARST state space all time points	8	10	FALSE	0.4803	15.7156	63.8787	99	state_space	all
+alfak dev2@f93b2d2 2 time points	8	10	FALSE	12.5509	59.726	94.9315	101	alfak	ends
+alfak dev2@f93b2d2 all time points	8	10	FALSE	5.5548	84.9418	121.6498	56	alfak	all
+paper (alfak main@4ad82b0)	8	10	FALSE	19.4562	50.6942	90.7435	27	paper	all
+KARST 2 time points	2	1	TRUE	13.2461	29.6039	63.0419	259	KARST	ends
+KARST all time points	2	1	TRUE	13.2461	29.6039	63.0419	259	KARST	all
+KARST pairwise all time points	2	1	TRUE	13.2461	29.6039	63.0419	259	pairwise	all
+KARST state space all time points	2	1	TRUE	13.2461	29.6039	63.0419	259	state_space	all
+alfak dev2@f93b2d2 2 time points	2	1	TRUE	12.0552	44.1271	83.4203	208	alfak	ends
+alfak dev2@f93b2d2 all time points	2	1	TRUE	12.0552	44.1271	83.4203	208	alfak	all
+paper (alfak main@4ad82b0)	2	1	TRUE	15.0758	41.1493	82.2782	259	paper	all
+KARST 2 time points	4	1	TRUE	9.736	26.2923	50.1178	283	KARST	ends
+KARST all time points	4	1	TRUE	11.0455	25.4658	49.949	282	KARST	all
+KARST pairwise all time points	4	1	TRUE	11.5733	26.7893	51.8161	229	pairwise	all
+KARST state space all time points	4	1	TRUE	10.6438	25.9048	50.5194	285	state_space	all
+alfak dev2@f93b2d2 2 time points	4	1	TRUE	11.9147	28.8895	56.9695	263	alfak	ends
+alfak dev2@f93b2d2 all time points	4	1	TRUE	10.8407	26.8149	58.626	271	alfak	all
+paper (alfak main@4ad82b0)	4	1	TRUE	12.2125	27.9468	58.8784	285	paper	all
+KARST 2 time points	8	1	TRUE	9.6305	24.0219	55.0971	275	KARST	ends
+KARST all time points	8	1	TRUE	9.4042	23.7913	51.1769	282	KARST	all
+KARST pairwise all time points	8	1	TRUE	10.4854	25.6214	52.294	237	pairwise	all
+KARST state space all time points	8	1	TRUE	9.6482	23.4776	47.3879	289	state_space	all
+alfak dev2@f93b2d2 2 time points	8	1	TRUE	11.5288	31.8098	63.7921	290	alfak	ends
+alfak dev2@f93b2d2 all time points	8	1	TRUE	9.1791	25.0012	51.442	344	alfak	all
+paper (alfak main@4ad82b0)	8	1	TRUE	9.2045	25.6	51.424	338	paper	all
+KARST 2 time points	2	10	TRUE	11.0998	42.0759	83.0124	259	KARST	ends
+KARST all time points	2	10	TRUE	11.0998	42.0759	83.0124	259	KARST	all
+KARST pairwise all time points	2	10	TRUE	11.0998	42.0759	83.0124	259	pairwise	all
+KARST state space all time points	2	10	TRUE	11.0998	42.0759	83.0124	259	state_space	all
+alfak dev2@f93b2d2 2 time points	2	10	TRUE	9.8782	50.9554	94.1926	208	alfak	ends
+alfak dev2@f93b2d2 all time points	2	10	TRUE	9.8782	50.9554	94.1926	208	alfak	all
+paper (alfak main@4ad82b0)	2	10	TRUE	10.2714	58.1875	97.794	259	paper	all
+KARST 2 time points	4	10	TRUE	7.3895	29.8715	62.8137	283	KARST	ends
+KARST all time points	4	10	TRUE	8.2206	29.0226	62.0449	282	KARST	all
+KARST pairwise all time points	4	10	TRUE	10.49	36.7357	74.6441	229	pairwise	all
+KARST state space all time points	4	10	TRUE	7.9638	28.0096	63.9587	285	state_space	all
+alfak dev2@f93b2d2 2 time points	4	10	TRUE	7.1458	38.9725	81.7899	263	alfak	ends
+alfak dev2@f93b2d2 all time points	4	10	TRUE	8.0451	32.0981	78.9666	271	alfak	all
+paper (alfak main@4ad82b0)	4	10	TRUE	9.3225	34.1529	78.0227	285	paper	all
+KARST 2 time points	8	10	TRUE	7.0934	31.0256	64.4843	275	KARST	ends
+KARST all time points	8	10	TRUE	5.3688	27.6016	63.5851	282	KARST	all
+KARST pairwise all time points	8	10	TRUE	9.5472	37.1357	79.7347	237	pairwise	all
+KARST state space all time points	8	10	TRUE	7.2716	27.5437	62.7806	289	state_space	all
+alfak dev2@f93b2d2 2 time points	8	10	TRUE	11.9045	49.8595	89.406	290	alfak	ends
+alfak dev2@f93b2d2 all time points	8	10	TRUE	7.0219	28.3414	65.7629	344	alfak	all
+paper (alfak main@4ad82b0)	8	10	TRUE	8.8833	32.2518	68.8605	338	paper	all

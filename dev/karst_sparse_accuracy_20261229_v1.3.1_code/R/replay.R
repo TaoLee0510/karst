@@ -1,0 +1,46 @@
+# replay.R -- new records against the stored ones of the same data set, rate, method and seeds (plan 4.1). Bit for bit where a stored record exists; a missing one is listed, never replaced.
+# Where the old rounds filed their records. own: results/run2, line L2d's rounds a4own and s4 (other trends); coupled: the coupled round and its second part a4cpl. Several places may hold one record: the first that exists is taken.
+ua_acc_stored_files <- function(r, arm) {
+  own <- r$root == "results"; id <- r$dataset_id; u <- "results_hpc/ua"; l <- "results_hpc/l2d"; r1 <- r$rate_id == "r1"; def <- arm == "D" && !r1; tag <- if (r1) c("both", "default", "oracle") else c(D = "default", O = "oracle")[[arm]]
+  f <- function(kind, m, variant, roots, tags = tag) as.vector(outer(roots, tags, function(b, t) file.path(b, kind, m, r$rate_id, sprintf("%s__%s__%s__%s__%s.rds", id, c(fits = "fit", forecasts = "fc")[[kind]], m, t, variant))))
+  main <- if (own) "results/run2" else r$root; more <- if (own) "results/run2" else c(file.path(l, "l2d_a4cpl_20261223"), r$root); ua <- function(rounds, a, map) if (map) file.path(u, rounds, if (def) "maps_default/default" else "maps", r$rate_id, paste0(id, "__ua__bundle.rds")) else
+    file.path(u, rounds, if (def) "forecasts_default/default" else "forecasts", a, r$rate_id, sprintf("%s__fc__ua__%s__abm5%s.rds", id, a, if (def) "__default" else "")); r2 <- c("ua_s2a_20261225", "ua_s2a2_20261226", "ua_s2b_20261227"); m2 <- c("ua_s3m2_20261229", "ua_s3m2_20261228")
+  list(truth = file.path(main, "truths", if (own) file.path("truth", r$rate_id) else r$generator, paste0(id, "__truth.rds")), fit_U0 = f("fits", "karst", if (own) "default" else "L2d-U0", main), fit_AD = f("fits", "alfak-dev", "default", more), fit_AM = f("fits", "alfak-main", "default", more),
+       fit_UAC = f("fits", "karst", "L2d-U3", if (own) file.path(l, c("l2d_a4own_20261223", "l2d_s4_20261219")) else r$root), fc_K0 = if (own) f("forecasts", "karst", "none", main) else f("forecasts", "karst", "F-L2d-U0", more), fc_AD = f("forecasts", "alfak-dev", "none", more), fc_AM = f("forecasts", "alfak-main", "none", more),
+       fc_N = f("forecasts", "ref_neutral", "none", more), fc_T = f("forecasts", "ref_true_landscape", "none", more, c("oracle", "both", "default")), map_R2 = ua(r2, "F1b-m", TRUE), fc_R2 = ua(r2, "F1b-m", FALSE), map_UAC = ua(m2, "G3", TRUE), fc_UAC = ua(m2, "G3", FALSE))
+}
+# Largest difference between two named or keyed vectors on the same keys in the same order; Inf when the keys differ.
+ua_acc_difference <- function(ka, a, kb, b) { if (!identical(as.character(ka), as.character(kb))) return(if (setequal(ka, kb)) ua_acc_difference(sort(ka), a[order(ka)], sort(kb), b[order(kb)]) else Inf); a <- as.numeric(a); b <- as.numeric(b); if (!identical(is.na(a), is.na(b))) return(Inf); if (all(is.na(a))) 0 else max(abs(a - b), na.rm = TRUE) }
+ua_acc_replay_row <- function(item, file, identical, difference, note = "") data.frame(item = item, file = if (length(file)) file else NA_character_, identical = identical, difference = difference, note = note, stringsAsFactors = FALSE)
+
+# The word of a row. identical: bit for bit. rounding: only for values computed again at the benchmark karyotypes (kriging or the net rate at another list of karyotypes, so other summation order) and only under 1e-12;
+# maps, fit objects, truths and forecasts have no tolerance. Everything else that is not identical "differs" and stops the stage.
+ua_acc_replay_word <- function(z) ifelse(is.na(z$identical), "not compared", ifelse(z$identical, "identical", ifelse(startsWith(z$item, "prediction_") & is.finite(z$difference) & z$difference < 1e-12, "rounding", "differs")))
+# get(file) reads a stored record; have(file) says whether it exists. new: beta (the supplied rate), truth record, fit records U0 UAC AD AM, forecasts by method.
+ua_acc_replay <- function(r, arm, new, get, have) {
+  s <- ua_acc_stored_files(r, arm); pick <- function(n) { f <- s[[n]]; f <- f[vapply(f, have, NA)]; if (length(f)) f[1L] else character(0) }
+  missing <- function(n) ua_acc_replay_row(n, character(0), NA, NA_real_, "no stored record"); rows <- list(); add <- function(x) rows[[length(rows) + 1L]] <<- x
+  # truth: the benchmark karyotypes and their true rates (the stored nodes also hold event partners, which are no benchmark karyotypes)
+  f <- pick("truth"); if (length(f)) { o <- get(f); o <- if (is.null(o$truth)) o else o$truth; n <- o$nodes[o$nodes$in_benchmark %in% TRUE, ]; a <- new$truth$nodes; same <- identical(n$karyotype, a$karyotype) && identical(as.integer(n$distance), a$distance) && identical(as.numeric(n$fitness), a$fitness)
+    add(ua_acc_replay_row("truth", f, same, ua_acc_difference(n$karyotype, n$fitness, a$karyotype, a$fitness))) } else add(missing("truth"))
+  # maps of the fits. A stored failure must be a failure now, with the same words
+  for (m in c("U0", "AD", "AM")) { f <- pick(paste0("fit_", m)); x <- new$fits[[m]]; if (!length(f)) { add(missing(paste0("fit_", m))); next }; o <- get(f); mp <- x$maps[[if (m == "U0") "K0" else m]]
+    if (!identical(o$status, "ok") || is.null(o$map)) { same <- if (identical(o$status, "ok")) !nzchar(x$reason) && is.null(mp) else nzchar(x$reason); add(ua_acc_replay_row(paste0("fit_", m), f, same, NA_real_, paste("stored record without a map:", if (identical(o$status, "ok")) o$no_map_reason else o$message))); next }
+    if (is.null(mp)) { add(ua_acc_replay_row(paste0("fit_", m), f, FALSE, Inf, paste("now without a map:", x$message))); next }
+    d <- ua_acc_difference(o$map$k, o$map$mean, mp$k, mp$mean); add(ua_acc_replay_row(paste0("fit_", m), f, identical(as.character(o$map$k), mp$k) && identical(as.numeric(o$map$mean), mp$mean), d, sprintf("%d karyotypes", nrow(o$map))))
+    if (m == "U0" && !is.null(o$state$fit)) { a <- o$state$fit$summary; b <- x$fit$summary; add(ua_acc_replay_row("fit_U0_object", f, identical(a$karyotype, b$karyotype) && identical(a$log_birth_mean, b$log_birth_mean), ua_acc_difference(a$karyotype, a$log_birth_mean, b$karyotype, b$log_birth_mean), "log division rates of the stored fit object")) }
+    if (!is.null(o$prediction)) { p <- o$prediction; k <- p$karyotype %in% x$nodes$karyotype; j <- match(p$karyotype[k], x$nodes$karyotype); v <- if (m == "U0") x$nodes$H else x$nodes$b_fc; add(ua_acc_replay_row(paste0("prediction_", m), f, identical(as.numeric(p$fitness)[k], v[j]), ua_acc_difference(p$karyotype[k], p$fitness[k], p$karyotype[k], v[j]), "values at the benchmark karyotypes")) } }
+  # the comparator's fit object, where its round kept one
+  f <- pick("fit_UAC"); if (length(f)) { o <- get(f); a <- o$state$fit$summary; b <- new$fits$UAC$fit$summary; add(if (is.null(a)) ua_acc_replay_row("fit_UAC", f, NA, NA_real_, "the stored record holds no fit object") else ua_acc_replay_row("fit_UAC", f, identical(a$karyotype, b$karyotype) && identical(a$log_birth_mean, b$log_birth_mean), if (is.null(b)) Inf else ua_acc_difference(a$karyotype, a$log_birth_mean, b$karyotype, b$log_birth_mean), "log division rates of the stored fit object")) } else add(missing("fit_UAC"))
+  # the repaired map and the comparator's map: the stored bundle's column of the repaired export
+  for (m in c("R2", "UAC")) { f <- pick(paste0("map_", m)); x <- new$fits[[if (m == "R2") "U0" else "UAC"]]$maps[[m]]; if (!length(f)) { add(missing(paste0("map_", m))); next }; o <- get(f)
+    if (is.null(o$nodes)) { add(ua_acc_replay_row(paste0("map_", m), f, is.null(x), NA_real_, paste("stored outcome:", o$outcome))); next }; if (is.null(x)) { add(ua_acc_replay_row(paste0("map_", m), f, FALSE, Inf, "now without a map")); next }
+    add(ua_acc_replay_row(paste0("map_", m), f, identical(as.character(o$nodes$k), x$k) && identical(as.numeric(o$nodes$mean_model), x$mean), ua_acc_difference(o$nodes$k, o$nodes$mean_model, x$k, x$mean), sprintf("%d karyotypes", nrow(o$nodes)))) }
+  # forecasts: every replicate at every day
+  for (m in c("K0", "AD", "AM", "N", "T", "R2", "UAC")) { x <- new$forecasts[[m]]; if (is.null(x)) next; f <- pick(paste0("fc_", m)); if (!length(f)) { add(missing(paste0("fc_", m))); next }; o <- get(f); if (!is.null(o$beta_forecast) && !isTRUE(all.equal(as.numeric(o$beta_forecast), new$beta))) { add(ua_acc_replay_row(paste0("fc_", m), f, NA, NA_real_, "the stored forecast was made at another rate")); next }
+    ok <- identical(unname(ua_acc_status(o$status) == "ok"), unname(x$status == "ok")); if (!any(o$status == "ok")) { add(ua_acc_replay_row(paste0("fc_", m), f, ok, NA_real_, paste("stored without a forecast:", o$status[1L]))); next }
+    if (!ok || is.null(x$q)) { add(ua_acc_replay_row(paste0("fc_", m), f, FALSE, Inf, "other days have a forecast now")); next }
+    same <- identical(lapply(o$replicates, function(z) lapply(z, unclass)), lapply(x$replicates, function(z) lapply(z, unclass))); tv <- max(vapply(names(x$q), function(h) if (is.null(x$q[[h]])) 0 else { k <- union(names(x$q[[h]]), names(o$q[[h]])); a <- x$q[[h]][k]; b <- o$q[[h]][k]; a[is.na(a)] <- 0; b[is.na(b)] <- 0; sum(abs(a - b)) / 2 }, 1))
+    add(ua_acc_replay_row(paste0("fc_", m), f, same && identical(o$q, x$q), tv, "largest total variation over the three days")) }
+  z <- do.call(rbind, rows); cbind(dataset_id = r$dataset_id, panel = r$panel, arm = arm, z, stringsAsFactors = FALSE)
+}

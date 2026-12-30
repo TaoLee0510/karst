@@ -1,0 +1,73 @@
+panel	x	group	method	pairs	value	lo	hi	better_than_alfak	worse_than_alfak	p_vs_alfak	better_than_anchored	worse_than_anchored	p_vs_anchored	reference	window	subset	m
+ABM: landscape Pearson r	all time points window 4	all time points	karst	1177	0.66	0.289	0.833	0.921	0.079	5.5e-175	NA	NA	NA	NA	4	all	KARST (anchored)
+ABM: landscape Pearson r	all time points window 4	all time points	karst_pairwise	1177	0.573	0.275	0.786	0.866	0.134	3.9e-141	0.321	0.679	1.4e-56	karst	4	all	KARST pairwise
+ABM: landscape Pearson r	all time points window 4	all time points	karst_state_space	1177	0.664	0.296	0.833	0.949	0.051	1.4e-181	0.646	0.354	8.5e-22	karst	4	all	KARST state space
+ABM: landscape Pearson r	all time points window 4	all time points	alfak	1177	0.398	0.146	0.609	NA	NA	NA	NA	NA	NA	NA	4	all	alfak
+ABM: landscape Pearson r	all time points window 8	all time points	karst	1190	0.709	0.335	0.87	0.888	0.112	3.7e-163	NA	NA	NA	NA	8	all	KARST (anchored)
+ABM: landscape Pearson r	all time points window 8	all time points	karst_pairwise	1190	0.626	0.333	0.794	0.818	0.182	2.8e-115	0.299	0.701	1.4e-61	karst	8	all	KARST pairwise
+ABM: landscape Pearson r	all time points window 8	all time points	karst_state_space	1190	0.72	0.392	0.862	0.94	0.06	2.5e-183	0.643	0.357	2.3e-23	karst	8	all	KARST state space
+ABM: landscape Pearson r	all time points window 8	all time points	alfak	1190	0.449	0.129	0.685	NA	NA	NA	NA	NA	NA	NA	8	all	alfak
+ABM: landscape rescaled R^2	all time points window 4	all time points	karst	1177	0.405	0.063	0.671	0.875	0.125	8.9e-162	NA	NA	NA	NA	4	all	KARST (anchored)
+ABM: landscape rescaled R^2	all time points window 4	all time points	karst_pairwise	1177	0.303	0.056	0.589	0.817	0.183	9.8e-120	0.279	0.721	2.1e-87	karst	4	all	KARST pairwise
+ABM: landscape rescaled R^2	all time points window 4	all time points	karst_state_space	1177	0.408	0.073	0.673	0.902	0.098	4.1e-169	0.628	0.372	1e-12	karst	4	all	KARST state space
+ABM: landscape rescaled R^2	all time points window 4	all time points	alfak	1177	0.117	-0.015	0.341	NA	NA	NA	NA	NA	NA	NA	4	all	alfak
+ABM: landscape rescaled R^2	all time points window 8	all time points	karst	1190	0.491	0.093	0.747	0.855	0.145	1.3e-157	NA	NA	NA	NA	8	all	KARST (anchored)
+ABM: landscape rescaled R^2	all time points window 8	all time points	karst_pairwise	1190	0.377	0.09	0.604	0.74	0.26	2.1e-82	0.218	0.782	1.3e-117	karst	8	all	KARST pairwise
+ABM: landscape rescaled R^2	all time points window 8	all time points	karst_state_space	1190	0.506	0.146	0.729	0.891	0.109	5.8e-164	0.569	0.431	3e-04	karst	8	all	KARST state space
+ABM: landscape rescaled R^2	all time points window 8	all time points	alfak	1190	0.178	-0.015	0.425	NA	NA	NA	NA	NA	NA	NA	8	all	alfak
+ABM: landscape Spearman rho	all time points window 4	all time points	karst	1177	0.667	0.314	0.831	0.907	0.093	2.6e-169	NA	NA	NA	NA	4	all	KARST (anchored)
+ABM: landscape Spearman rho	all time points window 4	all time points	karst_pairwise	1177	0.584	0.304	0.789	0.854	0.146	1.4e-143	0.32	0.68	2.3e-45	karst	4	all	KARST pairwise
+ABM: landscape Spearman rho	all time points window 4	all time points	karst_state_space	1177	0.666	0.355	0.832	0.94	0.06	7.9e-180	0.661	0.339	5.9e-28	karst	4	all	KARST state space
+ABM: landscape Spearman rho	all time points window 4	all time points	alfak	1177	0.389	0.154	0.606	NA	NA	NA	NA	NA	NA	NA	4	all	alfak
+ABM: landscape Spearman rho	all time points window 8	all time points	karst	1190	0.71	0.343	0.871	0.884	0.116	3.4e-162	NA	NA	NA	NA	8	all	KARST (anchored)
+ABM: landscape Spearman rho	all time points window 8	all time points	karst_pairwise	1190	0.633	0.337	0.796	0.82	0.18	1.5e-124	0.306	0.694	1.7e-55	karst	8	all	KARST pairwise
+ABM: landscape Spearman rho	all time points window 8	all time points	karst_state_space	1190	0.719	0.389	0.861	0.934	0.066	6.2e-185	0.649	0.351	1.9e-25	karst	8	all	KARST state space
+ABM: landscape Spearman rho	all time points window 8	all time points	alfak	1190	0.426	0.126	0.678	NA	NA	NA	NA	NA	NA	NA	8	all	alfak
+Missegregation: landscape Pearson r	all time points window 4	all time points	karst	125	0.764	0.663	0.812	0.856	0.144	1.8e-14	NA	NA	NA	NA	4	all	KARST (anchored)
+Missegregation: landscape Pearson r	all time points window 4	all time points	karst_pairwise	125	0.692	0.588	0.753	0.592	0.408	0.00048	0.192	0.808	1.3e-12	karst	4	all	KARST pairwise
+Missegregation: landscape Pearson r	all time points window 4	all time points	karst_state_space	125	0.77	0.697	0.813	0.872	0.128	1.3e-17	0.664	0.336	1.6e-06	karst	4	all	KARST state space
+Missegregation: landscape Pearson r	all time points window 4	all time points	alfak	125	0.646	0.535	0.72	NA	NA	NA	NA	NA	NA	NA	4	all	alfak
+Missegregation: landscape Pearson r	all time points window 8	all time points	karst	125	0.814	0.745	0.85	0.664	0.336	0.0044	NA	NA	NA	NA	8	all	KARST (anchored)
+Missegregation: landscape Pearson r	all time points window 8	all time points	karst_pairwise	125	0.742	0.67	0.802	0.352	0.648	5.6e-05	0.112	0.888	5e-16	karst	8	all	KARST pairwise
+Missegregation: landscape Pearson r	all time points window 8	all time points	karst_state_space	125	0.827	0.779	0.857	0.744	0.256	4e-07	0.72	0.28	8.4e-11	karst	8	all	KARST state space
+Missegregation: landscape Pearson r	all time points window 8	all time points	alfak	125	0.795	0.73	0.831	NA	NA	NA	NA	NA	NA	NA	8	all	alfak
+ABM: forecast beats baseline, passage 10 (euclidean)	all time points window 4	all time points	karst	1177	0.865	0.844	0.883	0.393	0.028	7.6e-83	NA	NA	NA	NA	4	all	KARST (anchored)
+ABM: forecast beats baseline, passage 10 (euclidean)	all time points window 4	all time points	karst_pairwise	1177	0.766	0.74	0.789	0.338	0.073	1.2e-45	0.035	0.134	1.1e-16	karst	4	all	KARST pairwise
+ABM: forecast beats baseline, passage 10 (euclidean)	all time points window 4	all time points	karst_state_space	1177	0.841	0.819	0.861	0.379	0.038	3.4e-73	0.014	0.038	0.00038	karst	4	all	KARST state space
+ABM: forecast beats baseline, passage 10 (euclidean)	all time points window 4	all time points	alfak	1177	0.5	0.472	0.529	NA	NA	NA	NA	NA	NA	NA	4	all	alfak
+ABM: forecast beats baseline, passage 10 (euclidean)	all time points window 8	all time points	karst	1190	0.911	0.893	0.926	0.409	0.029	1.2e-87	NA	NA	NA	NA	8	all	KARST (anchored)
+ABM: forecast beats baseline, passage 10 (euclidean)	all time points window 8	all time points	karst_pairwise	1190	0.782	0.757	0.804	0.344	0.092	2.4e-39	0.015	0.145	5.6e-29	karst	8	all	KARST pairwise
+ABM: forecast beats baseline, passage 10 (euclidean)	all time points window 8	all time points	karst_state_space	1190	0.891	0.872	0.907	0.402	0.041	6.3e-78	0.018	0.039	0.0037	karst	8	all	KARST state space
+ABM: forecast beats baseline, passage 10 (euclidean)	all time points window 8	all time points	alfak	1190	0.53	0.502	0.558	NA	NA	NA	NA	NA	NA	NA	8	all	alfak
+ABM: forecast beats baseline, passage 10 (wasserstein)	all time points window 4	all time points	karst	1177	0.868	0.848	0.886	0.439	0.019	7.2e-101	NA	NA	NA	NA	4	all	KARST (anchored)
+ABM: forecast beats baseline, passage 10 (wasserstein)	all time points window 4	all time points	karst_pairwise	1177	0.71	0.684	0.735	0.336	0.074	6.7e-45	0.022	0.18	1.8e-33	karst	4	all	KARST pairwise
+ABM: forecast beats baseline, passage 10 (wasserstein)	all time points window 4	all time points	karst_state_space	1177	0.85	0.828	0.869	0.431	0.029	6.2e-92	0.02	0.038	0.0077	karst	4	all	KARST state space
+ABM: forecast beats baseline, passage 10 (wasserstein)	all time points window 4	all time points	alfak	1177	0.448	0.42	0.476	NA	NA	NA	NA	NA	NA	NA	4	all	alfak
+ABM: forecast beats baseline, passage 10 (wasserstein)	all time points window 8	all time points	karst	1190	0.912	0.894	0.927	0.441	0.016	2.3e-104	NA	NA	NA	NA	8	all	KARST (anchored)
+ABM: forecast beats baseline, passage 10 (wasserstein)	all time points window 8	all time points	karst_pairwise	1190	0.795	0.771	0.817	0.376	0.067	1.6e-57	0.025	0.142	6.7e-23	karst	8	all	KARST pairwise
+ABM: forecast beats baseline, passage 10 (wasserstein)	all time points window 8	all time points	karst_state_space	1190	0.909	0.892	0.924	0.445	0.023	8.7e-101	0.034	0.037	0.75	karst	8	all	KARST state space
+ABM: forecast beats baseline, passage 10 (wasserstein)	all time points window 8	all time points	alfak	1190	0.487	0.458	0.515	NA	NA	NA	NA	NA	NA	NA	8	all	alfak
+Salehi: share of daughters where the forecast beats the parent (wasserstein)	all time points (3-10 passages)	all time points	karst	285	0.532	0.475	0.588	0.379	0.091	1.8e-10	NA	NA	NA	NA	NA	all	KARST (anchored)
+Salehi: share of daughters where the forecast beats the parent (wasserstein)	all time points (3-10 passages)	all time points	karst_pairwise	285	0.522	0.465	0.579	0.372	0.098	9.4e-10	0.063	0.067	0.53	karst	NA	all	KARST pairwise
+Salehi: share of daughters where the forecast beats the parent (wasserstein)	all time points (3-10 passages)	all time points	karst_state_space	285	0.488	0.431	0.545	0.351	0.112	1.1e-07	0.042	0.084	0.021	karst	NA	all	KARST state space
+Salehi: share of daughters where the forecast beats the parent (wasserstein)	all time points (3-10 passages)	all time points	alfak	285	0.268	0.217	0.32	NA	NA	NA	NA	NA	NA	NA	NA	all	alfak
+Salehi: share of daughters where the forecast beats the parent (wasserstein)	all time points (sweeps)	all time points	karst	50	0.66	0.54	0.78	0.7	0.06	4.8e-06	NA	NA	NA	NA	NA	sweeps	KARST (anchored)
+Salehi: share of daughters where the forecast beats the parent (wasserstein)	all time points (sweeps)	all time points	karst_pairwise	50	0.667	0.544	0.789	0.7	0.08	9.5e-06	0.08	0.04	0.83	karst	NA	sweeps	KARST pairwise
+Salehi: share of daughters where the forecast beats the parent (wasserstein)	all time points (sweeps)	all time points	karst_state_space	50	0.64	0.516	0.764	0.68	0.08	2e-05	0.06	0.06	0.6	karst	NA	sweeps	KARST state space
+Salehi: share of daughters where the forecast beats the parent (wasserstein)	all time points (sweeps)	all time points	alfak	50	0.12	0.033	0.207	NA	NA	NA	NA	NA	NA	NA	NA	sweeps	alfak
+Salehi: share of daughters where the forecast beats the parent (euclidean)	all time points (3-10 passages)	all time points	karst	285	0.425	0.368	0.481	0.281	0.091	6.1e-06	NA	NA	NA	NA	NA	all	KARST (anchored)
+Salehi: share of daughters where the forecast beats the parent (euclidean)	all time points (3-10 passages)	all time points	karst_pairwise	285	0.444	0.387	0.502	0.302	0.098	4.9e-07	0.056	0.042	0.14	karst	NA	all	KARST pairwise
+Salehi: share of daughters where the forecast beats the parent (euclidean)	all time points (3-10 passages)	all time points	karst_state_space	285	0.427	0.37	0.483	0.295	0.105	6.3e-06	0.049	0.049	0.78	karst	NA	all	KARST state space
+Salehi: share of daughters where the forecast beats the parent (euclidean)	all time points (3-10 passages)	all time points	alfak	285	0.257	0.207	0.308	NA	NA	NA	NA	NA	NA	NA	NA	all	alfak
+Salehi: share of daughters where the forecast beats the parent (euclidean)	all time points (sweeps)	all time points	karst	50	0.42	0.294	0.546	0.5	0.08	0.0017	NA	NA	NA	NA	NA	sweeps	KARST (anchored)
+Salehi: share of daughters where the forecast beats the parent (euclidean)	all time points (sweeps)	all time points	karst_pairwise	50	0.453	0.324	0.582	0.54	0.1	0.00061	0.08	0.06	0.39	karst	NA	sweeps	KARST pairwise
+Salehi: share of daughters where the forecast beats the parent (euclidean)	all time points (sweeps)	all time points	karst_state_space	50	0.393	0.267	0.52	0.5	0.12	0.004	0.06	0.1	0.67	karst	NA	sweeps	KARST state space
+Salehi: share of daughters where the forecast beats the parent (euclidean)	all time points (sweeps)	all time points	alfak	50	0.107	0.022	0.191	NA	NA	NA	NA	NA	NA	NA	NA	sweeps	alfak
+Salehi: novel karyotypes, fitness predicts emergence	all time points (3-10 passages)	all time points	karst	351	0.516	0.464	0.567	0.339	0.06	1.2e-16	NA	NA	NA	NA	NA	all	KARST (anchored)
+Salehi: novel karyotypes, fitness predicts emergence	all time points (3-10 passages)	all time points	karst_pairwise	351	0.664	0.613	0.711	0.453	0.026	5.7e-31	0.174	0.026	5.2e-10	karst	NA	all	KARST pairwise
+Salehi: novel karyotypes, fitness predicts emergence	all time points (3-10 passages)	all time points	karst_state_space	351	0.55	0.498	0.601	0.368	0.054	1.6e-19	0.091	0.057	0.097	karst	NA	all	KARST state space
+Salehi: novel karyotypes, fitness predicts emergence	all time points (3-10 passages)	all time points	alfak	351	0.236	0.195	0.284	NA	NA	NA	NA	NA	NA	NA	NA	all	alfak
+Salehi: novel karyotypes, fitness predicts emergence	all time points (sweeps)	all time points	karst	92	0.467	0.369	0.569	0.402	0.043	2.7e-07	NA	NA	NA	NA	NA	sweeps	KARST (anchored)
+Salehi: novel karyotypes, fitness predicts emergence	all time points (sweeps)	all time points	karst_pairwise	92	0.576	0.474	0.672	0.478	0.011	1.5e-10	0.163	0.054	0.027	karst	NA	sweeps	KARST pairwise
+Salehi: novel karyotypes, fitness predicts emergence	all time points (sweeps)	all time points	karst_state_space	92	0.446	0.348	0.547	0.402	0.065	2.4e-06	0.065	0.087	0.62	karst	NA	sweeps	KARST state space
+Salehi: novel karyotypes, fitness predicts emergence	all time points (sweeps)	all time points	alfak	92	0.109	0.06	0.189	NA	NA	NA	NA	NA	NA	NA	NA	sweeps	alfak

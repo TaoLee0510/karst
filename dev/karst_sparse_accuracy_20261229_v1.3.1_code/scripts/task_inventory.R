@@ -1,0 +1,6 @@
+# task_inventory.R K N -- part K of N of the 338 pilot sets: what is stored of the three settings, and where the other two change the direction of a step. Reads stored fits and truths; fits nothing. Library: the baseline build.
+source(file.path(Sys.getenv("CODE"), "R", "boot.R"))
+ua_acc_main({ ua_acc_boot(packages = c("digest", "karst"), own = c("generate.R", "methods.R", "score_landscape.R", "inventory.R"), writes = "tmp"); a <- as.integer(commandArgs(TRUE)); old <- Sys.getenv("OLD");
+  d <- ua_acc_read_tsv(file.path(Sys.getenv("RUN"), "manifest", "freeze", "D.tsv")); d <- d[d$pilot %in% TRUE, ]; if (nrow(d) != 338L) ua_acc_stop("the pilot has not 338 sets"); d <- d[(seq_len(nrow(d)) - 1L) %% a[2L] == a[1L] - 1L, ]; at <- function(f) { p <- file.path(old, f); ua_acc_assert_read(p); p }
+  one <- function(i) { r <- d[i, ]; y <- ua_acc_read_counts(r); x <- ua_acc_inventory(r, y, function(f) file.exists(at(f)), function(f) readRDS(at(f)), function(f) ua_acc_sha256(at(f))); g <- c("dataset_id", "family_id", "panel", "condition_id", "generator", "rate_id", "design_id"); lapply(x, function(t) if (is.data.frame(t)) cbind(r[g], t[setdiff(names(t), g)], row.names = NULL) else t) }
+  ua_acc_task_result(lapply(seq_len(nrow(d)), one)) })

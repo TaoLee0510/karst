@@ -1,0 +1,10 @@
+fit	ntrain	trajectories	xv_median	xv_share_pos
+KARST all time points	2	66	0.007	0.606
+KARST all time points	3	56	0.005	0.554
+KARST all time points	4	44	-0.014	0.341
+KARST all time points	5	39	0.004	0.615
+KARST all time points	6	25	0.004	0.52
+KARST all time points	7	15	0.005	0.667
+KARST all time points	8	5	-0.007	0.2
+KARST all time points	9	2	0.005	1
+KARST all time points	10	1	0.006	1

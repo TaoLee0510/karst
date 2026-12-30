@@ -1,0 +1,21 @@
+group	lineage	arm	n
+forked	p53 k.o	forked	1
+forked	SA1035	forked	1
+forked	SA535	forked	5
+forked	SA609	forked	18
+predicted	p53 k.o	alfak	10
+predicted	SA1035	alfak	3
+predicted	SA532	alfak	6
+predicted	SA535	alfak	8
+predicted	SA609	alfak	19
+predicted	p53 k.o	KARST	6
+predicted	NA	KARST	2
+predicted	SA1035	KARST	6
+predicted	SA532	KARST	6
+predicted	SA535	KARST	11
+predicted	SA609	KARST	18
+predicted	p53 k.o	paper	7
+predicted	SA1035	paper	3
+predicted	SA532	paper	6
+predicted	SA535	paper	10
+predicted	SA609	paper	19

@@ -1,0 +1,586 @@
+<!-- ============================================================ PART 1 (Comp): sparse data and KARST -->
+<section id="question" class="slide" data-part="Part 1 · Sparse data and KARST" data-title="The question">
+  <div class="kicker">Part 1 · The question</div>
+  <h2>Patient data are sparse: two time points, a few hundred cells, most karyotypes seen once. What can such data tell us about a karyotype fitness landscape?</h2>
+  <p class="lede">A fitness landscape gives the growth rate of every karyotype, including the many that were never sampled. To forecast how a tumour's karyotypes evolve we need it for the observed clones and for their unobserved neighbours. Patient data give little to start from: {{pt_n_datasets}} datasets from {{pt_n_cohorts}} cancer types, {{pt_two_tp}} of them with only two time points, a median of {{pt_cells_med}} cells per time point.</p>
+  <div class="tiles">
+    <div class="tile"><div class="tile-label">Datasets (cancer types)</div><div class="tile-value">{{pt_n_datasets}} <small>({{pt_n_cohorts}})</small></div><div class="tile-sub">GBM {{pt_n_gbm}}, ovarian {{pt_n_ovarian}}, HNSC {{pt_n_hnsc}}, melanoma {{pt_n_melanoma}}</div></div>
+    <div class="tile"><div class="tile-label">Time points per dataset</div><div class="tile-value">2 <small>in {{pt_two_tp}}</small></div><div class="tile-sub">3–{{pt_max_tp}} in {{pt_multi_tp}} (melanoma); {{pt_span_lo}}–{{pt_span_hi}} days from first to last</div></div>
+    <div class="tile"><div class="tile-label">Cells per time point</div><div class="tile-value">{{pt_cells_med}} <small>median</small></div><div class="tile-sub">{{pt_cells_lo}}–{{pt_cells_hi}}; {{pt_tp_lt20}} time points have fewer than 20 cells</div></div>
+    <div class="tile"><div class="tile-label">Karyotypes seen in one cell</div><div class="tile-value">{{pt_single_med}} <small>median</small></div><div class="tile-sub">more than half in {{pt_single_gt50}} datasets; seen at two or more time points: {{pt_multi_med}}</div></div>
+  </div>
+  <div class="cols3">
+    <div><h3>1 · The data</h3><p>What the patient data look like, by cancer type and by sample: when they were sampled, how many cells each time point has, how the cells spread over karyotypes.</p></div>
+    <div><h3>2 · The information</h3><p>Three kinds of information about fitness that two sparse time points still hold, and which of them a method must use when most karyotypes are rare or unseen.</p></div>
+    <div><h3>3 · How KARST uses it</h3><p>One count model for every karyotype near the abundant clones, fitted once: the pipeline, its flowcharts and each step with its equations.</p></div>
+  </div>
+  <p class="fine">Patient data: the ALFA-K inputs of the four cohorts in the freeze (<code>data/pancan/processed/ALFA_K/*/ALFA-K_inputs</code>), as both methods receive them (the all-diploid karyotype removed). Karyotypes were called with NUMBAT in the PANcanKFLs pipeline and are taken as correct. Script <code>code/part1/10_patient_data.R</code>.</p>
+</section>
+
+<section id="patients" class="slide" data-title="Patient data by cancer type">
+  <div class="kicker">Part 1 · The data · by cancer type</div>
+  <h2>Four cancer types, {{pt_n_datasets}} datasets: mostly two time points months to years apart, with tens to a few thousand cells each</h2>
+  <p class="lede">GBM pairs a primary tumour with its recurrence ({{pt_n_gbm}} patients); the ovarian datasets pair a treatment-naive sample with one after neoadjuvant chemotherapy ({{pt_n_ovarian}}; EOC153 also as two omentum splits sharing the later sample); HNSC has {{pt_n_hnsc}} pairs a year apart; melanoma has {{pt_n_melanoma}} series of two to {{pt_max_tp}} time points, some with only a few cells. Time-point labels are those of the count files; the table gives medians and ranges over datasets.</p>
+  <!--TABLE:part1/patients_by_cohort-->
+  <figure class="fig r169" data-fig="part1/patients_sampling"><figcaption>One row per dataset, one point per time point; point area and numbers: cells at that time point in the methods' input. The x axis is logarithmic so that time points a few days apart stay apart.</figcaption></figure>
+  <ul class="reading">
+    <li><b>KARST majors</b> (step 2 below): karyotypes with ≥ 1% of the cells at some time point and ≥ 3 cells; median {{pt_major_med}} per dataset ({{pt_major_lo}}–{{pt_major_hi}}). <b>alfak's frequent karyotypes</b> at minobs 10: median {{pt_freq10_med}}; fewer than 5 in {{pt_freq10_lt5}} of {{pt_n_datasets}} datasets.</li>
+    <li><b>Neighbours.</b> Of the one-step neighbours of the majors (one chromosome copy more or less), a median of {{pt_nb_seen_med}} is seen in any cell (at most {{pt_nb_seen_max}}). The rest are the karyotypes a landscape must predict without a single observation.</li>
+    <li>{{pt_one_kary}} GBM datasets keep a single karyotype once the all-diploid one is removed; no method can fit a landscape to them.</li>
+  </ul>
+</section>
+
+<section id="sparsity" class="slide" data-title="Patient data by sample">
+  <div class="kicker">Part 1 · The data · by sample</div>
+  <h2>In most samples the karyotypes spread thinly: many are seen in a single cell, and the share grows with the number of cells sequenced</h2>
+  <p class="lede">Left: distinct karyotypes against cells at each time point; the closer to the dashed line, the more cells carry a karyotype of their own. Ovarian samples lie near it at every depth; GBM samples are more clonal. Right: each dataset's karyotypes by their number of cells. The table below gives every dataset.</p>
+  <figure class="fig r169" data-fig="part1/patients_sparsity"><figcaption>a: one point per time point (log scales). b: one bar per dataset; share of its distinct karyotypes with 1, 2–4, 5–19 and ≥ 20 cells over all time points.</figcaption></figure>
+  <details class="more"><summary>Every dataset ({{pt_n_datasets}} rows)</summary>
+  <!--TABLE:part1/patients_by_sample-->
+  <p class="fine">Days: from the first time point. "Seen at ≥ 2 time points": share of the dataset's karyotypes with cells at two or more time points. "Largest clone": the largest share of one karyotype at any time point. "≥ 5 / 10 / 20 cells": karyotypes passing alfak's minobs 5, 10, 20 (cells over all time points). "Neighbours of majors seen": share of the majors' one-step neighbours with at least one cell, of how many.</p>
+  </details>
+</section>
+
+<section id="info" class="slide compact" data-title="Three sources of information">
+  <div class="kicker">Part 1 · The information</div>
+  <h2>Two sparse time points still carry three kinds of information about fitness</h2>
+  <p class="lede">The data above decide which of them matter. The first needs clones seen at both time points (a median of {{pt_multi_med}} of the karyotypes); the second and third come from what the sparse data have most of: rare karyotypes ({{pt_single_med}} seen in one cell) and unseen neighbours (only {{pt_nb_seen_med}} of the majors' neighbours seen). KARST uses all three in one likelihood. The second and third need the missegregation rate β: it sets how many cells a neighbour should receive.</p>
+  <div class="cards3">
+    <div class="card"><div class="card-n">1</div><h3>Frequency change of abundant clones</h3>
+      <texd>\frac{x_i(T)}{x_i(0)} = e^{(d_i-\bar d)\,T}</texd>
+      <p>A clone seen in many cells at both time points changes its frequency according to its fitness relative to the others. This is what alfak's first stage uses.</p></div>
+    <div class="card"><div class="card-n">2</div><h3>Abundance of rare karyotypes</h3>
+      <texd>\frac{n_j}{n_p}\approx\frac{M_{jp}}{d_p-d_j},\qquad M_{jp}=2P_{pj}\,b_p</texd>
+      <p>A neighbour <tex>j</tex> of an abundant clone <tex>p</tex> is fed at every division of <tex>p</tex> and removed by selection. Its level, not its change, tells its fitness deficit.</p></div>
+    <div class="card"><div class="card-n">3</div><h3>Absence of neighbours</h3>
+      <texd>\Pr(y_j=0)=e^{-\mathrm{E}[y_j]}</texd>
+      <p>A neighbour that should have had several cells among those drawn, but had none, must be less fit. Zero counts are evidence.</p></div>
+  </div>
+</section>
+
+<section id="why" class="slide" data-title="What a method needs">
+  <div class="kicker">Part 1 · From the data to a method</div>
+  <h2>A method for such data has to estimate all karyotypes jointly, read zeros as evidence, and work from two time points</h2>
+  <div class="cols">
+    <div>
+      <h3>What the counts look like</h3>
+      <ul>
+        <li>A few abundant clones, and a long tail of karyotypes seen once or twice.</li>
+        <li>Most one-step neighbours of an abundant clone are never seen. They are the karyotypes we care about most: is gaining or losing this chromosome beneficial?</li>
+        <li>An unseen neighbour is not missing data. Next to a clone of several hundred cells it should have shown up, unless it is less fit.</li>
+      </ul>
+      <h3>Why a staged method struggles here</h3>
+      <ul>
+        <li>alfak was built for passaged cultures with many time points.</li>
+        <li>It fits frequent karyotypes (≥ <code>minobs</code> cells) first, then each neighbour on its own with its parents fixed, then smooths with Kriging. With two sparse time points there are few frequent karyotypes to start from (above: a median of {{pt_freq10_med}} at minobs 10), and a neighbour's counts never inform its parent.</li>
+        <li>How the two methods compare on data with a known landscape is Part 3; this part only describes the model.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="widget" data-widget="neighbourhood"></div>
+      <h3>Design goals that follow</h3>
+      <ol class="goals">
+        <li><b>Use every cell, including zeros</b>, in one count likelihood.</li>
+        <li><b>Estimate all karyotypes jointly</b>: frequent clones, rare ones and unseen neighbours inform each other.</li>
+        <li><b>Two time points are the minimum</b>; more time points are an extension, never a requirement.</li>
+        <li><b>Honest uncertainty</b>, calibrated on held-out landscapes.</li>
+        <li><b>Drop-in for alfak</b>: the same output files, so existing analyses run unchanged.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline" class="slide" data-title="The pipeline">
+  <div class="kicker">Part 1 · Overview</div>
+  <h2>One fit: set up the problem, build one likelihood, fit it once, report relative fitness</h2>
+  <p class="lede">Click a box to open that step below, with what it does, its equations, its assumptions and how it differs from alfak.</p>
+  <div class="flow" id="flow">
+    <div class="flow-in"><b>Input</b> counts per karyotype × time point, intervals, β, baseline birth rate <tex>b_0</tex> <button class="flow-link" data-step="1">step 1</button></div>
+    <div class="flow-row">
+      <div class="flow-label">Set up</div>
+      <button class="flow-box" data-step="2"><i>2</i><b>Majors and domain</b><span>abundant clones + all their one-step neighbours</span></button>
+      <button class="flow-box" data-step="3"><i>3</i><b>Missegregation kernel</b><span>probability a daughter changes karyotype</span></button>
+      <button class="flow-box" data-step="4"><i>4</i><b>Dynamics</b><span>growth + influx, closed form</span></button>
+    </div>
+    <div class="flow-row">
+      <div class="flow-label">Model</div>
+      <button class="flow-box" data-step="5"><i>5</i><b>Count likelihood</b><span>Poisson counts at every time point</span></button>
+      <button class="flow-box" data-step="6"><i>6</i><b>Initial abundances</b><span>mutation–selection balance over a history <tex>h</tex></span></button>
+      <button class="flow-box" data-step="7"><i>7</i><b>Landscape prior</b><span>trend in copy number + residual</span></button>
+    </div>
+    <div class="flow-row">
+      <div class="flow-label">Fit</div>
+      <button class="flow-box" data-step="8"><i>8</i><b>Laplace fit</b><span>at every candidate <tex>h</tex>; keep the best; check convergence</span></button>
+      <button class="flow-box" data-step="9"><i>9</i><b>Relative fitness</b><span>against the majors' mean</span></button>
+      <button class="flow-box" data-step="10"><i>10</i><b>Calibrated uncertainty</b><span>model sd + model error</span></button>
+    </div>
+    <div class="flow-row">
+      <div class="flow-label">Report</div>
+      <button class="flow-box" data-step="11"><i>11</i><b>Predict and export</b><span>beyond the domain; alfak's files</span></button>
+      <button class="flow-box flow-branch" data-step="12"><i>12</i><b>More than two time points</b><span>anchored (default), pairwise or state space change steps 2, 5 and 6</span></button>
+    </div>
+  </div>
+  <p class="note">The full flowcharts follow: the whole path of a fit, then the core in one chart with its steps linked to the explanations below.</p>
+</section>
+
+<section id="flowmap" class="slide" data-title="Flowchart: the whole path">
+  <div class="kicker">Part 1 · Flowcharts</div>
+  <h2>Every fit takes one of four paths into the same core</h2>
+  <p class="lede">With two time points the fit goes straight to the core. With more, <code>series</code> names the method: anchored (the default), pairwise or state space. Pairwise and state space first leave out time points until every pair of consecutive time points is covered; if only the first and last are left, the two-time-point fit runs instead.</p>
+  <figure class="flowchart r169">
+    <!--FLOWCHART:flow_overview:Flowchart of fit_sparse_joint: input and checks; with two time points the two-time-point fit, with more the method named by series (pairwise, state space, or anchored by default); every path enters the common core of problem, fit at every history, best history and relative fitness; outputs are the fit object, predict() and the alfak files.-->
+    <figcaption>How <code>fit_sparse_joint()</code> chooses its path. Colours: blue, two time points; orange, pairwise; purple, state space; green, anchored; teal, output. Click the chart to enlarge it. Source: <code>Comp/flowcharts/flow_overview.tex</code>, the 16:9 redraw of <code>doc/flowcharts/flow_overview.tex</code> (the chart of the method document <code>doc/karst_method.tex</code>).</figcaption>
+  </figure>
+</section>
+
+<section id="corechart" class="slide" data-title="Flowchart: the core">
+  <div class="kicker">Part 1 · Flowcharts</div>
+  <h2>The core: set up once, fit at every candidate history, keep one, report relative fitness</h2>
+  <p class="lede">Shown for two time points; the anchored, pairwise and state-space paths run the same steps on their own counts. The chart numbers its steps as the method document does. The list below it opens the matching step of "Step by step".</p>
+  <div class="chart-stack">
+    <figure class="flowchart r169">
+      <!--FLOWCHART:flow_core:Flowchart of the core for two time points: 1 major karyotypes, 2 domain, stop if a time point has no cell in the domain, 3 kernel and trend design; for every candidate history 4 priors, 5 likelihood, 6 scales by Laplace marginal likelihood, 7 convergence check; then 8 history, 9 posterior, 10 relative fitness, 11 output.-->
+      <figcaption>Click the chart to enlarge it. Source: <code>Comp/flowcharts/flow_core.tex</code> (16:9 redraw of <code>doc/flowcharts/flow_core.tex</code>).</figcaption>
+    </figure>
+    <div class="chart-map">
+      <h3>Chart step → step below</h3>
+      <ol class="map">
+        <li><span><b>Input</b> (top box)</span><span class="map-go"><button type="button" data-step="1">1</button></span></li>
+        <li><span><b>1–2</b> Majors, domain; stop if a time point has no cell in it</span><span class="map-go"><button type="button" data-step="2">2</button></span></li>
+        <li><span><b>3</b> Missegregation kernel and trend design</span><span class="map-go"><button type="button" data-step="3">3</button><button type="button" data-step="7">7</button></span></li>
+        <li><span><b>4</b> Priors: initial abundances over the history <tex>h</tex>, landscape prior</span><span class="map-go"><button type="button" data-step="6">6</button><button type="button" data-step="7">7</button></span></li>
+        <li><span><b>5</b> Likelihood: dynamics in closed form, Poisson counts</span><span class="map-go"><button type="button" data-step="4">4</button><button type="button" data-step="5">5</button></span></li>
+        <li><span><b>6–7</b> Laplace fit of the scales, convergence check</span><span class="map-go"><button type="button" data-step="8">8</button></span></li>
+        <li><span><b>8</b> History: lowest objective at the posterior mode</span><span class="map-go"><button type="button" data-step="6">6</button><button type="button" data-step="8">8</button></span></li>
+        <li><span><b>9</b> Posterior: mode and expected information</span><span class="map-go"><button type="button" data-step="8">8</button></span></li>
+        <li><span><b>10</b> Relative fitness, calibrated sd</span><span class="map-go"><button type="button" data-step="9">9</button><button type="button" data-step="10">10</button></span></li>
+        <li><span><b>11</b> Output: fit object, <code>predict()</code>, alfak's files</span><span class="map-go"><button type="button" data-step="11">11</button></span></li>
+      </ol>
+      <p class="note">Steps 4–7 sit in the loop box: they run once for each candidate history <tex>h</tex>, one fit each. Step 8 keeps one of those fits.</p>
+    </div>
+  </div>
+</section>
+
+<section id="steps" class="slide" data-title="Step by step">
+  <div class="kicker">Part 1 · Step by step</div>
+  <h2>Each step: what it does, the equations, what it assumes, why</h2>
+  <div class="explorer">
+    <div class="step-list" role="tablist" aria-label="Steps"></div>
+    <div class="step-panel">
+      <div class="tabs" role="tablist" aria-label="View">
+        <button data-tab="what" class="on">What it does</button>
+        <button data-tab="eq">Equations</button>
+        <button data-tab="assume">Assumes</button>
+        <button data-tab="why">Why · vs alfak</button>
+        <button data-tab="all">All four</button>
+      </div>
+
+      <!-- 1 -->
+      <div class="step" data-step="1" data-name="Input and target">
+        <div class="tab" data-tab="what">
+          <ul>
+            <li>A count matrix: rows are karyotypes (copy-number vectors over 22 autosomes), columns are time points.</li>
+            <li>The interval between time points (days), the missegregation probability β per chromosome copy and division, and a baseline birth rate <tex>b_0</tex>.</li>
+            <li>Target: the relative fitness <tex>\rho_i</tex> of every karyotype in the model domain with a calibrated standard deviation, and a rule to predict any other karyotype.</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="eq">
+          <texd>y_{kv}\ \text{cells of karyotype } x_v\in\mathbb Z_{\ge0}^{p}\ \text{at } t_k,\qquad N_k=\sum_v y_{kv},\qquad 0=t_0\lt t_1\lt\dots\lt t_K</texd>
+          <texd>\text{target: }\ \rho_i=d_i-R,\qquad d_i=\text{net growth rate (fitness) of } i,\quad R=\text{mean fitness of the majors}</texd>
+        </div>
+        <div class="tab" data-tab="assume">
+          <ul>
+            <li>The cells at each time point are a random draw from the population.</li>
+            <li>Karyotypes are called correctly.</li>
+            <li>β and <tex>b_0</tex> are given, not estimated. On GBM there is no division-rate prior, so <code>fit_sparse_joint_rates()</code> fits a range of rates and reports rankings and rate-conditional values.</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="why">
+          <ul>
+            <li>Two time points identify differences in fitness, not its level: adding a constant to every <tex>d_i</tex> changes the population size but not its composition.</li>
+            <li>alfak fixes the level through <tex>\log(n_b/n_0)/\Delta t</tex>. KARST reports relative fitness and moves to alfak's scale only when it writes alfak's files (step 11).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="step" data-step="2" data-name="Majors and domain">
+        <div class="tab" data-tab="what">
+          <ul>
+            <li>A karyotype is <b>major</b> if it holds at least 1% of the cells at some time point and at least 3 cells in total. Without any, the most abundant one is major.</li>
+            <li>The <b>domain</b> is the majors and every one-step neighbour (one copy more or fewer of one chromosome), observed or not.</li>
+            <li>Observed karyotypes further away leave the likelihood with their cells; they are predicted later (step 11). Above 5000 states the 1% is raised.</li>
+          </ul>
+          <div class="widget" data-widget="lattice"></div>
+        </div>
+        <div class="tab" data-tab="eq">
+          <texd>\phi_v=\max_k\frac{y_{kv}}{N_k},\qquad v\in\mathcal M\iff \phi_v\ge 0.01\ \text{ and }\ \sum_k y_{kv}\ge 3</texd>
+          <texd>\mathcal D=\mathcal M\cup\bigl\{x_m\pm e_c:\ m\in\mathcal M,\ c=1,\dots,p,\ c_{\min}\le (x_m\pm e_c)_c\le c_{\max}\bigr\}</texd>
+          <p class="eqnote"><tex>e_c</tex>: unit vector of chromosome <tex>c</tex>; <tex>c_{\min}=1</tex>, <tex>c_{\max}</tex> one above the largest observed copy number.</p>
+        </div>
+        <div class="tab" data-tab="assume">
+          <ul>
+            <li>Rare karyotypes next to a major arise from it by missegregation.</li>
+            <li>One step captures the mutational cloud within an interval; two-step karyotypes are rarer by a factor of order <tex>p\beta</tex>.</li>
+            <li>The share criterion adapts to depth: one cell among 3000 may be part of a clone's cloud; the 3-cell criterion stops every cell from becoming a major when few cells are drawn.</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="why">
+          <ul>
+            <li>An unseen neighbour must be in the likelihood: its absence next to an abundant clone is the evidence (source 3).</li>
+            <li>An observed karyotype two steps away would enter only because it was seen, while its unseen siblings would not; its fitness would be biased upwards.</li>
+            <li>alfak: frequent karyotypes <tex>F</tex> (≥ <code>minobs</code> cells) are fitted first; their neighbours are estimated one at a time afterwards. In KARST <code>minobs</code> only chooses which karyotypes are written to alfak's files, not the fit.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="step" data-step="3" data-name="Missegregation kernel">
+        <div class="tab" data-tab="what">
+          <ul>
+            <li>For every pair of neighbouring domain states, the probability that a daughter of one has the other's karyotype.</li>
+            <li>For every state, the probability <tex>P_{ii}</tex> that a daughter keeps the parent's karyotype.</li>
+            <li>The exact single-chromosome kernel, the same as alfak's <code>pij</code>.</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="eq">
+          <texd>p_\beta(i\to j)=\sum_{\substack{m=|i-j|\\ m\equiv |i-j| \ (\mathrm{mod}\ 2)}}^{i}\binom{i}{m}\beta^m(1-\beta)^{i-m}\,2^{-m}\binom{m}{(m+i-j)/2}</texd>
+          <texd>P_{ij}=p_\beta\bigl(x_{ic}\to x_{ic}\pm1\bigr)\prod_{c'\ne c}p_\beta(x_{ic'}\to x_{ic'}),\qquad P_{ii}=\prod_c p_\beta(x_{ic}\to x_{ic})</texd>
+          <p class="eqnote">A chromosome with <tex>i</tex> copies: <tex>m</tex> copies missegregate (each with probability β) and go to either daughter at random.</p>
+        </div>
+        <div class="tab" data-tab="assume">
+          <ul>
+            <li>Each copy missegregates independently with the same β; chromosomes are independent.</li>
+            <li>Only one-step transitions are modelled.</li>
+            <li>β is known and the same for every karyotype; the inferred fitness of unseen neighbours scales with it.</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="why">
+          <ul>
+            <li>β sets how many cells missegregation puts into each neighbour, so the fitness of rare and unseen karyotypes rests on it.</li>
+            <li>Same kernel as alfak; what differs is where it is used: alfak uses it for the neighbour stage only, KARST for every state in one likelihood (step 4).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="step" data-step="4" data-name="Dynamics in closed form">
+        <div class="tab" data-tab="what">
+          <ul>
+            <li>Expected abundances grow at their own rate and receive influx from their one-step neighbours.</li>
+            <li>The system is solved in closed form: exact in selection, first order in missegregation. Each state couples only to its neighbours, so the Hessian stays sparse for thousands of states.</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="eq">
+          <texd>\frac{dn_j}{dt}=(2P_{jj}-1)\,b_j\,n_j+\sum_{i\ne j}2P_{ij}\,b_i\,n_i,\qquad d_i=(2P_{ii}-1)\,b_i,\quad b_i=e^{g_i}</texd>
+          <texd>n_j(T)=e^{d_jT}n_j(0)+\sum_{i\sim j}M_{ji}\,\varphi_1(d_j,d_i;T)\,n_i(0),\qquad \varphi_1(a,b;T)=\frac{e^{aT}-e^{bT}}{a-b}</texd>
+          <p class="eqnote">Variation of constants with <tex>n(s)\approx e^{Ds}n(0)</tex> inside the integral; <tex>M_{ji}=2P_{ij}b_i</tex>; <tex>\varphi_1(a,a;T)=Te^{aT}</tex>.</p>
+        </div>
+        <div class="tab" data-tab="assume">
+          <ul>
+            <li>Fitness is constant over the interval.</li>
+            <li>The population is large enough for expected abundances; there is no drift within an interval. (The state-space method relaxes this for more time points.)</li>
+            <li>Cells two missegregations away within one interval, and back-mutations, are neglected (second order in <tex>M</tex>).</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="why">
+          <ul>
+            <li>alfak's first stage fits the frequent karyotypes with selection only, with no flux among them, and adds neighbours afterwards.</li>
+            <li>Integrating the influx over the whole interval ties the abundance of a rare karyotype to its fitness (source 2), in both directions: a neighbour's counts also inform its parent.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="step" data-step="5" data-name="Count likelihood">
+        <div class="tab" data-tab="what">
+          <ul>
+            <li>The counts at each time point are Poisson around the expected abundances.</li>
+            <li>A depth offset <tex>\theta_k</tex> absorbs the different numbers of cells and the common growth of the population.</li>
+            <li>Every state of the domain contributes, including those with zero counts.</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="eq">
+          <texd>y_{0i}\sim\operatorname{Poisson}\bigl(e^{\zeta_i}\bigr),\qquad y_{1i}\sim\operatorname{Poisson}\bigl(e^{\theta_1-d_rT}\,n_i(T)\bigr),\qquad i\in\mathcal D</texd>
+          <p class="eqnote"><tex>\zeta_i=\log n_i(0)</tex>; <tex>r</tex> is the most abundant karyotype. Conditional on the totals, independent Poisson counts are two multinomial draws.</p>
+        </div>
+        <div class="tab" data-tab="assume">
+          <ul>
+            <li>Cells are drawn independently; the Poisson form is the multinomial given the totals.</li>
+            <li>No extra dispersion between replicate draws at one time point.</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="why">
+          <ul>
+            <li>Counts, not frequencies: 1 cell of 500 and 10 of 5000 are the same frequency but carry ten times different information, and a zero among 3000 cells says more than a zero among 50.</li>
+            <li>The Poisson form avoids a multinomial normaliser that would couple every pair of states.</li>
+            <li>alfak: a multinomial within the frequent set (cells of other karyotypes do not count), then a binomial per neighbour with its parents fixed.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="step" data-step="6" data-name="Initial abundances and history">
+        <div class="tab" data-tab="what">
+          <ul>
+            <li>Majors: an essentially flat prior around their first count.</li>
+            <li>Every other state: centred on what its major neighbours would have fed it over a history <tex>h</tex> (mutation–selection balance), with a spread of 1 on the log scale. Its first count then informs its fitness.</li>
+            <li>The history is chosen by evidence: the model is fitted at <tex>h=T</tex> and at 30, 100, 300, 1000 and 3000 divisions longer than <tex>T</tex>, and the fit with the highest marginal likelihood is kept, evaluated at the posterior mode that fit reports (step 8). A candidate at which no posterior mode is found is not chosen.</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="eq">
+          <texd>\zeta_j\sim\mathcal N\Bigl(\log\!\!\sum_{p\in\mathcal M,\,p\sim j}\!\! M_{jp}\,e^{\zeta_p-d_ph}\,\varphi_1(d_j,d_p;h),\ \sigma_\zeta^2\Bigr),\qquad j\in\mathcal D\setminus\mathcal M,\quad \sigma_\zeta=1</texd>
+          <texd>h\to\infty:\quad e^{-d_ph}\varphi_1(d_j,d_p;h)\to\frac{1}{d_p-d_j}\quad\Rightarrow\quad \frac{n_j}{n_p}\to\frac{M_{jp}}{d_p-d_j}</texd>
+          <texd>h\in\{T\}\cup\{30,100,300,1000,3000 \text{ divisions at } b_0\},\ \ \hat h=\arg\min_h\Bigl\{\ell\bigl(\hat u_h,\hat\psi_h\bigr)+\tfrac12\log\det H_h\Bigr\}\ \text{ at the reported mode } \hat u_h</texd>
+        </div>
+        <div class="tab" data-tab="assume">
+          <ul>
+            <li>Fitness before the first time point was similar to fitness between the time points. In simulations where the landscape changed at the first time point (e.g. start of treatment) it was still more accurate than independent initial abundances.</li>
+            <li>The majors grew at their current rates over the history.</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="why">
+          <ul>
+            <li>This is how source 2 enters the fit.</li>
+            <li>alfak: a neighbour accumulates from its parent's emergence time, extrapolated backwards from the fitted trajectory: a fixed function of the fit, with no spread. KARST gives it a spread and lets the data choose <tex>h</tex>.</li>
+            <li>With <tex>h=T</tex> only, as in an early version, intervals of weeks are too short for the cloud to form and neighbours are held far below their observed counts; the candidate histories fix this for cell-culture data.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="step" data-step="7" data-name="Landscape prior">
+        <div class="tab" data-tab="what">
+          <ul>
+            <li>Log birth rates follow a trend plus an independent residual.</li>
+            <li>The trend has an intercept, a dosage and a curvature term for each chromosome around the count-weighted mean karyotype, and the distance to the nearest major to the power 0.85.</li>
+            <li>The scales of dosage, curvature and residual are estimated (step 8).</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="eq">
+          <texd>g_i\sim\mathcal N\bigl(z_i^\top\gamma,\ \sigma_r^2\bigr),\qquad z_i=\Bigl(1,\ (x_i-\bar x)^\top,\ \bigl((x_i-\bar x)^{\circ2}\bigr)^\top,\ \operatorname{dist}(x_i,\mathcal M)^{0.85}\Bigr)^\top</texd>
+          <texd>\gamma_0\sim\mathcal N(\log b_0,0.05^2),\ \ \gamma_{\mathrm{dos}}\sim\mathcal N(0,\sigma_d^2),\ \ \gamma_{\mathrm{curv}}\sim\mathcal N(0,\sigma_c^2),\ \ \gamma_{\mathrm{dist}}\sim\mathcal N(0,0.5^2)</texd>
+          <texd>\log\sigma_k\sim\mathcal N\bigl(\log 0.01,\ 1.5^2\bigr),\qquad k\in\{d,c,r\}</texd>
+        </div>
+        <div class="tab" data-tab="assume">
+          <ul>
+            <li>Smooth per-chromosome dosage effects; fitness falls slightly sublinearly with distance from the majors.</li>
+            <li>Residuals are independent between karyotypes (no spatial correlation beyond the trend).</li>
+            <li>Distance is measured to majors only, so a neighbour's covariate does not depend on its own count.</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="why">
+          <ul>
+            <li>Karyotypes with little data borrow strength from the others inside the same likelihood.</li>
+            <li>alfak smooths afterwards: Kriging of the first-stage point estimates. KARST's trend is estimated with the counts, so predictions beyond the data carry the data's uncertainty.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="step" data-step="8" data-name="Laplace fit and convergence check">
+        <div class="tab" data-tab="what">
+          <ul>
+            <li>Latent variables <tex>u=(\zeta,g,\gamma,\theta)</tex>; scales <tex>\psi=(\log\sigma_d,\log\sigma_c,\log\sigma_r)</tex>.</li>
+            <li>Inner Newton solve for the mode of <tex>u</tex>; outer quasi-Newton (<code>nlminb</code>) over <tex>\psi</tex> within bounds. Compiled with TMB.</li>
+            <li>Posterior: Gaussian at the mode with the expected information, factorised once by sparse Cholesky.</li>
+            <li>If the inner search fails at the fitted scales (the objective is not finite), it is made once more from the initial latent values. A candidate history whose mode is not found either way is not chosen.</li>
+            <li>Candidate histories (step 6) are compared at the mode each fit reports. <code>nlminb</code>'s own value can belong to a different inner mode, met during the search over the scales.</li>
+            <li>A check at the reported optimum labels each fit as accepted or not; it never changes the fit.</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="eq">
+          <texd>\hat\psi=\arg\min_{\psi\in[\log10^{-4},\log0.5]^3}\Bigl\{\ell\bigl(\hat u(\psi),\psi\bigr)+\tfrac12\log\det H(\psi)\Bigr\},\qquad \hat u(\psi)=\arg\min_u \ell(u,\psi)</texd>
+          <texd>u\mid y\ \approx\ \mathcal N\bigl(\hat u,\ H_E^{-1}\bigr),\qquad H_E=\nabla_u^2\ell\ \text{ with counts replaced by their fitted expectations}</texd>
+          <texd>\text{accepted}\iff \text{objective reproduced},\ \ \lambda_{\min}(H)\ge2\times10^{-3},\ \ \text{no better inner mode},\ \ \|\nabla_\psi\|_{\text{proj}}\le0.05</texd>
+        </div>
+        <div class="tab" data-tab="assume">
+          <ul>
+            <li>The posterior of the latent variables is close to Gaussian at its mode.</li>
+            <li>The scales are point estimates (empirical Bayes); their uncertainty is not propagated.</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="why">
+          <ul>
+            <li>One fit replaces alfak's bootstrap refits: median {{t_abm_2_ks}} s against {{t_abm_2_ak}} s on alfak's ABM simulator.</li>
+            <li>The expected information is positive definite where the observed Hessian may not be.</li>
+            <li>Both searches matter rarely. In round {{round}}, {{ps_restart_cand}} of {{ps_candidates}} candidate fits (in {{ps_restart_fits}} of {{ps_fits}} fits) needed the second search (in {{ps_restart_chosen}} fit the history chosen was one of them), and {{ps_nomode_cand}} candidates had no mode. Comparing histories at the reported mode chose a different history than <code>nlminb</code>'s value in {{ps_changed}} fits ({{ps_changed_pct}}); on KARST's development datasets and simulations this changed accuracy in no consistent direction (<code>validation/sparse_joint/history_choice</code>).</li>
+            <li>The check is honest about flat directions: where a karyotype has very few cells, "was present but not sampled" and "was fed by a neighbour" fit equally well. In this evaluation it does not accept {{conv_abm_w4_2_ks}} (two time points) to {{conv_abm_w8_all_ks}} (8 time points) of fits. They are labelled, not dropped.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="step" data-step="9" data-name="Relative fitness">
+        <div class="tab" data-tab="what">
+          <ul>
+            <li>Fitness of each domain state relative to the count-weighted mean fitness of the majors.</li>
+            <li>Its posterior standard deviation by the delta method, with the reference drawn jointly.</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="eq">
+          <texd>\rho_i=d_i-R,\qquad R=\sum_{m\in\mathcal M}w_m d_m,\qquad w_m=\frac{\sum_k y_{km}}{\sum_{m'}\sum_k y_{km'}}</texd>
+          <texd>s_i^2=\operatorname{Var}(\rho_i)\approx d_i^2\,\Sigma_{g_ig_i}+a^\top\Sigma a-2d_i(\Sigma a)_{g_i},\qquad a_{g_m}=w_md_m</texd>
+        </div>
+        <div class="tab" data-tab="assume">
+          <ul><li>The reference is the weighted mean of the majors; a shift common to all log birth rates (the baseline) cancels.</li></ul>
+        </div>
+        <div class="tab" data-tab="why">
+          <ul><li>Relative fitness is what two time points identify. The absolute level depends on the assumed birth rate; rankings largely do not.</li></ul>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="step" data-step="10" data-name="Calibrated uncertainty">
+        <div class="tab" data-tab="what">
+          <ul>
+            <li>The model's own posterior sd is too small. In the Sparse ABM simulator (held-out landscapes, distances 0–2; KARST 1.1.4 rc, whose fits equal round 6ae2a24's; Part 3B) its nominal 95% intervals cover {{cov_model_obs}} of observed and {{cov_model_unobs}} of unobserved karyotypes.</li>
+            <li>Two model-error terms are added, set on the development landscapes. The 95% intervals then cover {{cov_cal_obs}} of observed and {{cov_cal_unobs}} of unobserved karyotypes ({{cov_cal_lo}}–{{cov_cal_hi}} by wavelength and distance).</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="eq">
+          <texd>\tilde s_i^2=s_i^2+(\kappa\rho_i)^2+\bigl(a\,b_0\,(1+\operatorname{dist}(x_i,\mathcal M))\bigr)^2,\qquad \kappa=0.6\ (1.1\ \text{unseen}),\ \ a=0.009</texd>
+          <texd>\tilde s_i\ge\kappa|\rho_i|\ \Rightarrow\ \frac{|\rho_i|}{\tilde s_i}\le\frac1\kappa\lt 1.96\quad\text{(calibrated 95\% intervals always contain 0)}</texd>
+        </div>
+        <div class="tab" data-tab="assume">
+          <ul><li>Model error grows with the size of the effect and with distance from the majors.</li></ul>
+        </div>
+        <div class="tab" data-tab="why">
+          <ul>
+            <li><tex>\tilde s_i</tex> describes the error of the estimate; it cannot test whether a karyotype differs from the reference.</li>
+            <li>For a test use <tex>|\rho_i|/s_i</tex> against a threshold set on neutral data.</li>
+            <li>alfak: bootstrap of counts plus Kriging, not calibrated.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 11 -->
+      <div class="step" data-step="11" data-name="Predict and export">
+        <div class="tab" data-tab="what">
+          <ul>
+            <li>Outside the domain: the trend, with the residual variance added.</li>
+            <li>Observed but left out of the domain: the mean level of the observed non-majors.</li>
+            <li>For alfak's files the relative fitness is converted to birth rates as alfak's efflux correction does: divided by <tex>2P_{vv}-1</tex> after a common shift <tex>k</tex> that puts the time-0 frequency-weighted mean of the frequent karyotypes at <tex>\log(n_b/n_0)/T</tex>.</li>
+            <li><code>alfak_compat()</code> writes alfak's files (<code>landscape.Rds</code>, posterior draws in place of bootstrap replicates, <code>xval.Rds</code>) with the same names, columns and karyotype sets. The whole evaluation ran through it.</li>
+            <li>The posterior draws are taken at the fit's own stored mode, with no new search, so they come from the same mode as the reported landscape. Each cross-validation fold leaves data out and searches its own mode.</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="eq">
+          <texd>\hat g(x)=z(x)^\top\hat\gamma,\qquad \operatorname{Var}\hat g(x)=z(x)^\top\Sigma_{\gamma\gamma}z(x)+\hat\sigma_r^2</texd>
+          <texd>F=\{v:\textstyle\sum_k y_{kv}\ge\texttt{minobs}\},\quad N=\partial F\setminus F,\quad K=F\cup N\cup\partial N</texd>
+          <texd>f_v=\frac{\rho_v-k}{2P_{vv}-1},\qquad k:\ \sum_{v\in F}x_v(0)\,f_v=\frac{\log(n_b/n_0)}{T}</texd>
+          <p class="eqnote"><tex>x_v(0)</tex>: the fitted frequencies at time 0, normalised over <tex>F</tex>.</p>
+        </div>
+        <div class="tab" data-tab="assume">
+          <ul>
+            <li>The trend extrapolates to two or more steps from the majors.</li>
+            <li>An observed karyotype is much closer in fitness to the majors than an unseen one at the same distance.</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="why">
+          <ul>
+            <li>Analyses built on alfak's outputs, such as the forecasts in Part 2, run on KARST's landscapes unchanged.</li>
+            <li>KARST's cross-validation score measures how well a withheld karyotype is predicted; it is not comparable with alfak's, which measures how well Kriging interpolates.</li>
+            <li>A new search could leave the stored mode: where the inner Hessian is nearly singular it fails and restarts elsewhere, and where the fit's own search stopped early it moves on. Each fit records the largest latent gradient at its stored mode. In round {{round}} it was above 10<sup>−3</sup> in {{rb_nonstat}} of {{rb_fits}} fits (largest {{rb_grad_max}}). Of the cross-validation folds, {{rb_folds}} found their mode ({{rb_folds_restart}} only on the second search) and {{rb_folds_failed}} found none; those are left out of the cross-validation score.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 12 -->
+      <div class="step" data-step="12" data-name="More than two time points">
+        <div class="tab" data-tab="what">
+          <ul>
+            <li><code>fit_sparse_joint(counts, times = …)</code> with one column per time point; <code>series</code> names the method.</li>
+            <li>Default <b>anchored</b>: one trajectory from the first time point to every later one; majors and domain from the first and last time point; the time points in between count for the majors only.</li>
+            <li><b>pairwise</b> and <b>state space</b> are options. With two time points all three give the same fit, bit for bit.</li>
+            <li>The next section compares them.</li>
+          </ul>
+        </div>
+        <div class="tab" data-tab="eq">
+          <texd>y_{ki}\sim\operatorname{Poisson}\bigl(e^{\theta_k-d_rt_k}\,n_i(t_k)\bigr),\quad k=1,\dots,K,\qquad \text{weight }\ \omega=\frac{1}{\max(1,\hat\phi)}\ \text{ on the intermediate majors}</texd>
+          <p class="eqnote"><tex>\hat\phi</tex>: mean Pearson statistic of the majors' intermediate counts about a first fit (overdispersion from passaging).</p>
+        </div>
+        <div class="tab" data-tab="assume">
+          <ul><li>One landscape for the whole series; intermediate counts follow the trajectory up to overdispersion.</li></ul>
+        </div>
+        <div class="tab" data-tab="why">
+          <ul>
+            <li>alfak fits every time point of the frequent karyotypes with one trajectory.</li>
+            <li>KARST down-weights intermediate time points, because a clone that rises by chance and is lost again would otherwise read as fit.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step-nav"><button data-move="-1">← previous step</button><button data-move="1">next step →</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="series" class="slide" data-title="More than two time points">
+  <div class="kicker">Part 1 · More than two time points</div>
+  <h2>Three ways to use time points in between; anchored is the default</h2>
+  <p class="lede">The methods differ in which time points define the majors and the domain, and in whether the trajectory restarts at each time point. The example is a clonal sweep: clone A gives way to B, then to C.</p>
+  <div class="seg" data-seg="series" role="group" aria-label="Method">
+    <button data-v="anchored" class="on">Anchored (default)</button>
+    <button data-v="pairwise">Pairwise</button>
+    <button data-v="state_space">State space</button>
+  </div>
+  <div class="series-grid">
+    <div class="widget" data-widget="series"></div>
+    <div>
+      <div class="method-panel" data-method="anchored">
+        <h3>Anchored · <code>series = "anchored"</code></h3>
+        <texd>y_{ki}\sim\operatorname{Poisson}\bigl(e^{\theta_k-d_rt_k}\,n_i(t_k)\bigr),\qquad n(t_k)\ \text{from } t_0</texd>
+        <ul>
+          <li><b>Uses:</b> majors and domain from the first and last time point; one trajectory from <tex>t_0</tex>; time points in between count for the majors, with weight <tex>\omega</tex>.</li>
+          <li><b>Leaves out</b> a time point with no cell on the majors: its depth offset is free, so it carries no information. On Salehi, {{drop_sal_anch_inputs}} of {{sal_multi}} multi-passage trajectories lost {{drop_sal_anch_tp}} time points this way.</li>
+          <li><b>Assumes:</b> one landscape; intermediate counts follow the trajectory up to overdispersion.</li>
+          <li><b>Good for:</b> passaged cultures without sweeps. Cheapest of the three.</li>
+        </ul>
+      </div>
+      <div class="method-panel" data-method="pairwise" hidden>
+        <h3>Pairwise · <code>series = "pairwise"</code></h3>
+        <texd>y_{k-1,i}\sim\operatorname{Poisson}\bigl(e^{\zeta_{ki}}\bigr),\qquad i\in\mathcal D_k</texd>
+        <texd>y_{ki}\sim\operatorname{Poisson}\bigl(e^{\theta_k-d_r\Delta_k}\,n^{(k)}_i(\Delta_k;\zeta_k)\bigr)</texd>
+        <ul>
+          <li><b>Uses:</b> every pair of consecutive time points is fitted as two time points are, with its own majors, domain, initial abundances and depth; one landscape for all pairs.</li>
+          <li><b>Leaves out</b> a time point only if its pair's domain has none of its cells ({{drop_sal_pw_tp}} time points on Salehi).</li>
+          <li><b>Assumes:</b> each pair restarts from the observed counts, so the trajectory is not carried across time points.</li>
+          <li><b>Risk:</b> passaging drift within a pair is read as selection.</li>
+        </ul>
+      </div>
+      <div class="method-panel" data-method="state_space" hidden>
+        <h3>State space · <code>series = "state_space"</code></h3>
+        <texd>z_{ki}\sim\mathcal N\Bigl(\log n^{(k)}_i(\Delta_k;z_{k-1})-d_r\Delta_k+\theta_k,\ \frac{c\,v_{ki}}{c+v_{ki}}\Bigr)</texd>
+        <texd>v_{ki}=\frac{\sigma^2_{\text{drift}}\,\Delta_k}{f_{ki}},\qquad y_{ki}\sim\operatorname{Poisson}\bigl(e^{z_{ki}}\bigr)</texd>
+        <ul>
+          <li><b>Uses:</b> a latent abundance at every time point, linked to the next by the dynamics plus drift; the pairs' domains as in pairwise.</li>
+          <li><b>Drift</b> has the variance of neutral drift in frequency (<tex>f_{ki}</tex>: mean share at the two time points), capped at <tex>c=4</tex>; <tex>\sigma^2_{\text{drift}}</tex> is a fifth estimated scale. As it goes to 0 the method becomes anchored with every time point used for every karyotype.</li>
+          <li><b>Assumes:</b> departures from the trajectory are drift-like.</li>
+          <li><b>Cost:</b> the most expensive and the least often accepted by the convergence check.</li>
+        </ul>
+      </div>
+      <p class="note">There is no automatic choice between the three: the method is named in <code>series</code>. Part 3 compares them on the same inputs.</p>
+    </div>
+  </div>
+  <div class="series-chart-head">
+    <h3>The method as a flowchart</h3>
+    <div class="seg" data-seg="series" role="group" aria-label="Method of the flowchart">
+      <button data-v="anchored" class="on">Anchored (default)</button>
+      <button data-v="pairwise">Pairwise</button>
+      <button data-v="state_space">State space</button>
+    </div>
+  </div>
+  <figure class="flowchart series-chart r169" data-method="anchored">
+    <!--FLOWCHART:flow_anchored:Flowchart of the anchored method: majors and domain from the first and last time point; stop if either has no cell in the domain; leave out a time point in between with no cell on the majors; weight of the time points in between from a first fit unless given; counts used; one trajectory from the first time point; then the core steps 3 to 11.-->
+    <figcaption>Anchored (<code>series = "anchored"</code>, the default). "Core chart" is the chart under "Flowchart: the core". Click to enlarge. Source: <code>Comp/flowcharts/flow_anchored.tex</code> (16:9 redraw of <code>doc/flowcharts/flow_anchored.tex</code>).</figcaption>
+  </figure>
+  <figure class="flowchart series-chart r169" data-method="pairwise" hidden>
+    <!--FLOWCHART:flow_pairwise:Flowchart of the pairwise method: majors and domain for every pair of consecutive time points; leave out time points until every time point has a cell in its pair's domain, or fall back to the two-time-point fit; states; per pair its own initial abundances and depth; likelihood of each pair; one shared landscape; then the core steps 3 and 6 to 11.-->
+    <figcaption>Pairwise (<code>series = "pairwise"</code>). "Core chart" is the chart under "Flowchart: the core". Click to enlarge. Source: <code>Comp/flowcharts/flow_pairwise.tex</code> (16:9 redraw of <code>doc/flowcharts/flow_pairwise.tex</code>).</figcaption>
+  </figure>
+  <figure class="flowchart series-chart r169" data-method="state_space" hidden>
+    <!--FLOWCHART:flow_state_space:Flowchart of the state-space method: pair domains and coverage as in pairwise, or the two-time-point fit; states; latent log abundances at every time point; transition with drift; each time point observed once; scales including the drift; then the core steps 3 and 6 to 11.-->
+    <figcaption>State space (<code>series = "state_space"</code>). "Core chart" is the chart under "Flowchart: the core". Click to enlarge. Source: <code>Comp/flowcharts/flow_state_space.tex</code> (16:9 redraw of <code>doc/flowcharts/flow_state_space.tex</code>).</figcaption>
+  </figure>
+</section>

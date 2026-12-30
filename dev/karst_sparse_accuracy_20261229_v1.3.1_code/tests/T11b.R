@@ -1,0 +1,30 @@
+# T11b (added after the review of G0): the family rules of the tables by hand, the parts of the landscape, missing steps, paired comparisons, steps at a frequent karyotype, and the selection of the "side without cells".
+source(file.path(Sys.getenv("CODE"), "R", "boot.R"))
+ua_acc_main({
+  ua_acc_boot(packages = "digest", own = c("generate.R", "score_landscape.R", "score_forecast.R", "aggregate.R", "baseline.R", "collect.R", "inventory.R", "baseline_more.R")); source(file.path(Sys.getenv("CODE"), "tests", "helper.R")); t_start("T11b")
+  # a small landscape: frequent karyotype M = 2.2.2; its neighbours; one step between two karyotypes that are not frequent
+  k <- c("2.2.2", "3.2.2", "1.2.2", "2.3.2", "2.1.2", "2.2.3", "2.2.1", "3.3.2"); cnt <- c(40, 6, 0, 0, 5, 0, 0, 2); g <- c(0, .10, -.02, -.03, .04, .05, -.06, -.20)
+  nodes <- data.frame(karyotype = k, distance = ifelse(cnt > 0, 0L, 1L), count = cnt, truth_valid = TRUE, G_true = g, stringsAsFactors = FALSE)
+  e <- ua_acc_edges(nodes, "2.2.2", k[1:5]); t_ok("eight_steps", nrow(e) == 8L); t_ok("six_steps_at_the_frequent_one", sum(e$n_major > 0) == 6L)
+  # side without cells: chromosome 1 (gain seen, loss not) and 2 (loss seen, gain not); chromosome 3 has cells on neither side
+  o <- ua_acc_opposite(e, nodes); o <- o[order(o$edge), ]; far <- function(i) { a <- e$lo[o$edge[i]]; b <- e$hi[o$edge[i]]; k[if (k[a] == "2.2.2") b else a] }
+  t_ok("two_cases", nrow(o) == 2L); t_ok("the_case_is_the_side_without_cells", setequal(vapply(1:2, far, ""), c("1.2.2", "2.3.2"))); t_near("turned_into_frequent_to_neighbour", sort(o$turn * e$t[o$edge]), c(-.03, -.02)); t_ok("seen_side", identical(sort(o$seen_side), c("gain", "loss")))
+  all_seen <- nodes; all_seen$count[] <- 5; t_ok("no_case_when_both_sides_have_cells", nrow(ua_acc_opposite(ua_acc_edges(all_seen, "2.2.2", k), all_seen)) == 0L)
+  # cases pooled inside a family, then families equal; a family under 20 cases or 3 sets does not count
+  ca <- function(f, sets, n, wrong, setting) do.call(rbind, lapply(seq_len(sets), function(i) data.frame(dataset_id = paste0(f, i), family_id = f, panel = "A", rate_id = "lit1", scale = "G", setting = setting, state = c("wrong", "right"), size = "large", truth = "worse", seen_side = "gain", Freq = c(wrong, n - wrong), stringsAsFactors = FALSE)))
+  x <- do.call(rbind, lapply(c("default", "balance_free", "initial_free"), function(s) { w <- c(default = 4, balance_free = 2, initial_free = 1)[[s]]; rbind(ca("f1", 3, 10, w, s), ca("f2", 3, 20, w, s), ca("f3", 2, 40, w, s), ca("f4", 3, 5, w, s)) })); m <- ua_acc_m2(x); m <- m[m$rate_id == "lit1", ]
+  t_ok("two_families_count", all(m$families == 2L) && all(m$cases == 90L)); t_near("mean_over_families_not_cases", m$default_wrong[1], mean(c(.4, .2))); t_near("difference", m$difference[m$setting == "balance_free"], mean(c(.2, .1) - c(.4, .2)))
+  # parts of the landscape: squared errors add up, a missing step counts as missed and never as "not wrong"
+  p <- e$t; p <- p + c(.01, -.02, .03, .01, -.08, .02, .05, -.01); p[2] <- NA; th <- ua_acc_theta(e$t); use <- ua_acc_part_rows(e); s <- lapply(use, function(u) { u4 <- u; z <- ua_acc_part_scores(e, p, u4, th); z$sse <- sum((p - e$t)[u4 & is.finite(p)]^2); z })
+  t_ok("inside_and_outside_make_the_whole", s[[2]]$n_edges + s[[3]]$n_edges == s[[1]]$n_edges && s[[2]]$n_large + s[[3]]$n_large == s[[1]]$n_large); t_near("squared_errors_add_up", s[[2]]$sse + s[[3]]$sse, s[[1]]$sse); t_near("whole_equals_the_scoring_code", s[[1]]$rmse, ua_acc_edge_scores(e, p)[["rmse"]])
+  none <- ua_acc_part_scores(e, rep(NA_real_, 8), use[[1]], th); z <- ua_acc_land_rows(cbind(data.frame(dataset_id = "a__T2-i1-d1", family_id = "f", generator = "g", rate_id = "r", condition_id = "c", design_id = "d", stringsAsFactors = FALSE), none)); v <- function(n) z$estimate[z$measure == n]
+  t_ok("a_failed_fit_has_no_share_of_wrong_steps", is.na(v("wrong large")) && v("missed large") == 1 && v("coverage") == 0 && is.na(v("ratio"))); t_ok("large_by_the_whole_set", ua_acc_part_scores(e, p, use[[2]], th)$n_large == sum(abs(e$t[use[[2]]]) >= th))
+  # the family rule: ratio of mean errors, not mean of ratios; balanced accuracy from pooled counts
+  r <- data.frame(dataset_id = c("a__T2-i1-d1", "b__T2-i1-d1", "c__T2-i1-d1"), family_id = c("f1", "f1", "f2"), generator = "g", rate_id = "r", condition_id = "c", design_id = "d", rmse = c(1, 4, 3), rmse_zero = c(2, 2, 1), n_edges = c(10, 20, 10), n_pos = c(5, 10, 5), hit_pos = c(5, 0, 2), n_neg = c(5, 10, 5), hit_neg = c(0, 10, 3), stringsAsFactors = FALSE)
+  t_near("ratio_of_the_family_means", exp(ua_acc_fam_ratio(r, "rmse", "rmse_zero")), c(5 / 4, 3)); w <- .5 / c(10, 20); t_near("family_balanced_accuracy", ua_acc_fam_ba(r), c((sum(w * c(5, 0)) / sum(w * c(5, 10)) + sum(w * c(0, 10)) / sum(w * c(5, 10))) / 2, .5)); r$rmse[1] <- NA; t_near("the_reference_uses_the_same_sets", exp(ua_acc_fam_ratio(r, "rmse", "rmse_zero")), c(2, 3))
+  # steps at a frequent karyotype: a pure common shift can be removed whole, an error elsewhere cannot
+  id <- list(dataset_id = "a", family_id = "f"); turn <- ifelse(e$major_is_hi, -1, 1); q <- e$t + ifelse(e$n_major == 1L, .02 * turn, 0); y <- ua_acc_star_rows(list(id = id, steps = list(table = e, V = q)), "V"); t_near("pure_shift", c(y$share_steps, y$share_error, y$removable), c(6 / 8, 1, 1)); q <- e$t + ifelse(e$n_major == 0L, .02, 0); y <- ua_acc_star_rows(list(id = id, steps = list(table = e, V = q)), "V"); t_near("error_elsewhere", c(y$share_error, y$removable), c(0, 0))
+  # pairs: only sets where both sides have an error
+  a <- cbind(r, slope_large = NA, large_fitted = 5, wrong_large = c(1, 2, 3)); b <- a; a$rmse <- c(1, 2, NA); b$rmse <- c(2, 2, 5); b$wrong_large <- 0; z <- ua_acc_pair_rows(a, b); t_near("paired_error_ratio", z$estimate[z$measure == "error ratio"], 1.5 / 2); t_near("paired_wrong_steps", z$estimate[z$measure == "wrong large difference"], mean(c(.2, .4))); t_ok("two_sets_one_family", z$n_sets[1] == 2 && z$n_family[1] == 1)
+  t_end()
+})

@@ -1,0 +1,6 @@
+Data set	Units	Cells per time point	Time between samples	Truth known	Used in
+Paper's ABM simulations	400 simulations (100 per λ; λ 0.2, 0.4, 0.8, 1.6)	1,000	one passage: 5.0–11.7 days (median 7.8); windows of 2, 4, 8 samples ending before day 120	yes (GRF landscape)	3A
+Paper's ABM, varied missegregation	125 simulations (λ 0.8; rates 5e-05, 1e-04, 2e-04, 4e-04, 8e-04)	1,000	as the ABM set	yes	3A (Supp. Fig. 3), 3B
+Salehi et al. (2021)	86 samples, 22 sub-lines, 6 models; 277 trajectories	49–1,198 (median 420)	one passage: 5 days (cell lines), 15 days (xenografts)	no	3A, 3B
+KARST's own benchmark (held-out)	500 landscapes (100 per λ; λ 0.2–1.6); 7,000 datasets (8 core designs)	50–3,000	180–1,080 days (core designs)	yes (GRF landscape)	3B (rate grid), 3C
+Kester et al. (2022) organoids	5 cultures, 16 harvests	22–541 (median 44)	one passage = 7 days (weekly splits)	no	3B (rate grid), 3C

@@ -1,0 +1,19 @@
+source	group	method	inputs	fits	failed	share_failed	share_failed_lo	share_failed_hi	time_median_s	time_q10_s	time_q90_s	time_max_s	memory_inputs	memory_median_mb	memory_q10_mb	memory_q90_mb	memory_max_mb	karst_fit_memory_median_mb	karst_fit_memory_max_mb	m	data
+abm	2 time points	karst	1200	3600	0	0	0	0.0011	116.5	13	300	968.1	1200	976	505	1429	2238	580	1174	KARST (anchored)	alfak's ABM simulator
+abm	2 time points	alfak	1200	3600	79	0.0219	0.0176	0.0273	1227.7	115.3	2948.3	5940.6	1191	5436	790	10984	23469	NA	NA	alfak	alfak's ABM simulator
+abm	all time points	karst	800	2400	0	0	0	0.0016	353.7	40.1	1264.9	4200.4	800	1866	598	3592	6431	1051	3098	KARST (anchored)	alfak's ABM simulator
+abm	all time points	karst_pairwise	800	2400	0	0	0	0.0016	414.6	35	1172.4	3402.8	800	1907	603	3662	7372	1163	3421	KARST pairwise	alfak's ABM simulator
+abm	all time points	karst_state_space	800	2400	0	0	0	0.0016	728.9	58	3831.3	17817.8	800	2363	637	4683	8030	1413	6602	KARST state space	alfak's ABM simulator
+abm	all time points	alfak	800	2400	33	0.0138	0.0098	0.0192	3524.7	215.4	8727.6	25141.7	800	12577	1246	28778	88804	NA	NA	alfak	alfak's ABM simulator
+misseg	2 time points	karst	375	375	0	0	0	0.0101	100.3	19.7	253.9	681.6	375	1179	532	1737	2431	743	1439	KARST (anchored)	alfak's ABM simulator, varied missegregation
+misseg	2 time points	alfak	375	375	0	0	0	0.0101	948.7	210.3	1706.6	3087.8	375	5245	1350	9849	16095	NA	NA	alfak	alfak's ABM simulator, varied missegregation
+misseg	all time points	karst	250	250	0	0	0	0.0151	311.4	74.7	1415.8	2757.8	250	2743	1249	5830	7638	1520	4220	KARST (anchored)	alfak's ABM simulator, varied missegregation
+misseg	all time points	karst_pairwise	250	250	0	0	0	0.0151	561.1	86.3	1443.3	2648	250	2830	1333	5996	7790	1643	4603	KARST pairwise	alfak's ABM simulator, varied missegregation
+misseg	all time points	karst_state_space	250	250	0	0	0	0.0151	989.2	193.3	7775.6	21302.4	250	3625	1664	7422	11236	2214	9085	KARST state space	alfak's ABM simulator, varied missegregation
+misseg	all time points	alfak	250	250	0	0	0	0.0151	4425.7	1309.3	18838.7	30044.7	250	25734	7258	84635	147156	NA	NA	alfak	alfak's ABM simulator, varied missegregation
+salehi	2 time points	karst	253	759	48	0.0632	0.048	0.0829	91.6	36.5	188.7	542.6	253	872	523	1248	2161	669	1160	KARST (anchored)	Salehi
+salehi	2 time points	alfak	253	759	51	0.0672	0.0515	0.0873	528.7	155.4	1196.2	2687.7	252	2359	830	5419	10009	NA	NA	alfak	Salehi
+salehi	all time points	karst	187	561	15	0.0267	0.0163	0.0436	237.2	72.6	651.5	1770.5	187	1671	843	3142	5012	977	2321	KARST (anchored)	Salehi
+salehi	all time points	karst_pairwise	187	561	15	0.0267	0.0163	0.0436	267.7	86.1	816.6	1953.5	187	1773	922	3454	6407	1103	3017	KARST pairwise	Salehi
+salehi	all time points	karst_state_space	187	561	15	0.0267	0.0163	0.0436	688.2	183.4	4132	31821.3	187	2421	1187	5408	13415	1580	11284	KARST state space	Salehi
+salehi	all time points	alfak	187	561	15	0.0267	0.0163	0.0436	1585.7	310	5111	12465	187	8003	1726	20025	41358	NA	NA	alfak	Salehi
